@@ -14,7 +14,7 @@ import { installStreamJsonStdoutGuard } from 'src/utils/streamJsonStdoutGuard.js
 import type { ToolPermissionContext } from 'src/Tool.js'
 import type { ThinkingConfig } from 'src/utils/thinking.js'
 import { assembleToolPool } from 'src/tools.js'
-import { updateDynamicMcpServer } from './dynamicMcpTools.js'
+import { dynamicMcpComparisonConfig, updateDynamicMcpServer } from './dynamicMcpTools.js'
 import { retryHeadlessMcpConnection } from '../services/mcp/headlessRetry.js'
 import { resolveAgentTools } from '../tools/AgentTool/agentToolUtils.js'
 import { isAgentOriginTrusted } from '../tools/AgentTool/agentTrust.js'
@@ -4900,7 +4900,10 @@ export async function reconcileMcpServers(
     const desiredConfigRaw = desiredConfigs[name]
     if (!currentConfig || !desiredConfigRaw) return true
     const desiredConfig = toScopedConfig(desiredConfigRaw)
-    return !areMcpConfigsEqual(currentConfig, desiredConfig)
+    return !areMcpConfigsEqual(
+      dynamicMcpComparisonConfig(currentConfig),
+      dynamicMcpComparisonConfig(desiredConfig),
+    )
   })
 
   const removed: string[] = []
@@ -4970,12 +4973,14 @@ export async function reconcileMcpServers(
     }
   }
 
-  // Build new configs
+  // Unchanged clients must keep the exact URL used as their connection pool key.
   const newConfigs: Record<string, ScopedMcpServerConfig> = {}
   for (const name of desiredNames) {
     const config = desiredConfigs[name]
     if (config) {
-      newConfigs[name] = toScopedConfig(config)
+      newConfigs[name] = currentState.configs[name] && !toReplace.includes(name)
+        ? currentState.configs[name]
+        : toScopedConfig(config)
     }
   }
 
