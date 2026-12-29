@@ -37,5 +37,56 @@
     "output": "START30000\nEND30000",
     "refused": 48000
   },
-  "latencyMeasured": false
+  "latencyMeasured": false,
+  "followup404": {
+    "rea": {
+      "lat404ps": "ev_de569dc4324439b894ee2a706aac7cdea20b46d0ee3ffdffabd98da36525dd4f",
+      "lat404bash": "ev_d3159ca34cd2151b4d6caa15d645da9143803e27fb14c6b0e92a92d5281dc0e8"
+    },
+    "ps": {
+      "padding": [
+        1000,
+        10000,
+        30000
+      ],
+      "upMs": [
+        8867,
+        4437,
+        4342
+      ],
+      "mossMs": [
+        6720,
+        6308,
+        6678
+      ],
+      "draft": 85,
+      "maxPressMs": 185,
+      "maxGapMs": 156.6
+    },
+    "bash": {
+      "padding": [
+        1000,
+        30000,
+        48000
+      ],
+      "upMs": [
+        2215,
+        1030,
+        61
+      ],
+      "mossMs": [
+        3029,
+        706,
+        162
+      ],
+      "draft": 22,
+      "maxPressMs": 529,
+      "maxGapMs": 188.2
+    },
+    "cdpExit": [
+      0,
+      0
+    ],
+    "draftIntact": true
+  }
 }
