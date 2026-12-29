@@ -176,6 +176,7 @@ export type ToolUseContext = {
     mcpResources: Record<string, ServerResource[]>
     isNonInteractiveSession: boolean
     agentDefinitions: AgentDefinitionsResult
+    mainThreadAgentDefinition?: AgentDefinition
     maxBudgetUsd?: number
     /** Custom system prompt that replaces the default system prompt */
     customSystemPrompt?: string

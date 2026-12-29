@@ -2014,6 +2014,7 @@ export function REPL({
         isNonInteractiveSession: false,
         dynamicMcpConfig,
         theme,
+        mainThreadAgentDefinition,
         agentDefinitions: allowedAgentTypes ? {
           ...s.agentDefinitions,
           allowedAgentTypes
@@ -4230,7 +4231,7 @@ export function REPL({
             const appState = context.getAppState();
             const defaultSysPrompt = await getSystemPrompt(context.options.tools, context.options.mainLoopModel, Array.from(appState.toolPermissionContext.additionalWorkingDirectories.keys()), context.options.mcpClients);
             const systemPrompt = buildEffectiveSystemPrompt({
-              mainThreadAgentDefinition: undefined,
+              mainThreadAgentDefinition,
               toolUseContext: context,
               customSystemPrompt: context.options.customSystemPrompt,
               defaultSystemPrompt: defaultSysPrompt,

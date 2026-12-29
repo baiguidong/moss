@@ -243,7 +243,7 @@ async function getCacheSharingParams(
     context.options.mcpClients,
   )
   const systemPrompt = buildEffectiveSystemPrompt({
-    mainThreadAgentDefinition: undefined,
+    mainThreadAgentDefinition: context.options.mainThreadAgentDefinition,
     toolUseContext: context,
     customSystemPrompt: context.options.customSystemPrompt,
     defaultSystemPrompt: defaultSysPrompt,
