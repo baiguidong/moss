@@ -56,9 +56,7 @@ export async function collectContextData(
     tools,
     agentDefinitions,
     undefined, // terminalWidth
-    // analyzeContextUsage only reads options.{customSystemPrompt,appendSystemPrompt}
-    // but its signature declares the full Pick<ToolUseContext, 'options'>.
-    { options: { customSystemPrompt, appendSystemPrompt } } as Pick<
+    { options: { customSystemPrompt, appendSystemPrompt, mcpClients: appState.mcp.clients } } as Pick<
       ToolUseContext,
       'options'
     >,

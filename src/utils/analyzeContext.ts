@@ -818,6 +818,26 @@ async function approximateMessageTokens(
   return breakdown
 }
 
+export function estimateMcpInstructions(
+  clients: ToolUseContext['options']['mcpClients'],
+  messages: Message[],
+) {
+  const announced = new Set<string>()
+  for (const message of messages) {
+    if (message.type !== 'attachment' || message.attachment.type !== 'mcp_instructions_delta') continue
+    for (const name of message.attachment.addedNames) announced.add(name)
+  }
+  let total = 0
+  let inMessages = 0
+  for (const client of clients) {
+    if (client.type !== 'connected' || !client.instructions) continue
+    const tokens = roughTokenCountEstimation(`## ${client.name}\n${client.instructions}`, 3)
+    total += tokens
+    if (announced.has(client.name)) inMessages += tokens
+  }
+  return { total, inMessages }
+}
+
 export async function analyzeContextUsage(
   messages: Message[],
   model: string,
@@ -894,7 +914,8 @@ export async function analyzeContextUsage(
     0,
   )
 
-  const messageTokens = messageBreakdown.totalTokens
+  const instructions = estimateMcpInstructions(toolUseContext?.options.mcpClients ?? [], messages)
+  const messageTokens = Math.max(0, messageBreakdown.totalTokens - instructions.inMessages)
 
   // Check if autocompact is enabled and calculate threshold
   const isAutoCompact = isAutoCompactEnabled()
@@ -930,6 +951,14 @@ export async function analyzeContextUsage(
     cats.push({
       name: 'MCP tools',
       tokens: mcpToolTokens,
+      color: 'cyan_FOR_SUBAGENTS_ONLY',
+    })
+  }
+
+  if (instructions.total > 0) {
+    cats.push({
+      name: 'MCP server instructions',
+      tokens: instructions.total,
       color: 'cyan_FOR_SUBAGENTS_ONLY',
     })
   }
