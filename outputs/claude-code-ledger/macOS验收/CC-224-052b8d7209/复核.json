@@ -1,0 +1,3208 @@
+{
+ "cmd423Up": {
+  "id": "ev_43fb62cf594304e73e0a5865daba84f3b4fd1a43107ed74186f2260d7e3fe9f6",
+  "samples": [
+   {
+    "key": "unknown",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/missing423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/missing423",
+      "END353",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "arg",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/missing423 a  中文"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/missing423 a  中文",
+      "END353",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "block",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/missing423 arg"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/missing423 arg",
+      "END353",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "clear",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "result",
+      1,
+      ""
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "assistant",
+      1,
+      ""
+     ],
+     [
+      "result",
+      1,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "reset",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "result",
+      1,
+      ""
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "assistant",
+      1,
+      ""
+     ],
+     [
+      "result",
+      1,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "new",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "result",
+      1,
+      ""
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "assistant",
+      1,
+      ""
+     ],
+     [
+      "result",
+      1,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "cleararg",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args>hello</command-args>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "result",
+      1,
+      ""
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "assistant",
+      1,
+      ""
+     ],
+     [
+      "result",
+      1,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "disable",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/missing423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/missing423",
+      "END353",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "disableclear",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/clear\n",
+      "<local-command-stdout>/clear isn't available in this environment.</local-command-stdout>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "/clear isn't available in this environment."
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "empty",
+    "code": 0,
+    "requests": [],
+    "cli": [
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "result",
+      1,
+      ""
+     ]
+    ]
+   },
+   {
+    "key": "nohistory",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "result",
+      1,
+      ""
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "assistant",
+      1,
+      ""
+     ],
+     [
+      "result",
+      1,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "repeat",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "result",
+      1,
+      ""
+     ],
+     [
+      "system",
+      2,
+      "init"
+     ],
+     [
+      "result",
+      2,
+      ""
+     ],
+     [
+      "system",
+      2,
+      "init"
+     ],
+     [
+      "assistant",
+      2,
+      ""
+     ],
+     [
+      "result",
+      2,
+      "END353"
+     ]
+    ]
+   }
+  ]
+ },
+ "cmd423Old": {
+  "id": "ev_939f530322997c962ceba78c081af73b6e1368998fce104d02d81b5b77f4c43a",
+  "samples": [
+   {
+    "key": "unknown",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "Unknown skill: missing423\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "result",
+      0,
+      "Unknown skill: missing423"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "arg",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "Unknown skill: missing423\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "result",
+      0,
+      "Unknown skill: missing423"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "block",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "Unknown skill: missing423\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "result",
+      0,
+      "Unknown skill: missing423"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "clear",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "<local-command-stdout>/clear is not available in this mode.</local-command-stdout>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      "local_command_output"
+     ],
+     [
+      "result",
+      0,
+      "/clear is not available in this mode."
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "reset",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "<local-command-stdout>/reset is not available in this mode.</local-command-stdout>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      "local_command_output"
+     ],
+     [
+      "result",
+      0,
+      "/reset is not available in this mode."
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "new",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "<local-command-stdout>/new is not available in this mode.</local-command-stdout>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      "local_command_output"
+     ],
+     [
+      "result",
+      0,
+      "/new is not available in this mode."
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "cleararg",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "<local-command-stdout>/clear is not available in this mode.</local-command-stdout>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      "local_command_output"
+     ],
+     [
+      "result",
+      0,
+      "/clear is not available in this mode."
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "disable",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "Unknown skill: missing423\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "result",
+      0,
+      "Unknown skill: missing423"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "disableclear",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "<local-command-stdout>/clear is not available in this mode.</local-command-stdout>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      "local_command_output"
+     ],
+     [
+      "result",
+      0,
+      "/clear is not available in this mode."
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "empty",
+    "code": 0,
+    "requests": [],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      "local_command_output"
+     ],
+     [
+      "result",
+      0,
+      "/clear is not available in this mode."
+     ]
+    ]
+   },
+   {
+    "key": "nohistory",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "<local-command-stdout>/clear is not available in this mode.</local-command-stdout>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      "local_command_output"
+     ],
+     [
+      "result",
+      0,
+      "/clear is not available in this mode."
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "repeat",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "<local-command-stdout>/clear is not available in this mode.</local-command-stdout>\n",
+      "<local-command-stdout>/clear is not available in this mode.</local-command-stdout>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      "local_command_output"
+     ],
+     [
+      "result",
+      0,
+      "/clear is not available in this mode."
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      "local_command_output"
+     ],
+     [
+      "result",
+      0,
+      "/clear is not available in this mode."
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   }
+  ]
+ },
+ "disabled427Up": {
+  "id": "ev_7539e42eea431ccbc63f2e921a766a34e9279685e33ed90e4e9251f2e6f493c6",
+  "samples": [
+   {
+    "key": "disableclear",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/clear\n",
+      "<local-command-stdout>/clear isn't available in this environment.</local-command-stdout>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "/clear isn't available in this environment."
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "disablereset",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/reset\n",
+      "<local-command-stdout>/reset isn't available in this environment.</local-command-stdout>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "/reset isn't available in this environment."
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "disablenew",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/new\n",
+      "<local-command-stdout>/new isn't available in this environment.</local-command-stdout>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "/new isn't available in this environment."
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   }
+  ]
+ },
+ "cmd427New": {
+  "id": "ev_c00e5efc85f154d0fa6c2fb17af1d3a10199f113b12f3437389735eb23058322",
+  "samples": [
+   {
+    "key": "unknown",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/missing423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/missing423",
+      "END353",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "arg",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/missing423 a  中文"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/missing423 a  中文",
+      "END353",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "block",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/missing423 arg"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/missing423 arg",
+      "END353",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "clear",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "result",
+      1,
+      ""
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "assistant",
+      1,
+      ""
+     ],
+     [
+      "result",
+      1,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "reset",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "result",
+      1,
+      ""
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "assistant",
+      1,
+      ""
+     ],
+     [
+      "result",
+      1,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "new",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "result",
+      1,
+      ""
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "assistant",
+      1,
+      ""
+     ],
+     [
+      "result",
+      1,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "cleararg",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args>hello</command-args>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "result",
+      1,
+      ""
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "assistant",
+      1,
+      ""
+     ],
+     [
+      "result",
+      1,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "disable",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/missing423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/missing423",
+      "END353",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "disableclear",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/clear\n",
+      "<local-command-stdout>/clear isn't available in this environment.</local-command-stdout>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      "local_command_output"
+     ],
+     [
+      "result",
+      0,
+      "/clear isn't available in this environment."
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "empty",
+    "code": 0,
+    "requests": [],
+    "cli": [
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "result",
+      1,
+      ""
+     ]
+    ]
+   },
+   {
+    "key": "nohistory",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "result",
+      1,
+      ""
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "assistant",
+      1,
+      ""
+     ],
+     [
+      "result",
+      1,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "repeat",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "result",
+      1,
+      ""
+     ],
+     [
+      "system",
+      2,
+      "init"
+     ],
+     [
+      "result",
+      2,
+      ""
+     ],
+     [
+      "system",
+      2,
+      "init"
+     ],
+     [
+      "assistant",
+      2,
+      ""
+     ],
+     [
+      "result",
+      2,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "disablereset",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/reset\n",
+      "<local-command-stdout>/reset isn't available in this environment.</local-command-stdout>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      "local_command_output"
+     ],
+     [
+      "result",
+      0,
+      "/reset isn't available in this environment."
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "disablenew",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "/new\n",
+      "<local-command-stdout>/new isn't available in this environment.</local-command-stdout>\n",
+      "AFTER423"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      "local_command_output"
+     ],
+     [
+      "result",
+      0,
+      "/new isn't available in this environment."
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ]
+    ]
+   }
+  ]
+ },
+ "clear425Up": {
+  "id": "ev_18562cbad1dacea05bc720a868910cd398c58eb7c7f288ceaf104fc7d2aa4dfd",
+  "samples": [
+   {
+    "key": "ok",
+    "code": 0,
+    "requests": [
+     {
+      "model": "claude-sonnet-5-5",
+      "check": false,
+      "at": 1823,
+      "tools": [
+       "mcp__probe413__check"
+      ]
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "check": false,
+      "at": 1875,
+      "tools": [
+       "mcp__probe413__check"
+      ]
+     }
+    ],
+    "cli": [
+     [
+      "initialize",
+      1654
+     ],
+     [
+      "init",
+      "success",
+      1665
+     ],
+     [
+      "notifications/initialized",
+      1679
+     ],
+     [
+      "tools/list",
+      1682
+     ],
+     [
+      "result",
+      "success",
+      1850
+     ],
+     [
+      "result",
+      "success",
+      1863
+     ],
+     [
+      "result",
+      "success",
+      1880
+     ]
+    ]
+   }
+  ]
+ },
+ "clear425Old": {
+  "id": "ev_d745db386c060a675b9a19f24ed8bda7c09e547d1992053711ccd1c9f6b5daa0",
+  "samples": [
+   {
+    "key": "ok",
+    "code": 0,
+    "requests": [
+     {
+      "model": "claude-sonnet-4-6",
+      "check": false,
+      "at": 585,
+      "tools": [
+       "mcp__probe413__check"
+      ]
+     },
+     {
+      "model": "claude-sonnet-4-6",
+      "check": false,
+      "at": 606,
+      "tools": []
+     }
+    ],
+    "cli": [
+     [
+      "initialize",
+      490
+     ],
+     [
+      "init",
+      "success",
+      491
+     ],
+     [
+      "notifications/initialized",
+      494
+     ],
+     [
+      "tools/list",
+      496
+     ],
+     [
+      "result",
+      "success",
+      592
+     ],
+     [
+      "result",
+      "success",
+      598
+     ],
+     [
+      "result",
+      "success",
+      611
+     ]
+    ]
+   }
+  ]
+ },
+ "clear425New": {
+  "id": "ev_5ca7c2be6089271d5d7b79d4b9db48d3aa5000132a90f215ce0ab4d7f6b31039",
+  "samples": [
+   {
+    "key": "ok",
+    "code": 0,
+    "requests": [
+     {
+      "model": "claude-sonnet-4-6",
+      "check": false,
+      "at": 639,
+      "tools": [
+       "mcp__probe413__check"
+      ]
+     },
+     {
+      "model": "claude-sonnet-4-6",
+      "check": false,
+      "at": 662,
+      "tools": [
+       "mcp__probe413__check"
+      ]
+     }
+    ],
+    "cli": [
+     [
+      "initialize",
+      535
+     ],
+     [
+      "init",
+      "success",
+      536
+     ],
+     [
+      "notifications/initialized",
+      540
+     ],
+     [
+      "tools/list",
+      542
+     ],
+     [
+      "result",
+      "success",
+      648
+     ],
+     [
+      "result",
+      "success",
+      654
+     ],
+     [
+      "result",
+      "success",
+      668
+     ]
+    ]
+   }
+  ]
+ },
+ "resume426Up": {
+  "id": "ev_c8eb83b1fae1ae7ed2acfccedbd06b35e567e9684c91822d2fe103822a385e08",
+  "samples": [
+   {
+    "key": "clear",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "RESUME426"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423",
+      "END353",
+      "RESUME426"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "result",
+      1,
+      ""
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "assistant",
+      1,
+      ""
+     ],
+     [
+      "result",
+      1,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "assistant",
+      1,
+      ""
+     ],
+     [
+      "result",
+      1,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "reset",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "RESUME426"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423",
+      "END353",
+      "RESUME426"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "result",
+      1,
+      ""
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "assistant",
+      1,
+      ""
+     ],
+     [
+      "result",
+      1,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "assistant",
+      1,
+      ""
+     ],
+     [
+      "result",
+      1,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "repeat",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "RESUME426"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423",
+      "END353",
+      "RESUME426"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "result",
+      1,
+      ""
+     ],
+     [
+      "system",
+      2,
+      "init"
+     ],
+     [
+      "result",
+      2,
+      ""
+     ],
+     [
+      "system",
+      2,
+      "init"
+     ],
+     [
+      "assistant",
+      2,
+      ""
+     ],
+     [
+      "result",
+      2,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "assistant",
+      1,
+      ""
+     ],
+     [
+      "result",
+      1,
+      "END353"
+     ]
+    ]
+   }
+  ]
+ },
+ "resume426New": {
+  "id": "ev_dc5cc3ea6a0dd52a5b9a5df6875539c4192ade258a27cbade7e41208a934607b",
+  "samples": [
+   {
+    "key": "clear",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "RESUME426"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423",
+      "END353",
+      "RESUME426"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "result",
+      1,
+      ""
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "assistant",
+      1,
+      ""
+     ],
+     [
+      "result",
+      1,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "assistant",
+      1,
+      ""
+     ],
+     [
+      "result",
+      1,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "reset",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "RESUME426"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423",
+      "END353",
+      "RESUME426"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "result",
+      1,
+      ""
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "assistant",
+      1,
+      ""
+     ],
+     [
+      "result",
+      1,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "assistant",
+      1,
+      ""
+     ],
+     [
+      "result",
+      1,
+      "END353"
+     ]
+    ]
+   },
+   {
+    "key": "repeat",
+    "code": 0,
+    "requests": [
+     [
+      "BEFORE423"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423"
+     ],
+     [
+      "BEFORE423",
+      "END353",
+      "RESUME426"
+     ],
+     [
+      "<command-name>/clear</command-name>\n            <command-message>clear</command-message>\n            <command-args></command-args>\n",
+      "AFTER423",
+      "END353",
+      "RESUME426"
+     ]
+    ],
+    "cli": [
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "result",
+      1,
+      ""
+     ],
+     [
+      "system",
+      2,
+      "init"
+     ],
+     [
+      "result",
+      2,
+      ""
+     ],
+     [
+      "system",
+      2,
+      "init"
+     ],
+     [
+      "assistant",
+      2,
+      ""
+     ],
+     [
+      "result",
+      2,
+      "END353"
+     ],
+     [
+      "system",
+      0,
+      "init"
+     ],
+     [
+      "assistant",
+      0,
+      ""
+     ],
+     [
+      "result",
+      0,
+      "END353"
+     ],
+     [
+      "system",
+      1,
+      "init"
+     ],
+     [
+      "assistant",
+      1,
+      ""
+     ],
+     [
+      "result",
+      1,
+      "END353"
+     ]
+    ]
+   }
+  ]
+ }
+}

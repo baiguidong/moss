@@ -1294,7 +1294,7 @@
 | CC-246-736c209873 B2884 | 待核对 | 共享 | 2.1.246 · 7579 | `` Fixed path completion failing when the completion token or working directory contained a null byte `` | 功能与兼容 |  |
 | CC-243-05b2edba65 B2804 | 待核对 | 共享 | 2.1.243 · 7628 | `` Fixed auto mode tool calls being denied as "temporarily unavailable" after about a minute of waiting when the API was briefly overloaded and asked the client to retry `` | 功能与兼容 |  |
 | CC-238-a000b9d38c B2709 | 待核对 | 共享 | 2.1.238 · 7764 | `` Fixed a proxy's refusal of a connection being reported as a generic network error instead of naming the proxy `` | 功能与兼容 |  |
-| CC-224-052b8d7209 B2437 | 待核对 | 共享 | 2.1.224 · 8088 | `` Fixed Remote Control and SDK clients showing a blank "(no content)" message after `/clear` and other output-less commands `` | 功能与兼容 | macOS · 无界面模式暂不支持 /clear，是否开放待确认 · [验收](macOS验收/CC-224-052b8d7209/验收记录.md) |
+| CC-224-052b8d7209 B2437 | 已迁移 | 共享 | 2.1.224 · 8088 | `` Fixed Remote Control and SDK clients showing a blank "(no content)" message after `/clear` and other output-less commands `` | 功能与兼容 | macOS · 无界面清理切换会话，保留历史和 MCP 连接，不产生空白助手消息 · b5c6d517 · [验收](macOS验收/CC-224-052b8d7209/验收记录.md) |
 | CC-223-bcfc76b786 B2409 | 待核对 | 共享 | 2.1.223 · 8113 | `` Fixed gateway model discovery hiding Claude models registered under provider-prefixed IDs such as `vertex_ai/claude-*` or `bedrock/anthropic.claude-*` `` | 功能与兼容 |  |
 | CC-222-ced2dd5682 B2395 | 待核对 | 共享 | 2.1.222 · 8142 | `` Fixed host model-selection keys not taking precedence over a stale on-disk `managed-settings.json` when `CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST` is set `` | 功能与兼容 |  |
 | CC-222-d0a5bbe701 B2384 | 待核对 | 共享 | 2.1.222 · 8131 | `` Fixed "Connection closed mid-response" errors being reported on responses that had actually completed `` | 功能与兼容 |  |
@@ -1314,7 +1314,7 @@
 | CC-156-cd1bb226d1 B1334 | 待核对 | 共享 | 2.1.156 · 9369 | `` Fixed an issue when using Opus 4.8 where thinking blocks were modified, leading to API errors. `` | 功能与兼容 |  |
 | CC-147-3ae495d188 B1193 | 待核对 | 共享 | 2.1.147 · 9564 | `` Fixed stripped images prompting the model to repeatedly re-read media that was no longer present `` | 功能与兼容 |  |
 | CC-147-5c3df77781 B1176 | 待核对 | 共享 | 2.1.147 · 9547 | `` Fixed `/effort` opening with the slider on the wrong level — it now starts at your current effort `` | 功能与兼容 |  |
-| CC-147-759872b7c5 B1168 | 待核对 | 共享 | 2.1.147 · 9539 | `` Fixed unknown slash commands silently doing nothing in headless/SDK mode — they now show an error message `` | 功能与兼容 | macOS · 已返回未知技能提示，是否转发模型待确认 · [验收](macOS验收/CC-147-759872b7c5/验收记录.md) |
+| CC-147-759872b7c5 B1168 | 已迁移 | 共享 | 2.1.147 · 9539 | `` Fixed unknown slash commands silently doing nothing in headless/SDK mode — they now show an error message `` | 功能与兼容 | macOS · 未知命令按普通消息原样发送，保留参数和分块输入 · 6055d29e · [验收](macOS验收/CC-147-759872b7c5/验收记录.md) |
 | CC-143-1f55e483f7 B1076 | 待核对 | 共享 | 2.1.143 · 9662 | `` Fixed 5xx error messages pointing at status.claude.com instead of naming the configured gateway or cloud provider `` | 功能与兼容 |  |
 | CC-141-01d7d379b3 B1011 | 待核对 | 共享 | 2.1.141 · 9745 | `` Fixed welcome banner showing "API Usage Billing" on Bedrock, Vertex, Foundry, and other third-party providers — now shows the provider name `` | 功能与兼容 |  |
 | CC-141-ea9ae31e36 B989 | 待核对 | 共享 | 2.1.141 · 9723 | `` Fixed background jobs on a custom `ANTHROPIC_BASE_URL` gateway not getting auto-named — the namer now uses the main model when no Haiku model is configured `` | 功能与兼容 |  |
