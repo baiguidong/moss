@@ -1,0 +1,151 @@
+{
+  "id": "B1485",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "tabs514Up",
+      "evidence_id": "ev_c148869d1d69b9a1330669e93bad1ffd7e431559600c80d48b72a40f43ebe8b8",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "doctor",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 502
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 57973
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 502
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/doctor",
+              " /doctor Health-check your setup and fix issues: installation, unused extensions,duplicated or bloated memory files, slow hooks, updates, permissions/doctor /doctor /status checks your setup if Claude can't be reachedMoseying Tip: Start small, ask Claude for a plan, and check its edits medium /effort esc to interrupt for agentsDONE481Crunched for 0s done 2:34 PM for agents"
+            ]
+          ],
+          "before": [
+            {
+              "id": "51170727-af80-40ec-9efa-67fa003ec219",
+              "agent": false,
+              "bytes": 257212,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "51170727-af80-40ec-9efa-67fa003ec219",
+              "agent": false,
+              "bytes": 357130,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "51170727-af80-40ec-9efa-67fa003ec219",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "tabs514Old",
+      "evidence_id": "ev_a93b90b286b1ae2941813db745abdd861634677fbf8e9c7db91711252893a8d6",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "doctor",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/doctor",
+              "/doctor /doctor Diagnose and verify your Moss installation and settings /doctor Checking installation status Diagnostics Currentlyrunning:development(unknown) Path:<tmp>/cwd Invoked:<home>/repo/moss/bin/cli.js Search:OK(rg) PressEnter tocontinue "
+            ]
+          ],
+          "before": [
+            {
+              "id": "dc8e9f82-f893-4db2-b626-33019cfbec1e",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "dc8e9f82-f893-4db2-b626-33019cfbec1e",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "dc8e9f82-f893-4db2-b626-33019cfbec1e",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

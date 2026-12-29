@@ -1,0 +1,130 @@
+{
+  "id": "B828",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "view511UpList",
+      "evidence_id": "ev_16cc1579dd7f9b29661380b67082d142bc6d849b13f22ce7f733f8adfe612104",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "status",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/status",
+              "/.local/bin is not in your PATH. Run:echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> ~/.zshrc && source ~/.zshrcRunning native installation but config install method is 'not set'Run `claude install` to update configurationclaude command at <tmp>/home/.local/bin/claude missing or broken (<tmp>/home/.local/bin does not exist)"
+            ]
+          ],
+          "before": [
+            {
+              "id": "1523a703-2fb7-422d-ba3e-f9684ac7d3dc",
+              "agent": false,
+              "bytes": 256668,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "1523a703-2fb7-422d-ba3e-f9684ac7d3dc",
+              "agent": false,
+              "bytes": 256668,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "1523a703-2fb7-422d-ba3e-f9684ac7d3dc",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "view511OldTab",
+      "evidence_id": "ev_c3b24677efe66f38af358090fe0148fd0c9f032fbf0a827dc61eca14f24be8ec",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "status",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/status",
+              "l, account, API connectivity, and tool statu /statsShowyourMossusagestatisticsandactivity /status Status Config Version:0.1.75 Sessionname:/renametoaddaname SessionID:49bb8c19-e3db-4dfe-8b20-5a92e41ddd67 cwd:<tmp>/cwd Authtoken:MOSS_MODEL_AUTH_TOKEN APIkey:ANTHROPIC_API_KEY MossmodelbaseURL:<gateway> Model:sonnet(claude-sonnet-4-6) Settingsources:Usersettings Esctocancel "
+            ]
+          ],
+          "before": [
+            {
+              "id": "49bb8c19-e3db-4dfe-8b20-5a92e41ddd67",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "49bb8c19-e3db-4dfe-8b20-5a92e41ddd67",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "49bb8c19-e3db-4dfe-8b20-5a92e41ddd67",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

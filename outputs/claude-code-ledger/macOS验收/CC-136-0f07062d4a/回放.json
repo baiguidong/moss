@@ -1,0 +1,1105 @@
+{
+  "id": "B891",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "commit": "3755cc70",
+  "traces": [
+    {
+      "run": "name506Up",
+      "evidence_id": "ev_faeca54476acbf4e2859f70108b811cb1fe052643389fc6eaaad79ff3032dae5",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "rename",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-5-5",
+              "size": 11513
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/rename ALPHA505",
+              "/renameALPHA505 /rename ALPHA505 Enchanting Tip: Start small, ask Claude for a plan, and check its edits esc to interrupt for agents Sessionrenamedto:ALPHA505 ALPHA505 for agents"
+            ],
+            [
+              "/clear",
+              " /clear Start a new session with empty context; loops carry over, and the old onestays in /resume/clear Bloviating Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable medium /effort esc to interrupt for agents /clear for agents"
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Accomplishing Tip: Use /memory to view and manage Claude memory esc to interrupt for agentsDONE481Brewed for 0s done 2:20 PM for agents"
+            ]
+          ],
+          "before": [
+            {
+              "id": "83d84ab1-d4eb-4a3b-8483-33ccfc7d6fcc",
+              "agent": false,
+              "bytes": 256669,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "1fc7e5ef-92a6-45ec-914f-802b77a22aae",
+              "agent": false,
+              "bytes": 259131,
+              "first": false,
+              "last": true,
+              "side": false,
+              "titles": [
+                "ALPHA505",
+                "ALPHA505"
+              ],
+              "compact": 0
+            },
+            {
+              "id": "83d84ab1-d4eb-4a3b-8483-33ccfc7d6fcc",
+              "agent": false,
+              "bytes": 259240,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [
+                "ALPHA505"
+              ],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "83d84ab1-d4eb-4a3b-8483-33ccfc7d6fcc",
+              "model": "claude-sonnet-5-5"
+            },
+            {
+              "id": "83d84ab1-d4eb-4a3b-8483-33ccfc7d6fcc",
+              "name": "ALPHA505",
+              "model": "claude-sonnet-5-5"
+            },
+            {
+              "id": "1fc7e5ef-92a6-45ec-914f-802b77a22aae",
+              "name": "ALPHA505",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        },
+        {
+          "key": "plain",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-5-5",
+              "size": 11513
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/clear",
+              " /clear Start a new session with empty context; loops carry over, and the old onestays in /resume/clear Accomplishing Tip: Start small, ask Claude for a plan, and check its edits medium /effort esc to interrupt for agents /clear for agents"
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Thinking Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Churned for 0s done 2:20 PM for agents"
+            ]
+          ],
+          "before": [
+            {
+              "id": "6ff03305-e68d-47f5-a23a-6870075b5d24",
+              "agent": false,
+              "bytes": 256668,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "6ff03305-e68d-47f5-a23a-6870075b5d24",
+              "agent": false,
+              "bytes": 257225,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            },
+            {
+              "id": "9b6f44bc-00c6-4f4b-ba8d-cc351df33d5f",
+              "agent": false,
+              "bytes": 258739,
+              "first": false,
+              "last": true,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "6ff03305-e68d-47f5-a23a-6870075b5d24",
+              "model": "claude-sonnet-5-5"
+            },
+            {
+              "id": "9b6f44bc-00c6-4f4b-ba8d-cc351df33d5f",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        },
+        {
+          "key": "named",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-5-5",
+              "size": 11520
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/rename ALPHA505",
+              "/renameALPHA505 /rename ALPHA505 Beboppin' Tip: Start small, ask Claude for a plan, and check its edits esc to interrupt for agents Sessionrenamedto:ALPHA505 ALPHA505 for agents"
+            ],
+            [
+              "/clear  BETA505",
+              "/clearBETA505 Lollygagging Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agents /clear BETA505 for agents"
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Deciphering Tip: Use /memory to view and manage Claude memory esc to interrupt for agentsDONE481Brewed for 0s done 2:20 PM for agents"
+            ]
+          ],
+          "before": [
+            {
+              "id": "47ace4eb-4425-44d4-ad07-7eb8bcd3dc5a",
+              "agent": false,
+              "bytes": 256668,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "47ace4eb-4425-44d4-ad07-7eb8bcd3dc5a",
+              "agent": false,
+              "bytes": 259336,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [
+                "ALPHA505",
+                "BETA505"
+              ],
+              "compact": 0
+            },
+            {
+              "id": "4f5b13e0-d7bf-4213-a9b6-3087752dcd25",
+              "agent": false,
+              "bytes": 258760,
+              "first": false,
+              "last": true,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "47ace4eb-4425-44d4-ad07-7eb8bcd3dc5a",
+              "model": "claude-sonnet-5-5"
+            },
+            {
+              "id": "47ace4eb-4425-44d4-ad07-7eb8bcd3dc5a",
+              "name": "ALPHA505",
+              "model": "claude-sonnet-5-5"
+            },
+            {
+              "id": "4f5b13e0-d7bf-4213-a9b6-3087752dcd25",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        },
+        {
+          "key": "fresh",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-5-5",
+              "size": 11520
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/clear  BETA505",
+              "/clearBETA505 Hashing Tip: Start small, ask Claude for a plan, and check its edits esc to interrupt for agents /clear BETA505 for agents "
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Processing Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Sauted for 0s done 2:20 PM for agents"
+            ]
+          ],
+          "before": [
+            {
+              "id": "b99cb17a-d33e-4669-9919-04f12ea2a884",
+              "agent": false,
+              "bytes": 256668,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "b99cb17a-d33e-4669-9919-04f12ea2a884",
+              "agent": false,
+              "bytes": 257324,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [
+                "BETA505"
+              ],
+              "compact": 0
+            },
+            {
+              "id": "fe4da286-0ae5-42a0-94d8-017b6f80eee2",
+              "agent": false,
+              "bytes": 258760,
+              "first": false,
+              "last": true,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "b99cb17a-d33e-4669-9919-04f12ea2a884",
+              "model": "claude-sonnet-5-5"
+            },
+            {
+              "id": "fe4da286-0ae5-42a0-94d8-017b6f80eee2",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "name506Old",
+      "evidence_id": "ev_cc05889de38ff1f66e612c01e7c02958458cc757bb399a99823463746dae1b9e",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "rename",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-4-6",
+              "size": 2104
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/rename ALPHA505",
+              "/renameALPHA505 /rename ALPHA505 Session renamedto:ALPHA505 ALPHA505 STATUS501高强度/effort "
+            ],
+            [
+              "/clear",
+              "/clear /clear Clear conversation history and free up context /thinking-cacheClearcachedthinkingparametercompatibilitywith/thinking-cacheclear /compactClearconversationhistorybutkeepasummaryincontext.Optional:/compact[instru /clear (no content) STATUS501 高强度 /effort "
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Shenaniganing ip: Run /terminal-setup to enable convenient terminal integration like Shift + Enter for newlin and more STATUS501高强度/effort Shenaniing DONE481 STATUS501 高强度 /effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "29140348-5ec1-4944-891f-1ba6e5e18401",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "29140348-5ec1-4944-891f-1ba6e5e18401",
+              "agent": false,
+              "bytes": 5085,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [
+                "ALPHA505"
+              ],
+              "compact": 0
+            },
+            {
+              "id": "d58ca859-7c53-4d7f-a06f-698ed02b842e",
+              "agent": false,
+              "bytes": 5389,
+              "first": false,
+              "last": true,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "29140348-5ec1-4944-891f-1ba6e5e18401",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "id": "d58ca859-7c53-4d7f-a06f-698ed02b842e",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "plain",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-4-6",
+              "size": 2104
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/clear",
+              "/clear /clear Clear conversation history and free up context /thinking-cacheClearcachedthinkingparametercompatibilitywith/thinking-cacheclear /compactClearconversationhistorybutkeepasummaryincontext.Optional:/compact[instru /clear (no content) STATUS501 高强度 /effort "
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Reticulating ip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. STATUS501高强度/effort Reticuing DONE481 STATUS501 高强度 /effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "908d401b-741b-4caf-9c9e-c0f3ca31bff1",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "00e4ab96-10bc-4d16-b0fa-14e69f1bd598",
+              "agent": false,
+              "bytes": 5389,
+              "first": false,
+              "last": true,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            },
+            {
+              "id": "908d401b-741b-4caf-9c9e-c0f3ca31bff1",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "908d401b-741b-4caf-9c9e-c0f3ca31bff1",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "id": "00e4ab96-10bc-4d16-b0fa-14e69f1bd598",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "named",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-4-6",
+              "size": 2112
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/rename ALPHA505",
+              "/renameALPHA505 /rename ALPHA505 Session renamedto:ALPHA505 ALPHA505 STATUS501高强度/effort "
+            ],
+            [
+              "/clear  BETA505",
+              "/clearBETA505 /clear BETA505 (no content) STATUS501 高强度 /effort "
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Pondering ip: Run /terminal-setup to enable convenient terminal integration like Shift + Enter for newlin and more STATUS501高强度/effort Pondering DONE481 STATUS501 高强度 /effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "697f3aa2-7987-40a0-949f-33104bea74fe",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "18c8a2ac-1336-4fb4-a3d0-f475466673ba",
+              "agent": false,
+              "bytes": 5397,
+              "first": false,
+              "last": true,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            },
+            {
+              "id": "697f3aa2-7987-40a0-949f-33104bea74fe",
+              "agent": false,
+              "bytes": 5085,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [
+                "ALPHA505"
+              ],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "697f3aa2-7987-40a0-949f-33104bea74fe",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "id": "18c8a2ac-1336-4fb4-a3d0-f475466673ba",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "fresh",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-4-6",
+              "size": 2112
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/clear  BETA505",
+              "/clearBETA505 /clear BETA505 (no content) STATUS501 高强度 /effort "
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Improvising ip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. STATUS501高强度/effort Improvng DONE481 STATUS501 高强度 /effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "74162c29-c22a-4e26-a5d3-0ba355b86c0f",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "74162c29-c22a-4e26-a5d3-0ba355b86c0f",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            },
+            {
+              "id": "838df2e7-44fe-4621-bf2d-baaf377efba8",
+              "agent": false,
+              "bytes": 5397,
+              "first": false,
+              "last": true,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "74162c29-c22a-4e26-a5d3-0ba355b86c0f",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "id": "838df2e7-44fe-4621-bf2d-baaf377efba8",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "name506NewLabel",
+      "evidence_id": "ev_5beddea3281482e91dbdf895cc590b8b70f4eda6c852d89a05170b9e06ad21a4",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "named",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-4-6",
+              "size": 2112
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/rename ALPHA505",
+              "/renameALPHA505 /rename ALPHA505 Session renamedto:ALPHA505 ALPHA505 STATUS501高强度/effort "
+            ],
+            [
+              "/clear  BETA505",
+              "/clearBETA505 /clear BETA505 (no content) STATUS501 高强度 /effort "
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Razzmatazzing ip: Run /terminal-setup to enable convenient terminal integration like Shift + Enter for newlin and more STATUS501高强度/effort Razzmatazzing DONE481 STATUS501 高强度 /effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "c344e1bd-4c1c-460c-96ba-b498a03d1c4f",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "3f292fc4-d362-48e7-998e-f40e657bbf78",
+              "agent": false,
+              "bytes": 5397,
+              "first": false,
+              "last": true,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            },
+            {
+              "id": "c344e1bd-4c1c-460c-96ba-b498a03d1c4f",
+              "agent": false,
+              "bytes": 5184,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [
+                "ALPHA505",
+                "BETA505"
+              ],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "c344e1bd-4c1c-460c-96ba-b498a03d1c4f",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "id": "3f292fc4-d362-48e7-998e-f40e657bbf78",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "fresh",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-4-6",
+              "size": 2112
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/clear  BETA505",
+              "/clearBETA505 /clear BETA505 (no content) STATUS501 高强度 /effort "
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Clauding ip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. STATUS501高强度/effort Clauding DONE481 STATUS501 高强度 /effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "24b8f2b5-fa71-48ed-896b-f23f262fa48c",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "24b8f2b5-fa71-48ed-896b-f23f262fa48c",
+              "agent": false,
+              "bytes": 3861,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [
+                "BETA505"
+              ],
+              "compact": 0
+            },
+            {
+              "id": "a042b07a-833d-4da9-81d6-0b6a922b957b",
+              "agent": false,
+              "bytes": 5397,
+              "first": false,
+              "last": true,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "24b8f2b5-fa71-48ed-896b-f23f262fa48c",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "id": "a042b07a-833d-4da9-81d6-0b6a922b957b",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "plain",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-4-6",
+              "size": 2104
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/clear",
+              "/clear /clear Clear conversation history and free up context /thinking-cacheClearcachedthinkingparametercompatibilitywith/thinking-cacheclear /compactClearconversationhistorybutkeepasummaryincontext.Optional:/compact[instru /clear (no content) STATUS501 高强度 /effort "
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Grooving ip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. STATUS501高强度/effort Grooving DONE481 STATUS501 高强度 /effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "179b3707-4f66-44db-995d-6ba16ae5a8af",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "179b3707-4f66-44db-995d-6ba16ae5a8af",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            },
+            {
+              "id": "38192fcd-3a10-4f2e-8c80-7b4a3335ae21",
+              "agent": false,
+              "bytes": 5389,
+              "first": false,
+              "last": true,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "179b3707-4f66-44db-995d-6ba16ae5a8af",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "id": "38192fcd-3a10-4f2e-8c80-7b4a3335ae21",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "rename",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-4-6",
+              "size": 2104
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/rename ALPHA505",
+              "/renameALPHA505 /rename ALPHA505 Session renamedto:ALPHA505 ALPHA505 STATUS501高强度/effort "
+            ],
+            [
+              "/clear",
+              "/clear /clear Clear conversation history and free up context /thinking-cacheClearcachedthinkingparametercompatibilitywith/thinking-cacheclear /compactClearconversationhistorybutkeepasummaryincontext.Optional:/compact[instru /clear (no content) STATUS501 高强度 /effort "
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Bunning ip: Run /terminal-setup to enable convenient terminal integration like Shift + Enter for newlin and more STATUS501高强度/effort Bunning DONE481 STATUS501 高强度 /effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "d247190a-ab44-49de-8f30-6ce98a1285ac",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "b7062fb6-08f1-4d0d-beb9-6c2d80890b4b",
+              "agent": false,
+              "bytes": 5489,
+              "first": false,
+              "last": true,
+              "side": false,
+              "titles": [
+                "ALPHA505"
+              ],
+              "compact": 0
+            },
+            {
+              "id": "d247190a-ab44-49de-8f30-6ce98a1285ac",
+              "agent": false,
+              "bytes": 5085,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [
+                "ALPHA505"
+              ],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "d247190a-ab44-49de-8f30-6ce98a1285ac",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "id": "b7062fb6-08f1-4d0d-beb9-6c2d80890b4b",
+              "name": "ALPHA505",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

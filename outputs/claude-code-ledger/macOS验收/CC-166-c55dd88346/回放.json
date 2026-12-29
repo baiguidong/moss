@@ -1,0 +1,2045 @@
+{
+  "id": "B1482",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "commit": "596bf552",
+  "traces": [
+    {
+      "run": "rules517Up",
+      "evidence_id": "ev_934004f6986a8871014a113176e4ac5facbcde7938ab0e90a6889048e383c60f",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "denyvar",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "086638b1-7c5b-42c8-b0c0-2e91ec6c8abe",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowvar",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "5d3d39cd-4aea-4c06-8dd1-ba3766015533",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denycmdvar",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "54f14c8d-944d-45dd-966e-29164c8996a4",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowcmdvar",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected",
+                "source": "dynamic"
+              }
+            ],
+            "id": "daf78c79-f047-416f-a895-e5ee6c69a3a8",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            "server/discover",
+            "initialize",
+            "notifications/initialized",
+            "tools/list"
+          ]
+        },
+        {
+          "key": "denyname",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "server/discover",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected",
+                "source": "dynamic"
+              }
+            ],
+            "id": "1063604f-4ecf-4a07-b31a-7e38136a1522",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowname",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "71cf4642-36b3-4fcc-bdb6-3d48472f2da9",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denydefault",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "3badd26e-f07e-4077-a954-90e12720a13b",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denyabsent",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "server/discover",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected",
+                "source": "dynamic"
+              }
+            ],
+            "id": "a1024d39-86af-4781-b3ad-07e8fca82866",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denyother",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "server/discover",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected",
+                "source": "dynamic"
+              }
+            ],
+            "id": "439e1caf-f9a1-415a-8288-2022da041a15",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowother",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "0ab4d19d-1219-45af-98b4-888bf0f8c3eb",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "run": "rules517Old",
+      "evidence_id": "ev_1dc8a844e8670d40e0c6f08acb64267d84f3225e5f057909a0d67477ed952498",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "denyvar",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected"
+              }
+            ],
+            "id": "9af93c71-2e7e-4769-8b6d-f86ba36e8f0d",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowvar",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "02c1a0d5-cd82-4666-bd35-55823f46a4a5",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denycmdvar",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected"
+              }
+            ],
+            "id": "c5216777-064d-443f-9287-58659bf8abb6",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            "initialize",
+            "notifications/initialized",
+            "tools/list"
+          ]
+        },
+        {
+          "key": "allowcmdvar",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "2a1f4a9e-85de-4562-8d4e-faa222bf2aa9",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denyname",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected"
+              }
+            ],
+            "id": "90581edf-7792-4b3d-8e6e-17b6694ed02e",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowname",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "27c23b5d-6c71-4eeb-9764-c98272f4fafd",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denydefault",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected"
+              }
+            ],
+            "id": "598f14d0-0993-4465-95cf-936318f353b1",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denyabsent",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected"
+              }
+            ],
+            "id": "be288e0f-9327-40a3-8711-831aa89e88b4",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denyother",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected"
+              }
+            ],
+            "id": "b015efbe-1640-4474-a676-332ef8d32566",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowother",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "99b61efa-6d1c-4cda-86fa-c726644ab257",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "run": "rules517New",
+      "evidence_id": "ev_8e7403723f9747312972f9b2dab6db0cba9fc4f9c20c4f269da08593941e1176",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "denyvar",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "f1c3ca96-33ed-403d-b512-8ba76ef12110",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowvar",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "9f17d710-6c20-49f5-83cd-e168b4c26ede",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denycmdvar",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "9e5e192b-74f3-4d4f-802e-eec3eced93ef",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowcmdvar",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "d718af61-fc1b-4c9b-8938-d5f28bce32a3",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denyname",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected"
+              }
+            ],
+            "id": "628506c0-5a82-407c-aa31-72f69446f8a2",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowname",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "2b3129e5-e370-49a3-82f6-435ab60ecfb8",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denydefault",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "8385bbb0-fc7d-4280-bfe0-ec827c957b5d",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denyabsent",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected"
+              }
+            ],
+            "id": "39953f3a-46b0-4afb-b498-b09b4f59c384",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denyother",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected"
+              }
+            ],
+            "id": "2f2d3f7f-9552-42a4-af6f-98f674646e8d",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowother",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "beea0158-6575-42fd-8556-4661d8fc5cfc",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "run": "rules519Up",
+      "evidence_id": "ev_cdda4844b96c7294c0487642dd967f22914177dda6956eef002d17e7c96f8e6e",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "allow",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "server/discover",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected",
+                "source": "dynamic"
+              }
+            ],
+            "id": "7674cfb1-41c9-4011-8175-05f7d5613760",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowvar",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "cfc1b7f9-7b8f-4ce6-8447-0679d34ab666",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowpart",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "6ebbb2c6-5e6a-4254-ba48-1d1e211f3050",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denypart",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "2939834f-efcf-4c08-ab78-a94ec7aefd62",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denyvar",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "8cceddb2-2c8d-4391-975a-3fdb1f71650c",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "deny",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "362db3ef-ac62-4e1f-a4cd-dfc8cb116147",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowdefault",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "server/discover",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected",
+                "source": "dynamic"
+              }
+            ],
+            "id": "dcb5b8c4-7faa-4a56-ac45-0a3b1eb77b27",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denydefault",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "ceb19a87-c078-480f-a0f9-97c8f9012055",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowabsent",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "27512ad4-0c33-4111-b349-7b1a9036c349",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "run": "rules519Old",
+      "evidence_id": "ev_f64401c957208138b01f0222a630cefea042338b807d5527f2c749e6e659e122",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "allow",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected"
+              }
+            ],
+            "id": "9d72d5de-c93f-4418-bf51-24a80aba3b6c",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowvar",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "4ff078b0-5790-43cc-8cc2-28c3b888f69a",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowpart",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "161453f2-5e95-41f2-b349-aab22c696bb8",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denypart",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected"
+              }
+            ],
+            "id": "a0d9dacc-d269-43a7-8ff6-9efebc42bde8",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denyvar",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected"
+              }
+            ],
+            "id": "da1f181e-11ff-43b7-b808-1bf673e6aa00",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "deny",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "8292e8fe-fec1-4c29-a8f5-af1c9e3513dd",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowdefault",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "811a1a76-f8f2-45bb-93c9-8883368450d4",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denydefault",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected"
+              }
+            ],
+            "id": "715404c3-e358-425d-8ad8-16fdbd3014f4",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowabsent",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "1daf6609-52ee-4254-b94a-8bcbd1bd3f5a",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "run": "rules519New",
+      "evidence_id": "ev_b6701f4a769c4fa832a14e1c37333c6b05b740d84a50290f41f40c1c9ba1031b",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "allow",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected"
+              }
+            ],
+            "id": "df8c6e8e-0a54-4bd4-baa9-49fd503d44b8",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowvar",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "839b246a-c4e5-40da-9ec2-5b90632132fd",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowpart",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "686871b2-9c58-48eb-9daa-8b5d7b73b820",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denypart",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "77539a12-ec67-46a1-8e50-4920a8310fdb",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denyvar",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "b03ee50c-9033-4419-88e5-2d33d6dbed7d",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "deny",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "8aa3708d-17d3-4de4-b2e7-ced7247e0c68",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowdefault",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "198af827-d79f-42e7-a476-213b8f38807b",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "denydefault",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "79252c28-7d58-4425-96f5-912cd34b9fbc",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "allowabsent",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [],
+            "id": "d1b6cbef-b7da-4c95-b6f1-eb9f97676189",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        }
+      ]
+    }
+  ],
+  "desktop": {
+    "exit": 0,
+    "rows": [
+      {
+        "key": "deny",
+        "calls": 0,
+        "starts": 0,
+        "events": [
+          {
+            "has": false,
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "visible": true
+      },
+      {
+        "key": "other",
+        "calls": 1,
+        "starts": 2,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                false,
+                "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "get": 2,
+        "visible": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,646 @@
+{
+  "id": "B2925",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "commit": "bb5b5043",
+  "traces": [
+    {
+      "run": "write512Up",
+      "evidence_id": "ev_77b2344a84fe2ba063cc5d8c948c64ef3b50de49aad842f1218991bca3e354d7",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "blocked",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-5-5",
+              "size": 11706
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/rename ALPHA505",
+              "/renameALPHA505 /rename ALPHA505 Transmogrifying Tip: Start small, ask Claude for a plan, and check its edits esc to interrupt for agents Sessionrenamedto:ALPHA505.Thenewnamemaynotlast:thesessiontranscriptcouldnotbeupdated.Run/renameALPHA505totryagain(runwith--debugforthecause) ALPHA505 for agents medium /effort ALPHA505 Transcript writes are failing (permission denied EACCES) recent messages may not be saved for resume"
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Embellishing Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Worked for 0s done 2:28 PM for agents medium /effort ALPHA505 "
+            ]
+          ],
+          "before": [
+            {
+              "id": "824a3930-8252-460f-82ee-948b1782b2f8",
+              "agent": false,
+              "bytes": 256668,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "locked": "<tmp>/config/projects/-private-var-folders-w--g9w8c0r5307c9vwn43kwc7hh0000gn-T-p205-teAi9Z-cwd",
+          "after": [
+            {
+              "id": "824a3930-8252-460f-82ee-948b1782b2f8",
+              "agent": false,
+              "bytes": 353220,
+              "first": true,
+              "last": true,
+              "side": false,
+              "titles": [
+                "ALPHA505"
+              ],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "824a3930-8252-460f-82ee-948b1782b2f8",
+              "model": "claude-sonnet-5-5"
+            },
+            {
+              "id": "824a3930-8252-460f-82ee-948b1782b2f8",
+              "name": "ALPHA505",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        },
+        {
+          "key": "registry",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/rename ALPHA505",
+              "/renameALPHA505 /rename ALPHA505 Calculating Tip: Start small, ask Claude for a plan, and check its edits esc to interrupt for agents Sessionrenamedto:ALPHA505.Othersessionsmaystillshowtheoldname:thesessionlistcouldn'tbeupdated(runwith--debugforthecause) ALPHA505 for agents"
+            ]
+          ],
+          "before": [
+            {
+              "id": "b48d1fd8-9703-4d61-b394-1b648d3d447f",
+              "agent": false,
+              "bytes": 256668,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "locked": "<tmp>/config/sessions",
+          "after": [
+            {
+              "id": "b48d1fd8-9703-4d61-b394-1b648d3d447f",
+              "agent": false,
+              "bytes": 258795,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [
+                "ALPHA505"
+              ],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "b48d1fd8-9703-4d61-b394-1b648d3d447f",
+              "model": "claude-sonnet-5-5"
+            },
+            {
+              "id": "b48d1fd8-9703-4d61-b394-1b648d3d447f",
+              "name": "ALPHA505",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        },
+        {
+          "key": "renameonly",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/rename ALPHA505",
+              "/renameALPHA505 /rename ALPHA505 Bunning Tip: Start small, ask Claude for a plan, and check its edits esc to interrupt for agents Sessionrenamedto:ALPHA505 ALPHA505 for agents"
+            ],
+            [
+              "/resume",
+              " /resume Resume a previous session /workflow-authoring Load the reference for writing Workflow tool scripts /clear Start a new session with empty context; loops carry over, and the old onestays in /resume/resume Resume session Loading sessionsesc to closeResume session type to searchNo sessions in this project yetctrl+ato how all projects esc to closecwdctrl+bto only show current branch esc to close"
+            ]
+          ],
+          "before": [
+            {
+              "id": "ed6d3cad-04a4-4137-bed4-8d1bf7a014fc",
+              "agent": false,
+              "bytes": 256668,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "ed6d3cad-04a4-4137-bed4-8d1bf7a014fc",
+              "agent": false,
+              "bytes": 258680,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [
+                "ALPHA505"
+              ],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "ed6d3cad-04a4-4137-bed4-8d1bf7a014fc",
+              "model": "claude-sonnet-5-5"
+            },
+            {
+              "id": "ed6d3cad-04a4-4137-bed4-8d1bf7a014fc",
+              "name": "ALPHA505",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "write512Old",
+      "evidence_id": "ev_42d0175214d749a94ae99b79ff3cf4e3ea0a1dd674b80c09536dde71755776f6",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "blocked",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-4-6",
+              "size": 1726
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-4-6",
+              "size": 2957
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/rename ALPHA505",
+              "/renameALPHA505 "
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Deliberating ip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort DONE481 STATUS501 高强度 /effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "ffe230ed-c422-46af-ae8f-553f83987555",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "locked": "<tmp>/config/projects/-private-var-folders-w--g9w8c0r5307c9vwn43kwc7hh0000gn-T-p205-RjS70x-cwd",
+          "after": [
+            {
+              "id": "ffe230ed-c422-46af-ae8f-553f83987555",
+              "agent": false,
+              "bytes": 5390,
+              "first": true,
+              "last": true,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "ffe230ed-c422-46af-ae8f-553f83987555",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "registry",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/rename ALPHA505",
+              "/renameALPHA505 /rename ALPHA505 Session renamedto:ALPHA505 ALPHA505 STATUS501高强度/effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "102581be-a9bd-4154-8eb9-0bf8aa86696e",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "locked": "<tmp>/config/sessions",
+          "after": [
+            {
+              "id": "102581be-a9bd-4154-8eb9-0bf8aa86696e",
+              "agent": false,
+              "bytes": 5085,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [
+                "ALPHA505"
+              ],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "102581be-a9bd-4154-8eb9-0bf8aa86696e",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "renameonly",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/rename ALPHA505",
+              "/renameALPHA505 /rename ALPHA505 Session renamedto:ALPHA505 ALPHA505 STATUS501高强度/effort "
+            ],
+            [
+              "/resume",
+              "/resume /resume Resume a previous conversation /resume Loadingconversations No conversations foundtoresume ALPHA505 STATUS501高强度/effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "270b5906-f11d-42df-95a1-f4285925638a",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "270b5906-f11d-42df-95a1-f4285925638a",
+              "agent": false,
+              "bytes": 7213,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [
+                "ALPHA505"
+              ],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "270b5906-f11d-42df-95a1-f4285925638a",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "id": "270b5906-f11d-42df-95a1-f4285925638a",
+              "name": "ALPHA505",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "write512NewRegistry",
+      "evidence_id": "ev_7f6e2989e9780e50633b9a68805c825392f203546af4fb259af2ad070ff1d5b5",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "registry",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/rename ALPHA505",
+              "/renameALPHA505 /rename ALPHA505 Hullaballooing ip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort Sessionrenamedto:ALPHA505.Othersessionsmaystillshowtheoldnamebecausethesessionlistcould not be updated. ALPHA505 STATUS501 高强度 /effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "ddc84393-6b01-44cd-8b09-14096f3e066e",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "locked": "<tmp>/config/sessions",
+          "after": [
+            {
+              "id": "ddc84393-6b01-44cd-8b09-14096f3e066e",
+              "agent": false,
+              "bytes": 5176,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [
+                "ALPHA505"
+              ],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "ddc84393-6b01-44cd-8b09-14096f3e066e",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "blocked",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-4-6",
+              "size": 2105
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-4-6",
+              "size": 3361
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/rename ALPHA505",
+              "/renameALPHA505 /rename ALPHA505 Session renamedto:ALPHA505.Thenewnamemaynotlastbecausethesessiontranscriptcouldnotbe updated. Run /rename again to retry. ALPHA505 STATUS501高强度/effort "
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Jitterbugging ip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. ALPHA505 STATUS501高强度/effort DONE481 ALPHA505 STATUS501 高强度 /effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "0c1ace2d-e698-4992-9051-b1608ea6d0a9",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "locked": "<tmp>/config/projects/-private-var-folders-w--g9w8c0r5307c9vwn43kwc7hh0000gn-T-p205-ORolER-cwd",
+          "after": [
+            {
+              "id": "0c1ace2d-e698-4992-9051-b1608ea6d0a9",
+              "agent": false,
+              "bytes": 5390,
+              "first": true,
+              "last": true,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "0c1ace2d-e698-4992-9051-b1608ea6d0a9",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "id": "0c1ace2d-e698-4992-9051-b1608ea6d0a9",
+              "name": "ALPHA505",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "renameonly",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/rename ALPHA505",
+              "/renameALPHA505 /rename ALPHA505 Thinking ip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort Sessionrenamedto:ALPHA505 ALPHA505 STATUS501 高强度 /effort "
+            ],
+            [
+              "/resume",
+              "/resume /resume Resume a previous conversation /resume Loadingconversations No conversations foundtoresume ALPHA505 STATUS501高强度/effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "bb5409f3-9b0e-4731-9d34-bc8907930c1a",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "bb5409f3-9b0e-4731-9d34-bc8907930c1a",
+              "agent": false,
+              "bytes": 7213,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [
+                "ALPHA505"
+              ],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "bb5409f3-9b0e-4731-9d34-bc8907930c1a",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "id": "bb5409f3-9b0e-4731-9d34-bc8907930c1a",
+              "name": "ALPHA505",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

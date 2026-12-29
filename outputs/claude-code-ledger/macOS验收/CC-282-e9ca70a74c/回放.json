@@ -1,0 +1,219 @@
+{
+  "id": "B4258",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "compact518Up",
+      "evidence_id": "ev_500de3ec57cab5b877712341a6e0fd77dcc37f0a7296151559d2f2ccfd070471",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "reject",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035,
+              "summarize": false,
+              "custom": false
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 16716,
+              "summarize": true,
+              "custom": false
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-5-5",
+              "size": 12030,
+              "summarize": false,
+              "custom": false
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/compact",
+              "dium /effort esc to interrupt for agents Error during compaction: API Error: Sonnet 5.5's safeguards flagged this message (https://www.anthropic.com/legal/aup). This sometimes happens with safe, normal conversations. Claude Code can't respond to this message with Sonnet 5.5.Double press esc to edit your last message, or try a different model with /model.You can learn more: https://support.claude.com/en/articles/8106465Message ID: msg_2 for agents"
+            ],
+            [
+              "AFTER505",
+              "Error during compaction: API Error: Sonnet 5.5's safeguards flagged this message (https://www.anthropc.com/legal/aup). This sometimes hppens with safe,norml conversations. Claude Code can't respond to this mssage with Sonnet 5.5.Double press esc to edit your last message, or try a different model with /model.You can learn more: https://support.claude.com/en/articles/8106465Message ID: msg_2 AFTER505 DONE481 Cogitated for 0s one 2:38 PM for agents"
+            ]
+          ],
+          "before": [
+            {
+              "id": "41af0f4e-c6be-4554-ac32-8bcee639700a",
+              "agent": false,
+              "bytes": 257212,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "compacting": false,
+          "after": [
+            {
+              "id": "41af0f4e-c6be-4554-ac32-8bcee639700a",
+              "agent": false,
+              "bytes": 265079,
+              "first": true,
+              "last": true,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "41af0f4e-c6be-4554-ac32-8bcee639700a",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "compact518Old",
+      "evidence_id": "ev_1313ac6089f69ebb00bab78e734d5d20c23dfe0dd24ef4f76c3bfd45af5f30ba",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "reject",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63,
+              "summarize": false,
+              "custom": false
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598,
+              "summarize": false,
+              "custom": false
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 6618,
+              "summarize": true,
+              "custom": false
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 6303,
+              "summarize": true,
+              "custom": false
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63,
+              "summarize": false,
+              "custom": false
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-4-6",
+              "size": 2605,
+              "summarize": false,
+              "custom": false
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-4-6",
+              "size": 3861,
+              "summarize": false,
+              "custom": false
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/compact",
+              " ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort Error:Errorduringcompaction:Error:APIError:ClaudeCodeisunabletorespondtothisrequest,which appears to violate theusagepolicy.Pleasedoublepressesctoedityourlastmessageorstartanew session for Claude Code to assist with a different task. If you are seeing this refusal repeatedly, tryrunning/modelclaude-sonnet-4-20250514toswitchmodels. STATUS501Errorcompactingconversation "
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Gitifying ip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. STATUS501Errorcompactingconversation DONE481 STATUS501Error compacting conversation "
+            ]
+          ],
+          "before": [
+            {
+              "id": "49821cd5-17f9-4c12-8bbd-bddcedc208b6",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "compacting": false,
+          "after": [
+            {
+              "id": "49821cd5-17f9-4c12-8bbd-bddcedc208b6",
+              "agent": false,
+              "bytes": 7839,
+              "first": true,
+              "last": true,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            },
+            {
+              "id": "agent-acompact-c22388a9c165c460",
+              "agent": true,
+              "bytes": 10945,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "49821cd5-17f9-4c12-8bbd-bddcedc208b6",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "B3640",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "resume507Up",
+      "evidence_id": "ev_048ccafd2ab377378819260cd01d0c959e2c0e1ab0a142ca52e718a847beebf1",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "long",
+          "requests": [
+            {
+              "stream": true,
+              "old": true,
+              "new": false,
+              "model": "claude-opus-4-6"
+            },
+            {
+              "stream": true,
+              "old": true,
+              "new": true,
+              "model": "claude-opus-4-6"
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "id": "735c8a00-b684-4667-afac-1f0974072441",
+            "mode": "default",
+            "model": "claude-opus-4-6[1m]",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "id": "735c8a00-b684-4667-afac-1f0974072441",
+            "mode": "default",
+            "model": "claude-opus-4-6[1m]",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    },
+    {
+      "run": "resume507Old",
+      "evidence_id": "ev_5224a39110b386ef6d78a73c8036215215e47f124ed83dc2afae3a4d03e73cd1",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "long",
+          "requests": [
+            {
+              "stream": true,
+              "old": true,
+              "new": false,
+              "model": "claude-opus-4-6"
+            },
+            {
+              "stream": true,
+              "old": true,
+              "new": true,
+              "model": "claude-opus-4-6"
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "id": "7e1b7f9a-f86d-4192-a298-5ef32ace1f63",
+            "mode": "default",
+            "model": "claude-opus-4-6[1m]",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "id": "7e1b7f9a-f86d-4192-a298-5ef32ace1f63",
+            "mode": "default",
+            "model": "claude-opus-4-6[1m]",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    }
+  ]
+}

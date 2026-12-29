@@ -1,0 +1,319 @@
+{
+  "id": "B6083",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "name505UpMore",
+      "evidence_id": "ev_7e8e7724f4acd03cbebd513f23010ad8b2f0f99f674cf447bdd7bf28bc5ad958",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "clear",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/clear",
+              " /clear Start a new session with empty context; loops carry over, and the old onestays in /resume/clear Flibbertigibbeting Tip: Start small, ask Claude for a plan, and check its edits medium /effort esc to interrupt for agents /clear for agents"
+            ],
+            [
+              "/model haiku",
+              "/modelhaiku Haiku 5.5 API Usage Biling /model haiku Skedaddling Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agents SetmodeltoHaiku 5.5andsavedasyourdefaultfornewsessions for agents"
+            ]
+          ],
+          "before": [
+            {
+              "id": "3794fc4e-0b39-4635-840b-a37063f5c8b1",
+              "agent": false,
+              "bytes": 256668,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "3794fc4e-0b39-4635-840b-a37063f5c8b1",
+              "agent": false,
+              "bytes": 257224,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            },
+            {
+              "id": "6b892f61-efe1-4595-bb3a-8fa7f5a34b09",
+              "agent": false,
+              "bytes": 4409,
+              "first": false,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "3794fc4e-0b39-4635-840b-a37063f5c8b1",
+              "model": "claude-sonnet-5-5"
+            },
+            {
+              "id": "6b892f61-efe1-4595-bb3a-8fa7f5a34b09",
+              "model": "claude-sonnet-5-5"
+            },
+            {
+              "id": "6b892f61-efe1-4595-bb3a-8fa7f5a34b09",
+              "model": "claude-haiku-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        },
+        {
+          "key": "effort",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/clear",
+              " /clear Start a new session with empty context; loops carry over, and the old onestays in /resume/clear Fluttering Tip: Start small, ask Claude for a plan, and check its edits medium /effort esc to interrupt for agents /clear for agents"
+            ],
+            [
+              "/effort max",
+              "/effortmax with max effort API Usage Billing /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning.Mayuseexcessivetokensresultinginlongresponsetimesoroverthinking.Usesparinglyforthehardesttasks. max for agents"
+            ]
+          ],
+          "before": [
+            {
+              "id": "54d78dbc-0f71-4147-916f-846356a2b358",
+              "agent": false,
+              "bytes": 257212,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "54d78dbc-0f71-4147-916f-846356a2b358",
+              "agent": false,
+              "bytes": 257768,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            },
+            {
+              "id": "8e2d3540-6747-4591-9c55-4c36e2c83f96",
+              "agent": false,
+              "bytes": 4541,
+              "first": false,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "54d78dbc-0f71-4147-916f-846356a2b358",
+              "model": "claude-sonnet-5-5"
+            },
+            {
+              "id": "8e2d3540-6747-4591-9c55-4c36e2c83f96",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "name505OldMore",
+      "evidence_id": "ev_75c4e47470a47a35b62dcb46be7da522d3b114568634d210ec005128aada88f9",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "clear",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/clear",
+              "/clear /clear Clear conversation history and free up context /thinking-cacheClearcachedthinkingparametercompatibilitywith/thinking-cacheclear /compactClearconversationhistorybutkeepasummaryincontext.Optional:/compact[instru /clear (no content) STATUS501 高强度 /effort "
+            ],
+            [
+              "/model haiku",
+              "/modelhaiku Haiku 4.5 /model haiku SetmodeltoHaiku4.5 STATUS501ModelupdatedtoOpus4.6 "
+            ]
+          ],
+          "before": [
+            {
+              "id": "eacc7e53-d1bf-45c4-86a6-77c472d16f47",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "4b7bfae1-bdcc-49cc-a013-8e4c9889b72b",
+              "agent": false,
+              "bytes": 4015,
+              "first": false,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            },
+            {
+              "id": "eacc7e53-d1bf-45c4-86a6-77c472d16f47",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "eacc7e53-d1bf-45c4-86a6-77c472d16f47",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "id": "4b7bfae1-bdcc-49cc-a013-8e4c9889b72b",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "id": "4b7bfae1-bdcc-49cc-a013-8e4c9889b72b",
+              "model": "claude-haiku-4-5-20251001"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "effort",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/clear",
+              "/clear /clear Clear conversation history and free up context /thinking-cacheClearcachedthinkingparametercompatibilitywith/thinking-cacheclear /compactClearconversationhistorybutkeepasummaryincontext.Optional:/compact[instru /clear (no content) STATUS501 高强度 /effort "
+            ],
+            [
+              "/effort max",
+              "/effortmax high强度 /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning STATUS501高强度/effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "40bbf8a3-cffe-4c44-81e1-0a8bada4589c",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "40bbf8a3-cffe-4c44-81e1-0a8bada4589c",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            },
+            {
+              "id": "ed557afd-3e26-4ca4-8514-a1929abdc2ea",
+              "agent": false,
+              "bytes": 4060,
+              "first": false,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "40bbf8a3-cffe-4c44-81e1-0a8bada4589c",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "id": "ed557afd-3e26-4ca4-8514-a1929abdc2ea",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

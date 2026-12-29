@@ -1,0 +1,463 @@
+{
+  "id": "B5093",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "commit": "2b7857bc",
+  "traces": [
+    {
+      "run": "agent513Up",
+      "evidence_id": "ev_9c79738497b9f66ed08a7f75bca351bfb444068acafbd29fd4ee15e04673132a",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "base",
+          "requests": [
+            {
+              "custom": true,
+              "disabled": false,
+              "toolset": [
+                "Read"
+              ],
+              "model": "claude-haiku-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "claude-code-20250219",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 1
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "mode": "default",
+          "init": "claude-haiku-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-haiku-5-5"
+          ]
+        },
+        {
+          "key": "auto",
+          "requests": [
+            {
+              "custom": true,
+              "disabled": false,
+              "toolset": [
+                "Read"
+              ],
+              "model": "claude-haiku-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "claude-code-20250219",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 1
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "mode": "default",
+          "init": "claude-haiku-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-haiku-5-5"
+          ]
+        },
+        {
+          "key": "autoplan",
+          "requests": [
+            {
+              "custom": true,
+              "disabled": false,
+              "toolset": [
+                "Read"
+              ],
+              "model": "claude-haiku-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "claude-code-20250219",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "dangerous-tool-use-2026-09-03",
+                "thinking-display-updates-2026-08-18",
+                "afk-mode-2026-01-31"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 1
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "mode": "plan",
+          "init": "claude-haiku-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-haiku-5-5"
+          ]
+        },
+        {
+          "key": "plan",
+          "requests": [
+            {
+              "custom": true,
+              "disabled": false,
+              "toolset": [
+                "Read"
+              ],
+              "model": "claude-haiku-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "claude-code-20250219",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 1
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "mode": "default",
+          "init": "claude-haiku-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-haiku-5-5"
+          ]
+        },
+        {
+          "key": "invalid",
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "answer": ": Invalid --agents configuration:\nreview510.permissionMode: Invalid option: expected one of \"acceptEdits\"|\"auto\"|\"bypassPermissions\"|\"default\"|\"dontAsk\"|\"plan\"\n",
+          "usage": []
+        }
+      ]
+    },
+    {
+      "run": "agent513Old",
+      "evidence_id": "ev_e54fa9793573461a2a7cf153abe5bfccb21ebc92b8459bcef06c5427419fa0a2",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "base",
+          "requests": [
+            {
+              "custom": true,
+              "disabled": false,
+              "toolset": [
+                "Read"
+              ],
+              "model": "claude-haiku-4-5-20251001",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "interleaved-thinking-2025-05-14",
+                "claude-code-20250219"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 1
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "mode": "default",
+          "init": "claude-haiku-4-5-20251001",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-haiku-4-5-20251001"
+          ]
+        },
+        {
+          "key": "auto",
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "answer": "Error: Invalid --agents configuration:\nreview510.permissionMode: Invalid option: expected one of \"acceptEdits\"|\"bypassPermissions\"|\"default\"|\"dontAsk\"|\"plan\"\n",
+          "usage": []
+        },
+        {
+          "key": "autoplan",
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "answer": "Error: Invalid --agents configuration:\nreview510.permissionMode: Invalid option: expected one of \"acceptEdits\"|\"bypassPermissions\"|\"default\"|\"dontAsk\"|\"plan\"\n",
+          "usage": []
+        },
+        {
+          "key": "plan",
+          "requests": [
+            {
+              "custom": true,
+              "disabled": false,
+              "toolset": [
+                "Read"
+              ],
+              "model": "claude-haiku-4-5-20251001",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "interleaved-thinking-2025-05-14",
+                "claude-code-20250219"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 1
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "mode": "default",
+          "init": "claude-haiku-4-5-20251001",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-haiku-4-5-20251001"
+          ]
+        },
+        {
+          "key": "invalid",
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "answer": "Error: Invalid --agents configuration:\nreview510.permissionMode: Invalid option: expected one of \"acceptEdits\"|\"bypassPermissions\"|\"default\"|\"dontAsk\"|\"plan\"\n",
+          "usage": []
+        }
+      ]
+    },
+    {
+      "run": "agent513New",
+      "evidence_id": "ev_c5da80b49508b67c76a130b4147a8274120f647a22bb042cb937517fbcaa4df5",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "base",
+          "requests": [
+            {
+              "custom": true,
+              "disabled": false,
+              "toolset": [
+                "Read"
+              ],
+              "model": "claude-haiku-4-5-20251001",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "interleaved-thinking-2025-05-14",
+                "claude-code-20250219"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 1
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "mode": "default",
+          "init": "claude-haiku-4-5-20251001",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-haiku-4-5-20251001"
+          ]
+        },
+        {
+          "key": "auto",
+          "requests": [
+            {
+              "custom": true,
+              "disabled": false,
+              "toolset": [
+                "Read"
+              ],
+              "model": "claude-haiku-4-5-20251001",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "interleaved-thinking-2025-05-14",
+                "claude-code-20250219"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 1
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "mode": "default",
+          "init": "claude-haiku-4-5-20251001",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-haiku-4-5-20251001"
+          ]
+        },
+        {
+          "key": "autoplan",
+          "requests": [
+            {
+              "custom": true,
+              "disabled": false,
+              "toolset": [
+                "Read"
+              ],
+              "model": "claude-haiku-4-5-20251001",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "interleaved-thinking-2025-05-14",
+                "claude-code-20250219"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 1
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "mode": "plan",
+          "init": "claude-haiku-4-5-20251001",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-haiku-4-5-20251001"
+          ]
+        },
+        {
+          "key": "plan",
+          "requests": [
+            {
+              "custom": true,
+              "disabled": false,
+              "toolset": [
+                "Read"
+              ],
+              "model": "claude-haiku-4-5-20251001",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "interleaved-thinking-2025-05-14",
+                "claude-code-20250219"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 1
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "mode": "default",
+          "init": "claude-haiku-4-5-20251001",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-haiku-4-5-20251001"
+          ]
+        },
+        {
+          "key": "invalid",
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "answer": "Error: Invalid --agents configuration:\nreview510.permissionMode: Invalid option: expected one of \"acceptEdits\"|\"bypassPermissions\"|\"default\"|\"dontAsk\"|\"plan\"\n",
+          "usage": []
+        }
+      ]
+    }
+  ]
+}

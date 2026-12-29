@@ -1,0 +1,130 @@
+{
+  "id": "B2551",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "view511UpList",
+      "evidence_id": "ev_16cc1579dd7f9b29661380b67082d142bc6d849b13f22ce7f733f8adfe612104",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "usage",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/usage",
+              "ammates ramp on Claude Code with a guide from your usage/usage Cooked for 0s done 2:30 PM Settings Status Config Usage Stats Session Estimated cost: $0.0003 Total duration (API): 0s Total duration (wall): 1sTotal code changes:0linesadded,0linesremoved Usage by model:claude-sonnet-5-5:100input,12output,0cacheread,0cachewrite($0.0003) Prompt cache (main):1request0%ofinputtokensfromcachenomissesnopromptcachingreportedbytheAPI/ to switch esc to close"
+            ]
+          ],
+          "before": [
+            {
+              "id": "7c310017-784d-4401-a3f2-89ac2762ffa9",
+              "agent": false,
+              "bytes": 256669,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "7c310017-784d-4401-a3f2-89ac2762ffa9",
+              "agent": false,
+              "bytes": 256669,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "7c310017-784d-4401-a3f2-89ac2762ffa9",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "view511OldTab",
+      "evidence_id": "ev_c3b24677efe66f38af358090fe0148fd0c9f032fbf0a827dc61eca14f24be8ec",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "usage",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/usage",
+              "erify its suggested edits STATUS501高强度/effort Context Usage claude-sonnet-4-6 100/200k tokens (0%) Estimated usage by category System prompt: 1.2k tokens (0.6%) Skills:296 tokens (0.1%) Messages: 100 tokens (0.1%) Freespace:165.4k (82.7%) Autocompactbuffer:33ktokens(16.5%) Skills /skills Bundled remember:100tokens loop:77tokens skill-creator:29tokens skill-installer:29tokens simplify:23tokens imagegen:21tokens verify:17tokens STATUS501高强度/effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "e0ffaceb-5192-44a9-8ff3-11a8c039c0d8",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "e0ffaceb-5192-44a9-8ff3-11a8c039c0d8",
+              "agent": false,
+              "bytes": 7498,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "e0ffaceb-5192-44a9-8ff3-11a8c039c0d8",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

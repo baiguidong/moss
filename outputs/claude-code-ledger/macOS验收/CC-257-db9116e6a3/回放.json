@@ -1,0 +1,78 @@
+{
+  "id": "B3127",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "mc509Up",
+      "evidence_id": "ev_6efce3c6f5e93a0505a6064acbd778bbd7670a75be030b52d9704bc2c6836086",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "ws",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "failed",
+                "source": "dynamic"
+              }
+            ],
+            "id": "54ab7726-c48f-403d-9c7c-d5ee3a4d059d",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "run": "mc509Old",
+      "evidence_id": "ev_a25cdd28a67743270cf564e5a4daaefa89e0351bb0d59a68aea6eb46d85dde45",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "ws",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [],
+              "hint": false
+            }
+          ],
+          "events": [],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "failed"
+              }
+            ],
+            "id": "cbcd3360-7978-4299-a565-cc1dcec2c396",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        }
+      ]
+    }
+  ]
+}

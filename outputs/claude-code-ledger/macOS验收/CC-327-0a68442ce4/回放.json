@@ -1,0 +1,130 @@
+{
+  "id": "B7522",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "view511UpList",
+      "evidence_id": "ev_16cc1579dd7f9b29661380b67082d142bc6d849b13f22ce7f733f8adfe612104",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "resume",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/resume",
+              " /resume Resume a previous session /workflow-authoring Load the reference for writing Workflow tool scripts /clear Start a new session with empty context; loops carry over, and the old onestays in /resume/resume Resume session Loading sessionsesc to closeResume session type to searchNo sessions in this project yetctrl+ato how all projects ctrl+b to only show current branch esc to closecwd"
+            ]
+          ],
+          "before": [
+            {
+              "id": "942ef97a-5c3f-49cc-8e4d-30317d4e8f51",
+              "agent": false,
+              "bytes": 256668,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "942ef97a-5c3f-49cc-8e4d-30317d4e8f51",
+              "agent": false,
+              "bytes": 256668,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "942ef97a-5c3f-49cc-8e4d-30317d4e8f51",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "view511OldTab",
+      "evidence_id": "ev_c3b24677efe66f38af358090fe0148fd0c9f032fbf0a827dc61eca14f24be8ec",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "resume",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/resume",
+              "/resume /resume Resume a previous conversation /resume Loadingconversations No conversations foundtoresume STATUS501高强度/effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "72d86d97-aede-49ce-888b-228daad2e373",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "72d86d97-aede-49ce-888b-228daad2e373",
+              "agent": false,
+              "bytes": 5890,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "72d86d97-aede-49ce-888b-228daad2e373",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

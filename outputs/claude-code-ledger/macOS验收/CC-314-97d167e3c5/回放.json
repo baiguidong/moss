@@ -1,0 +1,161 @@
+{
+  "id": "B6140",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "resume507Up",
+      "evidence_id": "ev_048ccafd2ab377378819260cd01d0c959e2c0e1ab0a142ca52e718a847beebf1",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "custom",
+          "requests": [
+            {
+              "stream": true,
+              "old": true,
+              "new": false,
+              "model": "custom-route507"
+            },
+            {
+              "stream": true,
+              "old": true,
+              "new": true,
+              "model": "custom-route507"
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "id": "4eab3823-0346-44e2-ab31-f330bd7f851f",
+            "mode": "default",
+            "model": "custom-route507",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "id": "4eab3823-0346-44e2-ab31-f330bd7f851f",
+            "mode": "default",
+            "model": "custom-route507",
+            "answer": "DONE481",
+            "error": false
+          }
+        },
+        {
+          "key": "override",
+          "requests": [
+            {
+              "stream": true,
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-5-5"
+            },
+            {
+              "stream": true,
+              "old": true,
+              "new": true,
+              "model": "claude-haiku-5-5"
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "id": "41fa0ad1-9d6a-4ae4-b894-4d43a806536f",
+            "mode": "default",
+            "model": "claude-sonnet-5-5",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "id": "41fa0ad1-9d6a-4ae4-b894-4d43a806536f",
+            "mode": "default",
+            "model": "claude-haiku-5-5",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    },
+    {
+      "run": "resume507Old",
+      "evidence_id": "ev_5224a39110b386ef6d78a73c8036215215e47f124ed83dc2afae3a4d03e73cd1",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "custom",
+          "requests": [
+            {
+              "stream": true,
+              "old": true,
+              "new": false,
+              "model": "custom-route507"
+            },
+            {
+              "stream": true,
+              "old": true,
+              "new": true,
+              "model": "custom-route507"
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "id": "ac32473c-ae5d-4a1f-9b5a-20e362890e8f",
+            "mode": "default",
+            "model": "custom-route507",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "id": "ac32473c-ae5d-4a1f-9b5a-20e362890e8f",
+            "mode": "default",
+            "model": "custom-route507",
+            "answer": "DONE481",
+            "error": false
+          }
+        },
+        {
+          "key": "override",
+          "requests": [
+            {
+              "stream": true,
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "stream": true,
+              "old": true,
+              "new": true,
+              "model": "claude-haiku-4-5-20251001"
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "id": "5defa04f-778c-442e-aa63-d45976caab8b",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "id": "5defa04f-778c-442e-aa63-d45976caab8b",
+            "mode": "default",
+            "model": "claude-haiku-4-5-20251001",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    }
+  ]
+}

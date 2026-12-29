@@ -1,0 +1,130 @@
+{
+  "id": "B7648",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "view511UpDiff",
+      "evidence_id": "ev_045cd4390f7a1380e9c149853309d1fed7b1fe9fb86df0ed64d8862475fa3f91",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "diff",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/diff",
+              " /diff Toggle the diff panel showing uncommitted changes /verify Try your change and report if it works /code-review Review the current diff or a PR for bugs/diff /diff Embellishing Tip: Startsmall,askClaude for a plan, and check is eds medium /effort esc to interrupt for agents Thediffpanelshowsgitchangesthecurrentdirectoryisn'tinagitrepository for agents"
+            ]
+          ],
+          "before": [
+            {
+              "id": "c0fbaf17-5001-4bd0-a55e-2b9475c2bd4c",
+              "agent": false,
+              "bytes": 257212,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "c0fbaf17-5001-4bd0-a55e-2b9475c2bd4c",
+              "agent": false,
+              "bytes": 258423,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "c0fbaf17-5001-4bd0-a55e-2b9475c2bd4c",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "view511OldTab",
+      "evidence_id": "ev_c3b24677efe66f38af358090fe0148fd0c9f032fbf0a827dc61eca14f24be8ec",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "diff",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/diff",
+              "/diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose Wrktree is clean "
+            ]
+          ],
+          "before": [
+            {
+              "id": "639dfb1a-d519-462e-9944-b6551b0f72aa",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "639dfb1a-d519-462e-9944-b6551b0f72aa",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "639dfb1a-d519-462e-9944-b6551b0f72aa",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

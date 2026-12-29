@@ -1,0 +1,195 @@
+{
+  "id": "B6459",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "tabs514Up",
+      "evidence_id": "ev_c148869d1d69b9a1330669e93bad1ffd7e431559600c80d48b72a40f43ebe8b8",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "branch2",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-5-5",
+              "size": 11618
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/branch SECOND514",
+              "/branchSECOND514 /branch SECOND514 Meandering Tip: Start small, ask Claude for a plan, and check its edits esc to interrupt for agentsIdeating SECOND514 /branch SECOND514 Branchedsession\"SECOND514\".You'renowinthenewone(6d88d457-b018-4c95-9298-9244a8749f51).Backtotheoriginal:/resumebce38d00-b7f1-411a-b16a-01283d525385,orclaude -r bce38d00-b7f1-411a-b16a-01283d525385inanewterminal. for agents"
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Effecting Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Baked for 0s done 2:34 PM for agents"
+            ]
+          ],
+          "before": [
+            {
+              "id": "bce38d00-b7f1-411a-b16a-01283d525385",
+              "agent": false,
+              "bytes": 256669,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "6d88d457-b018-4c95-9298-9244a8749f51",
+              "agent": false,
+              "bytes": 263665,
+              "first": true,
+              "last": true,
+              "side": false,
+              "titles": [
+                "SECOND514",
+                "SECOND514"
+              ],
+              "compact": 0
+            },
+            {
+              "id": "bce38d00-b7f1-411a-b16a-01283d525385",
+              "agent": false,
+              "bytes": 257228,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "bce38d00-b7f1-411a-b16a-01283d525385",
+              "model": "claude-sonnet-5-5"
+            },
+            {
+              "id": "6d88d457-b018-4c95-9298-9244a8749f51",
+              "name": "SECOND514",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "tabs514Old",
+      "evidence_id": "ev_a93b90b286b1ae2941813db745abdd861634677fbf8e9c7db91711252893a8d6",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "branch2",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-4-6",
+              "size": 2103
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-4-6",
+              "size": 3359
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/branch SECOND514",
+              "/branchSECOND514 /branch SECOND514 Thundering ip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort Branchedconversation\"SECOND514\".Youarenowinthebranch. To resumetheoriginal:moss-rf8989f0d-bba9-4c36-bcbd-d0e31e1d42f8 STATUS501 高强度 /effort "
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Perusing ip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. STATUS501高强度/effort DONE481 STATUS501 高强度 /effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "f8989f0d-bba9-4c36-bcbd-d0e31e1d42f8",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "cf159ec5-5404-41ad-9cc2-3eb5ae3e82d0",
+              "agent": false,
+              "bytes": 6728,
+              "first": true,
+              "last": true,
+              "side": false,
+              "titles": [
+                "SECOND514 (Branch)",
+                "SECOND514 (Branch)"
+              ],
+              "compact": 0
+            },
+            {
+              "id": "f8989f0d-bba9-4c36-bcbd-d0e31e1d42f8",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "f8989f0d-bba9-4c36-bcbd-d0e31e1d42f8",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "id": "cf159ec5-5404-41ad-9cc2-3eb5ae3e82d0",
+              "name": "SECOND514 (Branch)",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

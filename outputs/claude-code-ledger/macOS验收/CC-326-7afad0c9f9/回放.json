@@ -1,0 +1,103 @@
+{
+  "id": "B7215",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "name505UpMore",
+      "evidence_id": "ev_7e8e7724f4acd03cbebd513f23010ad8b2f0f99f674cf447bdd7bf28bc5ad958",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "readonly",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/memory",
+              "oks, permissions, environment variables /claude-api Build and debug apps that use the Claude API/memory /memory Ruminating medium /effort esc to interrupt for agentsMemoryAuto-memoryonUser instructions Saved in <tmp>/config/CLAUDE.mdProjectinstructionsSaved in ./CLAUDE.md Open auto-memory folder Learn more: https://code.claude.com/docs/en/memory/ to navigate enter toselect esc toclose"
+            ]
+          ],
+          "before": [
+            {
+              "id": "c69a0fd6-f190-40a3-8b03-a270e713580e",
+              "agent": false,
+              "bytes": 257212,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "c69a0fd6-f190-40a3-8b03-a270e713580e",
+              "agent": false,
+              "bytes": 257212,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "c69a0fd6-f190-40a3-8b03-a270e713580e",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "name505OldMore",
+      "evidence_id": "ev_75c4e47470a47a35b62dcb46be7da522d3b114568634d210ec005128aada88f9",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "readonly",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            }
+          ],
+          "ready": false,
+          "steps": [
+            [
+              "/memory",
+              ""
+            ]
+          ],
+          "before": [],
+          "after": [],
+          "status": [],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

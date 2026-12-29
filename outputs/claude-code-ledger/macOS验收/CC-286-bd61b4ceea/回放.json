@@ -1,0 +1,130 @@
+{
+  "id": "B4652",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "view511UpList",
+      "evidence_id": "ev_16cc1579dd7f9b29661380b67082d142bc6d849b13f22ce7f733f8adfe612104",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "tasks",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/tasks",
+              " /tasks View and manage this session's background work /subtask Send a subagent off with your full context; its result comes back here/tasks Background No tasks currently running Earlier in this sessionenter to show ec to close (0)sc to close"
+            ]
+          ],
+          "before": [
+            {
+              "id": "5c400f15-380e-4e1d-a878-55205f62f5d4",
+              "agent": false,
+              "bytes": 256669,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "5c400f15-380e-4e1d-a878-55205f62f5d4",
+              "agent": false,
+              "bytes": 256669,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "5c400f15-380e-4e1d-a878-55205f62f5d4",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "view511OldTab",
+      "evidence_id": "ev_c3b24677efe66f38af358090fe0148fd0c9f032fbf0a827dc61eca14f24be8ec",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "tasks",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/tasks",
+              "/tasks /tasks List and manage background tasks /tasks Background tasks Notaskscurrentlyrunning /toselectEntertoview/Esctoclose "
+            ]
+          ],
+          "before": [
+            {
+              "id": "bdbd406a-36a2-4df0-aaca-5eee5e58b979",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "bdbd406a-36a2-4df0-aaca-5eee5e58b979",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "bdbd406a-36a2-4df0-aaca-5eee5e58b979",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "id": "B5871",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "compact518Up",
+      "evidence_id": "ev_500de3ec57cab5b877712341a6e0fd77dcc37f0a7296151559d2f2ccfd070471",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "compact",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035,
+              "summarize": false,
+              "custom": false
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 16716,
+              "summarize": true,
+              "custom": false
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 17112,
+              "summarize": true,
+              "custom": false
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-5-5",
+              "size": 12354,
+              "summarize": false,
+              "custom": false
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/compact",
+              " /compact Free up context by summarizing the conversation so far /autocompact Set how full the context gets before auto-summarizing/compact /compact Compacting conversation (0s) Tip: Start small, ask Claude for a plan, and check its edits medium /effort esc to interrupt for agents Compacted (ctrl+o to see full summary) for agents"
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Nebulizing Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Worked for 0s done 2:38 PM for agents"
+            ]
+          ],
+          "before": [
+            {
+              "id": "0f91c5cd-3134-4427-ae5e-c82ed19f2cc2",
+              "agent": false,
+              "bytes": 256669,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "compacting": false,
+          "after": [
+            {
+              "id": "0f91c5cd-3134-4427-ae5e-c82ed19f2cc2",
+              "agent": false,
+              "bytes": 519176,
+              "first": true,
+              "last": true,
+              "side": false,
+              "titles": [],
+              "compact": 1
+            }
+          ],
+          "status": [
+            {
+              "id": "0f91c5cd-3134-4427-ae5e-c82ed19f2cc2",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "compact518Old",
+      "evidence_id": "ev_1313ac6089f69ebb00bab78e734d5d20c23dfe0dd24ef4f76c3bfd45af5f30ba",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "compact",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63,
+              "summarize": false,
+              "custom": false
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598,
+              "summarize": false,
+              "custom": false
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 6618,
+              "summarize": true,
+              "custom": false
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 6840,
+              "summarize": true,
+              "custom": false
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 572,
+              "summarize": true,
+              "custom": false
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63,
+              "summarize": false,
+              "custom": false
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-4-6",
+              "size": 2785,
+              "summarize": false,
+              "custom": false
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/compact",
+              "ary in context. Optional: /compact [instru /thinking-cacheClearcachedthinkingparametercompatibilitywith/thinking-cacheclear /compact Compacting conversation Tip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort Conversation compacted (ctrl+o for history) /compact Compacted (ctrl+o to see full summary) Tip: You have access to Sonnet 1M with 5x more context STATUS501 高强度 /effort "
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Working ip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. STATUS501高强度/effort DONE481 STATUS501 高强度 /effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "424fe24a-00ef-4146-b5c6-ab8aae5ad743",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "compacting": false,
+          "after": [
+            {
+              "id": "424fe24a-00ef-4146-b5c6-ab8aae5ad743",
+              "agent": false,
+              "bytes": 14420,
+              "first": true,
+              "last": true,
+              "side": false,
+              "titles": [],
+              "compact": 1
+            },
+            {
+              "id": "agent-acompact-19b35a0583f8b95f",
+              "agent": true,
+              "bytes": 9561,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            },
+            {
+              "id": "agent-acompact-9ae277f36f0419a6",
+              "agent": true,
+              "bytes": 9783,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "424fe24a-00ef-4146-b5c6-ab8aae5ad743",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

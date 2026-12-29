@@ -1,0 +1,623 @@
+{
+  "id": "B7224",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "commit": "3388f198",
+  "traces": [
+    {
+      "run": "btw508Up",
+      "evidence_id": "ev_450d7ebc65e0d2febd80eed67eb71f271ef2a327959a24ba33568c175e450aec",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "btw",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 12514
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/btw ASK505",
+              "/btwASK505 /btw ASK505 Skedaddling Tip: Start small, ask Claude for a plan, and check its edits esc to interrupt for agents /btw ASK505 Answeringesc to closeDONE481c to copy f to fork esc to close"
+            ]
+          ],
+          "before": [
+            {
+              "id": "41fc4bb7-cd88-4ef6-ae99-f81a9a5bfd28",
+              "agent": false,
+              "bytes": 257212,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "41fc4bb7-cd88-4ef6-ae99-f81a9a5bfd28",
+              "agent": false,
+              "bytes": 257212,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "41fc4bb7-cd88-4ef6-ae99-f81a9a5bfd28",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        },
+        {
+          "key": "btwtool",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 12514
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/btw ASK505",
+              "/btwASK505 /btw ASK505 Enchanting Tip: Start small, ask Claude for a plan, and check its edits esc to interrupt for agents /btw ASK505 Answeringesc to close/btw ASK505 Let me check the file.(ThemodeltriedtocallReadinsteadofansweringdirectly.Tryrephrasingoraskinthemainconversation.)c to copy f to fork esc to close"
+            ]
+          ],
+          "before": [
+            {
+              "id": "e88cd8f0-9e04-4df3-a312-10ed37f50f77",
+              "agent": false,
+              "bytes": 256669,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "e88cd8f0-9e04-4df3-a312-10ed37f50f77",
+              "agent": false,
+              "bytes": 256669,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "e88cd8f0-9e04-4df3-a312-10ed37f50f77",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        },
+        {
+          "key": "btwtoolonly",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 12514
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/btw ASK505",
+              "/btwASK505 /btw ASK505 Propagating Tip: Start small, ask Claude for a plan, and check its edits esc to interrupt for agents /btw ASK505 Answeringesc to close /btw ASK505(ThemodeltriedtocallReadinsteadofansweringdirectly.Tryrephrasingoraskinthemainconversation.)c to copy esc to close "
+            ]
+          ],
+          "before": [
+            {
+              "id": "4f0d6fa6-ba90-4c71-9ae5-122f530feb23",
+              "agent": false,
+              "bytes": 256669,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "4f0d6fa6-ba90-4c71-9ae5-122f530feb23",
+              "agent": false,
+              "bytes": 256669,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "4f0d6fa6-ba90-4c71-9ae5-122f530feb23",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "btw508Old",
+      "evidence_id": "ev_10dd7be705f1176c2426eef9b5218e084f35d2675dbfad756e1b04c27fb43407",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "btw",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 2864
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/btw ASK505",
+              "/btwASK505 /btw ASK505 /btw ASK505 Answering... DONE481 /toscrollSpace,Enter,orEscapetodismiss "
+            ]
+          ],
+          "before": [
+            {
+              "id": "8353f274-3a15-4ca8-9ec6-1ffcb4775cd0",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "8353f274-3a15-4ca8-9ec6-1ffcb4775cd0",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            },
+            {
+              "id": "agent-aside_question-f9d0e2fb405fb9a8",
+              "agent": true,
+              "bytes": 5837,
+              "first": true,
+              "last": false,
+              "side": true,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "8353f274-3a15-4ca8-9ec6-1ffcb4775cd0",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "btwtool",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 2864
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/btw ASK505",
+              "/btwASK505 /btw ASK505 /btw ASK505 Answering... Let me check thefile. /toscrollSpace,Enter,orEscapetodismiss "
+            ]
+          ],
+          "before": [
+            {
+              "id": "3cda52d9-8f75-4415-bcc3-4d0156713ef9",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "3cda52d9-8f75-4415-bcc3-4d0156713ef9",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            },
+            {
+              "id": "agent-aside_question-f3df5c1e2022c163",
+              "agent": true,
+              "bytes": 7657,
+              "first": true,
+              "last": false,
+              "side": true,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "3cda52d9-8f75-4415-bcc3-4d0156713ef9",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "btwtoolonly",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 2864
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/btw ASK505",
+              "/btwASK505 /btw ASK505 /btw ASK505 Answering... (The model triedtocallReadinsteadofansweringdirectly.Tryrephrasingoraskinthemain conversation.) /toscrollSpace,Enter,orEscapetodismiss "
+            ]
+          ],
+          "before": [
+            {
+              "id": "49bc3e54-2a0f-4ebd-946c-b232e242d80d",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "49bc3e54-2a0f-4ebd-946c-b232e242d80d",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            },
+            {
+              "id": "agent-aside_question-845bc7d3781f6c42",
+              "agent": true,
+              "bytes": 6716,
+              "first": true,
+              "last": false,
+              "side": true,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "49bc3e54-2a0f-4ebd-946c-b232e242d80d",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "btw508New",
+      "evidence_id": "ev_02a9b1def960a3a625fcac346877e9fef80844bcb8fdccf37ef499c207198524",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "btw",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 2864
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/btw ASK505",
+              "/btwASK505 /btw ASK505 /btw ASK505 Answering... DONE481 /toscrollSpace,Enter,orEscapetodismiss "
+            ]
+          ],
+          "before": [
+            {
+              "id": "0a10d287-e2f6-4004-a728-3fda3ee04bb4",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "0a10d287-e2f6-4004-a728-3fda3ee04bb4",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "0a10d287-e2f6-4004-a728-3fda3ee04bb4",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "btwtool",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 2864
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/btw ASK505",
+              "/btwASK505 /btw ASK505 /btw ASK505 Answering... Let me check thefile. (ThemodeltriedtocallReadinsteadofansweringdirectly.Tryrephrasingoraskinthemain conversation.) /toscrollSpace,Enter,orEscapetodismiss "
+            ]
+          ],
+          "before": [
+            {
+              "id": "094a582e-caac-4b1f-9d23-be28f7acd2d4",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "094a582e-caac-4b1f-9d23-be28f7acd2d4",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "094a582e-caac-4b1f-9d23-be28f7acd2d4",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "btwtoolonly",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 2864
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/btw ASK505",
+              "/btwASK505 /btw ASK505 /btw ASK505 Answering... (The model triedtocallReadinsteadofansweringdirectly.Tryrephrasingoraskinthemain conversation.) /toscrollSpace,Enter,orEscapetodismiss "
+            ]
+          ],
+          "before": [
+            {
+              "id": "6f08c421-057d-4766-b164-cddefef2b7c5",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "6f08c421-057d-4766-b164-cddefef2b7c5",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "6f08c421-057d-4766-b164-cddefef2b7c5",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

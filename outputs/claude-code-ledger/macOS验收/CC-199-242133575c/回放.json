@@ -1,0 +1,130 @@
+{
+  "id": "B1852",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "view511UpList",
+      "evidence_id": "ev_16cc1579dd7f9b29661380b67082d142bc6d849b13f22ce7f733f8adfe612104",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "agents",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/agents",
+              "at use the Claude API /run-skill-generator Create a skill that knows how to run this projects app/agents /agents The/agentswizardhasbeenremoved.AskClaudetocreateorupdatesubagentsforyou(e.g.\"createacode-reviewersubagentthat...\"),oreditthefilesdirectly:.claude/agents/(thisproject)<tmp>/config/agents/(allprojects) Docs: https://code.claude.com/docs/en/sub-agents medium /effort for agents"
+            ]
+          ],
+          "before": [
+            {
+              "id": "c911f811-892b-46fc-9d0f-30939b09eb06",
+              "agent": false,
+              "bytes": 256668,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "c911f811-892b-46fc-9d0f-30939b09eb06",
+              "agent": false,
+              "bytes": 259176,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "c911f811-892b-46fc-9d0f-30939b09eb06",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "view511OldTab",
+      "evidence_id": "ev_c3b24677efe66f38af358090fe0148fd0c9f032fbf0a827dc61eca14f24be8ec",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "agents",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/agents",
+              ".local.md,or /initInitializeanewAGENTS.mdfilewithcodebasedocumentation /agents Agents No agentsfound Create new agent Noagentsfound.CreatespecializedsubagentsthatMosscandelegateto. Eachsubagenthasitsowncontextwindow,customsystemprompt,andspecifictools. Trycreating:CodeReviewer,CodeSimplifier,SecurityReviewer,TechLead,orUXReviewer. Built-in(alwaysavailable): Exploreinherit general-purposeinherit Planinherit PresstonavigateEntertoselectEsctogoback "
+            ]
+          ],
+          "before": [
+            {
+              "id": "8b5758b7-b6f0-4487-aed5-5909c63e12b0",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "8b5758b7-b6f0-4487-aed5-5909c63e12b0",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "8b5758b7-b6f0-4487-aed5-5909c63e12b0",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "B2357",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "write512Up",
+      "evidence_id": "ev_77b2344a84fe2ba063cc5d8c948c64ef3b50de49aad842f1218991bca3e354d7",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "renameonly",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/rename ALPHA505",
+              "/renameALPHA505 /rename ALPHA505 Bunning Tip: Start small, ask Claude for a plan, and check its edits esc to interrupt for agents Sessionrenamedto:ALPHA505 ALPHA505 for agents"
+            ],
+            [
+              "/resume",
+              " /resume Resume a previous session /workflow-authoring Load the reference for writing Workflow tool scripts /clear Start a new session with empty context; loops carry over, and the old onestays in /resume/resume Resume session Loading sessionsesc to closeResume session type to searchNo sessions in this project yetctrl+ato how all projects esc to closecwdctrl+bto only show current branch esc to close"
+            ]
+          ],
+          "before": [
+            {
+              "id": "ed6d3cad-04a4-4137-bed4-8d1bf7a014fc",
+              "agent": false,
+              "bytes": 256668,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "ed6d3cad-04a4-4137-bed4-8d1bf7a014fc",
+              "agent": false,
+              "bytes": 258680,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [
+                "ALPHA505"
+              ],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "ed6d3cad-04a4-4137-bed4-8d1bf7a014fc",
+              "model": "claude-sonnet-5-5"
+            },
+            {
+              "id": "ed6d3cad-04a4-4137-bed4-8d1bf7a014fc",
+              "name": "ALPHA505",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "write512Old",
+      "evidence_id": "ev_42d0175214d749a94ae99b79ff3cf4e3ea0a1dd674b80c09536dde71755776f6",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "renameonly",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/rename ALPHA505",
+              "/renameALPHA505 /rename ALPHA505 Session renamedto:ALPHA505 ALPHA505 STATUS501高强度/effort "
+            ],
+            [
+              "/resume",
+              "/resume /resume Resume a previous conversation /resume Loadingconversations No conversations foundtoresume ALPHA505 STATUS501高强度/effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "270b5906-f11d-42df-95a1-f4285925638a",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "270b5906-f11d-42df-95a1-f4285925638a",
+              "agent": false,
+              "bytes": 7213,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [
+                "ALPHA505"
+              ],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "270b5906-f11d-42df-95a1-f4285925638a",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "id": "270b5906-f11d-42df-95a1-f4285925638a",
+              "name": "ALPHA505",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

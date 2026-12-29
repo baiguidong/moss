@@ -1,0 +1,144 @@
+{
+  "id": "B8624",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "name505UpMore",
+      "evidence_id": "ev_7e8e7724f4acd03cbebd513f23010ad8b2f0f99f674cf447bdd7bf28bc5ad958",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "memory",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/memory",
+              "API/memory /memory Mulling Tip: Start small,askClaude for a plan, and checkits edits medium /effort esc to interrupt for agents Memory Loading memory files Learn more: https://code.claude.com/docs/en/memoryesc to closeMemoryAuto-memoryon User instructions Saved in <tmp>/config/CLAUDE.mdProjectinstructionsSaved in ./CLAUDE.md Open auto-emory folder/navigate enter to select esc to close"
+            ]
+          ],
+          "before": [
+            {
+              "id": "20d0e30e-ee3c-41e1-94c4-2092cec0e59d",
+              "agent": false,
+              "bytes": 257212,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "20d0e30e-ee3c-41e1-94c4-2092cec0e59d",
+              "agent": false,
+              "bytes": 257212,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "20d0e30e-ee3c-41e1-94c4-2092cec0e59d",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "name505OldMore",
+      "evidence_id": "ev_75c4e47470a47a35b62dcb46be7da522d3b114568634d210ec005128aada88f9",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "memory",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 4927
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 6183
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/memory",
+              "/memory /remember Review auto-memory entries and propose promotions to AGENTS.md, AGENTS.local.md, or /update-configUsethisskilltoconfiguretheClaudeCodeharnessviasettings.json.Automatedbeh /remember Fiddle-faddling STATUS501高强度/effort DONE481 "
+            ]
+          ],
+          "before": [
+            {
+              "id": "706a1feb-df5f-42b0-bd67-9c6c459b369c",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "706a1feb-df5f-42b0-bd67-9c6c459b369c",
+              "agent": false,
+              "bytes": 8166,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "706a1feb-df5f-42b0-bd67-9c6c459b369c",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

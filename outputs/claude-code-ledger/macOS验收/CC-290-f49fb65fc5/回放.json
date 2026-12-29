@@ -1,0 +1,161 @@
+{
+  "id": "B5005",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "resume507Up",
+      "evidence_id": "ev_048ccafd2ab377378819260cd01d0c959e2c0e1ab0a142ca52e718a847beebf1",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "plan",
+          "requests": [
+            {
+              "stream": true,
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-5-5"
+            },
+            {
+              "stream": true,
+              "old": true,
+              "new": true,
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "id": "9ebffcce-a098-4159-928f-0db0b9b67654",
+            "mode": "plan",
+            "model": "claude-sonnet-5-5",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "id": "9ebffcce-a098-4159-928f-0db0b9b67654",
+            "mode": "default",
+            "model": "claude-sonnet-5-5",
+            "answer": "DONE481",
+            "error": false
+          }
+        },
+        {
+          "key": "plancontinue",
+          "requests": [
+            {
+              "stream": true,
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-5-5"
+            },
+            {
+              "stream": true,
+              "old": true,
+              "new": true,
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "id": "c1781e1c-cae9-4cbc-b82e-f3aae6a35ea0",
+            "mode": "plan",
+            "model": "claude-sonnet-5-5",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "id": "c1781e1c-cae9-4cbc-b82e-f3aae6a35ea0",
+            "mode": "default",
+            "model": "claude-sonnet-5-5",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    },
+    {
+      "run": "resume507Old",
+      "evidence_id": "ev_5224a39110b386ef6d78a73c8036215215e47f124ed83dc2afae3a4d03e73cd1",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "plan",
+          "requests": [
+            {
+              "stream": true,
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "stream": true,
+              "old": true,
+              "new": true,
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "id": "de69e640-7c34-4ce7-9e38-a4d01e699c8e",
+            "mode": "plan",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "id": "de69e640-7c34-4ce7-9e38-a4d01e699c8e",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        },
+        {
+          "key": "plancontinue",
+          "requests": [
+            {
+              "stream": true,
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "stream": true,
+              "old": true,
+              "new": true,
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "id": "45b33bd1-a339-4b9f-8fbb-644fe61ec030",
+            "mode": "plan",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "id": "45b33bd1-a339-4b9f-8fbb-644fe61ec030",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    }
+  ]
+}

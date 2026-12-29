@@ -1,0 +1,352 @@
+{
+  "id": "B6259",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "mc509Up",
+      "evidence_id": "ev_6efce3c6f5e93a0505a6064acbd778bbd7670a75be030b52d9704bc2c6836086",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "http",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            },
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "server/discover",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "server/discover",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected",
+                "source": "dynamic"
+              }
+            ],
+            "id": "431a0076-e734-4239-96a8-18b93d73bafe",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected",
+                "source": "dynamic"
+              }
+            ],
+            "id": "431a0076-e734-4239-96a8-18b93d73bafe",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "project",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "server/discover",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected",
+                "source": "project"
+              }
+            ],
+            "id": "73e0361f-9c99-4d4d-8f8d-535062535df5",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "run": "mc509Old",
+      "evidence_id": "ev_a25cdd28a67743270cf564e5a4daaefa89e0351bb0d59a68aea6eb46d85dde45",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "http",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            },
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected"
+              }
+            ],
+            "id": "10339489-6090-472c-9edf-33adaa669e5a",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected"
+              }
+            ],
+            "id": "10339489-6090-472c-9edf-33adaa669e5a",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        },
+        {
+          "key": "project",
+          "requests": [
+            {
+              "stream": true,
+              "tools": [
+                "mcp__srv509__probe509"
+              ],
+              "hint": true
+            }
+          ],
+          "events": [
+            [
+              "POST",
+              "initialize",
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "notifications/initialized",
+              false,
+              "yes"
+            ],
+            [
+              "GET",
+              null,
+              false,
+              "yes"
+            ],
+            [
+              "POST",
+              "tools/list",
+              false,
+              "yes"
+            ]
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "init": [
+              {
+                "name": "srv509",
+                "status": "connected"
+              }
+            ],
+            "id": "07645dfd-a8a7-4a71-87d9-b5307c866e5c",
+            "error": false,
+            "answer": "DONE481",
+            "err": "ived in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+          },
+          "stdio": [
+            ""
+          ]
+        }
+      ]
+    }
+  ]
+}

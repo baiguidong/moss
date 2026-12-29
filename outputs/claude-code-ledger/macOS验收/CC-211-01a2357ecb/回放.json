@@ -1,0 +1,173 @@
+{
+  "id": "B2103",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "tabs514Up",
+      "evidence_id": "ev_c148869d1d69b9a1330669e93bad1ffd7e431559600c80d48b72a40f43ebe8b8",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "loop2",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 434
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 17295
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 434
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/loop 10m hello514",
+              "/loop10mhello514 /loop 10m hello514 Moseying Tip: Start small, ask Claude for a plan, and check its edits esc to interrupt for agentsDONE481Cooked for 0s done 2:34 PM for agents"
+            ],
+            [
+              "/resume",
+              " /resume Resume a previous session /workflow-authoring Load the reference for writing Workflow tool scripts /clear Start a new session with empty context; loops carry over, and the old onestays in /resume/resume Resume session Loading sessionsesc to closeResume session type to searchNo sessions in this project yetctrl+ato how all projects esc to closectrl+bto only show current branch esc to closecwd"
+            ]
+          ],
+          "before": [
+            {
+              "id": "35d2dff7-e5dd-4b29-a6af-4041b8d4e6fd",
+              "agent": false,
+              "bytes": 256668,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "35d2dff7-e5dd-4b29-a6af-4041b8d4e6fd",
+              "agent": false,
+              "bytes": 274175,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "35d2dff7-e5dd-4b29-a6af-4041b8d4e6fd",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "tabs514Old",
+      "evidence_id": "ev_a93b90b286b1ae2941813db745abdd861634677fbf8e9c7db91711252893a8d6",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "loop2",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 1598
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 4862
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 6118
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/loop 10m hello514",
+              "/loop10mhello514 /loop 10m hello514 Galloping ip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort DONE481 STATUS501 高强度 /effort "
+            ],
+            [
+              "/resume",
+              "/resume /resume Resume a previous conversation /resume Loadingconversations No conversations foundtoresume STATUS501高强度/effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "139ecd5c-85e9-41d0-8c5c-685d8f19ebea",
+              "agent": false,
+              "bytes": 3762,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "after": [
+            {
+              "id": "139ecd5c-85e9-41d0-8c5c-685d8f19ebea",
+              "agent": false,
+              "bytes": 11112,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "139ecd5c-85e9-41d0-8c5c-685d8f19ebea",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}
