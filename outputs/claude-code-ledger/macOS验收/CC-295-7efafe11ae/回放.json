@@ -1,0 +1,313 @@
+{
+  "id": "B5302",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "repeat539Up",
+      "evidence_id": "ev_3f96c489a0b9222cbdf6944e93363df5f4518aa5ec74b36d96cda2de24731cad",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "delete",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"aa11bb22 — Every day at 12:41 PM (recurring), next run Dec 30 1:11pm: SAVED264\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"aa11bb22 — Every day at 12:41 PM (recurring), next run Dec 30 1:11pm: SAVED264\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Cancelled job aa11bb22.\""
+                ]
+              ]
+            },
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"aa11bb22 — Every day at 12:41 PM (recurring), next run Dec 30 1:11pm: SAVED264\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Cancelled job aa11bb22.\""
+                ]
+              ]
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"aa11bb22 — Every day at 12:41 PM (recurring), next run Dec 30 1:11pm: SAVED264\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Cancelled job aa11bb22.\""
+                ],
+                [
+                  "toolu221_1_1",
+                  false,
+                  "\"No scheduled jobs.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"aa11bb22 — Every day at 12:41 PM (recurring), next run Dec 30 1:11pm: SAVED264\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Cancelled job aa11bb22.\""
+                ],
+                [
+                  "toolu221_1_1",
+                  false,
+                  "\"No scheduled jobs.\""
+                ],
+                [
+                  "toolu221_1_2",
+                  true,
+                  "\"<tool_use_error>No scheduled job with id 'aa11bb22'</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [],
+            []
+          ]
+        }
+      ]
+    },
+    {
+      "run": "repeat539Old",
+      "evidence_id": "ev_2de5d5c41c7910da44c800dd504c5fbf20d363cad1527e4247385160b4204ed2",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "delete",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"aa11bb22 — Every day at 12:41 PM (recurring): SAVED264\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"aa11bb22 — Every day at 12:41 PM (recurring): SAVED264\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Cancelled job aa11bb22.\""
+                ]
+              ]
+            },
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"aa11bb22 — Every day at 12:41 PM (recurring): SAVED264\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Cancelled job aa11bb22.\""
+                ]
+              ]
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"aa11bb22 — Every day at 12:41 PM (recurring): SAVED264\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Cancelled job aa11bb22.\""
+                ],
+                [
+                  "toolu221_1_1",
+                  false,
+                  "\"No scheduled jobs.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"aa11bb22 — Every day at 12:41 PM (recurring): SAVED264\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Cancelled job aa11bb22.\""
+                ],
+                [
+                  "toolu221_1_1",
+                  false,
+                  "\"No scheduled jobs.\""
+                ],
+                [
+                  "toolu221_1_2",
+                  true,
+                  "\"<tool_use_error>No scheduled job with id 'aa11bb22'</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 13,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 13,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [],
+            []
+          ]
+        }
+      ]
+    }
+  ]
+}

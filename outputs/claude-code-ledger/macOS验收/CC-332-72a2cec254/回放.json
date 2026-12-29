@@ -1,0 +1,64 @@
+{
+  "id": "B8171",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "menu536UpMore",
+      "evidence_id": "ev_fdc86e6ce0d93b87d316a7be62687f4d1f8a220a1ceccf0acee223e3c167fb5f",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "stats",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "initial": "s automatically. Claude checks each tool call for risky actions and prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.https://code.claude.com/docs/en/permission-modes BEGIN495 Sprouting medium /effort auto mode on (shift+tab to cycle) for agentsSTATUS501esc to interrupt for agentsDONE481Baked for 0s done 3:32 PM for agents",
+          "table": "s\u0007https://code.claude.com/docs/en/permission-modes\u001b]8;;\u0007\r❯ BEGIN495                                                                                                    \r·Sprouting… \r◐ medium · /effort\r──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r❯  \r──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r⏵⏵ auto mode on\u001b]0;✳ Claude Code\u0007\r (shift+tab to cycle) · ← for agents\u001b]7501;?\u0007\r✢\r❯ \rSTATUS501\resc to interrupt · ← for agents\u001b]0;◐ Claude Code\u0007\r█▟█▟\r✳\r✶\r⏺DONE481\r✻Baked for 0s · done 3:32 PM\r\r❯ \r← for agents\u001b]0;✳ Claude Code\u0007\r▟█▟█\r▛▛",
+          "menu": "atus Config Usage Stats Loading your Claude Code stats / to switch esc to lose Overview ModesJanFebMarAprMayJunJulAugSepOctNovDecMonWedFriLessMoreAll time Last 7 days Last 30 daysFavoritemodel:Sonnet 5.5Totaltokens:17.5kSessions:1Longestsession:0sActivedays:1/1Longeststreak:1dayMostactiveday:Dec 29Currentstreak:1dayInput 17.5k Output 12 Cache read 0 Cache write 0 to navigate/ to switchesc to close",
+          "pre": 1,
+          "screen": "arAprMayJunJulAugSepOctNovDecMonWedFriLessMoreAll time Last 7 days Last 30 daysFavoritemodel:Sonnet 5.5Totaltokens:17.5kSessions:1Longestsession:0sActivedays:1/1Longeststreak:1dayMostactiveday:Dec 29Currentstreak:1dayInput 17.5k Output 12 Cache read 0 Cache write 0 to navigate/ to switchesc to close",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "menu536OldMore",
+      "evidence_id": "ev_f720a8f10799297f413948dc941e504e45f7d611c116319afe497c5daf012412",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "stats",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "initial": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试writeatestfor<filepath> 高强度/effort BEGIN495 Twisting 高强度/effort STATUS501 DONE481 ",
+          "table": "──────────────────────────────────────\r\r\n●高强度·/effort\r\r\n\u001b]0;⠂ Moss\u0007\r❯ BEGIN495                                                                                                    \r                                     \r· Twisting…                                                                                                   \r                  \r\r\n──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r\r\n❯  \r\r\n──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r\r\n●高强度·/effort\r\r\n\r✢\rSTATUS501\r\r\n\r✳\r\r\n\r\n\r\n\r\n\r\n\r\n\u001b]0;✳ Moss\u0007\r⏺ DONE481   \r❯ \r\r\n\r\n\r\n",
+          "menu": "ctivity /statusShowMossstatusincludingversion,model,account,APIconnectivity,andtoolstatu /stats Loading your Moss stats Overview Models JanFebMarAprMayJunJulAugSepOctNovDec Mon Wed Fri LessMore Alltime Last7daysLast30days Favoritemodel:Sonnet4.6Totaltokens:17.5k Sessions:1Longestsession:0s Activedays:1/1Longeststreak:1day Mostactiveday:Dec29Currentstreak:0days Esctocancelrtocycledatesctrl+stocopy ",
+          "pre": 2,
+          "screen": "ing your Moss stats Overview Models JanFebMarAprMayJunJulAugSepOctNovDec Mon Wed Fri LessMore Alltime Last7daysLast30days Favoritemodel:Sonnet4.6Totaltokens:17.5k Sessions:1Longestsession:0s Activedays:1/1Longeststreak:1day Mostactiveday:Dec29Currentstreak:0days Esctocancelrtocycledatesctrl+stocopy ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":35000,\"total_output_tokens\":24,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

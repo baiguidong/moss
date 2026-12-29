@@ -1,0 +1,155 @@
+{
+  "id": "B2868",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "auto524UpFourth",
+      "evidence_id": "ev_1f08b098154a9029fe4bc3dce66bce901fe587416c848080294b03619e0ac4bf",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "normal",
+          "requests": [
+            {
+              "cm": true,
+              "history": false,
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "dangerous-tool-use-2026-09-03",
+                "thinking-display-updates-2026-08-18",
+                "afk-mode-2026-01-31"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            }
+          ],
+          "ms": 3737,
+          "mode": "auto",
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-5-5"
+          ]
+        },
+        {
+          "key": "tool",
+          "requests": [
+            {
+              "cm": true,
+              "history": false,
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "dangerous-tool-use-2026-09-03",
+                "thinking-display-updates-2026-08-18",
+                "afk-mode-2026-01-31"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            },
+            {
+              "cm": true,
+              "history": false,
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "dangerous-tool-use-2026-09-03",
+                "thinking-display-updates-2026-08-18",
+                "afk-mode-2026-01-31"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            }
+          ],
+          "ms": 3962,
+          "mode": "auto",
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-5-5"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "auto524OldFourth",
+      "evidence_id": "ev_15d708623d452c0906d5f1a8a7c0414b7c879b8d3a4cb270ea68ec3a0bf8e4de",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "normal",
+          "requests": [],
+          "ms": 1938,
+          "code": 1,
+          "signal": null,
+          "answer": "error: option '--permission-mode <mode>' argument 'auto' is invalid. Allowed choices are acceptEdits, bypassPermissions, default, dontAsk, plan.\n",
+          "usage": []
+        },
+        {
+          "key": "tool",
+          "requests": [],
+          "ms": 2079,
+          "code": 1,
+          "signal": null,
+          "answer": "error: option '--permission-mode <mode>' argument 'auto' is invalid. Allowed choices are acceptEdits, bypassPermissions, default, dontAsk, plan.\n",
+          "usage": []
+        }
+      ]
+    }
+  ]
+}

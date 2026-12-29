@@ -1,0 +1,364 @@
+{
+  "id": "B5870",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "service535Up",
+      "evidence_id": "ev_d665ce1f0a14b88504dc0395670e9cfb11a59a45552dac8b632102fb78578684",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "read",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 53,
+              "toolCount": 22,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 93,
+              "toolCount": 22,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "server/discover",
+              "other"
+            ],
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "received": true,
+          "returned": [
+            [
+              "toolu221_476",
+              null,
+              "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+            ]
+          ],
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "run": "service535Old",
+      "evidence_id": "ev_2b6c1c3d8a8366ad9161eba557bb8c9d8638d3f58b83a945ef00a0dfd69b6b5d",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "read",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 406,
+              "toolCount": 34,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 503,
+              "toolCount": 34,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 13,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "received": true,
+          "returned": [
+            [
+              "toolu221_476",
+              null,
+              "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+            ]
+          ],
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "run": "service535UpMore",
+      "evidence_id": "ev_90247170f767ba51e6bf2cbd8ca634cae11e4ff1b49cc753dff3a0d605f66320",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "slow",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "time": 1982,
+              "toolCount": 22,
+              "search": false,
+              "count": false,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "server/discover",
+              "other"
+            ],
+            [
+              "initialize",
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "persisted": [
+            [
+              false,
+              false,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "run": "service535OldMore",
+      "evidence_id": "ev_4d3f57249db8f15ef0402330077af0ce11f851df6c2a3e7f401220bf37dd73af",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "slow",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 2513,
+              "toolCount": 34,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 2558,
+              "toolCount": 34,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 13,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "received": true,
+          "returned": [
+            [
+              "toolu221_476",
+              null,
+              "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+            ]
+          ],
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

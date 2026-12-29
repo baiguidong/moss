@@ -1,0 +1,176 @@
+{
+  "id": "B5862",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "extra540Up",
+      "evidence_id": "ev_baa8a8bac5eec6c3765a9326fc0ad80cbce5653d8c8396c30bcfcb4de40e9ba8",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "overflow",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 29,
+              "toolCount": 142,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 41,
+              "toolCount": 142,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "server/discover",
+              "other"
+            ],
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "rejected": 142,
+          "received": true,
+          "returned": [
+            [
+              "toolu221_476",
+              null,
+              "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+            ]
+          ],
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "run": "extra540Old",
+      "evidence_id": "ev_488a2bd9ea89a8021e37c21709d6df22ee18de1a0de773c9414523339451efe3",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "overflow",
+          "calls": 0,
+          "starts": 1,
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 13,
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 Invalid request fixture",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": true,
+              "done": "API Error: 400 Invalid request fixture",
+              "turns": 1,
+              "stop": "stop_sequence"
+            }
+          ],
+          "headerLog": [
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "rejected": 154,
+          "persisted": [
+            [
+              false,
+              false,
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

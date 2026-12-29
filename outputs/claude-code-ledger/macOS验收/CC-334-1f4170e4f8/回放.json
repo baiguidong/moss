@@ -1,0 +1,92 @@
+{
+  "id": "B8618",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "commit": "545ae3e5",
+  "traces": [
+    {
+      "run": "menu536UpMore",
+      "evidence_id": "ev_fdc86e6ce0d93b87d316a7be62687f4d1f8a220a1ceccf0acee223e3c167fb5f",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "table",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "initial": "aude checks each tool call for risky actions and prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.https://code.claude.com/docs/en/permission-modes BEGIN495 Creating medium /effort auto mode on (shift+tab to cycle) for agentsSTATUS501esc to interrupt for agents DONE481namevalueab中文abcdSauted for 0s done 3:32 PM for agents ",
+          "table": "ting… \r◐ medium · /effort\r──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r❯  \r──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r⏵⏵ auto mode on\u001b]0;✳ Claude Code\u0007\r (shift+tab to cycle) · ← for agents\u001b]7501;?\u0007\r✢\r❯ \rSTATUS501\resc to interrupt · ← for agents\u001b]0;◐ Claude Code\u0007\r✳\r✶\r ▐▛███▛█\r✻\r⏺DONE481\r┌───────────┬───────┐\r│name│value│\r├───────────┼───────┤\r│ab│中文│\r├───────────┼───────┤\r│a　b│c d│\r└───────────┴───────┘\r✻Sautéed for 0s · done 3:32 PM\r\r❯ \r← for agents\u001b]0;✳ Claude Code\u0007\r█▟█▟\r▟█▟█\r▛▛\r ▐▛███▛█\r▝▜███▀\r▗▟▛███▛█▄\r▜███▘\r ▝▝   ▝▝ ",
+          "pre": 1,
+          "screen": " ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "menu536OldMore",
+      "evidence_id": "ev_f720a8f10799297f413948dc941e504e45f7d611c116319afe497c5daf012412",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "table",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "initial": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试refactor<filepath> 高强度/effort BEGIN495 Simmering 高强度/effort STATUS501 DONE481 namevalue a 中文 b abcd STATUS501高强度/effort ",
+          "table": "✢\r\r\n\r\n\r\n\r\n\r\n\r\n\rSTATUS501\r\r\n\r✳\r\r\n\r\n\r\n\r\n\r\n\r\n\u001b]0;✳ Moss\u0007\r⏺ DONE481    \r  ┌──────┬───────┐                                                                                            \r  │name│value│\r  ├──────┼───────┤                                                                                            \r│ a    │ │                  \r\r\n││中文│\r\r\n│b││\r\r\n├──────┼───────┤\r\r\n│a　b│c d│\r\r\n└──────┴───────┘\r\r\n\r\r\n──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r\r\n❯  \r\r\n──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r\r\nSTATUS501●高强度·/effort\r\r\n",
+          "pre": 2,
+          "screen": "",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":35000,\"total_output_tokens\":24,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "menu536NewMore",
+      "evidence_id": "ev_8ecf9f3d5b0c382b1fdc7116c9fc6ab9ec3cdfe22afd1d589bf226122360187c",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "table",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "initial": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试howdoes<filepath>work? 高强度/effort BEGIN495 Pouncing 高强度/effort STATUS501 DONE481 namevalue a b中文 abcd STATUS501高强度/effort ",
+          "table": "──────────────\r\r\n●高强度·/effort\r\r\n\rSTATUS501\r\r\n\u001b]0;✳ Moss\u0007\r⏺DONE481   \r  ┌───────────┬───────┐                                                                                       \r  │name│value│\r  ├───────────┼───────┤                                                                                       \r│ a      b│中文│                  \r\r\n├───────────┼───────┤\r\r\n│a　b│c d│\r\r\n└───────────┴───────┘\r\r\n\r\r\n──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r\r\n❯  \r\r\n──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r\r\nSTATUS501●高强度·/effort\r\r\n",
+          "pre": 2,
+          "screen": "",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":35000,\"total_output_tokens\":24,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,465 @@
+{
+  "id": "B3631",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "service535Up",
+      "evidence_id": "ev_d665ce1f0a14b88504dc0395670e9cfb11a59a45552dac8b632102fb78578684",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "bare",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 48,
+              "toolCount": 12,
+              "search": true,
+              "count": false,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 75,
+              "toolCount": 13,
+              "search": true,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 89,
+              "toolCount": 13,
+              "search": true,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 3,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "server/discover",
+              "other"
+            ],
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "returned": [
+            [
+              "toolu_search",
+              null,
+              "[{\"type\":\"tool_reference\",\"tool_name\":\"mcp__sample261__count\"}]"
+            ],
+            [
+              "toolu_search",
+              null,
+              "[{\"type\":\"tool_reference\",\"tool_name\":\"mcp__sample261__count\"}]"
+            ],
+            [
+              "toolu221_476",
+              null,
+              "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+            ]
+          ],
+          "received": true,
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "key": "full",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 44,
+              "toolCount": 12,
+              "search": true,
+              "count": false,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 65,
+              "toolCount": 13,
+              "search": true,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 87,
+              "toolCount": 13,
+              "search": true,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 3,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "server/discover",
+              "other"
+            ],
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "returned": [
+            [
+              "toolu_search",
+              null,
+              "[{\"type\":\"tool_reference\",\"tool_name\":\"mcp__sample261__count\"}]"
+            ],
+            [
+              "toolu_search",
+              null,
+              "[{\"type\":\"tool_reference\",\"tool_name\":\"mcp__sample261__count\"}]"
+            ],
+            [
+              "toolu221_476",
+              null,
+              "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+            ]
+          ],
+          "received": true,
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "run": "service535Old",
+      "evidence_id": "ev_2b6c1c3d8a8366ad9161eba557bb8c9d8638d3f58b83a945ef00a0dfd69b6b5d",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "bare",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 693,
+              "toolCount": 32,
+              "search": true,
+              "count": false,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 729,
+              "toolCount": 33,
+              "search": true,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 779,
+              "toolCount": 33,
+              "search": true,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 13,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 3,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "returned": [
+            [
+              "toolu_search",
+              null,
+              "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp__sample261__count\\\"],\\\"query\\\":\\\"select:count\\\",\\\"total_deferred_tools\\\":3}\\nActivated tools: mcp__sample261__count. Their schemas will be available in the next model turn.\""
+            ],
+            [
+              "toolu_search",
+              null,
+              "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp__sample261__count\\\"],\\\"query\\\":\\\"select:count\\\",\\\"total_deferred_tools\\\":3}\\nActivated tools: mcp__sample261__count. Their schemas will be available in the next model turn.\""
+            ],
+            [
+              "toolu221_476",
+              null,
+              "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+            ]
+          ],
+          "received": true,
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "key": "full",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 274,
+              "toolCount": 32,
+              "search": true,
+              "count": false,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 301,
+              "toolCount": 33,
+              "search": true,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 320,
+              "toolCount": 33,
+              "search": true,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 13,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 3,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "returned": [
+            [
+              "toolu_search",
+              null,
+              "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp__sample261__count\\\"],\\\"query\\\":\\\"select:mcp__sample261__count\\\",\\\"total_deferred_tools\\\":3}\\nActivated tools: mcp__sample261__count. Their schemas will be available in the next model turn.\""
+            ],
+            [
+              "toolu_search",
+              null,
+              "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp__sample261__count\\\"],\\\"query\\\":\\\"select:mcp__sample261__count\\\",\\\"total_deferred_tools\\\":3}\\nActivated tools: mcp__sample261__count. Their schemas will be available in the next model turn.\""
+            ],
+            [
+              "toolu221_476",
+              null,
+              "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+            ]
+          ],
+          "received": true,
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

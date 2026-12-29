@@ -1,0 +1,85 @@
+{
+  "id": "B8811",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "menu536Up",
+      "evidence_id": "ev_58d82270f9cb3c2dce5697439287a5c9b9834fd1e4fdee920266a0ea648553c6",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "history",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": "ge of the session — a stray word or code token in another language doesn't change it, and neither does the English of these instructions.\"}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"cafétest529\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": "ge of the session — a stray word or code token in another language doesn't change it, and neither does the English of these instructions.\"}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "initial": "ts automatically. Claude checks each tool call for risky actions and prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.https://code.claude.com/docs/en/permission-modes BEGIN495 Nesting medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsSTATUS501DONE481Sauted for 0s done 3:32 PM for agents",
+          "table": "permission-modes\u0007https://code.claude.com/docs/en/permission-modes\u001b]8;;\u0007\r❯ BEGIN495                                                                                                    \r·Nesting… \r◐ medium · /effort\r──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r❯  \r──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r⏵⏵ auto mode on\u001b]0;✳ Claude Code\u0007\r (shift+tab to cycle) · ← for agents\u001b]7501;?\u0007\r❯ \resc to interrupt · ← for agents\u001b]0;◐ Claude Code\u0007\rSTATUS501\r▂\r⏺DONE481\r✻Sautéed for 0s · done 3:32 PM\r\r❯ \r← for agents\u001b]0;✳ Claude Code\u0007\r▛",
+          "pre": 4,
+          "screen": " prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.https://code.claude.com/docs/en/permission-modes BEGIN495 DONE481Sauted for 0s done 3:32 PM caftest529 DONE481Cooked for 0s done 3:32 PM medium /effortcaftest529 STATUS501 auto mode on(shifttab to cycle)",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "menu536Old",
+      "evidence_id": "ev_41f9fd03d2089ac11e2d6eacf8f34a7029d3a3440174801df5a4a41ea0ca5f8b",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "history",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"cafétest529\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"cafétest529\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "initial": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试edit<filepath>to... 高强度/effort BEGIN495 Swirling 高强度/effort STATUS501 DONE481 ",
+          "table": "──────────────────────────────────────────────────────────────\r\r\n●高强度·/effort\r\r\n\u001b]0;⠂ Moss\u0007\r❯ BEGIN495                                                                                                    \r                               \r· Swirling…                                                                                                   \r                  \r\r\n──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r\r\n❯  \r\r\n──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r\r\n●高强度·/effort\r\r\n\rSTATUS501\r\r\n\u001b]0;✳ Moss\u0007\r⏺DONE481   \r❯ \r\r\n\r\n\r\n",
+          "pre": 4,
+          "screen": " Search prompts Loading Filterhistory /tonavEntertouseEsctocancel caftest5292s ago BEGIN4950s ago caftest529 caf caftest529 STATUS501 高强度 /effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":70000,\"total_output_tokens\":48,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

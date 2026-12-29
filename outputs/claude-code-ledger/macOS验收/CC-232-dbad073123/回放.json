@@ -1,0 +1,154 @@
+{
+  "id": "B2546",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "route537Up",
+      "evidence_id": "ev_565fbed0af53388f623b7bb2858fd6bf609a80ac7ebb47a1175b1599eece14f6",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "drop",
+          "requests": [
+            {
+              "cache": 3,
+              "path": "/v1/messages",
+              "other": false,
+              "duplicate": false,
+              "dedicated": false,
+              "output": true,
+              "diagnostics": false,
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "high",
+              "limit": 32000,
+              "count": 25
+            },
+            {
+              "cache": 3,
+              "path": "/v1/messages",
+              "other": false,
+              "duplicate": false,
+              "dedicated": false,
+              "output": true,
+              "diagnostics": false,
+              "model": "claude-sonnet-4-6",
+              "stream": false,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "high",
+              "limit": 32000,
+              "count": 25
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "route537Old",
+      "evidence_id": "ev_57911ddcb7374d143ca2f0995d6c3e6e50973fdf6621a092474c25dd02c44139",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "drop",
+          "requests": [
+            {
+              "cache": 3,
+              "path": "/v1/messages",
+              "other": false,
+              "duplicate": false,
+              "dedicated": false,
+              "output": false,
+              "diagnostics": false,
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            },
+            {
+              "cache": 3,
+              "path": "/v1/messages",
+              "other": false,
+              "duplicate": false,
+              "dedicated": false,
+              "output": false,
+              "diagnostics": false,
+              "model": "claude-sonnet-4-6",
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "id": "B7475",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "service535UpMore",
+      "evidence_id": "ev_90247170f767ba51e6bf2cbd8ca634cae11e4ff1b49cc753dff3a0d605f66320",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "502-1",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "time": 49,
+              "toolCount": 21,
+              "search": false,
+              "count": false,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "server/discover",
+              "other"
+            ],
+            [
+              "initialize",
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "persisted": [
+            [
+              false,
+              false,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "run": "service535OldMore",
+      "evidence_id": "ev_4d3f57249db8f15ef0402330077af0ce11f851df6c2a3e7f401220bf37dd73af",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "502-1",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "time": 154,
+              "toolCount": 33,
+              "search": false,
+              "count": false,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 13,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "initialize",
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "persisted": [
+            [
+              false,
+              false,
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

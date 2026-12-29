@@ -1,0 +1,145 @@
+{
+  "id": "B9446",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "cron264UpFourth",
+      "evidence_id": "ev_a7a38e48d04d2f847658ad9d2e29cf9d3d900a9d056e195a14950bbc0f58f0e4",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "single",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled one-shot task 295fe578 (Every minute). Next run: Dec 29 3:30pm. Session-only (not written to disk, dies when Claude exits). It will fire once then auto-delete.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled one-shot task 295fe578 (Every minute). Next run: Dec 29 3:30pm. Session-only (not written to disk, dies when Claude exits). It will fire once then auto-delete.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"295fe578 — Every minute (one-shot) [session-only], next run Dec 29 3:30pm: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "run": "cron264OldFourth",
+      "evidence_id": "ev_b73aa067289bfe639f5a994ba1524187daaaa79c9fe34892b59085edce8bb0f7",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "single",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled one-shot task 18327dd1 (* * * * *). Session-only (not written to disk, dies when Claude exits) It will fire once then auto-delete.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled one-shot task 18327dd1 (* * * * *). Session-only (not written to disk, dies when Claude exits) It will fire once then auto-delete.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"18327dd1 — * * * * * (one-shot) [session-only]: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 13,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        }
+      ]
+    }
+  ]
+}

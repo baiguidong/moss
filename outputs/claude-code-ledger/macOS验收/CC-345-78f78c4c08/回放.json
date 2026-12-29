@@ -1,0 +1,58 @@
+{
+  "id": "B9457",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "menu536Up",
+      "evidence_id": "ev_58d82270f9cb3c2dce5697439287a5c9b9834fd1e4fdee920266a0ea648553c6",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "narrow",
+          "requests": [],
+          "ready": false,
+          "initial": "",
+          "table": "",
+          "menu": "",
+          "pre": 0,
+          "screen": "78",
+          "edited": null,
+          "status": "",
+          "code": 130,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "menu536Old",
+      "evidence_id": "ev_41f9fd03d2089ac11e2d6eacf8f34a7029d3a3440174801df5a4a41ea0ca5f8b",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "narrow",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "initial": "MMOOOSSS SSS MMMMOOSMossv0.1.75 SSonnet4.6 //T/<tmp> MMOOOSSS/cwd SSS 试试fixtypecheckerrors 高强度/effort BEGIN495 Thinking 高强度/effort STATUS501 高强度/effort DONE481 ",
+          "table": "\u001b]0;✳ Moss\u0007MMOOOSSS\r\r\nSSS\r\r\n\r\r\nMMMMOOSMossv0.1.75\r\r\nSSonnet4.6\r\r\n/…/T/<tmp>\r\r\nMMOOOSSS/cwd\r\r\nSSS\r\r\n\r\r\n\r\r\n─────────────────────────────────\r\r\n❯ 试试：“fixtypecheckerrors”\r\r\n─────────────────────────────────\r\r\n●高强度·/effort\r\r\n\u001b]0;⠂ Moss\u0007\r❯ BEGIN495                       \r                              \r· Thinking…                      \r                  \r\r\n─────────────────────────────────\r\r\n❯  \r\r\n─────────────────────────────────\r\r\n●高强度·/effort\r\r\n\rSTATUS501         \r\r\n●高强度·/effort\r\r\n\r✢\r\r\n\r\n\r\n\r\n\r\n\r\n\r\n\u001b]0;✳ Moss\u0007\r⏺DONE481   \r❯ \r\r\n\r\n\r\n\r\n",
+          "menu": "th--modl. 1.Default(recommended)Use the de fau lt mod el (cu rre ntl y Son net 4. 6) $3/ $15 per Mt ok 2.Sonnet(1Mcontext)Son net 4.6 for lo ng ses sio ns $3/ $15 per Mt ok 3.Opus(1Mcontext)Opu s 4.6 wi th 1M con tex t Mo st cap abl e for co mpl ex wor k 4.HaikuHai ku 4.5 Fas tes t for qu ick an swe rs $1/ $5 per Mt ok 5.sonnetCu st om m od el Higheffort(default) toadjust EntertoconfirmEscto exit ",
+          "pre": 2,
+          "screen": " mpl ex wor k 4.HaikuHai ku 4.5 Fas tes t for qu ick an swe rs $1/ $5 per Mt ok 5.sonnetCu st om m od el Higheffort(default) toadjust EntertoconfirmEscto exit MMOOOSSS SSS MMMMOOSMossv0.1.75 SSonnet4.6 //T/<tmp> MMOOOSSS/cwd SSS BEGIN495 DONE481 /model SetmodeltoSonnet4.6 STATUS501 高强度/effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":35000,\"total_output_tokens\":24,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

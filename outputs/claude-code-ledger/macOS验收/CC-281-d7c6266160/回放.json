@@ -1,0 +1,69 @@
+{
+  "id": "B4168",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "menu536Up",
+      "evidence_id": "ev_58d82270f9cb3c2dce5697439287a5c9b9834fd1e4fdee920266a0ea648553c6",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "effortmenu",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": " with standard implementation and testing</local-command-stdout>\\n\"},{\"type\":\"text\",\"text\":\"AFTER536\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "initial": "utomatically. Claude checks each tool call for risky actions and prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.https://code.claude.com/docs/en/permission-modes BEGIN495 Seasoning medium /effort auto mode on (shift+tab to cycle) for agentsSTATUS501esc to interrupt for agents DONE481Worked for 0s done 3:32 PM for agents ",
+          "table": "8;;\u0007\r❯ BEGIN495                                                                                                    \r·Seasoning… \r◐ medium · /effort\r──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r❯  \r──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r⏵⏵ auto mode on\u001b]0;✳ Claude Code\u0007\r (shift+tab to cycle) · ← for agents\u001b]7501;?\u0007\r❯ \rSTATUS501\resc to interrupt · ← for agents\u001b]0;◐ Claude Code\u0007\r✢\r ▐▛███▛█\r✳\r✶\r⏺DONE481\r✻Worked for 0s · done 3:32 PM\r\r❯ \r← for agents\u001b]0;✳ Claude Code\u0007\r█▟█▟\r▟█▟█\r▛▛\r ▐▛███▛█\r▝▜███▀\r▗▟▛███▛█▄\r▜███▘\r ▝▝   ▝▝ ",
+          "menu": " /effort Set the model's effort level /code-review Review the current diff or a PR for bugs/effort Effort Faster Smarter Ultracode off lowmediumhighxhighmaxtab to toggle/ to adjust s to use thissession only enter to save esc to cancel ",
+          "pre": 1,
+          "screen": "ancedapproachwithstandardimplementationandtesting STATUS501 auto mode on(shift+tab tocycle) foragentsAFTER536 AFTER536 Unfurling Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Sauted for 0s done 3:32 PM for agents",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "menu536Old",
+      "evidence_id": "ev_41f9fd03d2089ac11e2d6eacf8f34a7029d3a3440174801df5a4a41ea0ca5f8b",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "effortmenu",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": false,
+          "initial": "",
+          "table": "",
+          "menu": "/effort ",
+          "pre": 0,
+          "screen": "/effort ^[[B MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd /effort B AFTER536 ctrl+gtoeditinVim ",
+          "edited": null,
+          "status": "",
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

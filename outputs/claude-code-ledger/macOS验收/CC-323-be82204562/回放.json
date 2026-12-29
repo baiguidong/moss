@@ -1,0 +1,253 @@
+{
+  "id": "B6840",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "repeat539Up",
+      "evidence_id": "ev_3f96c489a0b9222cbdf6944e93363df5f4518aa5ec74b36d96cda2de24731cad",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "fork",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 140853a3 (Every 55 minutes). Next run: Dec 29 3:55pm. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 140853a3 (Every 55 minutes). Next run: Dec 29 3:55pm. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"140853a3 — Every 55 minutes (recurring) [session-only], next run Dec 29 3:55pm: SAVED264\""
+                ]
+              ]
+            },
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 140853a3 (Every 55 minutes). Next run: Dec 29 3:55pm. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"140853a3 — Every 55 minutes (recurring) [session-only], next run Dec 29 3:55pm: SAVED264\""
+                ]
+              ]
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 140853a3 (Every 55 minutes). Next run: Dec 29 3:55pm. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"140853a3 — Every 55 minutes (recurring) [session-only], next run Dec 29 3:55pm: SAVED264\""
+                ],
+                [
+                  "toolu221_1_1",
+                  false,
+                  "\"140853a3 — Every 55 minutes (recurring) [session-only], next run Dec 29 3:55pm: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "run": "repeat539Old",
+      "evidence_id": "ev_2de5d5c41c7910da44c800dd504c5fbf20d363cad1527e4247385160b4204ed2",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "fork",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 0a8e0d19 (Every 55 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 0a8e0d19 (Every 55 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"0a8e0d19 — Every 55 minutes (recurring) [session-only]: SAVED264\""
+                ]
+              ]
+            },
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 0a8e0d19 (Every 55 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"0a8e0d19 — Every 55 minutes (recurring) [session-only]: SAVED264\""
+                ]
+              ]
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 0a8e0d19 (Every 55 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"0a8e0d19 — Every 55 minutes (recurring) [session-only]: SAVED264\""
+                ],
+                [
+                  "toolu221_1_1",
+                  false,
+                  "\"No scheduled jobs.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 13,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 13,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null,
+            null
+          ]
+        }
+      ]
+    }
+  ]
+}

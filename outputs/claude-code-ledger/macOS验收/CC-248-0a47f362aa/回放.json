@@ -1,0 +1,180 @@
+{
+  "id": "B2979",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "menu536UpMore",
+      "evidence_id": "ev_fdc86e6ce0d93b87d316a7be62687f4d1f8a220a1ceccf0acee223e3c167fb5f",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "info",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "initial": "omatically. Claude checks each tool call for risky actions and prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.https://code.claude.com/docs/en/permission-modes BEGIN495 Perusing medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agents STATUS501DONE481Worked for 0s done 3:32 PM for agents ~~ ",
+          "table": "────────────────────────────────────────────────────────────────────────────────────────────────────────────\r❯  \r──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r⏵⏵ auto mode on\u001b]0;✳ Claude Code\u0007\r (shift+tab to cycle) · ← for agents\u001b]7501;?\u0007\r❯ \resc to interrupt · ← for agents\u001b]0;◐ Claude Code\u0007\r        \r ▐▛▛█ \r▝▜██████▀\rSTATUS501\r⏺DONE481\r✻Worked for 0s · done 3:32 PM\r\r❯ \r← for agents\u001b]0;✳ Claude Code\u0007\r▗▟▛███▛█▄\r▜███▘\r ▝▝▁▁▁▝▝ \r  ▐▛▜  \r ▐  \r ▝▝ \r ▐█ \r ▐ \r  \r▐██\r▐██\r▝▝\r▐██\r▝▜██▀\r▝  ▝\r ▐ \r  ▐  \r ▝▝ \r ▐ \r ▐ \r  \r▐▜▛█\r▐██\r▝▝\r▗▟▛██▛█▄\r▜██▘\r▝▁▁▝\r         \r▐▛▛█ \r·▜██████·\r~~\r ▐▛███▛█\r▝▜███▀\r ▝▝   ▝▝ ",
+          "menu": "dwithacustomANTHROPIC_BASE_URLAuto mode server:Notreachingthissession(noresultcameback):https://code.claude.com/docs/en/permission-modes#server-side-classifier-reviewFeatures:somearen'tavailablewhileCLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFICisset,suchas/advisor,/artifact-diagramming,/design,/design-login,/design-sync,/import,/skill-doctor:https://code.claude.com/docs/en/env-vars/ to switchesctoclose",
+          "pre": 1,
+          "screen": "install method is 'not set'Run `claude install` to update configurationclaude command at <tmp>/home/.local/bin/claude missing or broken (<tmp>/home/.local/bin does not exist)",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "menu536OldMore",
+      "evidence_id": "ev_f720a8f10799297f413948dc941e504e45f7d611c116319afe497c5daf012412",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "info",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "initial": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试edit<filepath>to... 高强度/effort BEGIN495 Doing 高强度/effort STATUS501 DONE481 ",
+          "table": "───────────────────────────────────────────────\r\r\n●高强度·/effort\r\r\n\u001b]0;⠂ Moss\u0007\r❯ BEGIN495                                                                                                    \r                               \r· Doing…                                                                                                      \r                  \r\r\n──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r\r\n❯  \r\r\n──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r\r\n●高强度·/effort\r\r\n\r✢\rSTATUS501\r\r\n\r✳\r\r\n\r\n\r\n\r\n\r\n\r\n\u001b]0;✳ Moss\u0007\r⏺ DONE481\r❯ \r\r\n\r\n\r\n",
+          "menu": "sShowyourMossusagestatisticsandactivity /status Status Config Version:0.1.75 Sessionname:/renametoaddaname SessionID:c6dc535f-e0d5-4b24-9e87-8503d4b7a95a cwd:<tmp>/cwd Authtoken:MOSS_MODEL_AUTH_TOKEN APIkey:ANTHROPIC_API_KEY MossmodelbaseURL:<gateway> Model:sonnet(claude-sonnet-4-6) Settingsources:Usersettings Esctocancel ",
+          "pre": 2,
+          "screen": "daname SessionID:c6dc535f-e0d5-4b24-9e87-8503d4b7a95a cwd:<tmp>/cwd Authtoken:MOSS_MODEL_AUTH_TOKEN APIkey:ANTHROPIC_API_KEY MossmodelbaseURL:<gateway> Model:sonnet(claude-sonnet-4-6) Settingsources:Usersettings Esctocancel ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":35000,\"total_output_tokens\":24,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "extra540Up",
+      "evidence_id": "ev_baa8a8bac5eec6c3765a9326fc0ad80cbce5653d8c8396c30bcfcb4de40e9ba8",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "html",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "time": null,
+              "toolCount": 22,
+              "search": false,
+              "count": false,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "server/discover",
+              "other"
+            ],
+            [
+              "initialize",
+              "other"
+            ]
+          ],
+          "discovery": 4,
+          "persisted": [
+            [
+              false,
+              false,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "run": "extra540Old",
+      "evidence_id": "ev_488a2bd9ea89a8021e37c21709d6df22ee18de1a0de773c9414523339451efe3",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "html",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "time": null,
+              "toolCount": 33,
+              "search": false,
+              "count": false,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 13,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "initialize",
+              "other"
+            ]
+          ],
+          "discovery": 4,
+          "persisted": [
+            [
+              false,
+              false,
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

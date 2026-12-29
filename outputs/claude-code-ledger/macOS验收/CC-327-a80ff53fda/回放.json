@@ -1,0 +1,62 @@
+{
+  "id": "B7517",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "menu536Up",
+      "evidence_id": "ev_58d82270f9cb3c2dce5697439287a5c9b9834fd1e4fdee920266a0ea648553c6",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "find",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "initial": "tically. Claude checks each tool call for risky actions and prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.https://code.claude.com/docs/en/permission-modes BEGIN495 Skedaddling medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsSTATUS501 DONE481Cogitated for 0s done 3:32 PM for agents ",
+          "table": "ion-modes\u001b]8;;\u0007\r❯ BEGIN495                                                                                                    \r·Skedaddling… \r◐ medium · /effort\r──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r❯  \r──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r⏵⏵ auto mode on\u001b]0;✳ Claude Code\u0007\r (shift+tab to cycle) · ← for agents\u001b]7501;?\u0007\r❯ \resc to interrupt · ← for agents\u001b]0;◐ Claude Code\u0007\rSTATUS501\r✢\r█▟\r██▀\r▝▝ \r⏺DONE481\r✻Cogitated for 0s · done 3:32 PM\r\r❯ \r← for agents\u001b]0;✳ Claude Code\u0007\r  \r   \r   \r██▟\r███▀\r ▝▝ \r█▛█▄\r███▘\r  ▝▝ ",
+          "pre": 1,
+          "screen": "for 0s done 3:32 PMShowing detailed transcript tr+oto toggle / to scroll v to open in vi ? for shortcutsverbose Search trnscript indexing esc to cancel BEGIN495BEGIN495 1 of 1 enter to keep BEGIN495BEGIN495Showing detailed transcript ctrl+o to toggle / to scroll v topenin vi ? for shortcuts verbose ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "menu536Old",
+      "evidence_id": "ev_41f9fd03d2089ac11e2d6eacf8f34a7029d3a3440174801df5a4a41ea0ca5f8b",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "find",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "initial": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试refactor<filepath> 高强度/effort BEGIN495 Flambing 高强度/effort STATUS501 DONE481 ",
+          "table": "───────────────────────────────────────────────────────────────\r\r\n●高强度·/effort\r\r\n\u001b]0;⠂ Moss\u0007\r❯ BEGIN495                                                                                                    \r                             \r· Flambéing…                                                                                                  \r                  \r\r\n──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r\r\n❯  \r\r\n──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r\r\n●高强度·/effort\r\r\n\rSTATUS501\r\r\n\u001b]0;✳ Moss\u0007\r⏺DONE481    \r❯ \r\r\n\r\n\r\n",
+          "pre": 2,
+          "screen": " 03:33 PMclaude-sonnet-4-6DONE481 Showing detailed transcript ctrl+o to toggle ctrl+e to show all DONE481 STATUS501高强度/effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":35000,\"total_output_tokens\":24,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

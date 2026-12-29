@@ -1,0 +1,64 @@
+{
+  "id": "B7132",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "menu536UpMore",
+      "evidence_id": "ev_fdc86e6ce0d93b87d316a7be62687f4d1f8a220a1ceccf0acee223e3c167fb5f",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "quit",
+          "requests": [],
+          "ready": false,
+          "initial": "",
+          "table": "",
+          "pre": 0,
+          "screen": "78(B[<u78",
+          "edited": null,
+          "status": "",
+          "code": 130,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "menu536OldMore",
+      "evidence_id": "ev_f720a8f10799297f413948dc941e504e45f7d611c116319afe497c5daf012412",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "quit",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"\\u0003\\u0003\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"\\u0003\\u0003\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "initial": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试fixtypecheckerrors 高强度/effort BEGIN495 Slithering 高强度/effort STATUS501 DONE481 ",
+          "table": "─────────────────────────────────────────────────────────────\r\r\n●高强度·/effort\r\r\n\u001b]0;⠂ Moss\u0007\r❯ BEGIN495                                                                                                    \r                              \r· Slithering…                                                                                                 \r                  \r\r\n──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r\r\n❯  \r\r\n──────────────────────────────────────────────────────────────────────────────────────────────────────────────\r\r\n●高强度·/effort\r\r\n\rSTATUS501\r\r\n\u001b]0;✳ Moss\u0007\r⏺DONE481     \r❯ \r\r\n\r\n\r\n",
+          "pre": 2,
+          "screen": " Meandering ip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort DONE481 STATUS501 高强度 /effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":70000,\"total_output_tokens\":48,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

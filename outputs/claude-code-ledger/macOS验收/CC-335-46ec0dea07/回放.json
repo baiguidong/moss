@@ -1,0 +1,367 @@
+{
+  "id": "B8793",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "service535Up",
+      "evidence_id": "ev_d665ce1f0a14b88504dc0395670e9cfb11a59a45552dac8b632102fb78578684",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "full",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 44,
+              "toolCount": 12,
+              "search": true,
+              "count": false,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 65,
+              "toolCount": 13,
+              "search": true,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 87,
+              "toolCount": 13,
+              "search": true,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 3,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "server/discover",
+              "other"
+            ],
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "returned": [
+            [
+              "toolu_search",
+              null,
+              "[{\"type\":\"tool_reference\",\"tool_name\":\"mcp__sample261__count\"}]"
+            ],
+            [
+              "toolu_search",
+              null,
+              "[{\"type\":\"tool_reference\",\"tool_name\":\"mcp__sample261__count\"}]"
+            ],
+            [
+              "toolu221_476",
+              null,
+              "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+            ]
+          ],
+          "received": true,
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "key": "context",
+          "calls": 0,
+          "starts": 1,
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "~90 |\n| init | Built-in | ~20 |\n| security-review | Built-in | ~30 |\n\n",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "## Context Usage\n\n**Model:** claude-sonnet-5-5  \n**Tokens:**",
+              "turns": 0,
+              "stop": null
+            }
+          ],
+          "headerLog": [
+            [
+              "server/discover",
+              "other"
+            ],
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "context": "k | 0.2% |\n| System tools | 8.8k | 0.9% |\n| MCP server instructions | 384 | 0.0% |\n| MCP tools (deferred) | 38 | 0.0% |\n| System tools (deferred) | 10.8k | 1.1% |\n| Skills | 2.1k | 0.2% |\n| Free space | 983.4k | 98.3% |\n| Compact buffer | 3k | 0.3% |\n\n### MCP Tools\n\n| Tool | Server | Tokens |\n|------|--------|--------|\n| mcp__sample261__count | sample261 | 38 |\n\n### Skills\n\n| Skill | Source | Tokens |\n|-------|--------|--------|\n| aaa223 | User | < 20 |\n| dataviz | Built-in | ~480 |\n| update-config | Built-in | ~240 |\n| keybindings-help | Built-in | ~80 |\n| code-review | Built-in | ~280 |\n| simplify | Built-in | ~60 |\n| fewer-permission-prompts | Built-in | ~60 |\n| loop | Built-in | ~120 |\n| claude-api | Built-in | ~400 |\n| workflow-authoring | Built-in | ~80 |\n| run | Built-in | ~120 |\n| plugin-authoring | Built-in | ~90 |\n| init | Built-in | ~20 |\n| security-review | Built-in | ~30 |\n\n",
+          "persisted": [
+            [
+              false,
+              false,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "run": "service535Old",
+      "evidence_id": "ev_2b6c1c3d8a8366ad9161eba557bb8c9d8638d3f58b83a945ef00a0dfd69b6b5d",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "full",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 274,
+              "toolCount": 32,
+              "search": true,
+              "count": false,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 301,
+              "toolCount": 33,
+              "search": true,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 320,
+              "toolCount": 33,
+              "search": true,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 13,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 3,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "returned": [
+            [
+              "toolu_search",
+              null,
+              "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp__sample261__count\\\"],\\\"query\\\":\\\"select:mcp__sample261__count\\\",\\\"total_deferred_tools\\\":3}\\nActivated tools: mcp__sample261__count. Their schemas will be available in the next model turn.\""
+            ],
+            [
+              "toolu_search",
+              null,
+              "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp__sample261__count\\\"],\\\"query\\\":\\\"select:mcp__sample261__count\\\",\\\"total_deferred_tools\\\":3}\\nActivated tools: mcp__sample261__count. Their schemas will be available in the next model turn.\""
+            ],
+            [
+              "toolu221_476",
+              null,
+              "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+            ]
+          ],
+          "received": true,
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "key": "context",
+          "calls": 0,
+          "starts": 1,
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 13,
+              "code": 0,
+              "signal": null,
+              "done": "plify | Bundled | 23 |\n| loop | Bundled | 77 |\n| aaa223 | User | 5 |\n\n",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "## Context Usage\n\n**Model:** claude-sonnet-4-6  \n**Tokens:**",
+              "turns": 2,
+              "stop": null
+            }
+          ],
+          "headerLog": [
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "context": "## Context Usage\n\n**Model:** claude-sonnet-4-6  \n**Tokens:** 2k / 200k (1%)\n\n### Estimated usage by category\n\n| Category | Tokens | Percentage |\n|----------|--------|------------|\n| System prompt | 1.2k | 0.6% |\n| MCP server instructions | 384 | 0.2% |\n| Skills | 350 | 0.2% |\n| Messages | 100 | 0.1% |\n| Free space | 165k | 82.5% |\n| Autocompact buffer | 33k | 16.5% |\n\n### MCP Tools\n\n| Tool | Server | Tokens |\n|------|--------|--------|\n| mcp__sample261__count | sample261 | 0 |\n\n### Skills\n\n| Skill | Source | Tokens |\n|-------|--------|--------|\n| skill-creator | Bundled | 29 |\n| skill-installer | Bundled | 29 |\n| imagegen | Bundled | 21 |\n| bob | Bundled | 49 |\n| verify | Bundled | 17 |\n| remember | Bundled | 100 |\n| simplify | Bundled | 23 |\n| loop | Bundled | 77 |\n| aaa223 | User | 5 |\n\n",
+          "persisted": [
+            [
+              false,
+              false,
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

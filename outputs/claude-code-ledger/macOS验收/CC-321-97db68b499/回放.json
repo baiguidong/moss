@@ -1,0 +1,217 @@
+{
+  "id": "B6611",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "disk538Up",
+      "evidence_id": "ev_4c492932a85baef4a8bf6f694212e1c194dbd8b7589ac03afe58e7d170a28f20",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "json",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 42,
+              "toolCount": 22,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 68,
+              "toolCount": 22,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "server/discover",
+              "other"
+            ],
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "returned": [
+            [
+              "toolu221_476",
+              null,
+              "\"Error: result (310,022 characters across 1 line) exceeds maximum allowed tokens. Output has been saved to <tmp>/config/projects/<project>/ad480ab8-fc16-46b3-81c0-cbe3e84fb55b/tool-results/mcp-sample261-count-1798529586513-7twyui.txt.\\nFormat: Plain text\\nSearch within the file for specific content, and use jq if the content is JSON.\\nREQUIREMENTS FOR SUMMARIZATION/ANALYSIS/REVIEW:\\n- You MUST read the content from the file at <tmp>/config/projects/<project>/ad480ab8-fc16-46b3-81c0-c"
+            ]
+          ],
+          "persisted": [
+            [
+              false,
+              false,
+              false
+            ]
+          ],
+          "files": [
+            [
+              "mcp-sample261-count-1798529586513-7twyui.txt",
+              310022,
+              "MARK535_1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "run": "disk538Old",
+      "evidence_id": "ev_9ad7c382d6f72ae62501ea532ccd4e98ed82af47a6719cd47b765f2d402fca68",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "json",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 190,
+              "toolCount": 34,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 265,
+              "toolCount": 34,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 13,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "returned": [
+            [
+              "toolu221_476",
+              null,
+              "\"<persisted-output>\\nOutput too large (302.8KB). Full output saved to: <tmp>/config/projects/<project>/9636e189-7a4f-42f2-960b-faed54e0c82a/tool-results/toolu221_476.json\\n\\nPreview (first 2KB):\\n[\\n  {\\n    \\\"type\\\": \\\"text\\\",\\n    \\\"text\\\": \\\"{\\\\\\\"value\\\\\\\":\\\\\\\"MARK535_1 item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item item "
+            ]
+          ],
+          "persisted": [
+            [
+              false,
+              false,
+              false
+            ]
+          ],
+          "files": [
+            [
+              "toolu221_476.json",
+              310072,
+              "MARK535_1"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
