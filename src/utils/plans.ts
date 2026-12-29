@@ -1,7 +1,7 @@
 import { randomUUID } from 'crypto'
-import { copyFile, writeFile } from 'fs/promises'
+import { copyFile, mkdir, writeFile } from 'fs/promises'
 import memoize from 'lodash-es/memoize.js'
-import { join, resolve, sep } from 'path'
+import { basename, dirname, join, resolve, sep } from 'path'
 import type { AgentId, SessionId } from 'src/types/ids.js'
 import type { LogOption } from 'src/types/logs.js'
 import type {
@@ -19,13 +19,14 @@ import { EXIT_PLAN_MODE_V2_TOOL_NAME } from '../tools/ExitPlanModeTool/constants
 import { getCwd } from './cwd.js'
 import { logForDebugging } from './debug.js'
 import { getMossConfigHomeDir } from './envUtils.js'
-import { isENOENT } from './errors.js'
+import { getErrnoCode, isENOENT } from './errors.js'
 import { getFsImplementation } from './fsOperations.js'
 import { logError } from './log.js'
 import { getInitialSettings } from './settings/settings.js'
 import { generateWordSlug } from './words.js'
 
 const MAX_SLUG_RETRIES = 10
+const fallbackPlans = new Map<SessionId, Map<string, string>>()
 
 function isRemoteEnvironment(): boolean {
   const kind = process.env.CLAUDE_CODE_ENVIRONMENT_KIND
@@ -69,6 +70,7 @@ export function setPlanSlug(sessionId: SessionId, slug: string): void {
  */
 export function clearPlanSlug(sessionId?: SessionId): void {
   const id = sessionId ?? getSessionId()
+  fallbackPlans.delete(id)
   getPlanSlugCache().delete(id)
 }
 
@@ -77,7 +79,43 @@ export function clearPlanSlug(sessionId?: SessionId): void {
  * Use this on /clear to free sub-session slug entries.
  */
 export function clearAllPlanSlugs(): void {
+  fallbackPlans.clear()
   getPlanSlugCache().clear()
+}
+
+function defaultPlansDirectory(): string {
+  const engine = getSessionEngineDir()
+  return engine ? join(engine, getSessionId(), 'plans') : join(getMossConfigHomeDir(), 'plans')
+}
+
+export async function saveApprovedPlan(
+  preferred: string,
+  content: string,
+  fallback = defaultPlansDirectory(),
+): Promise<{ filePath: string; warning?: string }> {
+  try {
+    await writeFile(preferred, content, 'utf8')
+    return { filePath: preferred }
+  } catch (error) {
+    if (dirname(preferred) === fallback) throw error
+    await mkdir(fallback, { recursive: true })
+    let filePath = join(fallback, basename(preferred))
+    try {
+      await writeFile(filePath, content, { flag: 'wx', mode: 0o600 })
+    } catch (collision) {
+      if (getErrnoCode(collision) !== 'EEXIST') throw collision
+      filePath = join(fallback, `${randomUUID()}.md`)
+      await writeFile(filePath, content, { flag: 'wx', mode: 0o600 })
+    }
+    const session = getSessionId()
+    const paths = fallbackPlans.get(session) ?? new Map<string, string>()
+    paths.set(preferred, filePath)
+    fallbackPlans.set(session, paths)
+    return {
+      filePath,
+      warning: `Could not save the approved plan at ${preferred} (${getErrnoCode(error) ?? 'write failed'}). Saved it at ${filePath}.`,
+    }
+  }
 }
 
 // Memoized: called from render bodies (FileReadTool/FileEditTool/FileWriteTool UI.tsx)
@@ -108,10 +146,7 @@ export const getPlansDirectory = memoize(
       }
     } else {
       // Default
-      const sessionEngineDir = getSessionEngineDir()
-      plansPath = sessionEngineDir
-        ? join(sessionEngineDir, getSessionId(), 'plans')
-        : join(getMossConfigHomeDir(), 'plans')
+      plansPath = defaultPlansDirectory()
     }
 
     // Ensure directory exists (mkdirSync with recursive: true is a no-op if it exists)
@@ -143,13 +178,9 @@ export const getPlansDirectory = memoize(
 export function getPlanFilePath(agentId?: AgentId): string {
   const planSlug = getPlanSlug(getSessionId())
 
-  // Main conversation: simple filename with word slug
-  if (!agentId) {
-    return join(getPlansDirectory(), `${planSlug}.md`)
-  }
-
-  // Subagents: include agent ID
-  return join(getPlansDirectory(), `${planSlug}-agent-${agentId}.md`)
+  const name = agentId ? `${planSlug}-agent-${agentId}.md` : `${planSlug}.md`
+  const preferred = join(getPlansDirectory(), name)
+  return fallbackPlans.get(getSessionId())?.get(preferred) ?? preferred
 }
 
 /**

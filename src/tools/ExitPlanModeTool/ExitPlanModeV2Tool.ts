@@ -1,4 +1,3 @@
-import { writeFile } from 'fs/promises'
 import { z } from 'zod/v4'
 import {
   hasExitedPlanModeInSession,
@@ -20,11 +19,11 @@ import {
   setAwaitingPlanApproval,
 } from '../../utils/inProcessTeammateHelpers.js'
 import { lazySchema } from '../../utils/lazySchema.js'
-import { logError } from '../../utils/log.js'
 import {
   getPlan,
   getPlanFilePath,
   persistFileSnapshotIfRemote,
+  saveApprovedPlan,
 } from '../../utils/plans.js'
 import { jsonStringify } from '../../utils/slowOperations.js'
 import {
@@ -74,6 +73,7 @@ export const outputSchema = lazySchema(() =>
       .nullable()
       .describe('The plan that was presented to the user'),
     isAgent: z.boolean(),
+    saveWarning: z.string().optional(),
     filePath: z
       .string()
       .optional()
@@ -193,7 +193,8 @@ export const ExitPlanModeV2Tool: Tool<InputSchema, Output> = buildTool({
   async call(input, context) {
     const isAgent = !!context.agentId
 
-    const filePath = getPlanFilePath(context.agentId)
+    let filePath = getPlanFilePath(context.agentId)
+    let saveWarning: string | undefined
     // Remote UI may send an edited plan via permissionResult.updatedInput.
     // queryHelpers.ts full-replaces finalInput, so when remote UI sends {} (no edit)
     // input.plan is undefined -> disk fallback. The internal inputSchema omits
@@ -206,7 +207,10 @@ export const ExitPlanModeV2Tool: Tool<InputSchema, Output> = buildTool({
     // after: the only other persistFileSnapshotIfRemote call (api.ts) runs
     // in normalizeToolInput, pre-permission — it captured the old plan.
     if (inputPlan !== undefined && filePath) {
-      await writeFile(filePath, inputPlan, 'utf-8').catch(e => logError(e))
+      const saved = await saveApprovedPlan(filePath, inputPlan)
+      filePath = saved.filePath
+      saveWarning = saved.warning
+      if (saveWarning) process.stderr.write(saveWarning + '\n')
       void persistFileSnapshotIfRemote()
     }
 
@@ -292,6 +296,7 @@ export const ExitPlanModeV2Tool: Tool<InputSchema, Output> = buildTool({
         plan,
         isAgent,
         filePath,
+        saveWarning,
         hasTaskTool: hasTaskTool || undefined,
         planWasEdited: inputPlan !== undefined || undefined,
       },
@@ -302,6 +307,7 @@ export const ExitPlanModeV2Tool: Tool<InputSchema, Output> = buildTool({
       isAgent,
       plan,
       filePath,
+      saveWarning,
       hasTaskTool,
       planWasEdited,
       awaitingLeaderApproval,
@@ -363,7 +369,7 @@ Request ID: ${requestId}`,
       type: 'tool_result',
       content: `User has approved your plan. You can now start coding. Start with updating your task list if applicable
 
-Your plan has been saved to: ${filePath}
+${saveWarning ?? `Your plan has been saved to: ${filePath}`}
 You can refer back to it if needed during implementation.${teamHint}
 
 ## ${planLabel}:
