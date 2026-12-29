@@ -34,6 +34,16 @@ test('recursive rm with a computed target needs approval even with a Bash grant'
   expect((await decision('echo ok && rm -r $(printf fixture)', 'deny')).behavior).toBe('deny')
 })
 
+test('static shell scripts keep recursive removal checks and deny rules', async () => {
+  for (const shell of ['bash -c', 'sh -c', '/bin/bash -lc']) {
+    const command = shell + ' \'rm -rf "$(printf fixture)"\''
+    expect((await decision(command, 'allow')).behavior).toBe('ask')
+    expect((await decision(command, 'deny')).behavior).toBe('deny')
+  }
+  expect((await decision("echo 'rm -rf $(printf fixture)'")).behavior).toBe('allow')
+  expect((await decision("bash -c 'rm -rf fixture'")).behavior).toBe('allow')
+})
+
 test('literal and non-recursive arguments keep their existing bypass behavior', async () => {
   for (const command of [
     'rm -f "$(printf fixture)"',

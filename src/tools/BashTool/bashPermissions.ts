@@ -1335,8 +1335,9 @@ function isSubstitutionArgument(arg: BashNode): boolean {
       arg.children[1]?.type === 'command_substitution')
 }
 
-function substitutionRemovalCommands(root: BashNode) {
+async function substitutionRemovalCommands(root: BashNode) {
   const pending = [root]
+  let scriptBudget = 8
   const commands: string[] = []
   let found = false
   let workspaceTarget = false
@@ -1346,7 +1347,23 @@ function substitutionRemovalCommands(root: BashNode) {
     if (node.type !== 'command') continue
     commands.push(node.text)
     const name = node.children.findIndex(child => child.type === 'command_name')
-    if (name < 0 || !/(?:^|\/)rm$/.test(node.children[name]!.text)) continue
+    if (name < 0) continue
+    const executable = node.children[name]!.text
+    if (/(?:^|\/)(?:ba)?sh(?:\.exe)?$/.test(executable)) {
+      const flag = node.children[name + 1]
+      const script = node.children[name + 2]
+      // A single-quoted -c script is literal in the outer shell.
+      if (flag && /^-[a-zA-Z]*c$/.test(flag.text) && script?.type === 'raw_string' &&
+          script.text.includes('rm')) {
+        const inner = scriptBudget-- > 0
+          ? await parseCommandRaw(script.text.slice(1, -1), true)
+          : null
+        if (inner && typeof inner !== 'symbol') pending.push(inner)
+        else found = true
+      }
+      continue
+    }
+    if (!/(?:^|\/)rm$/.test(executable)) continue
     let recursive = false
     let options = true
     let computed = false
@@ -1400,7 +1417,7 @@ export async function bashToolHasPermission(
     : await parseCommandRaw(input.command)
   if (input.command.includes('rm') && /\$\(|`/.test(input.command)) {
     const root = astRoot ?? await parseCommandRaw(input.command, true)
-    const removal = root && typeof root !== 'symbol' ? substitutionRemovalCommands(root) : null
+    const removal = root && typeof root !== 'symbol' ? await substitutionRemovalCommands(root) : null
     if (removal) {
       const { commands, workspaceTarget } = removal
       for (const command of new Set([input.command, ...commands])) {
