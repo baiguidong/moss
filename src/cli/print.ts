@@ -2712,6 +2712,16 @@ function runHeadlessStreaming(
         }
         if (message.request.subtype === 'interrupt' || message.request.subtype === 'end_session') {
           for (const prompt of waitingForModel) prompt.interruptedBeforeStart = true
+          // During SDK MCP setup run() has started but the turn has no
+          // abort controller yet. Stop only prompts already waiting here.
+          if (running && runPhase === undefined) {
+            for (const prompt of getCommandsByMaxPriority('later')) {
+              if (prompt.mode === 'prompt' && !prompt.isMeta &&
+                  prompt.agentId === undefined && prompt.sessionId === getSessionId()) {
+                prompt.interruptedBeforeStart = true
+              }
+            }
+          }
         }
         if (message.request.subtype === 'interrupt') {
           // Track escapes for attribution.
