@@ -1,0 +1,503 @@
+{
+  "stdin458Up": {
+    "evidence_id": "ev_76cc24b0a8fba778afd658de3c4424387b382f45e476b82629b31b83eb8aeaab",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "normal",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "registered": true,
+        "afterMs": 10,
+        "stale": false,
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "reset",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "registered": true,
+        "afterMs": 8,
+        "stale": false,
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "partial",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "registered": true,
+        "afterMs": 10,
+        "stale": false,
+        "code": 1,
+        "signal": null,
+        "stderr": "Error parsing streaming input line (type=unknown, 8 chars): SyntaxError\n",
+        "requests": [
+          "stream"
+        ]
+      }
+    ]
+  },
+  "stdin458Old": {
+    "evidence_id": "ev_a6b523045a3382121955a0efa326cd0dcaa2009764684dba2c49a1b6d44f1214",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "normal",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "registered": true,
+        "afterMs": 9,
+        "stale": false,
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "reset",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "registered": true,
+        "afterMs": 6,
+        "stale": true,
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "partial",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "registered": true,
+        "afterMs": 10,
+        "stale": true,
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      }
+    ]
+  },
+  "stdin458New": {
+    "evidence_id": "ev_b1960f35ef7fc95c62be1d87bd5f487b1a29aa81e52ee1530a885ff5559eb02f",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "normal",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "registered": true,
+        "afterMs": 10,
+        "stale": false,
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "reset",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "registered": true,
+        "afterMs": 8,
+        "stale": false,
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "partial",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "registered": true,
+        "afterMs": 7,
+        "stale": false,
+        "code": 1,
+        "signal": null,
+        "stderr": "Error parsing streaming input line (type=unknown, 8 chars): SyntaxError\n",
+        "requests": [
+          "stream"
+        ]
+      }
+    ]
+  },
+  "stdin459Up": {
+    "evidence_id": "ev_9cab8d009e44fe06bdb89d4b59b4a56af3ee8c2ca051720d096fd4a494ce6ec0",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "reset",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "registered": true,
+        "afterMs": 59,
+        "stale": false,
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "valid",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "registered": true,
+        "afterMs": 76,
+        "stale": false,
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "invalid",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "registered": true,
+        "afterMs": 60,
+        "stale": false,
+        "code": 1,
+        "signal": null,
+        "stderr": "Error: Expected message role 'user', got 'assistant'\n",
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "partial",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "registered": true,
+        "afterMs": 57,
+        "stale": false,
+        "code": 1,
+        "signal": null,
+        "stderr": "Error parsing streaming input line (type=unknown, 8 chars): SyntaxError\n",
+        "requests": [
+          "stream"
+        ]
+      }
+    ]
+  },
+  "stdin459Old": {
+    "evidence_id": "ev_4e0bb0599764595ed31bdc2587de95fa6d35f3f394a5dfb86d0a73de1d42587b",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "reset",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "registered": true,
+        "afterMs": 70,
+        "stale": true,
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "valid",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "registered": true,
+        "afterMs": 77,
+        "stale": true,
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "invalid",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "registered": true,
+        "afterMs": 84,
+        "stale": true,
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "partial",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "registered": true,
+        "afterMs": 58,
+        "stale": true,
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      }
+    ]
+  },
+  "stdin459New": {
+    "evidence_id": "ev_c780297e23c7d1e05686b7513c7968917235d3c63ed67baf560d8232add5607f",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "reset",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "registered": true,
+        "afterMs": 59,
+        "stale": false,
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "valid",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "registered": true,
+        "afterMs": 71,
+        "stale": false,
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "invalid",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "registered": true,
+        "afterMs": 59,
+        "stale": false,
+        "code": 1,
+        "signal": null,
+        "stderr": "Error: Expected message role 'user', got 'assistant'\n",
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "partial",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "registered": true,
+        "afterMs": 58,
+        "stale": false,
+        "code": 1,
+        "signal": null,
+        "stderr": "Error parsing streaming input line (type=unknown, 8 chars): SyntaxError\n",
+        "requests": [
+          "stream"
+        ]
+      }
+    ]
+  }
+}

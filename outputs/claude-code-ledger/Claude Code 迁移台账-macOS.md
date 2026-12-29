@@ -190,7 +190,7 @@
 | CC-206-f5206a1055 B1975 | 待核对 | 共享 | 2.1.206 · 8604 | `` Fixed desktop sessions getting stuck showing "running" after a slash command was sent mid-turn `` | 主流程阻塞 |  |
 | CC-181-74bdc10648 B1637 | 待核对 | Mac | 2.1.181 · 8992 | `` Fixed macOS TUI freezing at session start (Ctrl+C unresponsive) when Spotlight is busy reindexing `` | 主流程阻塞 |  |
 | CC-179-73f773557f B1619 | 待核对 | 共享 | 2.1.179 · 9025 | `` Fixed remote session background tasks appearing stuck as "still running" between turns `` | 主流程阻塞 |  |
-| CC-153-4962cf97d5 B1270 | 待核对 | 共享 | 2.1.153 · 9436 | `` Fixed a hang where the CLI could fail to exit when stdin was closed without EOF in stream-json mode, leaving a stale session marker behind `` | 主流程阻塞 |  |
+| CC-153-4962cf97d5 B1270 | 已迁移 | 共享 | 2.1.153 · 9436 | `` Fixed a hang where the CLI could fail to exit when stdin was closed without EOF in stream-json mode, leaving a stale session marker behind `` | 主流程阻塞 | macOS · 输入重置走末行处理，保留完整消息，异常退出清理会话标记 · f11bc405 · [验收](macOS验收/CC-153-4962cf97d5/验收记录.md) |
 | CC-152-c0c04fe180 B1253 | 待核对 | 共享 | 2.1.152 · 9491 | `` Fixed sessions getting stuck after a model or login switch left stale thinking-block signatures in history; now stripped proactively with a retry safety-net `` | 主流程阻塞 |  |
 | CC-149-1e2fc1e3e9 B1212 | 待核对 | 共享 | 2.1.149 · 9516 | `` Fixed Ctrl+O transcript view freezing at the moment it was opened instead of tailing new messages `` | 主流程阻塞 |  |
 | CC-136-b65d516952 B877 | 待核对 | 共享 | 2.1.136 · 9869 | `` Fixed a renderer crash when a tool's collapsibility classification changes mid-session `` | 主流程阻塞 |  |
