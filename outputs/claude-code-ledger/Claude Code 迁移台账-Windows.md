@@ -121,7 +121,7 @@
 | 编号与依据 | 状态 | 环境 | 版本 · 原文行 | 官方症状 | 原注与已有证据 | 负责人 · 结论 · 提交 · 验收 |
 |---|---|---|---|---|---|---|
 | CC-332-aa056fe626 B8197 | 待核对 | 共享 | 2.1.332 · 1542 | `` Fixed a long README in a design system moved from standalone Claude Design losing its list of files to load when Claude starts a deck or design `` | 数据丢失 |  |
-| CC-325-09da6ea42b B6938 | 待核对 | 共享 | 2.1.325 · 2761 | `` Fixed an approved plan edit being lost when the `plansDirectory` folder can't take it: the plan is now saved in the default plans folder, and a warning says where and why `` | 数据丢失 |  |
+| CC-325-09da6ea42b B6938 | 部分覆盖 | 共享 | 2.1.325 · 2761 | `` Fixed an approved plan edit being lost when the `plansDirectory` folder can't take it: the plan is now saved in the default plans folder, and a warning says where and why `` | 数据丢失 | Codex（Windows） 24e09b82 SDK 审批后计划写入失败时回退默认目录并提示实际位置，跨重启恢复待核。[验收](Windows验收/CC-325-09da6ea42b/验收记录.md) |
 | CC-323-2e2e6d70bb B6762 | 部分覆盖 | Win | 2.1.323 · 2990 | `` Fixed `/memory` showing wrong or roundabout paths for folders whose names start with the working directory's or home folder's name, and losing slashes in the file path on Windows `` | 数据丢失 | Codex（Windows） 桌面同名前缀目录的同名文件路径及正文对应。CLI 未打开同类 /memory 菜单。[验收](Windows验收/CC-323-2e2e6d70bb/验收记录.md) |
 | CC-212-90f7dd80d2 B2154 | 待核对 | 共享 | 2.1.212 · 8411 | `` Fixed diff previews losing their line numbers and +/- markers in narrow layouts `` | 数据丢失 |  |
 | CC-345-2fe8d0a64d B9455 | 待核对 | 共享 | 2.1.345 · 128 | `` Fixed `claude purge` reporting success while leaving data behind when `~/.claude/projects`, or a project's folder in it, is a symlink; it now exits with status 1 and lists what to delete by hand `` | 权限与隐私 |  |
