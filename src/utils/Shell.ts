@@ -1,4 +1,5 @@
 import { execFileSync, spawn } from 'child_process'
+import { randomUUID } from 'node:crypto'
 import type { SandboxRuntimeConfig } from '@anthropic-ai/sandbox-runtime'
 import { constants as fsConstants, readFileSync, unlinkSync } from 'fs'
 import { type FileHandle, mkdir, mkdtemp, open, realpath, rmdir, stat } from 'fs/promises'
@@ -332,7 +333,11 @@ export async function exec(
   if (!launch) return createFailedCommand(windowsBashTooLong)
   const shellArgs = isSandboxedPowerShell
     ? ['-c', commandString]
-    : provider.getSpawnArgs(launch.command)
+    : provider.getSpawnArgs(
+        process.platform === 'win32' && shellType === 'bash'
+          ? ': MOSS_TASK_' + randomUUID() + '; ' + launch.command
+          : launch.command,
+      )
   const envOverrides = await provider.getEnvironmentOverrides(command)
 
   // When onStdout is provided, use pipe mode: stdout flows through

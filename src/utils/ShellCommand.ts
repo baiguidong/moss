@@ -10,6 +10,19 @@ import {
   MAX_TASK_OUTPUT_BYTES_DISPLAY,
 } from './task/diskOutput.js'
 import { TaskOutput } from './task/TaskOutput.js'
+import { stopGitBashTree } from './shell/gitBashTree.js'
+
+async function terminateShellTree(child: ChildProcess): Promise<void> {
+  const pid = child.pid
+  if (!pid) return
+  if (process.platform === 'win32') {
+    if (await stopGitBashTree(child).catch(() => false)) return
+    if (child.exitCode !== null || child.signalCode !== null) return
+  }
+  await new Promise<void>((resolve, reject) =>
+    treeKill(pid, 'SIGKILL', error => error ? reject(error) : resolve()),
+  )
+}
 
 export type ExecResult = {
   stdout: string
@@ -351,9 +364,7 @@ class ShellCommandImpl implements ShellCommand {
     if (pid) {
       // The tool result settles immediately, but tree-kill must finish
       // enumerating and signalling descendants before the CLI exits.
-      const stopped = new Promise<void>(resolve => {
-        treeKill(pid, 'SIGKILL', () => resolve())
-      })
+      const stopped = terminateShellTree(this.#childProcess).catch(() => {})
       const unregister = registerCleanup(() => stopped)
       void stopped.then(unregister, unregister)
     }
@@ -394,9 +405,7 @@ class ShellCommandImpl implements ShellCommand {
       // On Windows tree-kill waits for taskkill /T /F.
       if (!this.#shutdownTarget) {
         try {
-          await new Promise<void>((resolve, reject) =>
-            treeKill(pid, 'SIGKILL', error => error ? reject(error) : resolve()),
-          )
+          await terminateShellTree(child)
         } catch (error) {
           if (child.exitCode !== null || child.signalCode !== null) return false
           throw error
