@@ -2,6 +2,7 @@ import { getOriginalCwd } from '../bootstrap/state.js'
 import type { LogOption } from '../types/logs.js'
 import { quote } from './bash/shellQuote.js'
 import { getSessionIdFromLog } from './sessionStorage.js'
+import { sameWindowsShellCwd } from './windowsPaths.js'
 
 export type CrossProjectResumeResult =
   | {
@@ -34,6 +35,15 @@ export function checkCrossProjectResume(
   const currentCwd = getOriginalCwd()
 
   if (!showAllProjects || !log.projectPath || log.projectPath === currentCwd) {
+    return { isCrossProject: false }
+  }
+  if (
+    process.platform === 'win32' &&
+    sameWindowsShellCwd(
+      currentCwd.replaceAll('/', '\\'),
+      log.projectPath.replaceAll('/', '\\'),
+    )
+  ) {
     return { isCrossProject: false }
   }
 
