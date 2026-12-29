@@ -1081,9 +1081,9 @@ export async function partialCompactConversation(
 
 function addErrorNotificationIfNeeded(
   error: unknown,
-  context: Pick<ToolUseContext, 'addNotification'>,
+  context: Pick<ToolUseContext, 'addNotification' | 'abortController'>,
 ) {
-  if (error instanceof PreCompactBlock) return
+  if (context.abortController.signal.aborted || error instanceof PreCompactBlock) return
   if (
     !hasExactErrorMessage(error, ERROR_MESSAGE_USER_ABORT) &&
     !hasExactErrorMessage(error, ERROR_MESSAGE_NOT_ENOUGH_MESSAGES)
