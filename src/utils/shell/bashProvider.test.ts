@@ -91,6 +91,31 @@ for (const method of ['mkdir', 'open'] as const) {
   })
 }
 
+test.skipIf(!bash || process.platform !== 'win32')('a usable Windows cwd does not require realpath support', async () => {
+  const { exec } = await import('../Shell.js')
+  const { runWithCwdOverride, setCurrentCwdOverride } = await import('../cwd.js')
+  const dir = await realpath(await mkdtemp(join(tmpdir(), 'moss-lookup-')))
+  const original = files.realpath
+  const stub = spyOn(files, 'realpath').mockImplementation((async (path, options) => {
+    if (path === dir) throw Object.assign(new Error('lookup unavailable'), { code: 'ENOSYS' })
+    return original(path, options)
+  }) as typeof files.realpath)
+  try {
+    await runWithCwdOverride(dir, async () => {
+      const result = await (await exec('echo ran > marker', new AbortController().signal, 'bash')).result
+      expect(result.code).toBe(0)
+      expect((await readFile(join(dir, 'marker'), 'utf8')).trim()).toBe('ran')
+      setCurrentCwdOverride(join(dir, 'marker'))
+      const failed = await (await exec('echo unexpected > extra', new AbortController().signal, 'bash')).result
+      expect(failed.preSpawnError).toContain('not run')
+      await expect(readFile(join(dir, 'extra'))).rejects.toThrow()
+    })
+  } finally {
+    stub.mockRestore()
+    await rm(dir, { recursive: true, force: true })
+  }
+})
+
 test.skipIf(!bash)('Bash refuses to replay a command in the launch directory after losing its cwd', async () => {
   const { exec } = await import('../Shell.js')
   const { runWithCwdOverride, setCurrentCwdOverride } = await import('../cwd.js')

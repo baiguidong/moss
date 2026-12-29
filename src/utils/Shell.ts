@@ -1,7 +1,7 @@
 import { execFileSync, spawn } from 'child_process'
 import type { SandboxRuntimeConfig } from '@anthropic-ai/sandbox-runtime'
 import { constants as fsConstants, readFileSync, unlinkSync } from 'fs'
-import { type FileHandle, mkdir, mkdtemp, open, realpath, rmdir } from 'fs/promises'
+import { type FileHandle, mkdir, mkdtemp, open, realpath, rmdir, stat } from 'fs/promises'
 import { homedir } from 'os'
 import memoize from 'lodash-es/memoize.js'
 import { isAbsolute, resolve } from 'path'
@@ -158,6 +158,15 @@ export async function findSuitableShell(): Promise<string> {
   return shellPath
 }
 
+async function checkShellDirectory(directory: string): Promise<void> {
+  // Some Windows volumes support chdir but cannot report a final path.
+  if (process.platform === 'win32') {
+    if (!(await stat(directory)).isDirectory()) throw new Error('Not a directory')
+    return
+  }
+  await realpath(directory)
+}
+
 async function getShellConfigImpl(): Promise<ShellConfig> {
   const binShell = await findSuitableShell()
   const provider = await createBashShellProvider(binShell)
@@ -245,7 +254,7 @@ export async function exec(
   // Recover if the current working directory no longer exists on disk.
   // This can happen when a command deletes its own CWD (e.g., temp dir cleanup).
   try {
-    await realpath(cwd)
+    await checkShellDirectory(cwd)
   } catch (cwdError) {
     if (abortSignal.aborted) return createAbortedCommand()
     const fallback = getShellResetCwd()
@@ -253,7 +262,7 @@ export async function exec(
       `Shell CWD "${cwd}" no longer exists, recovering to "${fallback}"`,
     )
     try {
-      await realpath(fallback)
+      await checkShellDirectory(fallback)
       if (!setCurrentCwdOverride(fallback)) {
         setCwdState(fallback)
       }
