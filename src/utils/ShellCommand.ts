@@ -511,12 +511,12 @@ export function createAbortedCommand(
   })
 }
 
-export function createFailedCommand(preSpawnError: string): ShellCommand {
+export function createFailedCommand(preSpawnError: string, code = 1): ShellCommand {
   const taskOutput = new TaskOutput(generateTaskId('local_bash'), null)
   return {
     status: 'completed' as const,
     result: Promise.resolve({
-      code: 1,
+      code,
       stdout: '',
       stderr: preSpawnError,
       interrupted: false,
