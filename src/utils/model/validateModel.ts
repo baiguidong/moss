@@ -10,6 +10,11 @@ import {
   AuthenticationError,
 } from '@anthropic-ai/sdk'
 import { getModelStrings } from './modelStrings.js'
+import { formatAPIError } from '../../services/api/errorUtils.js'
+
+type ModelValidationResult =
+  | { valid: true; error?: never; reason?: never }
+  | { valid: false; error: string; reason?: 'api_error' }
 
 // Cache valid models to avoid repeated API calls
 const validModelCache = new Map<string, boolean>()
@@ -19,7 +24,7 @@ const validModelCache = new Map<string, boolean>()
  */
 export async function validateModel(
   model: string,
-): Promise<{ valid: boolean; error?: string }> {
+): Promise<ModelValidationResult> {
   const normalizedModel = model.trim()
 
   // Empty model is invalid
@@ -93,7 +98,7 @@ export async function validateModel(
 function handleValidationError(
   error: unknown,
   modelName: string,
-): { valid: boolean; error: string } {
+): ModelValidationResult {
   // NotFoundError (404) means the model doesn't exist
   if (error instanceof NotFoundError) {
     const fallback = get3PFallbackSuggestion(modelName)
@@ -135,7 +140,11 @@ function handleValidationError(
     }
 
     // Generic API error
-    return { valid: false, error: `API error: ${error.message}` }
+    return {
+      valid: false,
+      error: `API error: ${formatAPIError(error)}`,
+      reason: 'api_error',
+    }
   }
 
   // For unknown errors, be safe and reject

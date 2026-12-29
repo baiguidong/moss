@@ -234,6 +234,24 @@ test('a slow first model check can succeed after the overload retry window', asy
   }
 })
 
+test('model validation reports the gateway message without the response envelope', async () => {
+  const model = 'validation-forbidden'
+  const read = spyOn(settings, 'getSettings_DEPRECATED').mockReturnValue({ availableModels: [model] })
+  fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(Object.assign(async () =>
+    Response.json({
+      type: 'error', request_id: 'req_private',
+      error: { type: 'permission_error', message: 'Not available here' },
+    }, { status: 403 }), { preconnect: () => {} }))
+  try {
+    expect(await validateModel(model)).toEqual({
+      valid: false, error: 'API error: 403 Not available here', reason: 'api_error',
+    })
+    expect(fetchSpy).toHaveBeenCalledTimes(1)
+  } finally {
+    read.mockRestore()
+  }
+})
+
 for (const scenario of ['once', 'busy', 'missing']) {
   test(`model validation retries overload within a bounded window: ${scenario}`, async () => {
     let calls = 0
