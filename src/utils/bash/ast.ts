@@ -2046,6 +2046,11 @@ function applyVarToScope(
   varScope: Map<string, string>,
   ev: { name: string; value: string; isAppend: boolean },
 ): void {
+  // Bash couples BASH_ARGV0 to $0. It is not an ordinary stored value.
+  if (ev.name === 'BASH_ARGV0') {
+    varScope.delete(ev.name)
+    return
+  }
   const existing = varScope.get(ev.name) ?? ''
   const combined = ev.isAppend ? existing + ev.value : ev.value
   varScope.set(
