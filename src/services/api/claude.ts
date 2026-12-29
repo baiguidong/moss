@@ -2172,6 +2172,19 @@ async function* queryModelAttempt(
     }
 
     const unreadableEvent = 'Stream event unreadable'
+    // Deltas contain cumulative snapshots. Charge the latest one once, even
+    // when the stream ends without a message_stop event.
+    let pendingUsage: NonNullableUsage | undefined
+    function recordStreamCost() {
+      if (!pendingUsage) return
+      const snapshot = pendingUsage
+      pendingUsage = undefined
+      costUSD += addToTotalSessionCost(
+        calculateUSDCost(resolvedModel, snapshot),
+        snapshot,
+        options.model,
+      )
+    }
     let firstTextTruncated = false
     startSessionActivity('api_call')
     try {
@@ -2528,13 +2541,7 @@ async function* queryModelAttempt(
               assistant.message.stop_reason = stopReason
             }
 
-            // Update cost
-            const costUSDForPart = calculateUSDCost(resolvedModel, usage)
-            costUSD += addToTotalSessionCost(
-              costUSDForPart,
-              usage,
-              options.model,
-            )
+            pendingUsage = usage
 
             const refusalMessage = getErrorMessageIfRefusal(
               part.delta.stop_reason,
@@ -2549,6 +2556,7 @@ async function* queryModelAttempt(
             break
           }
           case 'message_stop':
+            recordStreamCost()
             messageOpen = false
             break
         }
@@ -2944,6 +2952,7 @@ async function* queryModelAttempt(
     } finally {
       onStreamActivity = undefined
       clearStreamIdleTimers()
+      recordStreamCost()
     }
   } catch (errorFromRetry) {
     // FallbackTriggeredError must propagate to query.ts, which performs the
@@ -3197,8 +3206,8 @@ async function* queryModelAttempt(
     // until the generator itself is GC'd (see GH #32920).
     releaseStreamResources()
 
-    // Non-streaming fallback cost: the streaming path tracks cost in the
-    // message_delta handler before any yield. Fallback pushes to newMessages
+    // Non-streaming fallback cost: the streaming path settles separately
+    // at message_stop or stream cleanup. Fallback pushes to newMessages
     // then yields, so tracking must be here to survive .return() at the yield.
     if (fallbackMessage) {
       const fallbackUsage = fallbackMessage.message.usage
