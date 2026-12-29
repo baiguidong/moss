@@ -35,7 +35,14 @@ export function getSessionEffortConfiguration(model: string, value?: EffortValue
   }
 }
 
-// @[MODEL LAUNCH]: Add the new model to the allowlist if it supports the effort parameter.
+// New releases should not inherit capability restrictions from older family members.
+function isFutureClaudeModel(model: string): boolean {
+  const version = /(?:opus|sonnet|haiku)-(\d+)(?:[.-](\d{1,2})(?!\d))?/i.exec(model)
+  if (!version) return false
+  const major = Number(version[1])
+  return major > 4 || (major === 4 && Number(version[2]) > 6)
+}
+
 export function modelSupportsEffort(model: string): boolean {
   const m = model.toLowerCase()
   if (isEnvTruthy(process.env.CLAUDE_CODE_ALWAYS_ENABLE_EFFORT)) {
@@ -49,6 +56,7 @@ export function modelSupportsEffort(model: string): boolean {
   if (m.includes('opus-4-6') || m.includes('sonnet-4-6')) {
     return true
   }
+  if (getAPIProvider() === 'firstParty' && isFutureClaudeModel(model)) return true
   // Exclude any other known legacy models (haiku, older opus/sonnet variants)
   if (m.includes('haiku') || m.includes('sonnet') || m.includes('opus')) {
     return false
@@ -75,7 +83,8 @@ export function modelSupportsMaxEffort(model: string): boolean {
     return true
   }
   if (/(?:^|\/)gpt-6(?:[-.]|$)/i.test(model)) return true
-  return false
+  if (getAPIProvider() !== 'firstParty' || /(?:^|\/)gpt-/i.test(model)) return false
+  return !/opus|sonnet|haiku/i.test(model) || isFutureClaudeModel(model)
 }
 
 export function isEffortLevel(value: string): value is EffortLevel {
