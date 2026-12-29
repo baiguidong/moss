@@ -7,7 +7,9 @@ import { getDisplayPath } from '../utils/file.js';
 import { formatTokens } from '../utils/format.js';
 import { getSourceDisplayName, type SettingSource } from '../utils/settings/constants.js';
 import { ContextSuggestions } from './ContextSuggestions.js';
-const RESERVED_CATEGORY_NAME = 'Autocompact buffer';
+function isReservedCategory(name: string): boolean {
+  return name === 'Autocompact buffer' || name === 'Compact buffer';
+}
 
 // Order for displaying source groups: Project > User > Managed > Built-in > Bundled > MCP
 const SOURCE_DISPLAY_ORDER = ['Project', 'User', 'Managed', 'Built-in', 'Bundled', 'MCP'];
@@ -158,7 +160,7 @@ export function ContextVisualization(t0) {
       t19 = (cat_2, index) => {
         const tokenDisplay = formatTokens(cat_2.tokens);
         const percentDisplay = cat_2.isDeferred ? "N/A" : `${(cat_2.tokens / rawMaxTokens * 100).toFixed(1)}%`;
-        const isReserved = cat_2.name === RESERVED_CATEGORY_NAME;
+        const isReserved = isReservedCategory(cat_2.name);
         const displayName = cat_2.name;
         const symbol = cat_2.isDeferred ? " " : isReserved ? "\u26DD" : "\u26C1";
         return <Box key={index}><Text color={cat_2.color}>{symbol}</Text><Text> {displayName}: </Text><Text dimColor={true}>{tokenDisplay} tokens ({percentDisplay})</Text></Box>;
@@ -384,17 +386,17 @@ function _temp4(square, colIndex) {
   if (square.categoryName === "Free space") {
     return <Text key={colIndex} dimColor={true}>{"\u26F6 "}</Text>;
   }
-  if (square.categoryName === RESERVED_CATEGORY_NAME) {
+  if (isReservedCategory(square.categoryName)) {
     return <Text key={colIndex} color={square.color}>{"\u26DD "}</Text>;
   }
   return <Text key={colIndex} color={square.color}>{square.squareFullness >= 0.7 ? "\u26C1 " : "\u26C0 "}</Text>;
 }
 function _temp3(cat_1) {
-  return cat_1.name === RESERVED_CATEGORY_NAME;
+  return isReservedCategory(cat_1.name);
 }
 function _temp2(cat_0) {
   return cat_0.isDeferred && cat_0.name.includes("MCP");
 }
 function _temp(cat) {
-  return cat.tokens > 0 && cat.name !== "Free space" && cat.name !== RESERVED_CATEGORY_NAME && !cat.isDeferred;
+  return cat.tokens > 0 && cat.name !== "Free space" && !isReservedCategory(cat.name) && !cat.isDeferred;
 }
