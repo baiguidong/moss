@@ -2198,6 +2198,19 @@ async function* queryModelAttempt(
           terminalDelta = false
         } else if (part.type === 'content_block_delta' || part.type === 'content_block_stop') {
           const block = contentBlocks[part.index]
+          if (part.type === 'content_block_delta') {
+            const delta = part.delta
+            // Reject corrupt chunks before concatenation or SDK forwarding.
+            if (!delta ||
+                (delta.type === 'text_delta' && typeof delta.text !== 'string') ||
+                (delta.type === 'input_json_delta' && typeof delta.partial_json !== 'string') ||
+                (delta.type === 'thinking_delta' && typeof delta.thinking !== 'string') ||
+                (delta.type === 'signature_delta' && typeof delta.signature !== 'string')) {
+              if (!newMessages.length) throw new Error('Stream interrupted by an invalid content delta')
+              malformed = true
+              break
+            }
+          }
           // Keep completed blocks when a gateway loses the next start event.
           // With no usable output the normal fallback still handles the gap.
           if (block ? closedBlocks.has(block) : newMessages.length > 0) {

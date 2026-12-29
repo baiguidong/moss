@@ -319,6 +319,7 @@ async function runQuery(
   }
   return {
     requests, fallbacks, incomplete,
+    events: output.filter(message => message.type === 'stream_event').map(message => message.event),
     assistants: output.filter(message => message.type === 'assistant'),
   }
 }
@@ -521,6 +522,39 @@ describe('independent stream recovery policy', () => {
     stop,
   ]
 
+  const damagedText = { ...toolInput, delta: { type: 'text_delta' } }
+  const thinkingStart = {
+    ...toolStart, content_block: { type: 'thinking', thinking: '', signature: '' },
+  }
+  test.each([
+    [text[1]!, { type: 'text_delta' }],
+    [text[1]!, { type: 'text_delta', text: 42 }],
+    [toolStart, { type: 'input_json_delta', partial_json: null }],
+    [thinkingStart, { type: 'thinking_delta' }],
+    [thinkingStart, { type: 'signature_delta' }],
+  ] as const)('rejects malformed %j %j before forwarding or saving it', async (start, delta) => {
+    const result = await runQuery({}, sse([
+      messageStart, start, { ...toolInput, delta }, stop, { type: 'message_stop' },
+    ]))
+    expect(result.events.some(event => event.type === 'content_block_delta')).toBe(false)
+    expect(result.fallbacks).toBe(1)
+    expect(result.assistants).toHaveLength(1)
+    expect(result.assistants[0]?.message.content).toEqual(responseMessage.content)
+  })
+  test('keeps completed text when the next delta is damaged', async () => {
+    const result = await runQuery({}, sse([...text, text[1]!, damagedText, stop]))
+    expect(result.incomplete).toEqual(['malformed'])
+    expect(result.assistants).toHaveLength(1)
+    expect(result.assistants[0]?.message.content[0]).toMatchObject({ text: 'partial' })
+  })
+  test('does not repeat a completed tool when the next text block is damaged', async () => {
+    const result = await runQuery({}, sse([
+      messageStart, toolStart, toolInput, stop, text[1]!, damagedText, stop,
+    ]))
+    expect(result.requests).toHaveLength(1)
+    expect(result.assistants).toHaveLength(1)
+    expect(result.assistants[0]?.message.content[0]).toMatchObject({ type: 'tool_use' })
+  })
   test.each([stop, toolInput, toolStart])('never replays a closed tool after $type', async event => {
     const result = await runQuery({}, sse([
       messageStart, toolStart, toolInput, stop, event,
