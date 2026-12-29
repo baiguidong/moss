@@ -310,6 +310,9 @@ type RawParsedOutput = {
  */
 // exported for testing
 export const PARSE_SCRIPT_BODY = `
+if ($PSVersionTable.PSVersion.Major -lt 6) {
+    [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+}
 if (-not $EncodedCommand) {
     Write-Output '{"valid":false,"errors":[{"message":"No command provided","errorId":"NoInput"}],"statements":[],"variables":[],"hasStopParsing":false,"originalCommand":""}'
     exit 0
