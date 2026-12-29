@@ -1,3 +1,4 @@
+import { hasUncOrDevicePrefix } from './uncPath.js'
 import * as fs from 'fs'
 import {
   mkdir as mkdirPromise,
@@ -181,7 +182,7 @@ export function safeResolvePath(
 ): { resolvedPath: string; isSymlink: boolean; isCanonical: boolean } {
   // Block UNC paths before any filesystem access to prevent network
   // requests (DNS/SMB) during validation on Windows
-  if (filePath.startsWith('//') || filePath.startsWith('\\\\')) {
+  if (hasUncOrDevicePrefix(filePath)) {
     return { resolvedPath: filePath, isSymlink: false, isCanonical: false }
   }
 
@@ -346,7 +347,7 @@ export function getPathsForPermissionCheck(inputPath: string): string[] {
 
   // Block UNC paths before any filesystem access to prevent network
   // requests (DNS/SMB) during validation on Windows
-  if (path.startsWith('//') || path.startsWith('\\\\')) {
+  if (hasUncOrDevicePrefix(path)) {
     return Array.from(pathSet)
   }
 

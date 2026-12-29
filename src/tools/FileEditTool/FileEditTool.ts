@@ -1,3 +1,4 @@
+import { hasUncOrDevicePrefix } from '../../utils/uncPath.js'
 import { assertWritableText, textFileEncoding } from '../../utils/textFileEncoding.js'
 import { basename, dirname, isAbsolute } from 'path'
 import { logEvent } from 'src/services/analytics/index.js'
@@ -190,7 +191,7 @@ export const FileEditTool = buildTool({
     // SECURITY: Skip filesystem operations for UNC paths to prevent NTLM credential leaks.
     // On Windows, fs.existsSync() on UNC paths triggers SMB authentication which could
     // leak credentials to malicious servers. Let the permission check handle UNC paths.
-    if (fullFilePath.startsWith('\\\\') || fullFilePath.startsWith('//')) {
+    if (hasUncOrDevicePrefix(fullFilePath)) {
       return { result: true }
     }
 

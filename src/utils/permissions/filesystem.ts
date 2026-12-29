@@ -1,3 +1,4 @@
+import { hasUncOrDevicePrefix } from '../uncPath.js'
 import { feature } from 'bun:bundle'
 import { randomBytes } from 'crypto'
 import ignore from 'ignore'
@@ -528,7 +529,7 @@ function isDangerousFilePathToAutoEdit(path: string): boolean {
 
   // Check for UNC paths (defense-in-depth to catch any patterns that might not be caught by containsVulnerableUncPath)
   // Block anything starting with \\ or // as these are potentially UNC paths that could access network resources
-  if (path.startsWith('\\\\') || path.startsWith('//')) {
+  if (hasUncOrDevicePrefix(path)) {
     return true
   }
 
@@ -1257,7 +1258,7 @@ export function checkReadPermissionForTool(
   // This catches paths starting with \\ or // that could access network resources
   // This may catch some UNC patterns not detected by containsVulnerableUncPath
   for (const pathToCheck of pathsToCheck) {
-    if (pathToCheck.startsWith('\\\\') || pathToCheck.startsWith('//')) {
+    if (hasUncOrDevicePrefix(pathToCheck)) {
       return {
         behavior: 'ask',
         message: `Claude requested permissions to read from ${pathForPermissionMessage(path, pathsToCheck)}, which appears to be a UNC path that could access network resources.`,

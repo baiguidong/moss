@@ -8,6 +8,7 @@
 
 import { homedir } from 'os'
 import { isAbsolute, resolve } from 'path'
+import { hasUncOrDevicePrefix } from '../../utils/uncPath.js'
 import type { ToolPermissionContext } from '../../Tool.js'
 import type { PermissionRule } from '../../types/permissions.js'
 import { getCwd } from '../../utils/cwd.js'
@@ -1108,7 +1109,7 @@ function validatePath(
   // SECURITY: Block UNC paths — they can trigger network requests and
   // leak NTLM/Kerberos credentials
   if (
-    normalizedPath.startsWith('//') ||
+    hasUncOrDevicePrefix(normalizedPath) ||
     /DavWWWRoot/i.test(normalizedPath) ||
     /@SSL@/i.test(normalizedPath)
   ) {

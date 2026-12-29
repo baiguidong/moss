@@ -1565,6 +1565,9 @@ export function containsVulnerableUncPath(pathOrCommand: string): boolean {
     return false
   }
 
+  // NT device paths may also be embedded in a quoted command argument.
+  if (/(?:^|[\s="'(])[\\/]\?\?[\\/]/.test(pathOrCommand)) return true
+
   // 1. Check for general UNC paths with backslashes
   // Pattern matches: \\server, \\server\share, \\server/share, \\server@port\share
   // Uses [^\s\\/]+ for hostname to catch Unicode homoglyphs and other non-ASCII chars
