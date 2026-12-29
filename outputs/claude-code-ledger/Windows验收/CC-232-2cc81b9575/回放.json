@@ -1,0 +1,24 @@
+{
+  "id": "CC-232-2cc81b9575",
+  "rea": "ev_856a2f0a9c67e654d782770b1b99ab54f766e7820906fb2e43f6ce3601a1e03d",
+  "fixture": "var398",
+  "commit": "a7103f50",
+  "before": [
+    "ok",
+    "conversion error",
+    "conversion error",
+    "ok"
+  ],
+  "officialAndFixed": [
+    "ok",
+    "ask",
+    "ask",
+    "ok"
+  ],
+  "cdp": [
+    "ok",
+    "denied",
+    "denied",
+    "ok"
+  ]
+}
