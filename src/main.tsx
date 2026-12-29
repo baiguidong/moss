@@ -113,7 +113,7 @@ import { errorMessage, getErrnoCode, isENOENT, toError } from 'src/utils/errors.
 import { expandHomeDirectory, getFsImplementation, safeResolvePath } from 'src/utils/fsOperations.js';
 import { gracefulShutdown, gracefulShutdownSync } from 'src/utils/gracefulShutdown.js';
 import { setAllHookEventsEnabled } from 'src/utils/hooks/hookEvents.js';
-import { readPipedPrompt, writeToStderr } from 'src/utils/process.js';
+import { readPipedPrompt, readStreamJsonStdin, writeToStderr } from 'src/utils/process.js';
 import { trackPrintWriteFailures } from 'src/utils/printWriteFailures.js';
 import { setCwd } from 'src/utils/Shell.js';
 import { type ProcessedResume, processResumedConversation } from 'src/utils/sessionRestore.js';
@@ -481,7 +481,7 @@ async function getInputPrompt(prompt: string, inputFormat: 'text' | 'stream-json
   !process.argv.includes('mcp')) {
     if (inputFormat === 'stream-json') {
       process.stdin.setEncoding('utf8');
-      return process.stdin;
+      return readStreamJsonStdin(process.stdin);
     }
     // If no data arrives in 3s, stop waiting and warn. Stdin is likely an
     // inherited pipe from a parent that isn't writing (subprocess spawned

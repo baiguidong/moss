@@ -387,7 +387,7 @@ export class StructuredIO {
       }
       if (message.type === 'control_request') {
         if (!message.request) {
-          exitWithMessage(`Error: Missing request on control_request`)
+          return exitAfterInputError('Error: Missing request on control_request')
         }
         return message
       }
@@ -395,7 +395,7 @@ export class StructuredIO {
         return message
       }
       if (message.message.role !== 'user') {
-        exitWithMessage(
+        return exitAfterInputError(
           `Error: Expected message role 'user', got '${message.message.role}'`,
         )
       }
@@ -404,10 +404,7 @@ export class StructuredIO {
       // Both the raw line and the parser's error message may contain secrets.
       const type = /"type"\s*:\s*"([\w-]{1,40})"/.exec(line)?.[1] ?? 'unknown'
       const kind = error instanceof Error ? error.name : typeof error
-      // biome-ignore lint/suspicious/noConsole:: intentional console output
-      console.error(`Error parsing streaming input line (type=${type}, ${line.length} chars): ${kind}`)
-      // eslint-disable-next-line custom-rules/no-process-exit
-      process.exit(1)
+      return exitAfterInputError(`Error parsing streaming input line (type=${type}, ${line.length} chars): ${kind}`)
     }
   }
 
@@ -723,6 +720,13 @@ export class StructuredIO {
     )
     return response.mcp_response
   }
+}
+
+async function exitAfterInputError(message: string): Promise<never> {
+  const { gracefulShutdown } = await import('../utils/gracefulShutdown.js')
+  await gracefulShutdown(1, 'other', { finalMessage: message })
+  // Shutdown can return early if another exit is already underway.
+  return exitWithMessage(message)
 }
 
 function exitWithMessage(message: string): never {

@@ -1,5 +1,16 @@
 import { sleep, withTimeout } from './sleep.js'
 
+// A stream-json host can close its socket without sending EOF. Let the
+// normal end-of-input path parse the last line and drain pending replies.
+export async function* readStreamJsonStdin(input: AsyncIterable<string>) {
+  try {
+    yield* input
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException | null)?.code
+    if (code !== 'ECONNRESET' && code !== 'ERR_STREAM_PREMATURE_CLOSE') throw error
+  }
+}
+
 function handleEPIPE(
   stream: NodeJS.WriteStream,
 ): (err: NodeJS.ErrnoException) => void {

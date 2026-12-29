@@ -1,15 +1,40 @@
 import { expect, test } from 'bun:test'
 import { StructuredIO } from './structuredIO.js'
+import { readStreamJsonStdin } from '../utils/process.js'
 import { SDKControlResponseSchema } from '../entrypoints/sdk/controlSchemas.js'
+
+test.each(['ECONNRESET', 'ERR_STREAM_PREMATURE_CLOSE'])('drains a complete final line once after %s', async code => {
+  const request = { type: 'control_request', request_id: 'end', request: { subtype: 'interrupt' } }
+  const line = JSON.stringify(request)
+  async function* chunks() {
+    yield line.slice(0, 7)
+    yield line.slice(7)
+    throw Object.assign(new Error('closed'), { code })
+  }
+  const io = new StructuredIO(readStreamJsonStdin(chunks()))
+  const messages = []
+  for await (const message of io.structuredInput) messages.push(message)
+  expect(messages).toEqual([request])
+})
+
+test('unrelated stdin errors still propagate', async () => {
+  async function* chunks(): AsyncGenerator<string> {
+    throw Object.assign(new Error('read failed'), { code: 'EIO' })
+  }
+  await expect(readStreamJsonStdin(chunks()).next()).rejects.toThrow('read failed')
+})
 
 test('malformed stream input reports the type and size without echoing the payload', () => {
   const line = '{"type":"user","text":"PRIVATE_FIXTURE",'
   const child = Bun.spawnSync([process.execPath, '-e', `
     import { StructuredIO } from './structuredIO.ts'
+    import { registerCleanup } from '../utils/cleanupRegistry.ts'
+    registerCleanup(async () => { process.stdout.write('cleaned') })
     async function* input() { yield ${JSON.stringify(line)} }
     await new StructuredIO(input()).structuredInput.next()
   `], { cwd: import.meta.dir })
   expect(child.exitCode).toBe(1)
+  expect(child.stdout.toString()).toBe('cleaned')
   expect(child.stderr.toString().trim()).toBe(
     `Error parsing streaming input line (type=user, ${line.length} chars): SyntaxError`,
   )
