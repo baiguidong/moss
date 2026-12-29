@@ -1,0 +1,47 @@
+{
+  "id": "CC-273-c91e500bac",
+  "official": "2.1.346 win32",
+  "rea": {
+    "mem417project": "ev_40d4248e01dcbbcea0efcc2be55dbc5ebc10855252c2ab91dd3925da6ec85649",
+    "mem417local": "ev_43e66c9f7dbf89d221d8927df81433e800253f906e82e8ca8d15cff40d844058",
+    "mem417user": "ev_b3c6c26dcfbd04b07014cda0aba565cd0537fa50bb8be61a2311fcf6922ef0eb",
+    "mem417offlocal": "ev_c388578c34e2aad143c3e123b80b6a9b594a5e84e8d60c90e7f50bdd01c6d0a3",
+    "mem417insidelocal": "ev_902b506153d48d3a11976536687b3b8c21cfbf7e8701c878dbfbca134e3e65fd",
+    "mem417fallbacklocal": "ev_3d3def1bae005bb0b9ea779a6f0b01ccb831f1a4cbf467480aef8f84d0fbe6c4"
+  },
+  "order": [
+    "mem417project",
+    "mem417local",
+    "mem417user",
+    "mem417offlocal",
+    "mem417insidelocal",
+    "mem417fallbacklocal"
+  ],
+  "markerBefore": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "markerOfficialAndFixed": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+  ],
+  "fallbackMarker": false,
+  "electron": {
+    "block": true,
+    "seen": false,
+    "seenWithBlockOff": true,
+    "exit": [
+      0,
+      0
+    ]
+  },
+  "commit": "74427129"
+}
