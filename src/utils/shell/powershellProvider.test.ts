@@ -115,6 +115,30 @@ test.skipIf(process.platform !== 'win32')('PowerShell suppresses progress by def
   }
 }, 20000)
 
+test.skipIf(process.platform !== 'win32')('Windows PowerShell redirects and appends UTF-8 but honors explicit encodings', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'moss-ps-redirect-'))
+  const provider = createPowerShellProvider('powershell.exe')
+  const { commandString, cwdFilePath } = await provider.buildExecCommand([
+    "'中文' > result.txt",
+    "'APPEND' >> result.txt",
+    "'中文' | Out-File explicit.txt -Encoding Unicode",
+    "$PSDefaultParameterValues['Out-File:Encoding'] = 'ascii'",
+    "'ASCII' > override.txt",
+  ].join('\n'), { id: randomUUID(), useSandbox: false })
+  try {
+    const result = spawnSync(provider.shellPath, provider.getSpawnArgs(commandString), {
+      cwd: dir, encoding: 'utf8', windowsHide: true,
+    })
+    expect(result.status, result.stderr).toBe(0)
+    expect(readFileSync(join(dir, 'result.txt'), 'utf8')).toBe('\uFEFF中文\r\nAPPEND\r\n')
+    expect(readFileSync(join(dir, 'explicit.txt'), 'utf16le')).toBe('\uFEFF中文\r\n')
+    expect(readFileSync(join(dir, 'override.txt'), 'utf8')).toBe('ASCII\r\n')
+  } finally {
+    rmSync(cwdFilePath, { force: true })
+    await rm(dir, { recursive: true, force: true })
+  }
+}, 20000)
+
 test('pwsh and hooks preserve the original command', async () => {
   const command = 'Write-Output ok'
   for (const path of ['pwsh.exe', '/usr/bin/pwsh']) {

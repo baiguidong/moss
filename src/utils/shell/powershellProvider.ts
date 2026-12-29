@@ -87,6 +87,8 @@ export function createPowerShellProvider(shellPath: string): ShellProvider {
       // Rendering progress for each chunk slows non-interactive downloads on 5.1.
       const windowsSetup = isWindowsPowerShell
         ? "$ProgressPreference = 'SilentlyContinue'\n" +
+          // In 5.1 both > and >> use Out-File's encoding, independently of native pipes.
+          "$PSDefaultParameterValues['Out-File:Encoding'] = 'utf8'\n" +
           '$OutputEncoding = [System.Text.UTF8Encoding]::new($false)\n' +
           'try { [Console]::InputEncoding = $OutputEncoding } catch {}\n' +
           'try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch {}\n'
