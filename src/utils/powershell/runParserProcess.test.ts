@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
-import { execFileSync } from 'node:child_process'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
 import { runParserProcess } from './runParserProcess.js'
 
 test.skipIf(process.platform !== 'win32')('a parser timeout does not wait for an inherited output pipe', async () => {
@@ -18,9 +19,12 @@ test.skipIf(process.platform !== 'win32')('a parser timeout does not wait for an
     const { timedOut, stdout } = await runParserProcess(process.execPath, ['-e', ${JSON.stringify(script)}], undefined, 1000)
     console.log(JSON.stringify({ timedOut, stdout, elapsed: performance.now() - start }))
   `
-  const result = JSON.parse(execFileSync('node', ['--experimental-strip-types', '--input-type=module', '-e', probe], {
-    encoding: 'utf8', timeout: 10000, windowsHide: true,
-  }))
+  const { stdout } = await promisify(execFile)(
+    'node',
+    ['--experimental-strip-types', '--input-type=module', '-e', probe],
+    { encoding: 'utf8', timeout: 10000, windowsHide: true },
+  )
+  const result = JSON.parse(stdout)
   expect(result.timedOut).toBe(true)
   expect(result.stdout).toContain('inherited')
   expect(result.elapsed).toBeLessThan(3500)
