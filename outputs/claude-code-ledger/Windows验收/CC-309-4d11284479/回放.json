@@ -1,0 +1,25 @@
+{
+  "id": "CC-309-4d11284479",
+  "official": "2.1.346 win32",
+  "rea": {
+    "cd423": "ev_3075d290c2a6e9d8355fd02511fde8210e54cbc0a3080aa193c700bd2e310092",
+    "cd423status": "ev_90bd247f41f472234f50d00d2849c900d9c9bf51186b1e5b9b7551a88773e55f",
+    "cd423builtinstatus": "ev_18c9a135c98791f72142b66d21bc7b0e9711cf723ec51423a96134cca0dd2484"
+  },
+  "input": "builtin cd sub && git status --short",
+  "allow": "Bash(builtin cd *)",
+  "before": {
+    "executed": true,
+    "cwd": "work/sub"
+  },
+  "officialAndFixed": {
+    "executed": false,
+    "cwd": "work"
+  },
+  "electron": {
+    "approved": false,
+    "cwd": "workspace",
+    "exit": 0
+  },
+  "commit": "934f828a"
+}
