@@ -349,6 +349,7 @@ export function convertToSandboxRuntimeConfig(
     network: {
       allowedDomains,
       deniedDomains,
+      allowMachLookup: settings.sandbox?.network?.allowMachLookup,
       allowUnixSockets: settings.sandbox?.network?.allowUnixSockets,
       allowAllUnixSockets: settings.sandbox?.network?.allowAllUnixSockets,
       allowLocalBinding: settings.sandbox?.network?.allowLocalBinding,

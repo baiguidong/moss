@@ -7,6 +7,12 @@ import { getInitialSettings } from '../settings/settings.js'
 import { resetSettingsCache } from '../settings/settingsCache.js'
 import { convertToSandboxRuntimeConfig } from './sandbox-adapter.js'
 
+test('sandbox forwards explicitly allowed macOS Mach services', () => {
+  const allowMachLookup = ['com.example.fixture']
+  const config = convertToSandboxRuntimeConfig({ sandbox: { network: { allowMachLookup } } })
+  expect(config.network.allowMachLookup).toEqual(allowMachLookup)
+})
+
 test('Windows sandbox paths retain UNC separators without changing tool-wide rules', () => {
   const network = '\\\\host\\share\\x(y)'
   expect(parsePermissionRuleWithWildcard('Edit(' + network + ')', true).ruleContent).toBe(network)
