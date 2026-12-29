@@ -1378,6 +1378,18 @@ async function* queryModelAttempt(
 
   queryCheckpoint('query_message_normalization_start')
   let messagesForAPI = normalizeMessagesForAPI(messages, filteredTools)
+  // Signed thinking belongs to the model that produced it. Preserve the
+  // original history so returning to that model can still reuse its blocks.
+  const targetModel = normalizeModelStringForAPI(resolvedModel)
+  messagesForAPI = messagesForAPI.flatMap(message => {
+    if (
+      message.type !== 'assistant' ||
+      !message.message.model ||
+      normalizeModelStringForAPI(message.message.model) === targetModel
+    ) return [message]
+    const [clean] = stripSignatureBlocks([message])
+    return clean?.type === 'assistant' && clean.message.content.length ? [clean] : []
+  })
   queryCheckpoint('query_message_normalization_end')
 
   // Repair tool_use/tool_result pairing mismatches that can occur when resuming
