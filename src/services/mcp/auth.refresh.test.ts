@@ -91,3 +91,18 @@ test('the catalog of supported OAuth scopes is not a default grant', () => {
   provider.setMetadata({ ...metadata, default_scope: 'read' })
   expect(provider.clientMetadata.scope).toBe('read')
 })
+
+test('an MCP token without a lifetime still works after an hour', async () => {
+  let value = {}
+  using storage = spyOn(secureStorage, 'getSecureStorage').mockReturnValue({
+    read: () => value,
+    readAsync: async () => value,
+    update: data => { value = data; return { success: true } },
+  } as ReturnType<typeof secureStorage.getSecureStorage>)
+  const now = Date.now()
+  using clock = spyOn(Date, 'now').mockReturnValue(now)
+  const provider = new McpAuthProvider('no-expiry', { type: 'http', url: 'http://localhost' })
+  await provider.saveTokens({ access_token: 'fixture', token_type: 'Bearer' })
+  clock.mockReturnValue(now + 3_601_000)
+  expect((await provider.tokens())?.access_token).toBe('fixture')
+})

@@ -368,8 +368,13 @@ export class AuthenticationCancelledError extends Error {
 }
 
 function tokenTiming(expiresIn?: number) {
+  // Keep a finite, JSON-safe timestamp when the issuer supplies no deadline.
+  // An explicit zero lifetime still expires immediately.
+  if (expiresIn === undefined) {
+    return { expiresAt: Number.MAX_SAFE_INTEGER, receivedAt: undefined }
+  }
   const now = Date.now()
-  const lifetime = (expiresIn || 3600) * 1000
+  const lifetime = expiresIn * 1000
   return {
     expiresAt: now + lifetime,
     // Explicitly clear any previous short lifetime when merging a new token.
