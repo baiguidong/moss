@@ -1,48 +1,32 @@
 {
   "id": "CC-336-5c94d707dd",
-  "rea": {
-    "temp434plain": "ev_b36debb2eeb37a8e8fc3fb9397ecfe88d31146e826b451b5b4b904bf74cc286b",
-    "temp434junction": "ev_c0bec4c171d0fe557e9de658671559f4b039efb79e2c2f263fa33dfd7178a739",
-    "temp434link": "ev_cc6d644409d0f60139999a65cabe2fff70e06742ef31d48f95c55af6ef4b70bb"
-  },
-  "official": "2.1.346 win32",
-  "moss": "565e1ff8",
-  "order": [
-    "plain",
-    "junction",
-    "symlink"
-  ],
-  "elapsedMs": {
-    "official": [
-      9251,
-      8824,
-      9051
-    ],
-    "moss": [
-      13556,
-      13304,
-      13080
-    ]
-  },
-  "exitEach": 0,
-  "kept": true,
-  "psLiveAfterExit": false,
-  "electron": {
-    "directory": "junction",
+  "commit": "none",
+  "electronSamples": {
     "handles": [
       984,
       983,
       983,
       982
     ],
-    "workingSetBytes": [
+    "workingSet64": [
       309383168,
       244113408,
       244088832,
       236687360
     ],
-    "intervalSeconds": 10,
-    "tool": "READY434",
-    "exit": 0
-  }
+    "intervalSeconds": 10
+  },
+  "cli": {
+    "official": {
+      "plain": true,
+      "junction": true,
+      "symlink": true
+    },
+    "moss": {
+      "plain": true,
+      "junction": true,
+      "symlink": true
+    }
+  },
+  "remainingRisk": "hours-long memory growth"
 }
