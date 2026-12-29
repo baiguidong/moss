@@ -9,6 +9,7 @@ import {
   ArrowLeft,
   RefreshCw,
   BookOpen,
+  Orbit,
   Cloud,
   Monitor,
   Mail,
@@ -84,9 +85,9 @@ export interface SidebarSession {
   subagentStatus?: 'running' | 'completed' | 'failed' | null;
 }
 
-export type MainView = "chat" | "browser" | "pending" | "drafts" | "projects" | "overview" | "mail" | "common" | "skills" | "experts" | "connectors" | "apps" | "enterprise-apps" | "settings" | "about" | "cron" | "embedded-app" | "app-info";
+export type MainView = "chat" | "browser" | "pending" | "drafts" | "projects" | "overview" | "world" | "mail" | "common" | "skills" | "experts" | "connectors" | "apps" | "enterprise-apps" | "settings" | "about" | "cron" | "embedded-app" | "app-info";
 
-export type SidebarMoreView = Extract<MainView, "overview" | "mail" | "cron">;
+export type SidebarMoreView = Extract<MainView, "overview" | "mail" | "cron" | "world">;
 type SessionFilter = 'recent' | SessionGroupId;
 
 export function getSidebarMoreViews({
@@ -96,6 +97,7 @@ export function getSidebarMoreViews({
 }): SidebarMoreView[] {
   return [
     "overview",
+    "world",
     ...(agentMailEnabled ? ["mail" as const] : []),
     "cron",
   ];
@@ -120,6 +122,7 @@ export function getSidebarMoreApps(apps: StoredApp[]) {
 
 const SIDEBAR_MORE_VIEW_CONFIG: Record<SidebarMoreView, { label: string; icon: typeof BookOpen }> = {
   overview: { label: "概览", icon: ChartNoAxesCombined },
+  world: { label: "Moss 世界", icon: Orbit },
   mail: { label: "协作邮箱", icon: Mail },
   cron: { label: "定时任务", icon: AlarmClock },
 };

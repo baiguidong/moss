@@ -126,9 +126,9 @@ describe('app sidebar more menu', () => {
 
   test('builds menu entries from feature availability', () => {
     expect(getSidebarMoreViews({ agentMailEnabled: false }))
-      .toEqual(['overview', 'cron']);
+      .toEqual(['overview', 'world', 'cron']);
     expect(getSidebarMoreViews({ agentMailEnabled: true }))
-      .toEqual(['overview', 'mail', 'cron']);
+      .toEqual(['overview', 'world', 'mail', 'cron']);
   });
 
   test('applies the same dependency to collaborative mailbox sessions', () => {

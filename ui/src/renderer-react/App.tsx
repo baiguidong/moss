@@ -216,6 +216,7 @@ type PreviewTabMetadata = Record<string, unknown> & {
   ofvText?: boolean;
 };
 
+const MossWorld = React.lazy(() => import('./components/moss-world'));
 const LAYOUT_STORAGE_KEY = 'ui.panelLayout.v1';
 const DESKTOP_SIDEBAR_WIDTH = { initial: 224, min: 210 };
 const WEB_SIDEBAR_WIDTH = { initial: 280, min: 272 };
@@ -418,6 +419,7 @@ export default function App() {
     return () => viewport.removeEventListener('resize', resize);
   }, [mobile]);
   const [activeView, setActiveViewRaw] = React.useState<MainView>('chat');
+  const [worldDetached, setWorldDetached] = React.useState(false);
   const [marketTarget, setMarketTarget] = React.useState<{ item: MarketNotice; from: MainView }>();
   const marketPosition = React.useRef<{ filtered: boolean; top: number } | null>(null);
   const [marketListKey, setMarketListKey] = React.useState(0);
@@ -3574,6 +3576,7 @@ export default function App() {
   /> : undefined;
   const sessionPanelTabs = combined ? contentTabs : undefined;
   const mobileViewTitles: Record<MainView, string> = {
+    world: 'Moss 世界',
     chat: '新会话', projects: '项目', common: '插件', settings: '设置', about: '关于',
     skills: '技能', experts: '专家', connectors: '连接器', apps: 'App', 'enterprise-apps': '企业 App',
     overview: '概览', drafts: '待处理', cron: '定时任务', mail: '协作邮箱', pending: '待处理',
@@ -3964,7 +3967,27 @@ export default function App() {
               />
             </div>
           ) : null}
-          {activeView === 'app-info' ? (() => {
+          {(activeView === 'world' || worldDetached) && (
+            <div className={activeView === 'world' ? 'h-full min-h-0' : 'hidden'}>
+              <React.Suspense fallback={<div className="p-4 text-sm">正在打开工作室…</div>}>
+                <MossWorld key={toolScope} account={toolScope} onDetach={setWorldDetached} sessions={summaries} projects={projects} pending={pendingWorkItems}
+                  notifications={appNotifications} currentId={activeSessionId} sessionState={sessionListState}
+                  refresh={projectRefreshSignal} notificationCenter={renderNotificationCenter(true)}
+                  onSession={handleSelectSession} onNew={project => project ? handleNewProjectSession(project) : handleNewSession()}
+                  onProject={(project, assets) => {
+                    if (assets) sessionStorage.setItem('ui.returnToAssets', project.id);
+                    setActiveProjectId(project.id);
+                    setActiveView('projects');
+                  }}
+                  onPending={item => item.operation ? setActiveView('drafts') : void handleOpenPendingWork(item)}
+                  onInbox={() => setActiveView('pending')}
+                  onResources={() => setActiveView('overview')}
+                  onRefresh={refreshProjectWorkspace}
+                />
+              </React.Suspense>
+            </div>
+          )}
+          {activeView === 'world' ? null : activeView === 'app-info' ? (() => {
             const app = apps.find(item => item.name === appInfoName);
             return app ? <AppDetailsView key={`${toolScope}:${app.name}:${appInfoSettings}`} focusTool={focusTool} app={app} installedApps={apps} onRefresh={refreshApps} onAuthorize={handleAuthorizeApp} initialSettingsOpen={appInfoSettings}
               onDelete={handleDeleteApp} onIterate={handleIterateExistingApp} onLoadVersions={loadAppVersions} onRollback={handleRollbackApp}
@@ -4343,7 +4366,7 @@ export default function App() {
           </div>
         </div>
 
-        <AppWidgetHost apps={apps} enabled={activeView !== 'browser' && activeView !== 'about' && activeView !== 'settings' && activeView !== 'projects' && desktopSettings?.appWidgets?.enabled !== false && !presentation.snapshot?.resources.some(resource => resource.id === presentation.snapshot?.state.activeId && resource.kind === 'file')} />
+        <AppWidgetHost apps={apps} enabled={activeView !== 'world' && activeView !== 'browser' && activeView !== 'about' && activeView !== 'settings' && activeView !== 'projects' && desktopSettings?.appWidgets?.enabled !== false && !presentation.snapshot?.resources.some(resource => resource.id === presentation.snapshot?.state.activeId && resource.kind === 'file')} />
         <GlobalSessionSearch
           open={globalSearchOpen}
           onClose={() => setGlobalSearchOpen(false)}

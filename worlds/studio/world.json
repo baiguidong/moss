@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "theme": "forest-studio",
+  "shelf": { "rows": 4, "columns": 11, "width": 2.84, "spacing": 0.85 },
+  "capacity": { "letters": 8, "tasks": 6, "records": 8 }
+}
