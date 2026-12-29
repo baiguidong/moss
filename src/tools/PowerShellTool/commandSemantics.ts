@@ -38,14 +38,19 @@ const DEFAULT_SEMANTIC: CommandSemantic = (exitCode, _stdout, _stderr) => ({
 /**
  * grep / ripgrep: 0 = matches found, 1 = no matches, 2+ = error
  */
-const GREP_SEMANTIC: CommandSemantic = (exitCode, _stdout, _stderr) => ({
-  isError: exitCode >= 2,
-  message: exitCode === 1 ? 'No matches found' : undefined,
-})
+function negativeResult(message: string): CommandSemantic {
+  return exitCode => ({
+    isError: exitCode !== 0 && exitCode !== 1,
+    message: exitCode === 1 ? message : undefined,
+  })
+}
+
+const GREP_SEMANTIC = negativeResult('No matches found')
+const COMPARE_SEMANTIC = negativeResult('Files differ')
 
 /**
  * Command-specific semantics for external executables.
- * Keys are lowercase command names WITHOUT .exe suffix.
+ * Keep .exe when the bare name is also a PowerShell alias.
  *
  * Deliberately omitted:
  *   - 'diff': Ambiguous. Windows PowerShell 5.1 aliases `diff` → Compare-Object
@@ -60,6 +65,9 @@ const GREP_SEMANTIC: CommandSemantic = (exitCode, _stdout, _stderr) => ({
  *   - 'select-string', 'compare-object', 'test-path': Native cmdlets exit 0.
  */
 const COMMAND_SEMANTICS: Map<string, CommandSemantic> = new Map([
+  ['where.exe', GREP_SEMANTIC],
+  ['fc.exe', COMPARE_SEMANTIC],
+  ['diff.exe', COMPARE_SEMANTIC],
   // External grep/ripgrep (Git for Windows, scoop, choco)
   ['grep', GREP_SEMANTIC],
   ['rg', GREP_SEMANTIC],
@@ -101,13 +109,13 @@ function extractBaseCommand(segment: string): string {
   // Strip PowerShell call operators: & "cmd", . "cmd"
   // (& and . at segment start followed by whitespace invoke the next token)
   const stripped = segment.trim().replace(/^[&.]\s+/, '')
-  const firstToken = stripped.split(/\s+/)[0] || ''
+  const firstToken = stripped.match(/^(?:"[^"]*"|'[^']*'|\S+)/)?.[0] ?? ''
   // Strip surrounding quotes if command was invoked as & "grep.exe"
   const unquoted = firstToken.replace(/^["']|["']$/g, '')
   // Strip path: C:\bin\grep.exe → grep.exe, .\rg.exe → rg.exe
   const basename = unquoted.split(/[\\/]/).pop() || unquoted
-  // Strip .exe suffix (Windows is case-insensitive)
-  return basename.toLowerCase().replace(/\.exe$/, '')
+  const name = basename.toLowerCase()
+  return COMMAND_SEMANTICS.has(name) ? name : name.replace(/\.exe$/, '')
 }
 
 /**
