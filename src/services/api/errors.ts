@@ -30,7 +30,7 @@ import {
   type AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
   logEvent,
 } from '../analytics/index.js'
-import { extractConnectionErrorDetails, formatAPIError } from './errorUtils.js'
+import { extractConnectionErrorDetails, formatAPIError, sanitizeAPIError } from './errorUtils.js'
 import { RetryBudgetExceededError } from './retryBudget.js'
 import { describesUnavailableModel } from '../../../shared/model-unavailable.mjs'
 
@@ -635,7 +635,7 @@ export function getAssistantMessageFromError(
       content: getIsNonInteractiveSession()
         ? `Failed to authenticate. ${API_ERROR_MESSAGE_PREFIX}: ${upstreamError}`
         : `Check your configured credentials · ${API_ERROR_MESSAGE_PREFIX}: ${upstreamError}`,
-      errorDetails: error.message,
+      errorDetails: sanitizeAPIError(error) || upstreamError,
     })
   }
 
@@ -672,10 +672,11 @@ export function getAssistantMessageFromError(
         ? ` Try /model to switch to ${fallback}, or ask your admin to enable this model.`
         : ' Run /model to pick a different model.'
     }
+    const upstreamError = formatAPIError(error)
     return createAssistantAPIErrorMessage({
-      content: `${API_ERROR_MESSAGE_PREFIX}: ${formatAPIError(error)}\n${guidance}`,
+      content: `${API_ERROR_MESSAGE_PREFIX}: ${upstreamError}\n${guidance}`,
       error: 'invalid_request',
-      errorDetails: error.message,
+      errorDetails: sanitizeAPIError(error) || upstreamError,
     })
   }
 
@@ -688,10 +689,11 @@ export function getAssistantMessageFromError(
   }
 
   if (error instanceof APIError) {
+    const upstreamError = formatAPIError(error)
     return createAssistantAPIErrorMessage({
-      content: `${API_ERROR_MESSAGE_PREFIX}: ${formatAPIError(error)}`,
+      content: `${API_ERROR_MESSAGE_PREFIX}: ${upstreamError}`,
       error: finalRequestError(error),
-      errorDetails: error.message,
+      errorDetails: sanitizeAPIError(error) || upstreamError,
     })
   }
 

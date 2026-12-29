@@ -23,6 +23,33 @@ function assistantText(message: ReturnType<typeof getAssistantMessageFromError>)
 }
 
 describe('model API error formatting', () => {
+  test.each([
+    [400, '400 Bad Request'],
+    [403, '403 Forbidden'],
+    [429, '429 Too Many Requests'],
+    [502, '502 Bad Gateway'],
+  ] as const)('replaces a titleless HTML page with HTTP status %i', (status, expected) => {
+    const error = APIError.generate(status, undefined,
+      '<!doctype html><html><body>proxy page</body></html>', new Headers())
+    expect(formatAPIError(error)).toBe(expected)
+    const message = getAssistantMessageFromError(error, 'configured-model')
+    expect(assistantText(message)).toContain(expected)
+    expect(message.errorDetails).not.toContain('proxy page')
+  })
+
+  test('keeps a gateway title without duplicating the status or including its body', () => {
+    const page = '<HTML><TITLE>502 Proxy busy</TITLE><BODY>proxy page</BODY></HTML>'
+    expect(formatAPIError(APIError.generate(502, undefined, page, new Headers()))).toBe('502 Proxy busy')
+  })
+
+  test('trims trailing newlines from text and JSON without flattening provider details', () => {
+    const detail = 'one\ntwo\r\n'
+    const error = providerError(400, detail)
+    expect(formatAPIError(error)).toBe('400 one\ntwo')
+    expect(getAssistantMessageFromError(error, 'configured-model').errorDetails).toBe(error.message)
+    expect(formatAPIError(APIError.generate(400, undefined, detail, new Headers()))).toBe('400 one\ntwo')
+  })
+
   test('shows only a reported many-image pixel limit', () => {
     const show = (suffix: string) => assistantText(getAssistantMessageFromError(
       providerError(400, 'messages.3: image dimensions exceed max allowed size for many-image requests' + suffix),

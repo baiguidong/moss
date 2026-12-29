@@ -1,4 +1,5 @@
 import type { APIError } from '@anthropic-ai/sdk'
+import { STATUS_CODES } from 'node:http'
 
 // SSL/TLS error codes from OpenSSL (used by both Node.js and Bun)
 // See: https://www.openssl.org/docs/man3.1/man3/X509_STORE_CTX_get_error.html
@@ -105,8 +106,8 @@ export function getSSLErrorHint(error: unknown): string | null {
  * Returns the original message unchanged if no HTML is found.
  */
 function sanitizeMessageHTML(message: string): string {
-  if (message.includes('<!DOCTYPE html') || message.includes('<html')) {
-    const titleMatch = message.match(/<title>([^<]+)<\/title>/)
+  if (/<!doctype\s+html\b|<html\b/i.test(message)) {
+    const titleMatch = message.match(/<title\b[^>]*>([^<]+)<\/title>/i)
     if (titleMatch && titleMatch[1]) {
       return titleMatch[1].trim()
     }
@@ -268,7 +269,7 @@ export function formatAPIError(error: APIError): string {
   // understandable.
   const upstreamMessage = extractNestedErrorMessage(error)
   if (upstreamMessage) {
-    return withStatusCode(error, upstreamMessage)
+    return withStatusCode(error, upstreamMessage.trimEnd())
   }
 
   // Guard: when deserialized from JSONL (e.g. --resume), the error object may
@@ -281,9 +282,10 @@ export function formatAPIError(error: APIError): string {
     )
   }
 
-  const sanitizedMessage = sanitizeAPIError(error)
-  // Use sanitized message if it's different from the original (i.e., HTML was sanitized)
-  return sanitizedMessage !== error.message && sanitizedMessage.length > 0
-    ? withStatusCode(error, sanitizedMessage)
-    : error.message
+  const sanitizedMessage = sanitizeAPIError(error).trimEnd()
+  // A titleless gateway page must not fall back to the raw response body.
+  if (!sanitizedMessage) {
+    return withStatusCode(error, STATUS_CODES[error.status ?? 0] ?? 'API error')
+  }
+  return withStatusCode(error, sanitizedMessage)
 }
