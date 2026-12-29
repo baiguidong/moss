@@ -1,4 +1,4 @@
-import { execa } from 'execa'
+import { runParserProcess } from './runParserProcess.js'
 import { logForDebugging } from '../debug.js'
 import { memoizeWithLRU } from '../memoize.js'
 import { getCachedPowerShellPath } from '../shell/powershellDetection.js'
@@ -1131,11 +1131,7 @@ async function parsePowerShellCommandImpl(
   let timedOut = false
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const result = await execa(pwshPath, args, {
-        input,
-        timeout: parseTimeoutMs,
-        reject: false,
-      })
+      const result = await runParserProcess(pwshPath, args, input, parseTimeoutMs)
       if (result.failed && !result.timedOut && !result.signal && result.exitCode == null) {
         return parserSpawnFailure(command, result)
       }
