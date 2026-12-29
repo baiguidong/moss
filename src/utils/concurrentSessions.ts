@@ -110,7 +110,7 @@ export async function registerSession(): Promise<boolean> {
  * can surface it. Best-effort: silently no-op if name is falsy, the
  * file doesn't exist (session not registered), or read/write fails.
  */
-async function updatePidFile(patch: Record<string, unknown>): Promise<void> {
+async function updatePidFile(patch: Record<string, unknown>): Promise<boolean> {
   const pidFile = join(getSessionsDir(), `${process.pid}.json`)
   try {
     const data = jsonParse(await readFile(pidFile, 'utf8')) as Record<
@@ -118,18 +118,20 @@ async function updatePidFile(patch: Record<string, unknown>): Promise<void> {
       unknown
     >
     await writeFile(pidFile, jsonStringify({ ...data, ...patch }))
+    return true
   } catch (e) {
     logForDebugging(
       `[concurrentSessions] updatePidFile failed: ${errorMessage(e)}`,
     )
+    return false
   }
 }
 
 export async function updateSessionName(
   name: string | undefined,
-): Promise<void> {
-  if (!name) return
-  await updatePidFile({ name })
+): Promise<boolean> {
+  if (!name) return false
+  return updatePidFile({ name })
 }
 
 /**

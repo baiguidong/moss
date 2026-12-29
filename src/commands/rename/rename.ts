@@ -53,7 +53,9 @@ export async function call(
   let warning = ''
   try {
     await saveCustomTitle(sessionId, newName, fullPath)
-    await saveAgentName(sessionId, newName, fullPath)
+    if (!await saveAgentName(sessionId, newName, fullPath)) {
+      warning = '. Other sessions may still show the old name because the session list could not be updated.'
+    }
   } catch {
     cacheSessionTitle(newName)
     warning = '. The new name may not last because the session transcript could not be updated. Run /rename again to retry.'

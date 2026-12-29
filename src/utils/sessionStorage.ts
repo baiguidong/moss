@@ -2888,15 +2888,17 @@ export async function saveAgentName(
 ) {
   const resolvedPath = fullPath ?? getTranscriptPathForSession(sessionId)
   appendEntryToFile(resolvedPath, { type: 'agent-name', agentName, sessionId })
+  let registered = true
   // Cache for current session only (for immediate visibility)
   if (sessionId === getSessionId()) {
     getProject().currentSessionAgentName = agentName
-    void updateSessionName(agentName)
+    registered = await updateSessionName(agentName)
   }
   logEvent('tengu_agent_name_set', {
     source:
       source as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
   })
+  return registered
 }
 
 export async function saveAgentColor(
