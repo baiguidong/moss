@@ -823,7 +823,7 @@
 | CC-311-837e6fa09c B6022 | 待核对 | 共享 | 2.1.311 · 3897 | `` Fixed the rewind menu offering "Summarize from here" and "Summarize up to here" when `DISABLE_COMPACT` is set `` | 功能与兼容 |  |
 | CC-311-2e2a86922a B6012 | 待核对 | 共享 | 2.1.311 · 3887 | `` Fixed `/effort` not warning about a prompt cache miss in plan mode when the plan model differs from the session model `` | 功能与兼容 |  |
 | CC-311-d8b5a286a6 B6000 | 待核对 | 共享 | 2.1.311 · 3875 | `` Fixed background agents in auto mode that wait on their own shells starting a new main conversation turn on every wake `` | 功能与兼容 |  |
-| CC-311-a82d7f60a3 B5996 | 待核对 | 共享 | 2.1.311 · 3871 | `` Fixed `claude -p` and SDK sessions saving transcript messages out of order or keeping messages that were taken back `` | 功能与兼容 |  |
+| CC-311-a82d7f60a3 B5996 | 部分覆盖 | 共享 | 2.1.311 · 3871 | `` Fixed `claude -p` and SDK sessions saving transcript messages out of order or keeping messages that were taken back `` | 功能与兼容 | macOS · 流式回退时移除撤回的正文与思考块，其他乱序分支待验 · c4d01e6c · [验收](macOS验收/CC-311-a82d7f60a3/验收记录.md) |
 | CC-311-a67e06ead6 B5995 | 待核对 | 共享 | 2.1.311 · 3870 | `` Fixed Claude seeing stale MEMORY.md and CLAUDE.md content right after automatic compaction when those files were edited earlier in the session `` | 功能与兼容 |  |
 | CC-310-5c75c5112a B5974 | 待核对 | 共享 | 2.1.310 · 3959 | `` Fixed requests failing behind some gateways and compatible servers that reject the `effort-2025-11-24` beta value or mid-conversation system messages; Claude Code now retries without them `` | 功能与兼容 |  |
 | CC-309-c3ef185359 B5918 | 待核对 | 共享 | 2.1.309 · 4001 | `` Fixed ctrl+o not showing messages from other agents and sessions that are still waiting to be delivered; they now appear in full under the transcript, marked as waiting `` | 功能与兼容 |  |

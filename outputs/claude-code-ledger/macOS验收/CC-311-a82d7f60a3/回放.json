@@ -1,0 +1,753 @@
+{
+ "retract435Up": {
+  "id": "ev_063a670ce94498faed0a39f0355e7b3b9d851eafb68dc8e6f83428d590ea2749",
+  "samples": [
+   {
+    "key": "normal",
+    "requests": [
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 1,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": false
+     },
+     {
+      "phase": 2,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": true
+     }
+    ],
+    "firstTranscript": {
+     "compact": 0,
+     "summary": false,
+     "partial": false,
+     "kept": true
+    },
+    "codes": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "key": "thinkerror",
+    "requests": [
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 1,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 2,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": true
+     }
+    ],
+    "firstTranscript": {
+     "compact": 0,
+     "summary": false,
+     "partial": true,
+     "kept": false
+    },
+    "codes": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "key": "thinkcut",
+    "requests": [
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 1,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": false
+     },
+     {
+      "phase": 2,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": true
+     }
+    ],
+    "firstTranscript": {
+     "compact": 0,
+     "summary": false,
+     "partial": true,
+     "kept": true
+    },
+    "codes": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "key": "texterror",
+    "requests": [
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 1,
+      "stream": true,
+      "stale": true,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 2,
+      "stream": true,
+      "stale": true,
+      "kept": false,
+      "retry": true
+     }
+    ],
+    "firstTranscript": {
+     "compact": 0,
+     "summary": false,
+     "partial": true,
+     "kept": false
+    },
+    "codes": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "key": "textapi",
+    "requests": [
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": true,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 1,
+      "stream": true,
+      "stale": true,
+      "kept": true,
+      "retry": false
+     },
+     {
+      "phase": 2,
+      "stream": true,
+      "stale": true,
+      "kept": true,
+      "retry": true
+     }
+    ],
+    "firstTranscript": {
+     "compact": 0,
+     "summary": false,
+     "partial": true,
+     "kept": true
+    },
+    "codes": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "key": "blankerror",
+    "requests": [
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 1,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 2,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": true
+     }
+    ],
+    "firstTranscript": {
+     "compact": 0,
+     "summary": false,
+     "partial": false,
+     "kept": false
+    },
+    "codes": [
+     1,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "retract435Old": {
+  "id": "ev_dcfa9afcf0787e7f86c6b0205f2646f967bed1f0964e90122ec0d4747543a86c",
+  "samples": [
+   {
+    "key": "normal",
+    "requests": [
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 1,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": false
+     },
+     {
+      "phase": 2,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": true
+     }
+    ],
+    "firstTranscript": {
+     "compact": 0,
+     "summary": false,
+     "partial": false,
+     "kept": true
+    },
+    "codes": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "key": "thinkerror",
+    "requests": [
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 0,
+      "stream": false,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 1,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": false
+     },
+     {
+      "phase": 2,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": true
+     }
+    ],
+    "firstTranscript": {
+     "compact": 0,
+     "summary": false,
+     "partial": true,
+     "kept": true
+    },
+    "codes": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "key": "thinkcut",
+    "requests": [
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 1,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": false
+     },
+     {
+      "phase": 2,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": true
+     }
+    ],
+    "firstTranscript": {
+     "compact": 0,
+     "summary": false,
+     "partial": true,
+     "kept": true
+    },
+    "codes": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "key": "texterror",
+    "requests": [
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 0,
+      "stream": false,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 1,
+      "stream": true,
+      "stale": true,
+      "kept": true,
+      "retry": false
+     },
+     {
+      "phase": 2,
+      "stream": true,
+      "stale": true,
+      "kept": true,
+      "retry": true
+     }
+    ],
+    "firstTranscript": {
+     "compact": 0,
+     "summary": false,
+     "partial": true,
+     "kept": true
+    },
+    "codes": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "key": "textapi",
+    "requests": [
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 1,
+      "stream": true,
+      "stale": true,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 2,
+      "stream": true,
+      "stale": true,
+      "kept": false,
+      "retry": true
+     }
+    ],
+    "firstTranscript": {
+     "compact": 0,
+     "summary": false,
+     "partial": true,
+     "kept": false
+    },
+    "codes": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "key": "blankerror",
+    "requests": [
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 0,
+      "stream": false,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 1,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": false
+     },
+     {
+      "phase": 2,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": true
+     }
+    ],
+    "firstTranscript": {
+     "compact": 0,
+     "summary": false,
+     "partial": false,
+     "kept": true
+    },
+    "codes": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "retract435New": {
+  "id": "ev_8745b7d6079b2ce486728666557063bdc236997f8a43b922a7b0ba1cb86cf5a6",
+  "samples": [
+   {
+    "key": "normal",
+    "requests": [
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 1,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": false
+     },
+     {
+      "phase": 2,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": true
+     }
+    ],
+    "firstTranscript": {
+     "compact": 0,
+     "summary": false,
+     "partial": false,
+     "kept": true
+    },
+    "codes": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "key": "thinkerror",
+    "requests": [
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 0,
+      "stream": false,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 1,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": false
+     },
+     {
+      "phase": 2,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": true
+     }
+    ],
+    "firstTranscript": {
+     "compact": 0,
+     "summary": false,
+     "partial": false,
+     "kept": true
+    },
+    "codes": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "key": "thinkcut",
+    "requests": [
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 1,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": false
+     },
+     {
+      "phase": 2,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": true
+     }
+    ],
+    "firstTranscript": {
+     "compact": 0,
+     "summary": false,
+     "partial": true,
+     "kept": true
+    },
+    "codes": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "key": "texterror",
+    "requests": [
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 0,
+      "stream": false,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 1,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": false
+     },
+     {
+      "phase": 2,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": true
+     }
+    ],
+    "firstTranscript": {
+     "compact": 0,
+     "summary": false,
+     "partial": false,
+     "kept": true
+    },
+    "codes": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "key": "textapi",
+    "requests": [
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 1,
+      "stream": true,
+      "stale": true,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 2,
+      "stream": true,
+      "stale": true,
+      "kept": false,
+      "retry": true
+     }
+    ],
+    "firstTranscript": {
+     "compact": 0,
+     "summary": false,
+     "partial": true,
+     "kept": false
+    },
+    "codes": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "key": "blankerror",
+    "requests": [
+     {
+      "phase": 0,
+      "stream": true,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 0,
+      "stream": false,
+      "stale": false,
+      "kept": false,
+      "retry": false
+     },
+     {
+      "phase": 1,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": false
+     },
+     {
+      "phase": 2,
+      "stream": true,
+      "stale": false,
+      "kept": true,
+      "retry": true
+     }
+    ],
+    "firstTranscript": {
+     "compact": 0,
+     "summary": false,
+     "partial": false,
+     "kept": true
+    },
+    "codes": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ }
+}
