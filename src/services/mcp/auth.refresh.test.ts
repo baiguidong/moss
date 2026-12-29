@@ -61,3 +61,20 @@ test('MCP refresh does not use the token when the refresh lock fails', async () 
   expect(lock).toHaveBeenCalled()
   expect(refresh).not.toHaveBeenCalled()
 })
+
+test('an insufficient_scope challenge requires consent even for a granted scope', async () => {
+  let value = {}
+  using storage = spyOn(secureStorage, 'getSecureStorage').mockReturnValue({
+    read: () => value,
+    readAsync: async () => value,
+    update: data => { value = data; return { success: true } },
+  } as ReturnType<typeof secureStorage.getSecureStorage>)
+  const provider = new McpAuthProvider('step-up', { type: 'http', url: 'http://localhost' })
+  await provider.saveTokens({
+    access_token: 'fixture', refresh_token: 'fixture', token_type: 'Bearer',
+    expires_in: 3600, scope: 'read',
+  })
+  expect((await provider.tokens())?.refresh_token).toBe('fixture')
+  provider.markStepUpPending('read')
+  expect((await provider.tokens())?.refresh_token).toBeUndefined()
+})

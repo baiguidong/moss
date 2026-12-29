@@ -1870,13 +1870,8 @@ export class McpAuthProvider implements OAuthClientProvider {
     // Check if token is expired
     const expiresIn = (tokenData.expiresAt - Date.now()) / 1000
 
-    // Step-up check: if a 403 insufficient_scope was detected and the current
-    // token doesn't have the requested scope, omit refresh_token below so the
-    // SDK skips refresh and falls through to the PKCE flow.
-    const currentScopes = tokenData.scope?.split(' ') ?? []
-    const needsStepUp =
-      this._pendingStepUpScope !== undefined &&
-      this._pendingStepUpScope.split(' ').some(s => !currentScopes.includes(s))
+    // A resource server can require fresh consent even for a listed scope.
+    const needsStepUp = this._pendingStepUpScope !== undefined
     if (needsStepUp) {
       logMCPDebug(
         this.serverName,
