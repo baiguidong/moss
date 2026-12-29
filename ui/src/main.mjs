@@ -657,6 +657,18 @@ if (process.env.MOSS_WEB_MODE === '1' || !fs.existsSync(bundledRipgrepPath)) {
   process.env.MOSS_RIPGREP_PATH = bundledRipgrepPath;
 }
 
+const bobDirectory = process.env.MOSS_WEB_MODE === '1'
+  ? path.join(uiRoot, 'dist', 'bob')
+  : app.isPackaged
+    ? path.join(process.resourcesPath, 'bob')
+    : path.join(uiRoot, 'node_modules', '.cache', 'moss-bob', `${process.platform}-${process.arch}`);
+const bundledBob = path.join(bobDirectory, process.platform === 'win32' ? 'bob.exe' : 'bob');
+if (fs.existsSync(bundledBob)) {
+  process.env.MOSS_BOB_PATH = bundledBob;
+  process.env.BOB ||= bundledBob;
+  process.env.PATH = [bobDirectory, process.env.PATH].filter(Boolean).join(path.delimiter);
+}
+
 let mainWindow = null;
 const nativeVoiceInput = createNativeVoiceInputController({
   emit: (channel, payload) => emitToRenderer(channel, payload),

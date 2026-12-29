@@ -72,9 +72,9 @@ async function downloadWithRetry(url, destination) {
   throw lastError;
 }
 
-export async function ensureArtifact(artifact, { force = false } = {}) {
-  const destination = path.join(OUT_DIR, artifact.filename);
-  await fsp.mkdir(OUT_DIR, { recursive: true });
+export async function ensureArtifact(artifact, { force = false, directory = OUT_DIR } = {}) {
+  const destination = path.join(directory, artifact.filename);
+  await fsp.mkdir(directory, { recursive: true });
 
   if (!force && fs.existsSync(destination)) {
     const existingHash = await sha256File(destination);

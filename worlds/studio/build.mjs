@@ -6,7 +6,7 @@ import {robot} from './moss.mjs'
 import {planter} from './plants.mjs'
 import {execFileSync} from 'node:child_process'
 import {existsSync,mkdirSync,writeFileSync,readFileSync} from 'node:fs'
-import {homedir} from 'node:os'
+import {localBob} from '../../ui/scripts/download-bob.mjs'
 process.chdir(import.meta.dir)
 mkdirSync('dist',{recursive:true})
 let seed=17, group='room'
@@ -196,7 +196,7 @@ group='work'
 ball(paper,1.16,1.755,.76,.12,.09,.17)
 chair({b,part,ball,set:key=>{group='seat'+key}})
 robot({part,b,ball,set:key=>{group='agents0'+key}})
-const bob=process.env.BOB||homedir()+'/repo/bob/target/bob-1.3.2-release/bob-macos-arm64'
+const bob=process.env.BOB||process.env.MOSS_BOB_PATH||await localBob()
 const components=Object.groupBy(lines,line=>line.split('_')[0].replace(/^agents.*/,'moss').replace(/^seat.*/,'seat'))
 const engine=createHash('sha256').update(readFileSync(bob)).digest('hex')
 function build(name,script){

@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { RUNTIME_ARTIFACTS } from '../src/runtime/runtime-manifest.mjs';
+import { installBob } from './download-bob.mjs';
 
 const ELECTRON_BUILDER_ARCHES = Object.freeze([
   'ia32',
@@ -44,6 +45,7 @@ export default async function afterPack(context) {
   if (!artifacts) throw new Error(`Unsupported package target: ${target}`);
 
   const resourcesDir = resourcesDirectory(context);
+  await installBob(resourcesDir, target);
   buildHostd({ directory: path.join(resourcesDir, 'hostd'), platform, arch, version: context.packager.appInfo.version });
   await requireFile(path.join(resourcesDir, 'cli', 'cli.js'), 'Moss terminal CLI');
   if (platform === 'darwin') {

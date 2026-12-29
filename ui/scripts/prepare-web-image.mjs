@@ -5,6 +5,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { prepareBuiltinApps } from './prepare-builtin-apps.mjs';
+import { installBob } from './download-bob.mjs';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const target = path.resolve(process.argv[2] || '/opt/moss-release');
@@ -15,6 +16,11 @@ for (const relative of ['package.json', 'cloud', 'bin', 'shared', 'packages', 'u
   catch (error) { if (error.code !== 'ENOENT') throw error; }
 }
 
+if (process.arch === 'arm64') {
+  console.warn('Bob has no Linux arm64 release. WebUI will use the prebuilt 3D assets.');
+} else {
+  await installBob(path.join(target, 'ui/dist'), `linux-${process.arch}`);
+}
 const webBuiltinSelection = JSON.parse(await fs.readFile(path.join(repo, 'packages/app-sdk/src/web-builtin-apps.json'), 'utf8'));
 await prepareBuiltinApps({
   platform: `linux-${process.arch}`,

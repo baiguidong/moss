@@ -26,6 +26,7 @@ COPY shared ./shared
 COPY packages ./packages
 COPY tsconfig.json ./
 COPY ui ./ui
+COPY worlds/studio ./worlds/studio
 COPY cloud ./cloud
 COPY --from=hostd /out/moss-hostd ./ui/dist/hostd/moss-hostd
 RUN mkdir -p bin && cd ui && node scripts/build-direct.mjs && node scripts/build-renderer.mjs \

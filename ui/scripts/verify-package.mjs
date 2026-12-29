@@ -16,6 +16,7 @@ import {
   RUNTIME_ARTIFACTS,
 } from '../src/runtime/runtime-manifest.mjs';
 import { sha256File } from './download-runtimes.mjs';
+import { bobAssets } from './download-bob.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const uiRoot = path.resolve(path.dirname(__filename), '..');
@@ -516,6 +517,12 @@ async function main() {
   const sharpOutput = run(paths.executable, [__filename, '--sharp-child', `--resources=${paths.resourcesDir}`], {
     env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
   });
+  const bobDir = path.join(paths.resourcesDir, 'bob');
+  const bob = requireFile(path.join(bobDir, platform === 'win32' ? 'bob.exe' : 'bob'), 'Bob');
+  const release = JSON.parse(await fsp.readFile(path.join(bobDir, 'release.json'), 'utf8'));
+  if (release.target !== target || release.name !== bobAssets[target]) throw new Error(`Wrong Bob asset for ${target}`);
+  const bobVersion = run(bob, ['--version']).split(/\r?\n/)[0];
+  if (bobVersion !== `bob ${release.tag.slice(1)}`) throw new Error(`Unexpected Bob version: ${bobVersion}`);
   const runtimeVersions = await extractAndVerifyRuntimes(paths.resourcesDir, platform, arch);
 
   const installerFiles = fs.readdirSync(paths.installersDir)
@@ -569,6 +576,7 @@ async function main() {
     ripgrepVersion,
     sharp: sharpOutput,
     ...runtimeVersions,
+    bob: bobVersion,
     unsigned: platform === 'win32',
     installerFiles,
   }, null, 2));

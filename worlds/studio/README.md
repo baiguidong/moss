@@ -27,7 +27,9 @@
 
 ## 构建与复查
 
-在本目录运行，使用 Bun 1.3.10 和仓库 ui 已安装的 Three.js、Lucide、React、Playwright。需要 Chromium。默认 Bob 路径为同级 bob 仓库的 target/bob-1.3.2-release/bob-macos-arm64。可通过 BOB 环境变量指定其他安装位置。预览视频使用 ffmpeg。
+在本目录运行，使用 Bun 1.3.10 和仓库 ui 已安装的 Three.js、Lucide、React、Playwright。需要 Chromium。场景生成优先使用 BOB 或 MOSS_BOB_PATH，再使用本机架构的下载缓存。首次缺失时从 GitHub 下载。预览视频使用 ffmpeg。
+
+在仓库根目录运行 `bun run --cwd ui bob:download` 可更新 Bob。使用 `--target=darwin-arm64`、`darwin-x64`、`win32-x64` 或 `linux-x64` 指定目标，也可用 `--all` 预下载全部版本。打包时按目标系统和架构查询 Bndrwe/bob 最新正式版，校验 GitHub SHA-256，只复制对应的标准 CLI 和 release.json。桌面包放在资源目录的 bob 子目录，Linux x64 WebUI 放在 ui/dist/bob。Linux ARM64 当前没有官方构建，WebUI 继续使用预构建场景。
 
 ```sh
 bun build.mjs --parts
