@@ -148,6 +148,10 @@ type Position = {
   column: number
 }
 
+const placeholder = /\[(?:Image #\d+|Pasted text #\d+(?: \+\d+ lines)?)\]/
+const placeholderBefore = new RegExp(placeholder.source + '$')
+const placeholderAfter = new RegExp('^' + placeholder.source)
+
 export class Cursor {
   readonly offset: number
   constructor(
@@ -301,7 +305,7 @@ export class Cursor {
   left(): Cursor {
     if (this.offset === 0) return this
 
-    const chip = this.imageRefEndingAt(this.offset)
+    const chip = this.placeholderEndingAt(this.offset)
     if (chip) return new Cursor(this.measuredText, chip.start)
 
     const prevOffset = this.measuredText.prevOffset(this.offset)
@@ -311,7 +315,7 @@ export class Cursor {
   right(): Cursor {
     if (this.offset >= this.text.length) return this
 
-    const chip = this.imageRefStartingAt(this.offset)
+    const chip = this.placeholderStartingAt(this.offset)
     if (chip) return new Cursor(this.measuredText, chip.end)
 
     const nextOffset = this.measuredText.nextOffset(this.offset)
@@ -319,26 +323,26 @@ export class Cursor {
   }
 
   /**
-   * If an [Image #N] chip ends at `offset`, return its bounds. Used by left()
+   * If a placeholder ends at `offset`, return its bounds. Used by left()
    * to hop the cursor over the chip instead of stepping into it.
    */
-  imageRefEndingAt(offset: number): { start: number; end: number } | null {
-    const m = this.text.slice(0, offset).match(/\[Image #\d+\]$/)
+  placeholderEndingAt(offset: number): { start: number; end: number } | null {
+    const m = this.text.slice(0, offset).match(placeholderBefore)
     return m ? { start: offset - m[0].length, end: offset } : null
   }
 
-  imageRefStartingAt(offset: number): { start: number; end: number } | null {
-    const m = this.text.slice(offset).match(/^\[Image #\d+\]/)
+  placeholderStartingAt(offset: number): { start: number; end: number } | null {
+    const m = this.text.slice(offset).match(placeholderAfter)
     return m ? { start: offset, end: offset + m[0].length } : null
   }
 
   /**
-   * If offset lands strictly inside an [Image #N] chip, snap it to the given
+   * If offset lands strictly inside a placeholder, snap it to the given
    * boundary. Used by word-movement methods so Ctrl+W / Alt+D never leave a
    * partial chip.
    */
-  snapOutOfImageRef(offset: number, toward: 'start' | 'end'): number {
-    const re = /\[Image #\d+\]/g
+  snapOutOfPlaceholder(offset: number, toward: 'start' | 'end'): number {
+    const re = new RegExp(placeholder.source, 'g')
     let m
     while ((m = re.exec(this.text)) !== null) {
       const start = m.index
@@ -877,6 +881,15 @@ export class Cursor {
     return this.left().modifyText(this)
   }
 
+  private killRange(from: number, to: number): { cursor: Cursor; killed: string } {
+    const start = this.snapOutOfPlaceholder(from, 'start')
+    const end = this.snapOutOfPlaceholder(to, 'end')
+    return {
+      cursor: new Cursor(this.measuredText, start).modifyText(new Cursor(this.measuredText, end)),
+      killed: this.text.slice(start, end),
+    }
+  }
+
   deleteToLineStart(): { cursor: Cursor; killed: string } {
     // If cursor is right after a newline (at start of line), delete just that
     // newline — symmetric with deleteToLineEnd's newline handling. This lets
@@ -888,9 +901,7 @@ export class Cursor {
     // Use startOfLine() so that at column 0 of a wrapped visual line,
     // the cursor moves to the previous visual line's start instead of
     // getting stuck.
-    const startCursor = this.startOfLine()
-    const killed = this.text.slice(startCursor.offset, this.offset)
-    return { cursor: startCursor.modifyText(this), killed }
+    return this.killRange(this.startOfLine().offset, this.offset)
   }
 
   deleteToLineEnd(): { cursor: Cursor; killed: string } {
@@ -899,9 +910,7 @@ export class Cursor {
       return { cursor: this.modifyText(this.right()), killed: '\n' }
     }
 
-    const endCursor = this.endOfLine()
-    const killed = this.text.slice(this.offset, endCursor.offset)
-    return { cursor: this.modifyText(endCursor), killed }
+    return this.killRange(this.offset, this.endOfLine().offset)
   }
 
   deleteToLogicalLineEnd(): Cursor {
@@ -917,10 +926,7 @@ export class Cursor {
     if (this.isAtStart()) {
       return { cursor: this, killed: '' }
     }
-    const target = this.snapOutOfImageRef(this.prevWord().offset, 'start')
-    const prevWordCursor = new Cursor(this.measuredText, target)
-    const killed = this.text.slice(prevWordCursor.offset, this.offset)
-    return { cursor: prevWordCursor.modifyText(this), killed }
+    return this.killRange(this.prevWord().offset, this.offset)
   }
 
   /**
@@ -937,7 +943,7 @@ export class Cursor {
   deleteTokenBefore(): Cursor | null {
     // Cursor at chip.start is the "selected" state — backspace deletes the
     // chip forward, not the char before it.
-    const chipAfter = this.imageRefStartingAt(this.offset)
+    const chipAfter = this.placeholderStartingAt(this.offset)
     if (chipAfter) {
       const end =
         this.text[chipAfter.end] === ' ' ? chipAfter.end + 1 : chipAfter.end
@@ -973,8 +979,7 @@ export class Cursor {
       return this
     }
 
-    const target = this.snapOutOfImageRef(this.nextWord().offset, 'end')
-    return this.modifyText(new Cursor(this.measuredText, target))
+    return this.killRange(this.offset, this.nextWord().offset).cursor
   }
 
   private graphemeAt(pos: number): string {

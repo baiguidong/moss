@@ -466,11 +466,6 @@ function getOperatorRange(
     to = cursor.measuredText.nextOffset(to)
   }
 
-  // Word motions can land inside an [Image #N] chip; extend the range to
-  // cover the whole chip so dw/cw/yw never leave a partial placeholder.
-  from = cursor.snapOutOfImageRef(from, 'start')
-  to = cursor.snapOutOfImageRef(to, 'end')
-
   return { from, to, linewise }
 }
 
@@ -497,6 +492,9 @@ function applyOperator(
   ctx: OperatorContext,
   linewise: boolean = false,
 ): void {
+  // Both word and character-find motions can stop inside a paste or image.
+  from = ctx.cursor.snapOutOfPlaceholder(from, 'start')
+  to = ctx.cursor.snapOutOfPlaceholder(to, 'end')
   let content = ctx.text.slice(from, to)
   // Ensure linewise content ends with newline for paste detection
   if (linewise && !content.endsWith('\n')) {
