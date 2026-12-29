@@ -3,6 +3,7 @@ import React from 'react';
 import stripAnsi from 'strip-ansi';
 import { useTerminalSize } from '../hooks/useTerminalSize.js';
 import { stringWidth } from '../ink/stringWidth.js';
+import { expandTabs } from '../ink/tabstops.js';
 import { wrapAnsi } from '../ink/wrapAnsi.js';
 import { Ansi, useTheme } from '../ink.js';
 import type { CliHighlight } from '../utils/cliHighlight.js';
@@ -82,7 +83,8 @@ export function MarkdownTable({
 
   // Format cell content to ANSI string
   function formatCell(tokens: Token[] | undefined): string {
-    return tokens?.map(_ => formatToken(_, theme, 0, null, null, highlight)).join('') ?? '';
+    const text = tokens?.map(_ => formatToken(_, theme, 0, null, null, highlight)).join('') ?? '';
+    return expandTabs(text);
   }
 
   // Get plain text (stripped of ANSI codes)
