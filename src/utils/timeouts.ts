@@ -10,9 +10,7 @@ export function getBashCommandTimeoutMs(
   env: EnvLike = process.env,
 ): number {
   const timeout = requested || getDefaultBashTimeoutMs(env)
-  // The advertised default maximum must not shorten an explicit long deadline.
-  if (startInBackground) return timeout
-  return Math.min(timeout, configuredBashMaximum(env) ?? timeout)
+  return startInBackground ? timeout : Math.min(timeout, getMaxBashTimeoutMs(env))
 }
 
 /**
@@ -37,10 +35,6 @@ export function getDefaultBashTimeoutMs(env: EnvLike = process.env): number {
  * @param env Environment variables to check (defaults to process.env for production use)
  */
 export function getMaxBashTimeoutMs(env: EnvLike = process.env): number {
-  return configuredBashMaximum(env) ?? Math.max(MAX_TIMEOUT_MS, getDefaultBashTimeoutMs(env))
-}
-
-function configuredBashMaximum(env: EnvLike): number | undefined {
   const parsed = parseInt(env.BASH_MAX_TIMEOUT_MS ?? '', 10)
-  return parsed > 0 ? Math.max(parsed, getDefaultBashTimeoutMs(env)) : undefined
+  return Math.max(parsed > 0 ? parsed : MAX_TIMEOUT_MS, getDefaultBashTimeoutMs(env))
 }
