@@ -249,6 +249,10 @@ export function formatAPIError(error: APIError): string {
     // opaque Undici/Node error code.
     if (connectionDetails?.code) {
       const causeMessage = sanitizeMessageHTML(connectionDetails.message).trim()
+      const refusedTunnel = /^Proxy response \((\d{3})\) !== 200 when HTTP Tunneling/i.exec(causeMessage)
+      if (refusedTunnel) {
+        return `The proxy refused the tunnel (HTTP ${refusedTunnel[1]}). Check your proxy credentials and whether the proxy allows this host.`
+      }
       const detail = causeMessage && causeMessage !== error.message
         ? causeMessage
         : 'request failed before receiving a response'
