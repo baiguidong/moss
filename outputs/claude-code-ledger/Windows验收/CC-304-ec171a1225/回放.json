@@ -1,0 +1,37 @@
+{
+  "id": "CC-304-ec171a1225",
+  "official": "2.1.346 win32",
+  "rea": {
+    "tree376branchdetach": "ev_2feabe644bc479826b691e68e8e838d02015f5dd2ecc1a176f872f3e0f870337",
+    "tree376branchother": "ev_ff99883993c274e7bac28af04793adaee310c20a70f8a680dbe23ce8408fdbd2",
+    "tree376branchsame": "ev_83482aaf1575dbb367a53829f966cb45dbfc7e02241d388c584b78e9359113c0"
+  },
+  "cases": [
+    "detached",
+    "differentBranch",
+    "unchanged"
+  ],
+  "oldBranchRetained": [
+    false,
+    false,
+    false
+  ],
+  "officialAndFixedBranchRetained": [
+    true,
+    true,
+    false
+  ],
+  "officialAndFixedWorktreeCount": [
+    2,
+    2,
+    1
+  ],
+  "cliExitEach": 0,
+  "electron": {
+    "detached": true,
+    "retained": true,
+    "originalTipVerified": true,
+    "exit": 0
+  },
+  "commit": "d84063f4"
+}
