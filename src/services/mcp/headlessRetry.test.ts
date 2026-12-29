@@ -68,3 +68,22 @@ test('replacement before or during a handshake wins even for an identical config
   expect((await replay(initial, [connected])).results).toEqual([connected])
   expect(cleaned).toBe(1)
 })
+
+test('a concurrent SDK server removal takes precedence over a completed retry', async () => {
+  const initial = failed(503)
+  let current: MCPServerConnection | undefined = initial
+  let pending: Promise<void> | undefined
+  let published = false
+  await retryHeadlessMcpConnection(initial, {
+    current: () => current,
+    publish: () => { published = true },
+    wait: async () => {},
+    pendingChanges: () => pending,
+    connect: async publish => {
+      pending = Bun.sleep(10).then(() => { current = undefined })
+      publish({ client: failed(404), tools: [], commands: [] })
+    },
+  })
+  expect(current).toBeUndefined()
+  expect(published).toBe(false)
+})

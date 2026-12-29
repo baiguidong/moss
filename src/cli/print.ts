@@ -15,6 +15,7 @@ import type { ToolPermissionContext } from 'src/Tool.js'
 import type { ThinkingConfig } from 'src/utils/thinking.js'
 import { assembleToolPool } from 'src/tools.js'
 import { updateDynamicMcpServer } from './dynamicMcpTools.js'
+import { retryHeadlessMcpConnection } from '../services/mcp/headlessRetry.js'
 import { resolveAgentTools } from '../tools/AgentTool/agentToolUtils.js'
 import { isAgentOriginTrusted } from '../tools/AgentTool/agentTrust.js'
 import { registerFrontmatterHooks } from '../utils/hooks/registerFrontmatterHooks.js'
@@ -1693,6 +1694,31 @@ function runHeadlessStreaming(
       sdkClients = result.newSdkState.clients
       sdkTools = result.newSdkState.tools
       dynamicMcpState = result.newDynamicState
+
+      // Only newly installed clients get a retry budget. Re-sending an unchanged
+      // server list must not start a second retry loop for a failed client.
+      for (const name of result.response.added) {
+        const initial = dynamicMcpState.clients.find(c => c.name === name)
+        if (initial?.type !== 'failed') continue
+        void retryHeadlessMcpConnection(initial, {
+          pendingChanges: () => mcpChangesPromise,
+          current: () => getAppState().mcp.clients.find(c => c.name === name),
+          publish: ({ client, tools }) => {
+            dynamicMcpState = updateDynamicMcpServer(dynamicMcpState, client, tools)
+            setAppState(prev => ({
+              ...prev,
+              mcp: {
+                ...prev.mcp,
+                clients: prev.mcp.clients.map(c => c.name === name ? client : c),
+                tools: uniqBy([
+                  ...prev.mcp.tools.filter(t => !toolBelongsToMcpServer(t, name)),
+                  ...tools,
+                ], 'name'),
+              },
+            }))
+          },
+        }).catch(error => logError(toError(error)))
+      }
 
       // Keep appState.mcp.tools in sync so subagents can see SDK MCP tools.
       // Use both old and new SDK client names to remove stale tools.
