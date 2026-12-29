@@ -1,0 +1,1095 @@
+{
+  "electron": {
+    "input": "测试本地请求html",
+    "toolSearch": [
+      true,
+      false
+    ],
+    "visible": "API Error: 400 Bad Request",
+    "historyIncludes400": true,
+    "containsProxyBody": false,
+    "normalRequestCount": 1
+  },
+  "compare442Up": {
+    "evidence_id": "ev_5ff9a734ea2167cf981a34c7b56c72bd6651cd3784d37555de19593249f5d9aa",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "400nested",
+        "cli": [
+          {
+            "text": "API Error: 400 nested442",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 nested442",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "400flat",
+        "cli": [
+          {
+            "text": "API Error: 400 flat442",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 flat442",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "400html",
+        "cli": [
+          {
+            "text": "API Error: 400 Bad Request",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 Bad Request",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "429html",
+        "cli": [
+          {
+            "text": "API Error: Request rejected (429) · this may be a temporary capacity issue. If it persists, check your inference gateway (127.0.0.1:<port>).",
+            "error": "rate_limit"
+          },
+          {
+            "result": "API Error: Request rejected (429) · this may be a temporary capacity issue. If it persists, check your inference gateway (127.0.0.1:<port>).",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "502html",
+        "cli": [
+          {
+            "text": "API Error: 502 Bad Gateway. This is a server-side issue, usually temporary — try again in a moment. If it persists, check your inference gateway (127.0.0.1:<port>).",
+            "error": "server_error"
+          },
+          {
+            "result": "API Error: 502 Bad Gateway. This is a server-side issue, usually temporary — try again in a moment. If it persists, check your inference gateway (127.0.0.1:<port>).",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "ok",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      }
+    ]
+  },
+  "compare442Old": {
+    "evidence_id": "ev_2f167956a024573848519d9f82863ea4df54083d085808b9fd6976db3a644c34",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "400nested",
+        "cli": [
+          {
+            "text": "API Error: 400 nested442\n",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 nested442\n",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "400flat",
+        "cli": [
+          {
+            "text": "API Error: 400 flat442\n",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 flat442\n",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "400html",
+        "cli": [
+          {
+            "text": "API Error: 400 <!DOCTYPE html><html><body>PROXY442</body></html>",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 <!DOCTYPE html><html><body>PROXY442</body></html>",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "429html",
+        "cli": [
+          {
+            "text": "API Error: 429 <!DOCTYPE html><html><body>PROXY442</body></html>",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 429 <!DOCTYPE html><html><body>PROXY442</body></html>",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "502html",
+        "cli": [
+          {
+            "text": "API Error: 502 <!DOCTYPE html><html><body>PROXY442</body></html>",
+            "error": "server_error"
+          },
+          {
+            "result": "API Error: 502 <!DOCTYPE html><html><body>PROXY442</body></html>",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "ok",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      }
+    ]
+  },
+  "compare442Pages": {
+    "evidence_id": "ev_5408855e29f8276cd167a454700f48903aa9848deefa5c3b9a4b9ac404cca05a",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "400nested",
+        "cli": [
+          {
+            "text": "API Error: 400 nested442",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 nested442",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "400flat",
+        "cli": [
+          {
+            "text": "API Error: 400 flat442",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 flat442",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "400html",
+        "cli": [
+          {
+            "text": "API Error: 400 Bad Request",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 Bad Request",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "429html",
+        "cli": [
+          {
+            "text": "API Error: 429 Too Many Requests",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 429 Too Many Requests",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "502html",
+        "cli": [
+          {
+            "text": "API Error: 502 Bad Gateway",
+            "error": "server_error"
+          },
+          {
+            "result": "API Error: 502 Bad Gateway",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "ok",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      }
+    ]
+  },
+  "pages444Up": {
+    "evidence_id": "ev_dc9ddc76d4e1329a591cf67a743366802c87768a5f6c729a9ba43706f6672701",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "400htmltitle",
+        "cli": [
+          {
+            "text": "API Error: 400 Custom gateway title",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 Custom gateway title",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "400htmlsame",
+        "cli": [
+          {
+            "text": "API Error: 400 Custom gateway title",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 Custom gateway title",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "400htmlupper",
+        "cli": [
+          {
+            "text": "API Error: 400 UPPER",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 UPPER",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "400plain",
+        "cli": [
+          {
+            "text": "API Error: 400 Custom plain text",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 Custom plain text",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "400inside",
+        "cli": [
+          {
+            "text": "API Error: 400 {\"error\":{\"message\":\"<html><body>PROXY<pid></body></html>\"}}",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 {\"error\":{\"message\":\"<html><body>PROXY<pid></body></html>\"}}",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "400nested",
+        "cli": [
+          {
+            "text": "API Error: 400 Line One\nLine Two",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 Line One\nLine Two",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "400nohtml",
+        "cli": [
+          {
+            "text": "API Error: 400 text message",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 text message",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "403html",
+        "cli": [
+          {
+            "text": "Failed to authenticate. API Error: 403 Forbidden",
+            "error": "authentication_failed"
+          },
+          {
+            "result": "Failed to authenticate. API Error: 403 Forbidden",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "404html",
+        "cli": [
+          {
+            "text": "There's an issue with the selected model (claude-sonnet-5-5). It may not exist or you may not have access to it. Run --model to pick a different model.",
+            "error": "model_not_found"
+          },
+          {
+            "result": "There's an issue with the selected model (claude-sonnet-5-5). It may not exist or you may not have access to it. Run --model to pick a different model.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "503html",
+        "cli": [
+          {
+            "text": "API Error: 503 Service Unavailable. This is a server-side issue, usually temporary — try again in a moment. If it persists, check your inference gateway (127.0.0.1:<port>).",
+            "error": "server_error"
+          },
+          {
+            "result": "API Error: 503 Service Unavailable. This is a server-side issue, usually temporary — try again in a moment. If it persists, check your inference gateway (127.0.0.1:<port>).",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "429htmltitle",
+        "cli": [
+          {
+            "text": "API Error: Request rejected (429) · Custom gateway title",
+            "error": "rate_limit"
+          },
+          {
+            "result": "API Error: Request rejected (429) · Custom gateway title",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "502htmltitle",
+        "cli": [
+          {
+            "text": "API Error: 502 Custom gateway title. This is a server-side issue, usually temporary — try again in a moment. If it persists, check your inference gateway (127.0.0.1:<port>).",
+            "error": "server_error"
+          },
+          {
+            "result": "API Error: 502 Custom gateway title. This is a server-side issue, usually temporary — try again in a moment. If it persists, check your inference gateway (127.0.0.1:<port>).",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      }
+    ]
+  },
+  "pages444Old": {
+    "evidence_id": "ev_c597063bebd8ac453aa67a1d513eb99a0c832570d1ffaad8fd4c9694598455f4",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "400htmltitle",
+        "cli": [
+          {
+            "text": "API Error: 400 Custom gateway title",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 Custom gateway title",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "400htmlsame",
+        "cli": [
+          {
+            "text": "API Error: 400 Custom gateway title",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 Custom gateway title",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "400htmlupper",
+        "cli": [
+          {
+            "text": "API Error: 400 <HTML><HEAD><TITLE>UPPER</TITLE></HEAD><BODY>PROXY442</BODY></HTML>",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 <HTML><HEAD><TITLE>UPPER</TITLE></HEAD><BODY>PROXY442</BODY></HTML>",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "400plain",
+        "cli": [
+          {
+            "text": "API Error: 400 Custom plain text\n",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 Custom plain text\n",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "400inside",
+        "cli": [
+          {
+            "text": "API Error: 400 {\"error\":{\"message\":\"<html><body>PROXY442</body></html>\"}}",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 {\"error\":{\"message\":\"<html><body>PROXY442</body></html>\"}}",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "400nested",
+        "cli": [
+          {
+            "text": "API Error: 400 Line One\nLine Two\r\n",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 Line One\nLine Two\r\n",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "400nohtml",
+        "cli": [
+          {
+            "text": "API Error: 400 text message\n",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 text message\n",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "403html",
+        "cli": [
+          {
+            "text": "Failed to authenticate. API Error: 403 <!DOCTYPE html><html><body>PROXY442</body></html>",
+            "error": "authentication_failed"
+          },
+          {
+            "result": "Failed to authenticate. API Error: 403 <!DOCTYPE html><html><body>PROXY442</body></html>",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "404html",
+        "cli": [
+          {
+            "text": "API Error: 404 <!DOCTYPE html><html><body>PROXY442</body></html>\nCheck the configured API URL and model name.",
+            "error": "invalid_request"
+          },
+          {
+            "result": "API Error: 404 <!DOCTYPE html><html><body>PROXY442</body></html>\nCheck the configured API URL and model name.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "503html",
+        "cli": [
+          {
+            "text": "API Error: 503 <!DOCTYPE html><html><body>PROXY442</body></html>",
+            "error": "server_error"
+          },
+          {
+            "result": "API Error: 503 <!DOCTYPE html><html><body>PROXY442</body></html>",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "429htmltitle",
+        "cli": [
+          {
+            "text": "API Error: 429 Custom gateway title",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 429 Custom gateway title",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "502htmltitle",
+        "cli": [
+          {
+            "text": "API Error: 502 Custom gateway title",
+            "error": "server_error"
+          },
+          {
+            "result": "API Error: 502 Custom gateway title",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      }
+    ]
+  },
+  "pages444New": {
+    "evidence_id": "ev_a88215ccffdc5af083821f2b948f0065471dad1fb3de2b781a31429b52b3a42f",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "400htmltitle",
+        "cli": [
+          {
+            "text": "API Error: 400 Custom gateway title",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 Custom gateway title",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "400htmlsame",
+        "cli": [
+          {
+            "text": "API Error: 400 Custom gateway title",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 Custom gateway title",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "400htmlupper",
+        "cli": [
+          {
+            "text": "API Error: 400 UPPER",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 UPPER",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "400plain",
+        "cli": [
+          {
+            "text": "API Error: 400 Custom plain text",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 Custom plain text",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "400inside",
+        "cli": [
+          {
+            "text": "API Error: 400 Bad Request",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 Bad Request",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "400nested",
+        "cli": [
+          {
+            "text": "API Error: 400 Line One\nLine Two",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 Line One\nLine Two",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "400nohtml",
+        "cli": [
+          {
+            "text": "API Error: 400 text message",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 text message",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "403html",
+        "cli": [
+          {
+            "text": "Failed to authenticate. API Error: 403 Forbidden",
+            "error": "authentication_failed"
+          },
+          {
+            "result": "Failed to authenticate. API Error: 403 Forbidden",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "404html",
+        "cli": [
+          {
+            "text": "API Error: 404 Not Found\nCheck the configured API URL and model name.",
+            "error": "invalid_request"
+          },
+          {
+            "result": "API Error: 404 Not Found\nCheck the configured API URL and model name.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "503html",
+        "cli": [
+          {
+            "text": "API Error: 503 Service Unavailable",
+            "error": "server_error"
+          },
+          {
+            "result": "API Error: 503 Service Unavailable",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "429htmltitle",
+        "cli": [
+          {
+            "text": "API Error: 429 Custom gateway title",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 429 Custom gateway title",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "502htmltitle",
+        "cli": [
+          {
+            "text": "API Error: 502 Custom gateway title",
+            "error": "server_error"
+          },
+          {
+            "result": "API Error: 502 Custom gateway title",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      }
+    ]
+  }
+}

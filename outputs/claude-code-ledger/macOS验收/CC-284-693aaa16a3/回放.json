@@ -1,0 +1,1083 @@
+{
+  "electron": {
+    "input": "测试本地请求broken",
+    "requests": [
+      "stream",
+      "nonstream"
+    ],
+    "visible": "本地验收回答。",
+    "historyHasAnswer": true,
+    "containsUndefined": false
+  },
+  "compare442Up": {
+    "evidence_id": "ev_5ff9a734ea2167cf981a34c7b56c72bd6651cd3784d37555de19593249f5d9aa",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "ok",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "text",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "delta",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "block",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "index",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "num",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "start",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      }
+    ]
+  },
+  "compare442Old": {
+    "evidence_id": "ev_2f167956a024573848519d9f82863ea4df54083d085808b9fd6976db3a644c34",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "ok",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "text",
+        "cli": [
+          {
+            "text": "undefined"
+          },
+          {
+            "result": "undefined",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "delta",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "block",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "index",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "num",
+        "cli": [
+          {
+            "text": "42"
+          },
+          {
+            "result": "42",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "start",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      }
+    ]
+  },
+  "compare442New": {
+    "evidence_id": "ev_4f8af41ce00da8a95c2911a7aa88c0ebbdaf8bca82409eacb1733354f034d0b8",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "ok",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "text",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "delta",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "block",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "index",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "num",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "start",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      }
+    ]
+  },
+  "edge443Up": {
+    "evidence_id": "ev_72379965d7d2b7b4c341d2b9e1d77e2fec0a18070f933e404d7b6c85203a1bed",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "prefix",
+        "cli": [
+          {
+            "delta": {
+              "type": "text_delta",
+              "text": "FIN442"
+            }
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "complete",
+        "cli": [
+          {
+            "delta": {
+              "type": "text_delta",
+              "text": "FIN442"
+            }
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "delta": {
+              "type": "text_delta",
+              "text": "FIN442"
+            }
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "null",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "mixed",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "blank",
+        "cli": [
+          {
+            "delta": {
+              "type": "text_delta",
+              "text": ""
+            }
+          },
+          {
+            "delta": {
+              "type": "text_delta",
+              "text": "FIN442"
+            }
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "thinking",
+        "cli": [
+          {
+            "delta": {
+              "type": "thinking_delta",
+              "thinking": "abc"
+            }
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "signature",
+        "cli": [
+          {
+            "delta": {
+              "type": "thinking_delta",
+              "thinking": "abc"
+            }
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "tool",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      }
+    ]
+  },
+  "edge443Old": {
+    "evidence_id": "ev_d77ce5513ddafcd886aaf09a9980598f2578afb1fe30d970b3d07646d3caa93a",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "prefix",
+        "cli": [
+          {
+            "delta": {
+              "type": "text_delta",
+              "text": "FIN442"
+            }
+          },
+          {
+            "delta": {
+              "type": "text_delta"
+            }
+          },
+          {
+            "text": "FIN442undefined"
+          },
+          {
+            "result": "FIN442undefined",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "complete",
+        "cli": [
+          {
+            "delta": {
+              "type": "text_delta",
+              "text": "FIN442"
+            }
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "delta": {
+              "type": "text_delta"
+            }
+          },
+          {
+            "text": "undefined"
+          },
+          {
+            "result": "undefined",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "null",
+        "cli": [
+          {
+            "delta": {
+              "type": "text_delta",
+              "text": null
+            }
+          },
+          {
+            "text": "null"
+          },
+          {
+            "result": "null",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "mixed",
+        "cli": [
+          {
+            "delta": {
+              "type": "text_delta",
+              "text": [
+                "BAD"
+              ]
+            }
+          },
+          {
+            "text": "BAD"
+          },
+          {
+            "result": "BAD",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "blank",
+        "cli": [
+          {
+            "delta": {
+              "type": "text_delta",
+              "text": ""
+            }
+          },
+          {
+            "delta": {
+              "type": "text_delta",
+              "text": "FIN442"
+            }
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "thinking",
+        "cli": [
+          {
+            "delta": {
+              "type": "thinking_delta",
+              "thinking": "abc"
+            }
+          },
+          {
+            "delta": {
+              "type": "thinking_delta"
+            }
+          },
+          {},
+          {
+            "delta": {
+              "type": "text_delta",
+              "text": "FIN442"
+            }
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "signature",
+        "cli": [
+          {
+            "delta": {
+              "type": "thinking_delta",
+              "thinking": "abc"
+            }
+          },
+          {
+            "delta": {
+              "type": "signature_delta"
+            }
+          },
+          {},
+          {
+            "delta": {
+              "type": "text_delta",
+              "text": "FIN442"
+            }
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "tool",
+        "cli": [
+          {
+            "delta": {
+              "type": "input_json_delta"
+            }
+          },
+          {},
+          {
+            "delta": {
+              "type": "text_delta",
+              "text": "FIN442"
+            }
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream"
+        ]
+      }
+    ]
+  },
+  "edge443New": {
+    "evidence_id": "ev_fb9a434e213d49d137699d268a11bc77d30f24a2a9863501598ef288d910af94",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "prefix",
+        "cli": [
+          {
+            "delta": {
+              "type": "text_delta",
+              "text": "FIN442"
+            }
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "complete",
+        "cli": [
+          {
+            "delta": {
+              "type": "text_delta",
+              "text": "FIN442"
+            }
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "delta": {
+              "type": "text_delta",
+              "text": "FIN442"
+            }
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "null",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "mixed",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "blank",
+        "cli": [
+          {
+            "delta": {
+              "type": "text_delta",
+              "text": ""
+            }
+          },
+          {
+            "delta": {
+              "type": "text_delta",
+              "text": "FIN442"
+            }
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "thinking",
+        "cli": [
+          {
+            "delta": {
+              "type": "thinking_delta",
+              "thinking": "abc"
+            }
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "signature",
+        "cli": [
+          {
+            "delta": {
+              "type": "thinking_delta",
+              "thinking": "abc"
+            }
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "tool",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      }
+    ]
+  }
+}

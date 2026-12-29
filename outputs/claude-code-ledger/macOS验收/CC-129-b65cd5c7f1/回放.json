@@ -1,0 +1,138 @@
+{
+  "compare442Up": {
+    "evidence_id": "ev_5ff9a734ea2167cf981a34c7b56c72bd6651cd3784d37555de19593249f5d9aa",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "400nested",
+        "cli": [
+          {
+            "text": "API Error: 400 nested442",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 nested442",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "400flat",
+        "cli": [
+          {
+            "text": "API Error: 400 flat442",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 flat442",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream"
+        ]
+      }
+    ]
+  },
+  "compare442Old": {
+    "evidence_id": "ev_2f167956a024573848519d9f82863ea4df54083d085808b9fd6976db3a644c34",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "400nested",
+        "cli": [
+          {
+            "text": "API Error: 400 nested442\n",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 nested442\n",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "400flat",
+        "cli": [
+          {
+            "text": "API Error: 400 flat442\n",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 flat442\n",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      }
+    ]
+  },
+  "compare442Pages": {
+    "evidence_id": "ev_5408855e29f8276cd167a454700f48903aa9848deefa5c3b9a4b9ac404cca05a",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "400nested",
+        "cli": [
+          {
+            "text": "API Error: 400 nested442",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 nested442",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "400flat",
+        "cli": [
+          {
+            "text": "API Error: 400 flat442",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: 400 flat442",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      }
+    ]
+  }
+}
