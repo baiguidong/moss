@@ -12,3 +12,9 @@ test('BASH_ARGV0 cannot establish a known value for subsequent expansions', asyn
   expect(await kind('BASH_ARGV0=demo; echo "$BASH_ARGV0"')).toBe('too-complex')
   expect(await kind('LABEL=demo; echo "$LABEL"')).toBe('simple')
 })
+
+test('BASHPID assignments require review even when the value looks numeric', async () => {
+  expect(await kind('BASHPID=2+3; echo ok')).toBe('too-complex')
+  expect(await kind('BASHPID=42; echo ok')).toBe('too-complex')
+  expect(await kind('COUNT=2+3; echo ok')).toBe('simple')
+})

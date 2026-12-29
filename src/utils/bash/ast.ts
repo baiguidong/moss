@@ -1867,6 +1867,15 @@ function walkVariableAssignment(
       nodeType: 'variable_assignment',
     }
   }
+  // BASHPID is an integer variable. Bash evaluates its assignment as
+  // arithmetic and the assigned text does not establish its later value.
+  if (name === 'BASHPID') {
+    return {
+      kind: 'too-complex',
+      reason: 'Bash evaluates BASHPID assignments as arithmetic. Review the assignment before running it.',
+      nodeType: 'variable_assignment',
+    }
+  }
   // SECURITY: Setting IFS changes word-splitting behavior for subsequent
   // unquoted $VAR expansions. `IFS=: && VAR=a:b && rm $VAR` → bash splits
   // on `:` → `rm a b`. Our BARE_VAR_UNSAFE_RE only checks default IFS
