@@ -709,7 +709,7 @@
 | CC-300-67e03b8da5 B5628 | 待核对 | 共享 | 2.1.300 · 4408 | `` Fixed Claude polling a background command's output file or sleeping while it runs `` | 功能与兼容 |  |
 | CC-299-8749f8500c B5514 | 待核对 | 共享 | 2.1.299 · 4561 | `` Fixed the diff view listing a new file whose name begins or ends with a space under the wrong name `` | 功能与兼容 |  |
 | CC-292-234144e774 B5106 | 待核对 | 共享 | 2.1.292 · 4963 | `` Fixed saved scheduled tasks created after `/resume`, `/branch` or `/clear` never firing, and saved tasks ignoring later creates and deletes after two writes to the tasks file milliseconds apart `` | 功能与兼容 |  |
-| CC-292-4fda21247a B5098 | 待核对 | Win | 2.1.292 · 4955 | `` Fixed `rm -rf` on the 8.3 short name or another alternate Windows spelling of the home folder or a drive not being treated as removing it `` | 功能与兼容 |  |
+| CC-292-4fda21247a B5098 | 样本一致 | Win | 2.1.292 · 4955 | `` Fixed `rm -rf` on the 8.3 short name or another alternate Windows spelling of the home folder or a drive not being treated as removing it `` | 功能与兼容 | Codex（Windows） 官方与 Moss 均对 8.3 短路径要求手动确认，未执行删除。[验收](Windows验收/CC-292-4fda21247a/验收记录.md) |
 | CC-292-812ae6799c B5096 | 待核对 | Win+Mac | 2.1.292 · 4953 | `` Fixed a notebook or PDF read on macOS and Windows being able to return a file outside what was approved, through a link swapped in mid-read `` | 功能与兼容 |  |
 | CC-290-cc74160785 B4956 | 待核对 | 共享 | 2.1.290 · 5091 | `` Fixed an `@`-mention under the read block or `--restricted` being able to read a file outside the working directories through a link changed mid-read `` | 功能与兼容 |  |
 | CC-287-e83a273f34 B4752 | 待核对 | 共享 | 2.1.287 · 5414 | `` Fixed messages sent from the Claude apps with 17 to 20 attached files delivering only the first 16 `` | 功能与兼容 |  |
