@@ -21,7 +21,11 @@ import { hasExactErrorMessage } from '../../utils/errors.js'
 import { executePreCompactHooks } from '../../utils/hooks.js'
 import { checkPreCompactBlock, PreCompactBlock } from '../../services/compact/preCompactBlock.js'
 import { logError } from '../../utils/log.js'
-import { getMessagesAfterCompactBoundary } from '../../utils/messages.js'
+import {
+  getMessagesAfterCompactBoundary,
+  isSyntheticMessage,
+  SYNTHETIC_MODEL,
+} from '../../utils/messages.js'
 import { getUpgradeMessage } from '../../utils/model/contextWindowUpgradeCheck.js'
 import {
   buildEffectiveSystemPrompt,
@@ -42,6 +46,17 @@ export const call: LocalCommandCall = async (args, context) => {
 
   if (messages.length === 0) {
     throw new Error('No messages to compact')
+  }
+
+  // A summary and local commands alone do not constitute another answered turn.
+  if (
+    messages.some(m => m.type === 'user' && m.isCompactSummary) &&
+    !messages.some(m =>
+      m.type === 'assistant' && !m.isApiErrorMessage &&
+      !(m.message.model === SYNTHETIC_MODEL && isSyntheticMessage(m)),
+    )
+  ) {
+    throw new Error(ERROR_MESSAGE_NOT_ENOUGH_MESSAGES)
   }
 
   const customInstructions = args.trim()
