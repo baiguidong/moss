@@ -1,11 +1,41 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { findGitBashPath } from '../windowsPaths.js'
-import { getUserSnapshotContent } from './ShellSnapshot.js'
+import { createAndSaveSnapshot, getUserSnapshotContent } from './ShellSnapshot.js'
+
+test('Windows snapshots preserve the PATH converted by each Git Bash process', {
+  skip: process.platform !== 'win32',
+  timeout: 20000,
+}, async () => {
+  const home = mkdtempSync(join(tmpdir(), 'moss snapshot path-'))
+  const shell = findGitBashPath()
+  const env = { HOME: home, USERPROFILE: home, MOSS_CONFIG_DIR: home }
+  const before = { HOME: process.env.HOME, USERPROFILE: process.env.USERPROFILE, MOSS_CONFIG_DIR: process.env.MOSS_CONFIG_DIR }
+  try {
+    Object.assign(process.env, env)
+    const snapshot = await createAndSaveSnapshot(shell)
+    assert.ok(snapshot)
+    assert.doesNotMatch(readFileSync(snapshot, 'utf8'), /^export PATH=/m)
+    writeFileSync(join(home, 'snapshot-path-test'), '#!/bin/sh\necho ready\n')
+    const output = execFileSync(shell, [
+      '--noprofile', '--norc', '-c', 'source "$SNAPSHOT_FILE" && snapshot-path-test',
+    ], {
+      env: { ...process.env, SNAPSHOT_FILE: snapshot, PATH: home + ';' + process.env.PATH },
+      encoding: 'utf8', windowsHide: true,
+    })
+    assert.equal(output.trim(), 'ready')
+  } finally {
+    for (const [key, value] of Object.entries(before)) {
+      if (value === undefined) delete process.env[key]
+      else process.env[key] = value
+    }
+    rmSync(home, { recursive: true, force: true })
+  }
+})
 
 function restoreInFreshBash(setup: string, inspect: string) {
   const home = mkdtempSync(join(tmpdir(), 'moss-bash-snapshot-'))
