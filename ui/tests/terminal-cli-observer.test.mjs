@@ -20,7 +20,8 @@ for (const [command, mode] of [['codex', 'code'], ['opencode', 'code'], ['codex'
     fs.mkdirSync(bin, { recursive: true });
     const target = path.join(bin, command + (process.platform === 'win32' ? '.exe' : ''));
     if (mode !== 'missing') {
-      try { fs.linkSync(process.execPath, target); } catch { fs.copyFileSync(process.execPath, target); }
+      if (process.platform === 'win32') fs.copyFileSync(process.execPath, target);
+      else fs.symlinkSync(process.execPath, target);
     }
     const trace = createTerminalTrace('builtin');
     const runtime = await prepareTerminalRuntime({
@@ -29,7 +30,8 @@ for (const [command, mode] of [['codex', 'code'], ['opencode', 'code'], ['codex'
     }, undefined, trace);
     t.after(runtime.cleanup);
     const child = spawn(runtime.shell, runtime.args, { cwd: data, env: runtime.env, stdio: 'ignore' });
-    const [code] = await once(child, 'exit');
+    const [code, signal] = await once(child, 'exit');
+    assert.equal(signal, null, 'unexpected launcher signal: ' + signal);
     assert.equal(code, 1);
     runtime.cleanup();
     assert.equal(fs.existsSync(fileURLToPath(runtime.args[1])), false);

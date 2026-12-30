@@ -16,6 +16,8 @@ test('platforms preserve literal arguments and use the independent Windows conso
   const commands = executable => systemTerminalCommands({ node, helper, platform: 'win32', env, executable });
   const [wt, fallback] = commands(() => true);
   assert.match(wt.file, /WindowsApps\\wt.exe$/);
+  assert.equal(wt.retryHandshake, true);
+  assert.equal(fallback.retryHandshake, undefined);
   assert.equal(wt.args.at(-2), '-EncodedCommand');
   const decoded = Buffer.from(wt.args.at(-1), 'base64').toString('utf16le');
   assert.ok(decoded.endsWith("& '" + node.replaceAll("'", "''") + "' '" + helper.replaceAll("'", "''") + "'"));
@@ -135,3 +137,41 @@ test('revocation disconnects the real helper and child, with no automatic restar
   assert.ok(trace.some(e => e.event === 'proxy-closed'));
   assert.equal(trace.filter(e => e.event === 'process-started').length, 1);
 });
+
+for (const race of ['late helpers', 'slow acknowledgement']) {
+  test('only one process receives a launch plan with ' + race, async t => {
+    const { launch, trace, report } = fixture(t);
+    let opens = 0;
+    let plans = 0;
+    const timeout = 100;
+    const sockets = [];
+    const system = createSystemTerminals({
+      report, retryDelayMs: timeout, timeoutMs: 4000,
+      commands: ({ helper }) => [{ helper, retryHandshake: true }],
+      open: ({ helper }) => {
+        const opener = new EventEmitter();
+        queueMicrotask(() => opener.emit('exit', 0));
+        opens++;
+        if (race === 'late helpers' && opens === 1) return opener;
+        const file = path.join(path.dirname(helper), 'handshake.json');
+        const { endpoint, nonce } = JSON.parse(fs.readFileSync(file, 'utf8'));
+        for (let i = 0; i < (race === 'late helpers' ? 2 : 1); i++) {
+          const socket = net.connect(endpoint, () => socket.write(JSON.stringify({ nonce }) + '\n'));
+          sockets.push(socket);
+          socket.on('error', () => {});
+          socket.once('data', () => {
+            plans++;
+            setTimeout(() => socket.write('{"event":"started"}\n'), timeout * 2);
+          });
+        }
+        return opener;
+      },
+    });
+    t.after(() => { system.dispose(); for (const socket of sockets) socket.destroy(); });
+    await system.open(launch);
+    assert.equal(opens, race === 'late helpers' ? 2 : 1);
+    assert.equal(plans, 1);
+    assert.equal(trace.filter(event => event.event === 'window-retry').length, opens - 1);
+    assert.equal(trace.filter(event => event.event === 'process-started').length, 1);
+  });
+}
