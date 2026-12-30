@@ -1,0 +1,5 @@
+{
+  "id": "CC-325-fa120e9456",
+  "scope": "source comparison",
+  "result": "IdeOnboardingDialog 中 mentionShortcut 已按平台区分，Quick Launch 却固定写成 Cmd+Esc。公告指出 Windows 和 Linux 提示错误，尚缺真实 IDE 的快捷键绑定对照。"
+}

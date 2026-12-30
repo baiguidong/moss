@@ -1,0 +1,10 @@
+{
+  "id": "CC-162-bd483c0ae2",
+  "hasPlan": true,
+  "official": "2.1.346",
+  "rea": {
+    "lsp472query492": "ev_e5bcdddabe0548765f3ebda9198adcfd68e460d4f1c87e4b678886ceaa10a7dd"
+  },
+  "commit": "cd77aadb",
+  "result": "临时语言服务在官方 CLI 收到 Example492 和空字符串，Moss 旧版严格校验不接受 query。修复后模拟管理器验证查询与缺省值，错误类型和 hover 附加字段仍拒绝，5 个断言通过。Moss 插件发现仍返回空列表，未完成完整插件联测。"
+}

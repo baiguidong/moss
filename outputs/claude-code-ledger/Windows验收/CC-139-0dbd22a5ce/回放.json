@@ -1,0 +1,11 @@
+{
+  "id": "CC-139-0dbd22a5ce",
+  "official": "2.1.346",
+  "rea": {
+    "args457many": "ev_9b23e9e1b7d65224f0cd148063e05e6c0be13a771e97bd22e35ce217c1a31405",
+    "args457long": "ev_5af32fa8b8787c40d5e035e8a09259f5ecec3a8ebe10e8cbce6d3771c59d8ca2",
+    "args457special": "ev_31625d83d9ef00e9629ce3033066fc479d109300f51cb779cc6811e97b383ea4"
+  },
+  "commit": "2bb2c484",
+  "result": "复用 B5680 对照并在单次替换改动后重跑。技能及自定义命令中的点号、加号按字面量匹配，$axb 保留，左方括号由单元测试覆盖。"
+}
