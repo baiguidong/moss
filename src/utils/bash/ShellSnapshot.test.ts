@@ -8,9 +8,10 @@ import { findGitBashPath } from '../windowsPaths.js'
 import { createAndSaveSnapshot, getUserSnapshotContent } from './ShellSnapshot.js'
 
 const shell = process.platform === 'win32' ? findGitBashPath() : '/bin/bash'
+// Bun 1.3.10 ignores node:test's options.skip. Select the runner explicitly.
+const gitBashTest = process.platform === 'win32' && shell ? test : test.skip
 
-test('Windows snapshots preserve the PATH converted by each Git Bash process', {
-  skip: process.platform !== 'win32' || !shell,
+gitBashTest('Windows snapshots preserve the PATH converted by each Git Bash process', {
   timeout: 20000,
 }, async () => {
   assert.ok(shell)
@@ -58,9 +59,7 @@ function restoreInFreshBash(setup: string, inspect: string) {
 
 const bashTest = process.platform === 'win32' ? test.skip : test
 
-test('Git Bash batches function encoding and restores complete definitions', {
-  skip: process.platform !== 'win32' || !shell,
-}, () => {
+gitBashTest('Git Bash batches function encoding and restores complete definitions', () => {
   const setup = `base64() { echo call >> "$SNAPSHOT_FILE.calls"; command base64 "$@"; }
 function -first { echo 'one $two'; }
 function __last { echo "three $1"; }
@@ -71,9 +70,7 @@ function middle { echo middle; }`
   assert.equal(restored, 'one $two\nmiddle\nthree four\ncall\n')
 })
 
-test('Git Bash keeps functions when strict mode filters every alias', {
-  skip: process.platform !== 'win32' || !shell,
-}, () => {
+gitBashTest('Git Bash keeps functions when strict mode filters every alias', () => {
   for (const aliases of ['', "alias term='winpty term.exe'", "alias term='winpty term.exe'\nalias normal='echo ok'"]) {
     const setup = `set -eo pipefail
 probe() { echo restored; }

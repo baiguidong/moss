@@ -12,8 +12,10 @@ import { buildTerminalLaunch } from '../src/terminal-service.mjs';
 
 assert.equal(process.platform, 'win32');
 const apps = ['codex', 'claude', 'opencode'];
-const terminals = ['console'];
+const hostFilter = process.env.MOSS_TEST_TERMINAL_HOST;
+const terminals = hostFilter === 'wt' ? [] : ['console'];
 const hasWindowsTerminal = systemTerminalCommands({ node: process.execPath, helper: 'probe' }).length === 2;
+if (hostFilter === 'wt') assert.ok(hasWindowsTerminal, 'Windows Terminal is required for this run');
 if (hasWindowsTerminal) terminals.push('wt');
 else console.log('wt.exe is not installed. Only independent PowerShell consoles will be exercised.');
 
@@ -65,7 +67,9 @@ for (const host of terminals) {
       assert.equal(events.filter(event => event.event === 'process-started').length, 1);
       const expectedApps = apps.includes(action) ? [action] : apps;
       assert.equal(events.filter(event => event.event === 'proxy-closed').length, expectedApps.length);
-      assert.deepEqual(JSON.parse(fs.readFileSync(result, 'utf8')), {
+      const { sameSpelling, ...observation } = JSON.parse(fs.readFileSync(result, 'utf8'));
+      if (!sameSpelling) t.diagnostic('PowerShell returned a different path spelling. Checking directory identity.');
+      assert.deepEqual(observation, {
         input: true, output: true, cwd: true, node: true, apps: expectedApps,
         directory: action === 'new' || action === 'resume', resumed: action === 'resume',
         scrollback: action === 'codex', bypass: false,
