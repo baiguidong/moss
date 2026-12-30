@@ -8,6 +8,7 @@ import {
 import { dequeueAll } from "../../utils/messageQueueManager.js";
 import type { AppState } from "../../state/AppStateStore.js";
 import { killTask } from "../LocalShellTask/killShellTasks.js";
+import type { LocalShellTaskState } from "../LocalShellTask/guards.js";
 import { readFile } from "node:fs/promises";
 
 afterEach(() => {
@@ -129,7 +130,7 @@ test("a monitor deadline produces one timeout completion notification", async ()
   );
 });
 
-test("killing a monitor aborts it without a completed monitor receipt", async () => {
+test("stopping a monitor only marks verified exits killed and never sends a completion receipt", async () => {
   let state = { tasks: {} } as unknown as AppState;
   const setAppState = (update: (previous: AppState) => AppState) => {
     state = update(state);
@@ -141,11 +142,21 @@ test("killing a monitor aborts it without a completed monitor receipt", async ()
     setAppState,
   });
   await new Promise((resolve) => setTimeout(resolve, 100));
-  killTask(handle.taskId, setAppState);
-  await waitForMonitor(() => state, handle.taskId);
-  expect(
-    (state.tasks[handle.taskId] as { status: string } | undefined)?.status,
-  ).toBe("killed");
+  const monitor = () => state.tasks[handle.taskId] as LocalShellTaskState;
+  const command = monitor().shellCommand!;
+  const stopped = await killTask(handle.taskId, setAppState);
+  await command.result;
+  await command.taskOutput.flush();
+  if (process.platform === "win32" && !command.managed) {
+    // An unmanaged Windows shell has no job handle to verify descendant exits.
+    expect(stopped).toBe(false);
+    expect(monitor().status).toBe("running");
+    expect(monitor().stopStatus).toBe("unknown");
+    expect(monitor().shellCommand).toBe(command);
+  } else {
+    expect(stopped).toBe(true);
+    expect(monitor().status).toBe("killed");
+  }
   const queued = dequeueAll().map((command) => String(command.value));
   expect(queued.some((value) => value.includes('Monitor "abort test"'))).toBe(
     false,
