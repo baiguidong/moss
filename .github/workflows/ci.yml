@@ -18,6 +18,26 @@ env:
   SERVER_NODE_VERSION: '22.23.1'
 
 jobs:
+  windows-terminal:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - run: bun install --frozen-lockfile
+      - name: Test terminal permissions, lifecycle and native exit reporting
+        run: node --test ui/tests/desktop-terminal-launch.test.mjs ui/tests/system-terminal.test.mjs ui/tests/terminal-runtime.test.mjs ui/tests/terminal-cli-observer.test.mjs
+      - name: Exercise all six actions in real Windows consoles
+        if: ${{ !cancelled() }}
+        run: node --test ui/tests/windows-terminal.smoke.mjs
+
   quality:
     runs-on: ubuntu-latest
     steps:

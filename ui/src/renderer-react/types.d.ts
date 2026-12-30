@@ -1461,6 +1461,7 @@ declare global {
       start: (payload: { requestId: string; cols: number; rows: number; restart?: boolean; resume?: boolean }) => Promise<{
         title: string; cwd: string; shell: string; status?: string; exitCode?: number; signal?: number;
         reason?: string; buffer?: string; sequence?: number; canResume?: boolean;
+        cliExit?: { signal?: string; code?: number };
         issue?: { event: string; code?: number } | null;
       } | null>;
       terminate?: () => Promise<void>;
@@ -1471,7 +1472,7 @@ declare global {
       diagnostics?: () => Promise<unknown>;
       onModel?: (callback: (payload: { requestId: string; issue: { event: string; code?: number } | null }) => void) => () => void;
       onData: (callback: (payload: { requestId: string; data: string; sequence?: number }) => void) => () => void;
-      onExit: (callback: (payload: { requestId: string; exitCode?: number; signal?: number; reason?: string }) => void) => () => void;
+      onExit: (callback: (payload: { requestId: string; exitCode?: number; signal?: number; reason?: string; cliExit?: { signal?: string; code?: number } }) => void) => () => void;
     };
     agentDesktop: {
       computerUse: {
