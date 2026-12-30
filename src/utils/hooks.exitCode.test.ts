@@ -52,6 +52,31 @@ test.skipIf(process.platform !== 'win32')('PowerShell hooks preserve a final nat
   expect(await blocked('cmd.exe /c exit 1')).toBe(false)
 }, 60000)
 
+test.skipIf(process.platform !== 'win32')('default Windows approval hooks invoke a quoted executable and arguments', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'moss hook '))
+  try {
+    const script = join(root, 'block.cjs')
+    await writeFile(script, "console.error('quoted-hook-block'); process.exit(2)")
+    using snapshot = spyOn(config, 'getHooksConfigFromSnapshot').mockReturnValue({
+      PreToolUse: [{ matcher: 'Write', hooks: [{ type: 'command', command: `"node" "${script}"` }] }],
+    })
+    using enabled = spyOn(config, 'shouldDisableAllHooksIncludingManaged').mockReturnValue(false)
+    using headless = spyOn(state, 'getIsNonInteractiveSession').mockReturnValue(true)
+    const context = {
+      getAppState: () => ({ sessionHooks: new Map() }),
+      options: {},
+      abortController: new AbortController(),
+    } as unknown as ToolUseContext
+    const results = []
+    for await (const result of executePreToolHooks('Write', 'quoted-test', {}, context)) {
+      if (result.blockingError) results.push(result.blockingError.blockingError)
+    }
+    expect(results.join(' ')).toContain('quoted-hook-block')
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+}, 30000)
+
 test('Monitor honors Bash-only blocks and prompts but not permission grants or rewrites', async () => {
   for (const decision of ['deny', 'ask', 'allow']) {
     const stdout = JSON.stringify({ hookSpecificOutput: {
