@@ -5,7 +5,7 @@ import { mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from 'node
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { runWithCwdOverride } from '../utils/cwd.js'
-import { cleanupStaleAgentWorktrees, cleanupWorktree, copyWorktreeIncludeFiles, getCurrentWorktreeSession, keepWorktree, restoreWorktreeSession } from '../utils/worktree.js'
+import { cleanupStaleAgentWorktrees, cleanupWorktree, copyWorktreeIncludeFiles, getCurrentWorktreeSession, keepWorktree, removeAgentWorktree, restoreWorktreeSession } from '../utils/worktree.js'
 import * as sessionRestore from '../utils/sessionRestore.js'
 import * as storage from '../utils/sessionStorage.js'
 import { canBatchWith, createTextResultWriter, getCanUseToolFn, getPrintTurnCwd, isDuplicatePrompt, isSdkModelSwitch, joinPromptValues, mergeSdkFlagSettings, restorePrintSessionMetadata } from './print.js'
@@ -194,7 +194,7 @@ test('worktree removal reports a branch that Git could not delete', async () => 
   }
 }, 30000)
 
-test('worktree removal prunes residual junctions without touching their targets', async () => {
+test.each(['session', 'agent'])('%s worktree removal prunes residual junctions without touching their targets', async mode => {
   const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-junction-cleanup-')))
   const repo = join(root, 'repo')
   const side = join(root, 'side')
@@ -214,13 +214,17 @@ test('worktree removal prunes residual junctions without touching their targets'
     git(repo, 'commit', '--allow-empty', '-m', 'initial')
     git(repo, 'worktree', 'add', '-b', 'side', side)
     await symlink(outside, join(side, 'external'), 'junction')
-    await runWithCwdOverride(side, async () => {
-      restoreWorktreeSession({
-        sessionId: 'junction-test', worktreeName: 'side', worktreePath: side,
-        originalCwd: repo, originalHeadCommit: gitHead(repo), worktreeBranch: 'side',
+    if (mode === 'agent') {
+      expect(await removeAgentWorktree(side, 'side', repo)).toBe(true)
+    } else {
+      await runWithCwdOverride(side, async () => {
+        restoreWorktreeSession({
+          sessionId: 'junction-test', worktreeName: 'side', worktreePath: side,
+          originalCwd: repo, originalHeadCommit: gitHead(repo), worktreeBranch: 'side',
+        })
+        await cleanupWorktree({ discardChanges: true })
       })
-      await cleanupWorktree({ discardChanges: true })
-    })
+    }
     await expect(realpath(side)).rejects.toThrow()
     expect(await readFile(join(outside, 'keep.txt'), 'utf8')).toBe('KEEP-JUNCTION')
   } finally {
