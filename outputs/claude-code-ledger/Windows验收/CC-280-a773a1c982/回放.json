@@ -1,0 +1,56 @@
+{
+  "id": "CC-280-a773a1c982",
+  "rea": {
+    "prefs470yes": "ev_c74cc1341aaefea1ba09012a6cbf78d4718ad51714b454ff3882bfc75fc17562",
+    "prefs470no": "ev_8f7709ead367b4239af032b1256d666e567ae7d7abc8879b07a53439e7bc79cb",
+    "prefs470wrong": "ev_889f69e385fdf0bdce8839df3c209dbe9326b78898bdb088c6c5a5b631e741df",
+    "prefs470text": "ev_090ff5be4999bbce2f5bdd7dbbc5ed5d3c3340ea73a9a4aa9e266dc16a96df39",
+    "prefs470nil": "ev_394a3b3423100e1fafefd3a3b53d3bc38b8ef36ac63d4358f493185cfce55dbf",
+    "doctor467menu468pref471no": "ev_3fdc7d82f50d5e4e137b6a224b29a5aa4dc432ee4115c79e27c4c5248aa0c484",
+    "doctor467menu468pref471nil": "ev_7fc64c89022145ef6c197888197f508dd40a21621c048d4ef5fc4d62af281987",
+    "doctor467menu468pref471wrong": "ev_f3d3709d329bb688ec5f517642ce510dc03fe495d9eaf64d2ccd70a8f37d4ebd"
+  },
+  "config": {
+    "values": [
+      false,
+      null,
+      "false"
+    ],
+    "officialOpen": [
+      true,
+      true,
+      true
+    ],
+    "beforeOpen": [
+      true,
+      false,
+      true
+    ],
+    "fixedOpen": [
+      true,
+      true,
+      true
+    ],
+    "autoCompact": [
+      false,
+      true,
+      true
+    ]
+  },
+  "permissionMigration": {
+    "values": [
+      true,
+      false,
+      "false",
+      "true",
+      null
+    ],
+    "officialAndBeforeSkipPromptWritten": [
+      true,
+      false,
+      true,
+      true,
+      false
+    ]
+  }
+}
