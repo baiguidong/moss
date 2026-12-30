@@ -155,6 +155,7 @@ function parsePatternCommand(
   flagsWithArgs: Set<string>,
   defaults: string[] = [],
 ): string[] {
+  const patternFiles: string[] = []
   const paths: string[] = []
   let patternFound = false
   // SECURITY: Track `--` end-of-options delimiter. After `--`, all args are
@@ -170,15 +171,30 @@ function parsePatternCommand(
       continue
     }
 
-    if (!afterDoubleDash && arg.startsWith('-')) {
-      const flag = arg.split('=')[0]
-      // Pattern flags mark that we've found the pattern
-      if (flag && ['-e', '--regexp', '-f', '--file'].includes(flag)) {
-        patternFound = true
+    if (!afterDoubleDash && arg.startsWith('-') && arg !== '-') {
+      let flag: string | undefined
+      let value: string | undefined
+      if (arg.startsWith('--')) {
+        const equals = arg.indexOf('=')
+        flag = equals < 0 ? arg : arg.slice(0, equals)
+        if (equals >= 0) value = arg.slice(equals + 1)
+      } else {
+        // The first option taking a value owns the rest of a short cluster.
+        for (let j = 1; j < arg.length; j++) {
+          const option = '-' + arg[j]
+          if (!flagsWithArgs.has(option)) continue
+          flag = option
+          value = arg.slice(j + 1) || undefined
+          break
+        }
       }
-      // Skip next arg if flag needs it
-      if (flag && flagsWithArgs.has(flag) && !arg.includes('=')) {
-        i++
+      if (!flag || !flagsWithArgs.has(flag)) continue
+      value ??= args[++i]
+      if (flag === '-f' || flag === '--file') {
+        patternFound = true
+        if (value && value !== '-') patternFiles.push(value)
+      } else if (flag === '-e' || flag === '--regexp') {
+        patternFound = true
       }
       continue
     }
@@ -191,7 +207,7 @@ function parsePatternCommand(
     paths.push(arg)
   }
 
-  return paths.length > 0 ? paths : defaults
+  return patternFiles.concat(paths.length > 0 ? paths : defaults)
 }
 
 /**
@@ -340,15 +356,8 @@ export const PATH_EXTRACTORS: Record<
       '-C',
       '--context',
     ])
-    const paths = parsePatternCommand(args, flags)
-    // Special: if -r/-R flag present and no paths, use current dir
-    if (
-      paths.length === 0 &&
-      args.some(a => ['-r', '-R', '--recursive'].includes(a))
-    ) {
-      return ['.']
-    }
-    return paths
+    const recursive = args.some(a => ['-r', '-R', '--recursive'].includes(a))
+    return parsePatternCommand(args, flags, recursive ? ['.'] : [])
   },
 
   // rg: pattern then paths, defaults to current dir

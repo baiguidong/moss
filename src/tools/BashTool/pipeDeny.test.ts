@@ -6,7 +6,7 @@ import { getEmptyToolPermissionContext, type ToolUseContext } from '../../Tool.j
 import { resetCurrentSessionSettingsCache } from '../../utils/settings/settingsCache.js'
 import { checkCommandOperatorPermissions } from './bashCommandHelpers.js'
 import { bashToolHasPermission, isNormalizedCdCommand } from './bashPermissions.js'
-import { checkReadGlobRestrictions } from './pathValidation.js'
+import { checkReadGlobRestrictions, PATH_EXTRACTORS } from './pathValidation.js'
 import { BashTool } from './BashTool.js'
 import { hasPermissionsToUseTool } from '../../utils/permissions/permissions.js'
 
@@ -37,6 +37,10 @@ test('working directory read restrictions precede Bash bypass permission', async
       expect(await check('cat package.json')).toBe('allow')
       expect(await check('cat "' + outside + '"')).toBe(enabled ? 'deny' : 'allow')
       expect(await check('cat "' + outside + '"', [dir])).toBe('allow')
+      for (const tool of ['grep', 'rg']) {
+        expect(await check(tool + ' -f "' + outside + '" package.json'))
+          .toBe(enabled ? 'deny' : 'allow')
+      }
       for (const cmd of ['(cat package.json)', 'cd src && cd .. && pwd', 'cd src && git --version', 'cd src && cat ../package.json', 'cat "$(printf package.json)"']) {
         expect(await check(cmd)).toBe(enabled ? 'ask' : 'allow')
       }
@@ -102,6 +106,19 @@ async function checkGlobPermission(command: string, rule = 'Read(./rules/**)') {
     } as ToolUseContext,
   )
 }
+
+test('grep pattern files and search paths both participate in read checks', async () => {
+  for (const tool of ['grep', 'rg'] as const) {
+    for (const args of ['-f rules/a', '-frules/a', '--file=rules/a', '--file rules/a', '-if rules/a']) {
+      expect((await checkGlobPermission(tool + ' ' + args + ' example.txt')).behavior).toBe('deny')
+    }
+    expect(PATH_EXTRACTORS[tool](['-f', 'a', '--file=b', 'data'])).toEqual(['a', 'b', 'data'])
+    expect(PATH_EXTRACTORS[tool](['--', '-f', 'data'])).toEqual(['data'])
+    expect(PATH_EXTRACTORS[tool](['-e', '-f', 'data'])).toEqual(['data'])
+  }
+  expect(PATH_EXTRACTORS.grep(['-r', '-f', 'a'])).toEqual(['a', '.'])
+  expect(PATH_EXTRACTORS.rg(['-f', 'a'])).toEqual(['a', '.'])
+})
 
 for (const command of [
   'find . -name rules/*.txt',
