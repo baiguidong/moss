@@ -1,0 +1,29 @@
+{
+  "id": "CC-321-0f662ab342",
+  "official": "2.1.346",
+  "rea": {
+    "git489unstaged": "ev_736138bd50f2999d8f8f82a8c6ea6602671e71dbad1896dbf119d816455cc091",
+    "git489staged": "ev_9ad1720d7022ebb0499ac4c9c48476a80518eed7f07b4c6e950df2e54bbe8003",
+    "git489broken": "ev_81c1b8882b2274d57dd6d697d2d269820d89a10b689bebeec4515b513767fb41"
+  },
+  "hasPlan": true,
+  "baseline": "2c23babd",
+  "tested": "6066b186",
+  "scenarios": [
+    "unstaged",
+    "staged",
+    "invalid fixture index"
+  ],
+  "officialAndFixed": [
+    " M first489.txt",
+    "M  first489.txt",
+    "(unavailable)"
+  ],
+  "before": [
+    "M first489.txt",
+    "M  first489.txt",
+    "snapshot absent"
+  ],
+  "commit": "c8817e4c",
+  "result": "三个临时仓库分别执行 git status --short，检查请求正文。未暂存时保留首列空格，已暂存时第一列 M，修复前未暂存文件丢失空格。src/context.gitStatus.test.ts 三项通过，CLI 与桌面运行时构建通过。"
+}

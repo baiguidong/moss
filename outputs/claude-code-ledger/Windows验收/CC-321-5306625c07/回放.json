@@ -1,0 +1,29 @@
+{
+  "id": "CC-321-5306625c07",
+  "official": "2.1.346",
+  "rea": {
+    "git489unstaged": "ev_736138bd50f2999d8f8f82a8c6ea6602671e71dbad1896dbf119d816455cc091",
+    "git489staged": "ev_9ad1720d7022ebb0499ac4c9c48476a80518eed7f07b4c6e950df2e54bbe8003",
+    "git489broken": "ev_81c1b8882b2274d57dd6d697d2d269820d89a10b689bebeec4515b513767fb41"
+  },
+  "hasPlan": true,
+  "baseline": "2c23babd",
+  "tested": "6066b186",
+  "scenarios": [
+    "unstaged",
+    "staged",
+    "invalid fixture index"
+  ],
+  "officialAndFixed": [
+    " M first489.txt",
+    "M  first489.txt",
+    "(unavailable)"
+  ],
+  "before": [
+    "M first489.txt",
+    "M  first489.txt",
+    "snapshot absent"
+  ],
+  "commit": "6066b186",
+  "result": "只在测试仓库内破坏索引。旧版未发送 Git 快照，新版与官方均显示 (unavailable)，仍含最近提交。测试还检查分支存在及不含 (clean)。三项回归通过。"
+}
