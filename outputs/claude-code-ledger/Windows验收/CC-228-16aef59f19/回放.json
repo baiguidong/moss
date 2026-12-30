@@ -1,0 +1,9 @@
+{
+  "id": "CC-228-16aef59f19",
+  "scenario": "skill475",
+  "official": "2.1.346",
+  "rea": "ev_a97cc0e44ffdf0078bb67dc77a10c27a6b55941c44d1f96399ea6f196bf732e7",
+  "input": "临时技能 probe475",
+  "result": "两端均有 BODY475，延迟工具提示均为零，工具搜索未开启",
+  "baseline": "2e94ba5f"
+}

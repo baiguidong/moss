@@ -1,0 +1,9 @@
+{
+  "id": "CC-325-dc47555252",
+  "scenario": "shell475",
+  "official": "2.1.346",
+  "rea": "ev_fba44effb3097805e0319fa5475d936d70da8f7c460d72dfbf818c480aeabb26",
+  "input": "echo A475 && echo B475",
+  "result": "双方均输出两个标记",
+  "baseline": "2e94ba5f"
+}

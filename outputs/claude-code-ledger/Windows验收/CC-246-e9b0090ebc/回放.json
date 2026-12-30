@@ -1,0 +1,29 @@
+{
+  "id": "CC-246-e9b0090ebc",
+  "scenario": "shell475",
+  "official": "2.1.346",
+  "rea": "ev_fba44effb3097805e0319fa5475d936d70da8f7c460d72dfbf818c480aeabb26",
+  "input": "echo NO475 &&",
+  "result": "官方解析失败，旧版输出 NO475，修复版请求审批",
+  "baseline": "2e94ba5f",
+  "tested": "304e3011",
+  "additionalReplay": {
+    "rea": "ev_e0186b1ab867a09ef4c1516c0a6a7e4207c66d6728112e8d6ca803ec596f1901",
+    "inputs": [
+      "echo ok ||",
+      "echo \"ok &&\"",
+      "echo ok && echo second",
+      "echo of 10000 characters including prefix",
+      "echo of 10001 characters including prefix",
+      "echo END476"
+    ],
+    "errorsBoth": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  }
+}

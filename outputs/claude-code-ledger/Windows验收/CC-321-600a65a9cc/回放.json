@@ -1,0 +1,9 @@
+{
+  "id": "CC-321-600a65a9cc",
+  "scenario": "shell475",
+  "official": "2.1.346",
+  "rea": "ev_fba44effb3097805e0319fa5475d936d70da8f7c460d72dfbf818c480aeabb26",
+  "input": "grep WORK475 \"$PWD/probe475.txt\" 和相对路径对照",
+  "result": "两端均对变量路径要求审批，相对路径命中",
+  "baseline": "2e94ba5f"
+}
