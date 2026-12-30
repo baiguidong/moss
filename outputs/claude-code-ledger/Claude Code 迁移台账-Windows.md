@@ -174,7 +174,7 @@
 | CC-207-deb7516509 B1992 | 待核对 | 共享 | 2.1.207 · 8567 | `` Fixed the auto-updater overwriting a custom launcher script or symlink at `~/.local/bin/claude` on every release; `/doctor` now reports an externally managed launcher `` | 权限与隐私 |  |
 | CC-198-d4c1a954c3 B1828 | 样本一致 | 共享 | 2.1.198 · 8783 | `` Fixed `.claude/rules/` conditional rules not loading when the target file is reached via a symlinked path `` | 权限与隐私 | Codex（Windows） Windows 目录链接和真实路径各自加载对应条件规则，CLI 与桌面别名路径已核对。[验收](Windows验收/CC-198-d4c1a954c3/验收记录.md) |
 | CC-139-1b9249639c B932 | 已迁移 | 共享 | 2.1.139 · 9809 | `` Fixed settings hot-reload not detecting edits to symlinked `~/.claude/settings.json` `` | 权限与隐私 | Codex（Windows） 9e38ef63 监听链接设置的保存与替换。CLI 四组、桌面权限更新验证通过。[验收](Windows验收/CC-139-1b9249639c/验收记录.md) |
-| CC-311-c4d22b6c02 B5990 | 待核对 | 共享 | 2.1.311 · 3865 | `` Fixed long freezes at startup and after reading or editing files when a CLAUDE.md file holds a very long list item `` | 主流程阻塞 |  |
+| CC-311-c4d22b6c02 B5990 | 样本一致 | 共享 | 2.1.311 · 3865 | `` Fixed long freezes at startup and after reading or editing files when a CLAUDE.md file holds a very long list item `` | 主流程阻塞 | Codex（Windows） 根及子目录 5 万字符列表项加载正常，未测嵌套列表。[验收](Windows验收/CC-311-c4d22b6c02/验收记录.md) |
 | CC-280-a773a1c982 B4026 | 待核对 | 共享 | 2.1.280 · 6203 | `` Fixed `/config` crashing and some on/off preferences being misread when a preference that has moved to `settings.json` still holds a value like `null` or `"false"` in `~/.claude.json` `` | 主流程阻塞 |  |
 
 <a id="priority-9"></a>

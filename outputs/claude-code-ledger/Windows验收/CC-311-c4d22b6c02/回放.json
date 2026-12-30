@@ -1,0 +1,40 @@
+{
+  "id": "CC-311-c4d22b6c02",
+  "rea": {
+    "list469plain": "ev_970b74556471ea4b5448726f58ee1504e7652b53c09728fa183bb6e8048ce7df",
+    "list469item": "ev_bf765cf1b03c43edfeaf83365cbf70b0eed8f6cc293b4f6ddcd4ac195968c352"
+  },
+  "order": [
+    "paragraph",
+    "item"
+  ],
+  "firstMs": {
+    "official": [
+      1752,
+      1659
+    ],
+    "moss": [
+      7007,
+      6870
+    ]
+  },
+  "readMs": {
+    "official": [
+      534,
+      512
+    ],
+    "moss": [
+      217,
+      229
+    ]
+  },
+  "markers": [
+    [
+      "root"
+    ],
+    [
+      "root",
+      "sub"
+    ]
+  ]
+}
