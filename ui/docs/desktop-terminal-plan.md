@@ -46,6 +46,8 @@ iTerm2 打开 `Moss.command` 时可能要求确认运行，等待时间为 60 �
 
 内置终端的「重新连接」绑定原进程，「重新启动」创建新实例。Codex 退出后可选「恢复会话」，由 `codex resume` 展示历史选择器。系统终端中的 Codex 异常退出时提供同一恢复入口。用户可以复制诊断，里面包含终端 ID、首个异常和最多 48 条近期事件。系统终端无输出回放，保留内容由系统终端管理。
 
+![内置终端主动停止后保留测试输出，提供复制诊断、恢复会话和重新启动](desktop-terminal-recovery.png)
+
 Codex 与 OpenCode 的受管启动器通过 Node 的 `diagnostics_channel` 观察 App 运行目录中的原生子进程。诊断中的 `cli-exit` 表示原生程序退出，`process-exit` 表示启动器或 Shell 退出。如果启动器先消失，已观测到启动但未收到原生退出事件时记录 `cli-exit-unknown`。Claude Code 在启动器进程内运行。普通 Shell 中手动执行的命令不安装此观察模块。
 
 ## 本地验证记录
@@ -54,12 +56,13 @@ Codex 与 OpenCode 的受管启动器通过 Node 的 `diagnostics_channel` 观�
 
 - Terminal.app 六个入口均已通过真实 TTY 测试，中文、空格、单引号、`&` 和 `$` 组成的目录按原值传入。另用受管 Codex 访问本地模拟模型，确认回复、原生退出码、启动器退出码和代理关闭。iTerm2 3.4.9 在手动确认前超时，尚未验证确认后的启动。
 - Chromium 145 加载实际 React 组件，26 行可视区域内输出 100 行。默认全屏模式使用备用屏幕，滚轮由 Codex 接管，普通拖选没有选区。启用保留历史后可滚到第一行并拖选，复制回调收到正确文本。再追加 50 行时视口保持原位。重连后第 150 行只出现一次，进程只启动一次。
-- Electron 正式渲染包、真实预加载脚本和 PTY 验证了窗口重载保留终端 ID、进程只启动一次、主动停止保留最后输出、诊断不含输出。
+- Electron 正式渲染包、真实预加载脚本和 PTY 连续 5 轮验证普通重载和强制渲染进程崩溃后保留终端 ID、进程只启动一次、主动停止保留最后输出、诊断不含输出。点击恢复后才创建新实例，关窗只记录一次。模拟立即确认重连曾触发 Electron 观察器冲突，改为等待崩溃事件处理结束后重载，未再复现。
 - 真实 CLI 在内置 PTY 完成 12 轮模拟响应，用时 137.5 秒，含两次导航重绑和 120 秒空闲。意外退出和模拟模型异常均为 0 次。测试结束后主动发送中断，启动器退出码为 130。
 - [Windows Server 2022 CI](https://github.com/baiguidong/moss/actions/runs/52710177614/job/163130284068) 在独立 PowerShell 控制台和便携版 Windows Terminal 1.25.3551.0 各验证了六个入口。两种终端都通过 TTY、目录、受管运行时、代理、跟随记录与退出清理检查。PowerShell 会改变部分目录的字符表示，测试以卷、文件 ID 和相对访问验证目录身份。两种终端另用发布版 Windows Codex App 0.1.1 完成本地模拟模型请求，真实 CLI 和启动器均以 0 退出。
 - 模拟启动器统一返回 1 时，原生子进程的退出码 73 与 SIGTERM 仍能分别记录。Windows 专项测试覆盖退出码，信号通过 macOS 子进程验证。
-- 单元测试覆盖系统命令参数、一次性握手、无效连接、超时、交付后失联、撤权隔离、HTTP 401、流中断、主动停止和权限矩阵。手工模拟没有证明 Windows 用户原始意外停止的根因。
-- 在 `origin/main` 的 `b934b7f93` 上单独应用本次终端补丁，UI 类型与合约检查通过。完整 UI 测试通过 2,167 项，其中 Bun 1,872 项、Node 295 项。含并行截图改动的开发目录另有一项截图测试在 `frame.image.toBitmap` 处失败，独立目录未出现该错误。
+- [Linux CI](https://github.com/baiguidong/moss/actions/runs/52711269904/job/163133981550) 在 Xvfb 虚拟显示环境中运行真实终端，六个入口均通过。
+- 单元测试覆盖系统命令参数、一次性握手、无效连接、超时、交付后失联、撤权隔离、HTTP 401、流中断、短暂断网恢复、主动停止和权限矩阵。模型服务离线时代理返回 502，服务恢复后原代理可继续请求，首个异常仍保留。
+- 在独立工作目录用 Node.js 22.22.2 和 Bun 1.3.10 通过 UI 类型与合约检查、完整 UI 测试和渲染构建。
 
 ### 从仓库根目录复测
 
@@ -77,8 +80,8 @@ ui/node_modules/.bin/electron ui/tests/terminal-window.electron.mjs
 - macOS 默认测试 Terminal.app。设置 `MOSS_TEST_TERMINAL_HOST=iterm2` 可测试 iTerm2，需在场处理每次运行确认。
 - 无桌面的 Linux 需安装 xterm、Xvfb 和 xauth，运行 `xvfb-run -a node --test ui/tests/system-terminal.smoke.mjs`。
 
-运行 `node ui/tests/native-codex.smoke.mjs <Codex App 的 dist/launcher.mjs 绝对路径>` 验证真实 Codex App。该测试只模拟模型端响应，检查真实 CLI 写入的回复、原生退出码、启动器退出码、代理关闭和脱敏。Windows 上需要 `wt.exe`，会同时验证两种终端。
+运行 `node ui/tests/native-codex.smoke.mjs <Codex App 的 dist/launcher.mjs 绝对路径>` 验证真实 Codex App。该测试使用本地模拟模型，检查真实 CLI 写入的回复、原生退出码、启动器退出码、代理关闭和脱敏。仅测试进程关闭插件同步，防止后台 Git 访问外部网络并锁定临时目录。Windows 上需要 `wt.exe`，会同时验证两种终端。
 
 ### 发布前仍需验收
 
-在 Windows 桌面手工验证 Codex 的滚轮、选中复制、持续输出与睡眠唤醒。记录 Windows 版本、默认终端、CLI 版本、终端 ID 和首次故障时间。Windows Server 的自动化结果不能代替原反馈机器的交互验收。Linux 桌面、iTerm2 与真实模型长时运行仍待实测。
+在 Windows 桌面手工验证 Codex 的滚轮、选中复制、持续输出与睡眠唤醒。记录 Windows 版本、默认终端、CLI 版本、终端 ID 和首次故障时间。Windows Server 的自动化结果不能代替原反馈机器的交互验收。Linux 实体桌面、iTerm2 手动确认后的运行与真实模型长时运行仍待实测。

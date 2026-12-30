@@ -268,7 +268,11 @@ describe('terminal lifecycle', () => {
 
   it('routes input, output and resizing only to the owning window and kills on close', async () => {
     const pty = fakePty();
-    const manager = createTerminalManager({ loadPty: async () => ({ spawn: () => pty }) });
+    const events: string[] = [];
+    const manager = createTerminalManager({
+      loadPty: async () => ({ spawn: () => pty }),
+      report: ({ event }) => events.push(event),
+    });
     const window = owner();
     manager.attach(window, buildTerminalLaunch({ ...options, action: 'terminal' }));
     await manager.start(window, { requestId: 'one', cols: 80, rows: 24 });
@@ -282,6 +286,7 @@ describe('terminal lifecycle', () => {
     expect(window.sent).toEqual([{ channel: 'terminal:data', payload: { requestId: 'one', sequence: 1, data: 'hello' } }]);
     window.emit('destroyed');
     expect(pty.killed).toBe(true);
+    expect(events.filter(event => event === 'window-closed')).toHaveLength(1);
     pty.emitData('ignored');
     expect(window.sent).toHaveLength(1);
   });
