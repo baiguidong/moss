@@ -528,6 +528,7 @@ export type Attachment =
       model?: string
     }
   | AgentMentionAttachment
+  | { type: 'background_shell_summary'; content: string }
   | {
       type: 'task_status'
       taskId: string
@@ -798,6 +799,7 @@ export async function getAttachments(
     maybe('task_reminders', () =>
       getTaskReminderAttachments(messages, toolUseContext),
     ),
+    maybe('background_shells', () => getShellSummaryAttachments(toolUseContext)),
     ...(isAgentSwarmsEnabled()
       ? [
           maybe('team_context', async () =>
@@ -2791,11 +2793,23 @@ async function getTaskReminderAttachments(
   return []
 }
 
-/**
- * Get attachments for all unified tasks using the Task framework.
- * Replaces the old getBackgroundShellAttachments, getBackgroundRemoteSessionAttachments,
- * and getAsyncAgentAttachments functions.
- */
+export async function getShellSummaryAttachments(context: ToolUseContext): Promise<Attachment[]> {
+  if (!context.options.tools.some(tool => tool.name === 'BackgroundTaskList')) return []
+  const { readShells } = await import('../tasks/backgroundShells.js')
+  const { tasks, unavailable } = await readShells(context)
+  if (!tasks.length && !unavailable) return []
+  const summary = tasks.slice(0, 8).map(task => ({
+    id: task.id, status: task.status, description: task.description.slice(0, 80), updatedAt: task.updatedAt,
+  }))
+  const shellSummary = [
+    unavailable ? 'Background shell status unknown. Do not assume tasks have ended.' : 'Background shell snapshot:',
+    JSON.stringify(summary),
+    'Check BackgroundTaskList for current status before answering or starting another operation. Running does not prove download progress.',
+  ].join(' ')
+  return [{ type: 'background_shell_summary', content: shellSummary }]
+}
+
+/** Get attachments for all unified tasks using the Task framework. */
 async function getUnifiedTaskAttachments(
   toolUseContext: ToolUseContext,
 ): Promise<Attachment[]> {

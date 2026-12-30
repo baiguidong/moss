@@ -6,6 +6,300 @@
     "description": "HTTP over a private Unix socket or Windows named pipe. Read the local endpoint from MOSS_HOME/hostd/endpoint."
   },
   "paths": {
+    "/v1/shells/start": {
+      "post": {
+        "operationId": "startManagedShell",
+        "summary": "Reserve and start a shell or return its existing receipt",
+        "parameters": [
+          {
+            "name": "X-Moss-Owner",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Execution session from the trusted host context"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShellLaunch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Shell receipt or snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "task": {
+                      "$ref": "#/components/schemas/ManagedShell"
+                    },
+                    "disposition": {
+                      "enum": [
+                        "",
+                        "replay",
+                        "busy"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "task",
+                    "disposition"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "404": {
+            "description": "No task in this scope"
+          },
+          "409": {
+            "description": "Conflicting request, resource or instance"
+          },
+          "503": {
+            "description": "Host retiring"
+          }
+        }
+      }
+    },
+    "/v1/shells/list": {
+      "post": {
+        "operationId": "listManagedShell",
+        "summary": "Read session tasks, optionally waiting for a newer revision",
+        "parameters": [
+          {
+            "name": "X-Moss-Owner",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Execution session from the trusted host context"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Look up one receipt in the session, including a foreground launch when history is true."
+                  },
+                  "beforeVersion": {
+                    "type": "integer",
+                    "description": "Fetch older finished tasks using the last version from the previous history page."
+                  },
+                  "agentId": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "integer"
+                  },
+                  "instanceId": {
+                    "type": "string"
+                  },
+                  "history": {
+                    "type": "boolean"
+                  }
+                },
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Shell receipt or snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShellSnapshot"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "404": {
+            "description": "No task in this scope"
+          },
+          "409": {
+            "description": "Conflicting request, resource or instance"
+          },
+          "503": {
+            "description": "Host retiring"
+          }
+        }
+      }
+    },
+    "/v1/shells/background": {
+      "post": {
+        "operationId": "backgroundManagedShell",
+        "summary": "Promote a foreground command without changing its ID",
+        "parameters": [
+          {
+            "name": "X-Moss-Owner",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Execution session from the trusted host context"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShellTarget"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Shell receipt or snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManagedShell"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "404": {
+            "description": "No task in this scope"
+          },
+          "409": {
+            "description": "Conflicting request, resource or instance"
+          },
+          "503": {
+            "description": "Host retiring"
+          }
+        }
+      }
+    },
+    "/v1/shells/get": {
+      "post": {
+        "operationId": "getManagedShell",
+        "summary": "Read a task or wait for the next version",
+        "parameters": [
+          {
+            "name": "X-Moss-Owner",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Execution session from the trusted host context"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShellTarget"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Shell receipt or snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManagedShell"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "404": {
+            "description": "No task in this scope"
+          },
+          "409": {
+            "description": "Conflicting request, resource or instance"
+          },
+          "503": {
+            "description": "Host retiring"
+          }
+        }
+      }
+    },
+    "/v1/shells/stop": {
+      "post": {
+        "operationId": "stopManagedShell",
+        "summary": "Wait for the managed unit to exit. Inspect confirmed before reporting success",
+        "parameters": [
+          {
+            "name": "X-Moss-Owner",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Execution session from the trusted host context"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShellTarget"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Shell receipt or snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManagedShell"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "404": {
+            "description": "No task in this scope"
+          },
+          "409": {
+            "description": "Conflicting request, resource or instance"
+          },
+          "503": {
+            "description": "Host retiring"
+          }
+        }
+      }
+    },
     "/v1/apps/market-notices/state": {
       "get": {
         "summary": "Read current marketplace notices",
@@ -2352,6 +2646,217 @@
   },
   "components": {
     "schemas": {
+      "ManagedShell": {
+        "type": "object",
+        "properties": {
+          "monitor": { "type": "boolean" },
+          "id": {
+            "type": "string"
+          },
+          "agentId": {
+            "type": "string"
+          },
+          "instanceId": {
+            "type": "string"
+          },
+          "sessionId": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "outputPath": {
+            "type": "string"
+          },
+          "isBackgrounded": {
+            "type": "boolean"
+          },
+          "pid": {
+            "type": "integer"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "starting",
+              "running",
+              "stopping",
+              "unknown",
+              "stop_failed",
+              "completed",
+              "failed",
+              "stopped"
+            ]
+          },
+          "stopReason": {
+            "type": "string"
+          },
+          "stopRequestedAt": {
+            "type": "integer"
+          },
+          "startTime": {
+            "type": "integer"
+          },
+          "endTime": {
+            "type": "integer"
+          },
+          "updatedAt": {
+            "type": "integer"
+          },
+          "exitCode": {
+            "type": "integer"
+          },
+          "signal": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "confirmed": {
+            "type": "boolean",
+            "description": "True only for a terminal result. Includes launch failures before a process was started."
+          },
+          "orphaned": {
+            "type": "boolean",
+            "description": "The original hostd exited and no verifiable process handle remains."
+          }
+        },
+        "required": [
+          "sessionId",
+          "agentId",
+          "id",
+          "instanceId",
+          "version",
+          "status",
+          "confirmed"
+        ]
+      },
+      "ShellLaunch": {
+        "type": "object",
+        "properties": {
+          "monitor": { "type": "boolean", "description": "Keep stdout events separate from diagnostic stderr and retain the deadline." },
+          "id": {
+            "type": "string"
+          },
+          "agentId": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "binary": {
+            "type": "string"
+          },
+          "cwd": {
+            "type": "string"
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "env": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "writeOnly": true
+          },
+          "fingerprint": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string"
+          },
+          "outputPath": {
+            "type": "string"
+          },
+          "isBackgrounded": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "string"
+          },
+          "timeoutMs": {
+            "type": "integer"
+          },
+          "maxOutputBytes": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "agentId",
+          "requestId",
+          "binary",
+          "cwd",
+          "args",
+          "env",
+          "fingerprint",
+          "outputPath",
+          "isBackgrounded",
+          "description",
+          "timeoutMs",
+          "maxOutputBytes"
+        ]
+      },
+      "ShellTarget": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "agentId": {
+            "type": "string"
+          },
+          "instanceId": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "instanceId"
+        ]
+      },
+      "ShellSnapshot": {
+        "type": "object",
+        "properties": {
+          "instanceId": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ManagedShell"
+            }
+          },
+          "more": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "instanceId",
+          "version",
+          "tasks"
+        ]
+      },
       "MarketNotices": {
         "type": "object",
         "required": [
@@ -2406,6 +2911,7 @@
             "pattern": "^[0-9a-f]{32}$"
           },
           "capabilities": {
+          "description": "managedShells enables session-scoped shell launch, supervision, snapshots and confirmed stops.",
             "type": "array",
             "items": {
               "type": "string"

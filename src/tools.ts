@@ -10,6 +10,8 @@ import { GlobTool } from './tools/GlobTool/GlobTool.js'
 import { NotebookEditTool } from './tools/NotebookEditTool/NotebookEditTool.js'
 import { WebFetchTool } from './tools/WebFetchTool/WebFetchTool.js'
 import { TaskStopTool } from './tools/TaskStopTool/TaskStopTool.js'
+import { BackgroundTaskListTool } from './tools/BackgroundTaskListTool/BackgroundTaskListTool.js'
+import { BackgroundTaskStopTool } from './tools/BackgroundTaskListTool/BackgroundTaskStopTool.js'
 import { MossTools } from './tools/MossTool/MossTool.js'
 import { ImageTools } from './tools/ImageTool/ImageTool.js'
 import { filterToolsForSession } from './utils/toolAvailability.js'
@@ -135,6 +137,8 @@ export function getAllBaseTools(): Tools {
   return [
     AgentTool,
     TaskOutputTool,
+    BackgroundTaskListTool,
+    BackgroundTaskStopTool,
     ...(isBashToolEnabled() ? [MonitorTool, BashTool] : []),
     ...(hasEmbeddedSearchTools() ? [] : [GlobTool, GrepTool]),
     ExitPlanModeV2Tool,
@@ -222,6 +226,9 @@ export const getTools = (permissionContext: ToolPermissionContext): Tools => {
 
   // Filter out tools that are denied by the deny rules
   let allowedTools = filterToolsByDenyRules(tools, permissionContext)
+  if (!allowedTools.includes(TaskStopTool)) {
+    allowedTools = allowedTools.filter(tool => tool !== BackgroundTaskStopTool)
+  }
 
   const isEnabled = allowedTools.map(_ => _.isEnabled())
   return allowedTools.filter((_, i) => isEnabled[i])

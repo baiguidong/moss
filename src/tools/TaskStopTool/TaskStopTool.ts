@@ -2,6 +2,7 @@ import { z } from 'zod/v4'
 import type { AppState } from '../../state/AppState.js'
 import { buildTool, type ToolDef } from '../../Tool.js'
 import { stopTask } from '../../tasks/stopTask.js'
+import { recoveredShell, visibleToCaller } from '../../tasks/backgroundShells.js'
 import { lazySchema } from '../../utils/lazySchema.js'
 import { jsonStringify } from '../../utils/slowOperations.js'
 import { DESCRIPTION, TASK_STOP_TOOL_NAME } from './prompt.js'
@@ -80,7 +81,7 @@ export const TaskStopTool = buildTool({
   isConcurrencySafe() {
     return true
   },
-  async validateInput({ task_id, shell_id }, { getAppState }) {
+  async validateInput({ task_id, shell_id }, { getAppState, agentId }) {
     // Support both task_id and shell_id (deprecated KillShell compat)
     const id = task_id ?? shell_id
     if (!id) {
@@ -97,7 +98,8 @@ export const TaskStopTool = buildTool({
       ? appState.tasks[taskId]
       : undefined
 
-    if (!task) {
+    if (!task && await recoveredShell(taskId, agentId)) return { result: true }
+    if (!task || !visibleToCaller(task, agentId)) {
       return {
         result: false,
         message: `No task found with ID: ${id}${backgroundAgentHint(appState)}`,
@@ -105,7 +107,7 @@ export const TaskStopTool = buildTool({
       }
     }
 
-    if (task.status !== 'running') {
+    if (task.status !== 'running' && !(task.type === 'local_bash' && task.status === 'killed')) {
       return {
         result: false,
         message: `Task ${id} is not running (status: ${task.status})`,
@@ -132,7 +134,7 @@ export const TaskStopTool = buildTool({
   renderToolResultMessage,
   async call(
     { task_id, shell_id },
-    { getAppState, setAppState },
+    { getAppState, setAppState, agentId },
   ) {
     // Support both task_id and shell_id (deprecated KillShell compat)
     const id = task_id ?? shell_id
@@ -140,14 +142,25 @@ export const TaskStopTool = buildTool({
       throw new Error('Missing required parameter: task_id')
     }
 
-    const result = await stopTask(resolveTaskId(id, getAppState()), {
+    const resolvedId = resolveTaskId(id, getAppState())
+    const task = getAppState().tasks?.[resolvedId]
+    if (!visibleToCaller(task, agentId)) throw new Error('No task found')
+    if (!task) {
+      const recovered = await recoveredShell(resolvedId, agentId)
+      if (!recovered) throw new Error('No task found')
+      const row = await recovered.stop()
+      return { data: { task_id: row.id, task_type: 'local_bash', message: 'Task ' + row.id + ' is ' + row.status } }
+    }
+    const result = await stopTask(resolvedId, {
       getAppState,
       setAppState,
     })
 
     return {
       data: {
-        message: `Successfully stopped task: ${result.taskId} (${result.command})`,
+        message: result.status && result.status !== 'stopped'
+          ? `Task ${result.taskId} already ${result.status}`
+          : `Successfully stopped task: ${result.taskId} (${result.command})`,
         task_id: result.taskId,
         task_type: result.taskType,
         command: result.command,

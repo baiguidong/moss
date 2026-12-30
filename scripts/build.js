@@ -107,6 +107,10 @@ if (buildNodeCli) {
     ...defines,
   ])
   sanitizePaths('bin/cli.js')
+  if (target === 'node' || target === 'all') {
+    const { buildHostd } = await import('../ui/scripts/build-hostd.mjs')
+    buildHostd({ directory: resolve('bin'), version: buildVersion })
+  }
 }
 
 if (buildElectronDirect) {

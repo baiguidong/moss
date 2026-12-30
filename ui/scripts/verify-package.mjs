@@ -473,6 +473,7 @@ async function main() {
   }
   requireFile(path.join(paths.resourcesDir, 'shared', 'security', 'credential-crypto.mjs'), 'credential crypto');
   requireFile(path.join(paths.resourcesDir, 'shared', 'message-context.mjs'), 'message context');
+  requireFile(path.join(paths.resourcesDir, 'shared', 'hostd-transport.mjs'), 'Moss host transport');
   run(paths.executable, ['--input-type=module', '-e',
     "import { pathToFileURL } from 'node:url'; await Promise.all(process.argv.slice(1).map(file => import(pathToFileURL(file).href)));",
     ...['session-history-display.mjs', 'session-search-messages.mjs'].map(name =>

@@ -104,3 +104,27 @@
 - 使用托管 Node 的 App 退出时，Go 沿用 JS 的失败时间窗、指数退避上限及崩溃循环阈值，并在重试到期时通知 Core。Core 在重新启动前复核当前版本、授权和待执行的任务。Go 识别并清理带有托管标记的旧子进程租约，兼容路径继续读取历史租约。
 - 安装本地、内置和市场 ZIP 时，Go 在私有暂存目录内按文件流式解包，沿用原来的大小限制、可执行位和重复路径检查。需要旧文件名解码的 ZIP 交给原解码器。目录安装也经过 Go 暂存、SDK 清单和发布者复核、不可变版本发布，再进入安装事务。
 - 会话清理预览及确认时的目录指纹、逻辑字节数、最终文件删除由 Go 执行。Core 在删除前再次检查忙闲、归档、工作区归属与父子会话资格。文件在预览之后变化会使预览失效。诊断数据继续由用户在高级设置中启用。
+
+### Agent 后台 Shell 托管（[#7](https://github.com/baiguidong/moss/issues/7)）
+
+桌面、WebUI 执行端和 Node CLI 的 Bash、PowerShell 与监控工具使用执行机上的 `moss-hostd`。CLI 构建把服务放到 `bin/cli.js` 同级。服务声明 `managedShells` 能力后，客户端通过私有套接字或命名管道访问 [Shell 接口](../services/hostd/openapi.json)。旧服务未声明能力时可在发起创建之前兼容本地执行。创建回执丢失时按原 ID 核验，禁止再起一份本地进程。用户自行打开的终端和已退役的直连会话不在此范围。
+
+- `POST /v1/shells/start` 在创建进程前原子登记。运行时从会话上下文设置 `X-Moss-Owner`、Agent 身份和工具请求摘要。重复请求复用登记结果，后台相同命令和已知安装目录冲突会被拦截。Electron 以实际目标目录、平台和架构互斥，同目录不同版本也不能同时写入。跨归属冲突只返回资源占用。
+- `background` 保留原 ID。`get` 可按版本等待变化，`list` 返回全部活动记录及每页最多 200 条历史，继续查询使用上一页末条的 `beforeVersion`。Agent 通过 `BackgroundTaskList` 查自己名下的任务、状态和历史，主会话可包含子 Agent。批量 `BackgroundTaskStop` 仅处理调用者自己的指定 ID。任务处于运行中时，下载进度仍可能未知。
+- `stop` 等待托管单元为空。Windows 挂起创建、绑定独立 Job、再恢复运行，核验 Job 活动进程数为零。macOS 和 Linux 使用独立进程组，主动另建会话的后代可能脱离。Linux 具备委派权限和内核支持时优先用 cgroup v2。终止被拒绝或超时保留 `stop_failed`，失联显示 `unknown`，只有收到 `confirmed` 才能提交终态。自然完成和停止竞争时保留实际终态。
+- 关闭面板、切换会话和正常退出桌面保留主会话受管后台任务。显式删除会话先核验并停止，无法确认时保留会话。重连后从 hostd 获取当前快照。若原 hostd 异常退出，旧实例的未结束记录标为 `unknown`，继续阻止冲突启动，不使用旧 PID 补杀。
+- `<MOSS_HOME>/hostd/shells` 以原子替换的 JSON 文件保存元数据，不记录命令全文或环境变量。已结束记录保留 7 天，未确认记录不按历史过期。任务输出仍使用原会话的临时文件，实际可读时间取决于临时目录的保留策略。
+
+在仓库根目录运行以下回归。Windows 原生验收需在 Windows 执行前两项，确认测试中的托管类型为 `windows-job`。慢写夹具应在根进程先退出后仍增长，停止指定任务后只有该文件停止增长，同名的另一个任务不受影响。接着检查两个桌面请求并发停止时只有一条终态通知，以及重启后旧实例的未知任务无法误杀其他进程。
+
+```sh
+go -C services/hostd test -v -run '^TestShell' .
+node --test --test-name-pattern 'managed shells' services/hostd/integration.test.mjs
+bun test ./src/utils/shell/managedShell.test.ts
+bun run --cwd ui test:session-task-inbox
+bun run --cwd ui test:managed-shells-cdp
+```
+
+最后一项通过 CDP 连接隔离的 Electron 测试实例，使用本地模型夹具、离线 npm 生命周期脚本和限时慢写进程。在真实聊天输入框发送请求，核对桌面任务行、Agent 工具返回、hostd 回执和文件字节变化。默认结果在 `output/managed-shells-cdp/validation.json` 和同目录的 PNG 截图中。可通过 `MOSS_SHELL_CDP_OUTPUT` 指定单独的证据目录。
+
+完成构建后可用 `node ui/scripts/test-managed-shells-cdp.mjs writers navigation` 单独验证双任务停止、运行图标与减少动态效果设置，以及 10 个任务并发时的列表滚动和输入框位置。其余场景可按需组合 `install`（同目标安装互斥）、`natural`（前台转后台与退出历史）、`monitor`（监控失败）、`restart`（桌面正常重启）、`offline`（托管服务暂停恢复）和 `crash`（托管实例失效）。`offline` 需要 Unix 信号，Windows 默认跳过这一组。测试使用隔离配置目录里的服务实例。

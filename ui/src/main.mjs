@@ -1269,6 +1269,7 @@ const sessionTaskService = createSessionTaskService({
   getAppTasks: id => appExecutionHost?.listSession(id) || [],
   getAppTaskHistory: id => appExecutionHost?.listSessionHistory(id) || [],
   onTaskStopped: (record, taskId) => sessionTaskInbox.cancelTask(record, taskId),
+  shellTransport: hostdClient.shells,
   cancelAppTask: (sessionId, taskId) => { const task = appExecutionHost?.tasks[taskId]; if (!task || task.source.sessionId !== sessionId) return false; appExecutionHost.cancelTask(task, '用户停止任务'); return true; },
 });
 const { attachBackgroundTaskWatcher, attachSessionTaskWatcher, getClaudeTempDirForLookup, snapshotBackgroundTasks, snapshotSessionTasks } = sessionTaskService;
@@ -3357,6 +3358,8 @@ async function buildClaudeSessionConfig(cwd, sessionRecord, runtimeSystemPrompt,
   return {
     cwd,
     executionEnvironment: 'desktop',
+    shellTransport: sessionRecord && sessionRecord.agentMode !== 'remote-direct' ? hostdClient.shells : undefined,
+    shellSessionId: sessionRecord?.id,
     desktopCronHostId,
     image: modelSettings.image ? { ...modelSettings.image } : undefined,
     model: modelSettings.model,

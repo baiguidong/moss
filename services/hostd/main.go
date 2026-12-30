@@ -80,6 +80,10 @@ func run(home string, idle time.Duration) error {
 		return err
 	}
 	s := &service{home: filepath.Dir(dir), binary: binary, retire: make(chan struct{}), handoffPath: filepath.Join(dir, "update-handoff.json"), jobs: jobs, closed: closed, instance: instance, sample: sampleProcesses, enrich: enrichCounters, hosts: make(map[string]*hostScope), lastUse: time.Now()}
+	s.shells, err = newShellStore(filepath.Join(dir, "shells"))
+	if err != nil {
+		return err
+	}
 	if recoverAppInstall != nil {
 		if err := recoverAppInstall(s); err != nil {
 			fmt.Fprintln(os.Stderr, "Pending App installation requires recovery:", err)
@@ -101,6 +105,7 @@ func run(home string, idle time.Duration) error {
 			return err
 		case <-gc.C:
 			jobs.prune()
+			s.shells.prune()
 			continue
 		case <-s.retire:
 		case <-ctx.Done():
@@ -109,10 +114,15 @@ func run(home string, idle time.Duration) error {
 				continue
 			}
 		}
+		s.mu.Lock()
+		s.stopping = true
+		s.mu.Unlock()
 		close(closed)
 		shutdown, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
-		return server.Shutdown(shutdown)
+		err := server.Shutdown(shutdown)
+		s.shells.shutdown(shutdown)
+		return err
 	}
 }
 

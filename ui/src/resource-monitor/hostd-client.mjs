@@ -1,40 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
-import { spawn } from 'node:child_process';
+import { createHostdTransport, getJson } from '../../../shared/hostd-transport.mjs';
 import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline';
 import { setTimeout as delay } from 'node:timers/promises';
-
-const unavailable = error => ['ENOENT', 'ECONNREFUSED', 'ECONNRESET', 'EPIPE', 'EOF', 'service_stopping'].includes(error?.code);
-
-function getJson(socketPath, route, body, method = body ? 'PUT' : 'GET', owner, signal = AbortSignal.timeout(5000)) {
-  return new Promise((resolve, reject) => {
-    const request = http.request({ socketPath, path: route, method,
-      headers: { ...(body && { 'Content-Type': 'application/json' }), ...(owner && { 'X-Moss-Owner': owner }) }, agent: false, signal }, response => {
-      const chunks = [];
-      let bytes = 0;
-      response.on('error', reject);
-      response.on('data', chunk => {
-        bytes += chunk.length;
-        if (bytes > 32 * 1024 * 1024) request.destroy(new Error('hostd 快照过大'));
-        else chunks.push(chunk);
-      });
-      response.on('end', () => {
-        try {
-          if (response.statusCode === 204) return resolve();
-          const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
-          if (response.statusCode < 200 || response.statusCode >= 300) throw Object.assign(new Error(body.message || body.code || 'hostd 请求失败'), { code: body.code });
-          resolve(body);
-        } catch (error) { reject(error); }
-      });
-    });
-    request.on('error', reject);
-    request.end(body ? JSON.stringify(body) : undefined);
-  });
-}
 
 async function stageWithInstaller(socketPath, query, extract) {
   const req = http.request({ socketPath, path: '/v1/updates/stage', method: 'POST', agent: false,
@@ -66,88 +38,18 @@ async function stageWithInstaller(socketPath, query, extract) {
 
 export function createHostdClient({ home, executable, idle }) {
   const directory = path.join(home, 'hostd');
-  let endpoint;
-  let connecting;
-  let switching = false;
-
-  async function discover() {
-    const info = await fs.lstat(directory);
-    if (!info.isDirectory() || (process.platform !== 'win32' && (info.uid !== process.getuid() || (info.mode & 0o077)))) {
-      throw new Error('hostd 运行目录权限无效');
-    }
-    const socket = await fs.readFile(path.join(directory, 'endpoint'), 'utf8');
-    if (process.platform === 'win32' ? !/^\\\\\.\\pipe\\moss-hostd-[0-9a-f]{32}$/.test(socket) : !path.isAbsolute(socket)) {
-      throw new Error('hostd 本地端点无效');
-    }
-    if (process.platform !== 'win32' && path.dirname(socket) !== directory) {
-      const parent = await fs.lstat(path.dirname(socket));
-      if (!parent.isDirectory() || parent.uid !== process.getuid() || (parent.mode & 0o077)) throw new Error('hostd socket 目录权限无效');
-    }
-    const health = await getJson(socket, '/v1/health');
-    if (health.apiVersion !== 1) throw new Error(`hostd API 版本不兼容：Host 需要 v1，服务为 v${health.apiVersion}`);
-    return socket;
-  }
-
-  async function connect() {
-    try { return await discover(); } catch (error) { if (!unavailable(error)) throw error; }
-    let failure;
-    function startCandidate() {
-      const child = spawn(executable, ['-home', home, ...(idle ? ['-idle', idle] : [])], {
-        detached: true, stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true,
-      });
-      child.unref();
-      let diagnostic = '';
-      child.stderr.on('data', chunk => { diagnostic = (diagnostic + chunk).slice(-2048); });
-      child.stderr.unref();
-      child.once('error', error => { failure = error; });
-      child.once('exit', (code, signal) => {
-        if (code !== 0) failure = new Error(diagnostic.trim() || `hostd 启动失败 (${code ?? signal})`);
-      });
-      return child;
-    }
-    let child = startCandidate();
-    const deadline = Date.now() + 5000;
-    let pause = 20;
-    while (Date.now() < deadline) {
-      if (failure) throw failure;
-      try { return await discover(); } catch (error) { if (!unavailable(error)) throw error; }
-      // A contender exits successfully when the retiring host still holds
-      // the profile lock. Recheck discovery before starting its successor.
-      if (child.exitCode === 0 && !switching) child = startCandidate();
-      await delay(pause);
-      pause = Math.min(200, pause * 2);
-    }
-    throw new Error('等待 hostd 启动超时');
-  }
-
-  async function request(route, body, method, owner, signal) {
-    for (let attempt = 0; ; attempt++) {
-      if (switching) throw new Error('正在切换桌面版本。');
-      if (!endpoint) {
-        connecting ??= connect().finally(() => { connecting = null; });
-        endpoint = await connecting;
-      }
-      if (switching) throw new Error('正在切换桌面版本。');
-      const current = endpoint;
-      try { return await getJson(current, route, body, method, owner, signal); }
-      catch (error) {
-        if (!unavailable(error)) throw error;
-        if (endpoint === current) endpoint = null;
-        if (attempt) throw error;
-        // An expiring instance can still own the lock until its last handler exits.
-        if (error.code === 'service_stopping') await delay(100);
-      }
-    }
-  }
+  const transport = createHostdTransport({ home, executable, idle });
+  const { request, shells } = transport;
   const host = randomUUID();
   let pids = [];
   const register = () => request(`/v1/resources/targets/${host}`, { rootPid: process.pid, pids });
   return {
+    shells,
     async handoff(candidate) {
       const health = await request('/v1/health');
       if (!health.capabilities?.includes('updateHandoff')) return;
-      const socket = endpoint;
-      switching = true;
+      const socket = transport.endpoint;
+      transport.switching = true;
       try {
         // Do not auto-retry or reconnect the retiring binary after submitting.
         try {
@@ -157,22 +59,22 @@ export function createHostdClient({ home, executable, idle }) {
           // Shutdown can close the response after the journal has been committed.
           const receipt = await fs.readFile(path.join(directory, 'update-handoff.json'), 'utf8')
             .then(JSON.parse).catch(() => null);
-          if (receipt?.phase !== 'switching' || receipt.previousInstance !== health.instanceId
+          if (receipt?.phase !== 'transport.switching' || receipt.previousInstance !== health.instanceId
             || receipt.candidateId !== candidate.id || receipt.to !== candidate.version) throw error;
         }
         const deadline = Date.now() + 15_000;
-        while (await fs.readFile(path.join(directory, 'endpoint'), 'utf8').catch(error => {
+        while (await fs.readFile(path.join(directory, 'transport.endpoint'), 'utf8').catch(error => {
           if (error.code !== 'ENOENT') throw error;
         }) === socket) {
           if (Date.now() >= deadline) throw new Error('等待旧后台服务退出超时。');
           await delay(50);
         }
       } catch (error) {
-        switching = false;
+        transport.switching = false;
         throw error;
-      } finally { endpoint = undefined; }
+      } finally { transport.endpoint = undefined; }
     },
-    resumeAfterHandoff() { switching = false; },
+    resumeAfterHandoff() { transport.switching = false; },
     async ensureUpdateHost(version, acknowledge = false) {
       const deadline = Date.now() + 85_000;
       for (;;) {
@@ -196,8 +98,8 @@ export function createHostdClient({ home, executable, idle }) {
       if (!health.capabilities?.includes('updateStage')) return undefined;
       const route = prepared ? '/v1/updates/stage/prepared' : '/v1/updates/stage';
       try {
-        if (!extract) return await getJson(endpoint, route, query, 'POST', undefined, new AbortController().signal);
-        return await stageWithInstaller(endpoint, query, extract);
+        if (!extract) return await getJson(transport.endpoint, route, query, 'POST', undefined, new AbortController().signal);
+        return await stageWithInstaller(transport.endpoint, query, extract);
       } catch (error) {
         // Another desktop installation can already own this profile's daemon.
         if (error.code === 'stage_install_mismatch') return undefined;
@@ -208,7 +110,7 @@ export function createHostdClient({ home, executable, idle }) {
       const health = await request('/v1/health');
       signal?.throwIfAborted();
       if (!health.capabilities?.includes('updateTransfer')) return undefined;
-      return getJson(endpoint, '/v1/updates/verify', { path: filePath, size: asset.size, sha512: asset.sha512 },
+      return getJson(transport.endpoint, '/v1/updates/verify', { path: filePath, size: asset.size, sha512: asset.sha512 },
         'POST', undefined, signal || new AbortController().signal);
     },
     async transferUpdate(options) {
@@ -216,7 +118,7 @@ export function createHostdClient({ home, executable, idle }) {
       options.signal?.throwIfAborted();
       if (!health.capabilities?.includes('updateTransfer')) return undefined;
       const { transferUpdate } = await import('../hostd-update-transfer.mjs');
-      return transferUpdate(endpoint, options);
+      return transferUpdate(transport.endpoint, options);
     },
     marketNotices: (owner, operation, body, signal) =>
       request('/v1/apps/market-notices/' + operation, body, operation === 'state' ? 'GET' : 'POST', owner, signal),
@@ -224,7 +126,7 @@ export function createHostdClient({ home, executable, idle }) {
       const health = await request('/v1/health');
       signal.throwIfAborted();
       if (!health.capabilities?.includes('updateSchedule')) return undefined;
-      const result = await getJson(endpoint, '/v1/updates/schedule/next', schedule, 'POST', undefined, signal);
+      const result = await getJson(transport.endpoint, '/v1/updates/schedule/next', schedule, 'POST', undefined, signal);
       if (!Number.isSafeInteger(result?.dueAt) || result.dueAt <= 0) throw new Error('hostd 返回无效的更新检查时间');
       return result.dueAt;
     },
@@ -232,7 +134,7 @@ export function createHostdClient({ home, executable, idle }) {
       const health = await request('/v1/health');
       if (!health.capabilities?.includes('updateDiscovery')) return undefined;
       const signal = AbortSignal.timeout(operation === 'withdrawn' ? 15_000 : 30_000);
-      const req = http.request({ socketPath: endpoint, path: `/v1/updates/${operation}`, method: 'POST', agent: false,
+      const req = http.request({ socketPath: transport.endpoint, path: `/v1/updates/${operation}`, method: 'POST', agent: false,
         headers: { 'Content-Type': 'application/x-ndjson' }, signal });
       // Request errors can also arrive after the response headers (e.g. timeout).
       let response;
@@ -272,7 +174,7 @@ export function createHostdClient({ home, executable, idle }) {
     },
     async exportStalls(summary, events) {
       if (!(await request('/v1/health')).capabilities?.includes('stallRecords')) return null;
-      const req = http.request({ socketPath: endpoint, path: '/v1/diagnostics/stalls/export', method: 'POST',
+      const req = http.request({ socketPath: transport.endpoint, path: '/v1/diagnostics/stalls/export', method: 'POST',
         headers: { 'Content-Type': 'application/json' }, agent: false, signal: AbortSignal.timeout(30000) });
       const received = once(req, 'response');
       req.end(JSON.stringify({ summary, events }));
@@ -284,41 +186,41 @@ export function createHostdClient({ home, executable, idle }) {
     },
     async clearCaches() {
       if (!(await request('/v1/health')).capabilities?.includes('storageCacheRemoval')) return null;
-      return getJson(endpoint, '/v1/storage/caches/clear', {}, 'POST', undefined, new AbortController().signal);
+      return getJson(transport.endpoint, '/v1/storage/caches/clear', {}, 'POST', undefined, new AbortController().signal);
     },
     async storageUsage() {
       if (!(await request('/v1/health')).capabilities?.includes('storageUsage')) return null;
-      return getJson(endpoint, '/v1/storage/usage', undefined, 'GET', undefined, new AbortController().signal);
+      return getJson(transport.endpoint, '/v1/storage/usage', undefined, 'GET', undefined, new AbortController().signal);
     },
     async packageChecksums(root) {
       if (!(await request('/v1/health')).capabilities?.includes('appPackageChecksums')) return null;
-      const values = await getJson(endpoint, '/v1/apps/packages/checksums', { root }, 'POST', undefined, new AbortController().signal);
+      const values = await getJson(transport.endpoint, '/v1/apps/packages/checksums', { root }, 'POST', undefined, new AbortController().signal);
       return Object.fromEntries(Object.entries(values).sort(([a], [b]) => a.localeCompare(b)));
     },
     async fingerprintSessions(ids, stamp, timeoutMs) {
       if (!(await request('/v1/health')).capabilities?.includes('sessionFiles')) return null;
-      return getJson(endpoint, '/v1/storage/sessions/fingerprint', { ids, stamp, timeoutMs }, 'POST', undefined, new AbortController().signal);
+      return getJson(transport.endpoint, '/v1/storage/sessions/fingerprint', { ids, stamp, timeoutMs }, 'POST', undefined, new AbortController().signal);
     },
     async removeSessionFiles(sessionId, rootSessionId = sessionId) {
       if (!(await request('/v1/health')).capabilities?.includes('sessionFiles')) return false;
       // Core has already marked this incarnation deleted. Never replay a deletion after a lost response.
-      return (await getJson(endpoint, '/v1/storage/sessions/remove', { sessionId, rootSessionId }, 'POST', undefined, new AbortController().signal)).removed;
+      return (await getJson(transport.endpoint, '/v1/storage/sessions/remove', { sessionId, rootSessionId }, 'POST', undefined, new AbortController().signal)).removed;
     },
     async stageAppPackage(operation, spec) {
       if (!(await request('/v1/health')).capabilities?.includes('appPackageStage')) return false;
-      const result = await getJson(endpoint, '/v1/apps/packages/stage/' + operation, spec, 'POST', undefined, new AbortController().signal);
+      const result = await getJson(transport.endpoint, '/v1/apps/packages/stage/' + operation, spec, 'POST', undefined, new AbortController().signal);
       return result.staged;
     },
     async extractArchive(archive, destination, offline = false) {
       if (!(await request('/v1/health')).capabilities?.includes('appArchive')) return false;
       // Never replay extraction into a partially written staging tree.
-      const result = await getJson(endpoint, '/v1/apps/packages/extract', { archive, destination, offline }, 'POST', undefined, new AbortController().signal);
+      const result = await getJson(transport.endpoint, '/v1/apps/packages/extract', { archive, destination, offline }, 'POST', undefined, new AbortController().signal);
       return result.extracted;
     },
     async appCatalogSnapshot(apps) {
       // Directory reads never wait for a daemon launch or reconnect.
-      if (!endpoint || switching) return null;
-      const socket = endpoint;
+      if (!transport.endpoint || transport.switching) return null;
+      const socket = transport.endpoint;
       const signal = AbortSignal.timeout(150);
       const health = await getJson(socket, '/v1/health', undefined, 'GET', undefined, signal);
       if (!health.capabilities?.includes('appCatalogSnapshot')) return null;
@@ -332,7 +234,7 @@ export function createHostdClient({ home, executable, idle }) {
     async launchApp(spec) {
       if (!(await request('/v1/health')).capabilities?.includes('appProcessLaunch')) return null;
       const { launchHostdApp } = await import('./hostd-app-child.mjs');
-      const socket = endpoint;
+      const socket = transport.endpoint;
       const child = await launchHostdApp(socket, spec);
       if (child) child.waitForRestart = (retryAt, signal) =>
         getJson(socket, '/v1/apps/processes/restart/wait', { retryAt }, 'POST', undefined, signal);
@@ -376,8 +278,8 @@ export function createHostdClient({ home, executable, idle }) {
     async heartbeat(enabled, since) {
       // Resource registration owns discovery and restart. A diagnostic tick
       // (including shutdown) should only use an already connected collector.
-      if (!endpoint) return [];
-      return getJson(endpoint, `/v1/resources/heartbeat/${host}`, { enabled, since });
+      if (!transport.endpoint) return [];
+      return getJson(transport.endpoint, `/v1/resources/heartbeat/${host}`, { enabled, since });
     },
     jobs: owner => request('/v1/jobs', undefined, 'GET', owner),
     job: (owner, id) => request(`/v1/jobs/${id}`, undefined, 'GET', owner),
@@ -387,7 +289,7 @@ export function createHostdClient({ home, executable, idle }) {
     async events(owner, signal, onStatus) {
       await request('/v1/health');
       const response = await new Promise((resolve, reject) => {
-        const req = http.get({ socketPath: endpoint, path: '/v1/events', agent: false, signal,
+        const req = http.get({ socketPath: transport.endpoint, path: '/v1/events', agent: false, signal,
           headers: { 'X-Moss-Owner': owner } }, resolve);
         req.once('error', reject);
         req.setTimeout(35_000, () => req.destroy(new Error('hostd 事件流超时')));

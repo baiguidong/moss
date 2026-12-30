@@ -15,7 +15,7 @@ import { registerTask, updateTaskState } from '../../utils/task/framework.js';
 import { escapeXml } from '../../utils/xml.js';
 import { backgroundAgentTask, isLocalAgentTask } from '../LocalAgentTask/LocalAgentTask.js';
 import { isMainSessionTask } from '../LocalMainSessionTask.js';
-import { isLocalShellTask, type LocalShellTaskState } from './guards.js';
+import { isLocalShellTask, markShellUnconfirmed, type LocalShellTaskState } from './guards.js';
 import { shellCompletion } from './completion.js';
 import { killTask } from './killShellTasks.js';
 
@@ -216,6 +216,7 @@ export async function spawnShellTask(input: LocalShellSpawnInput & {
   const cancelStallWatchdog = startStallWatchdog(taskId, description, toolUseId, agentId);
   void shellCommand.result.then(async result => {
     cancelStallWatchdog();
+    if (result.unconfirmed) return markShellUnconfirmed(taskId, shellCommand, setAppState);
     await flushAndCleanup(shellCommand);
     const completion = shellCompletion(command, result);
     let wasKilled = false;
@@ -330,6 +331,7 @@ function backgroundTask(taskId: string, getAppState: () => AppState, setAppState
   // Set up result handler
   void shellCommand.result.then(async result => {
     cancelStallWatchdog();
+    if (result.unconfirmed) return markShellUnconfirmed(taskId, shellCommand, setAppState);
     await flushAndCleanup(shellCommand);
     const completion = shellCompletion(task.command, result);
     let wasKilled = false;
@@ -451,11 +453,12 @@ export function backgroundExistingForegroundTask(taskId: string, shellCommand: S
       }
     };
   });
-  const cancelStallWatchdog = startStallWatchdog(taskId, description, undefined, toolUseId, agentId);
+  const cancelStallWatchdog = startStallWatchdog(taskId, description, toolUseId, agentId);
 
   // Set up result handler (mirrors backgroundTask's handler)
   void shellCommand.result.then(async result => {
     cancelStallWatchdog();
+    if (result.unconfirmed) return markShellUnconfirmed(taskId, shellCommand, setAppState);
     await flushAndCleanup(shellCommand);
     const completion = shellCompletion(command, result);
     let wasKilled = false;
@@ -486,7 +489,7 @@ export function backgroundExistingForegroundTask(taskId: string, shellCommand: S
     cleanupFn?.();
     const finalStatus = wasKilled ? 'killed' : completion.status;
     if (!wasStopping) {
-      enqueueShellNotification(taskId, description, finalStatus, result.code, setAppState, toolUseId, undefined, agentId, completion.reason);
+      enqueueShellNotification(taskId, description, finalStatus, result.code, setAppState, toolUseId, agentId, completion.reason);
     }
     void evictTaskOutput(taskId);
   });

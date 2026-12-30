@@ -74,13 +74,15 @@ test('full Stop kills only live handed-off shells in this session, once', async 
   function shell(queuedHandoff: boolean, status = 'running') {
     const id = crypto.randomUUID()
     return { id, type: 'local_bash', isBackgrounded: true, queuedHandoff, status,
-      shellCommand: { kill: () => killed.push(id), cleanup() {} } }
+      shellCommand: { async stopForShutdown() { killed.push(id); return true }, cleanup() {} } }
   }
   const handedOff = shell(true), explicit = shell(false), finished = shell(true, 'completed'), otherSession = shell(true)
   let state = { tasks: Object.fromEntries([handedOff, explicit, finished].map(task => [task.id, task])) } as unknown as import('../state/AppState').AppState
   const stop = () => killHandedOffShells(state, update => { state = update(state) })
-  stop()
-  stop()
+  const pending = [stop(), stop()]
+  expect(state.tasks[handedOff.id]?.status).toBe('running')
+  await Promise.all(pending)
+  expect(state.tasks[handedOff.id]?.status).toBe('killed')
   expect(killed).toEqual([handedOff.id])
   expect(state.tasks[explicit.id]?.status).toBe('running')
   expect(otherSession.status).toBe('running')

@@ -4,13 +4,31 @@ import path from 'node:path';
 import os from 'node:os';
 import { compareTaskIds, normalizeSessionTask, snapshotRemoteSessionTasks } from './session-tasks.mjs';
 
+function recoveredShellLabel(task) {
+  const label = task.monitor ? '监控任务'
+    : task.description === 'Electron installation' ? 'Electron 安装'
+    : task.description === 'Dependency installation' ? '依赖安装'
+    : '后台命令';
+  return label + ' · ' + task.id;
+}
+
+function shellStatusError(task, unavailable) {
+  if (task.orphaned) return '原托管服务已退出，无法核验此任务。未向旧进程号发送停止信号。';
+  if (unavailable) return '暂时无法连接进程托管服务';
+  if (task.status === 'unknown') return '暂时无法核验受管进程是否已退出';
+  if (task.error === 'OS denied process termination') return '系统拒绝停止任务，请检查进程权限';
+  if (task.error === 'Timed out waiting for managed processes') return '等待进程退出超时，请重试';
+  return task.error;
+}
+
 export function createSessionTaskService({
   MOSS_HOME,
   db,
   getAppTasks = () => [],
   getAppTaskHistory = getAppTasks,
   cancelAppTask = () => false,
-  onTaskStopped = () => {},
+  onTaskStopped = (_record, _id) => {},
+  shellTransport,
   emitToRenderer,
   getSessionRecord,
   scheduleSubAgentSessionSync,
@@ -27,24 +45,68 @@ export function createSessionTaskService({
   const saveStop = db?.prepare('INSERT OR REPLACE INTO session_shell_stops VALUES (?, ?, ?)');
   const readStops = db?.prepare('SELECT snapshot FROM session_shell_stops WHERE session_id = ?');
   const pendingStops = new WeakMap();
+  const ipcStops = new WeakMap();
+  const hostViews = new WeakMap();
+
+  async function refreshShells(record) {
+    if (!shellTransport || record.agentMode === 'remote-direct' || record.isSubAgent) return;
+    const old = hostViews.get(record);
+    const token = {};
+    hostViews.set(record, { ...old, token });
+    try {
+      const view = await shellTransport(record.id, 'list', { history: true });
+      if (hostViews.get(record)?.token !== token) return;
+      if (!view && !old?.tasks) return;
+      if (!view) throw new Error('hostd 无法核验任务状态');
+      if (old?.instanceId === view.instanceId && old.version > view.version) return;
+      hostViews.set(record, { ...view, token });
+    } catch {
+      if (hostViews.get(record)?.token !== token) return;
+      hostViews.set(record, { ...old, token, unavailable: true });
+    }
+  }
+
+  async function stopHosted(record, task) {
+    if (task.confirmed) return;
+    const row = await shellTransport(record.id, 'stop', {
+      id: task.id, agentId: task.agentId, instanceId: task.instanceId,
+    });
+    if (!row?.confirmed || row.id !== task.id || row.instanceId !== task.instanceId ||
+        row.agentId !== task.agentId || row.sessionId !== record.id) {
+      throw new Error(row?.error || '未能确认受管进程已退出');
+    }
+    await refreshShells(record);
+    if (row.status === 'stopped') onTaskStopped(record, task.id);
+  }
 
   async function stopShellsForShutdown(record, { remember = true } = {}) {
-    if (!record.runtime || record.agentMode === 'remote-direct') return;
-    await record.runtime.prepareForShutdown?.();
+    if (record.agentMode === 'remote-direct') return;
+    await record.runtime?.prepareForShutdown?.();
+    if (!remember && shellTransport) {
+      await refreshShells(record);
+      const view = hostViews.get(record);
+      if (view?.unavailable) throw new Error('无法确认后台任务状态，请重试');
+      for (const row of view?.tasks || []) {
+        if (!row.confirmed && !record.runtime?.getAppState?.()?.tasks?.[row.id]) await stopHosted(record, row);
+      }
+    }
+    if (!record.runtime) return;
     const pending = pendingStops.get(record) || new Map();
     pendingStops.set(record, pending);
     for (const task of Object.values(record.runtime.getAppState?.()?.tasks || {})) {
       if (task.type !== 'local_bash' || task.status !== 'running' || pending.has(task.id)) continue;
       const command = task.shellCommand;
+      if (remember && command?.managed && task.isBackgrounded && !task.agentId) continue;
       if (!command?.stopForShutdown) throw new Error(`无法确认后台任务 ${task.id} 已结束`);
       pending.set(task.id, { task, command });
     }
     for (const [id, entry] of pending) {
       const { task, command } = entry;
-      if (entry.stopped === undefined) entry.stopped = await command.stopForShutdown();
-      if (entry.stopped) {
+      if (!entry.stopped) entry.stopped = await command.stopForShutdown();
+      if (!entry.stopped) throw new Error(`未能确认后台任务 ${id} 已结束`);
+      if (!command.managed || command.managed.row.status === 'stopped') {
         onTaskStopped(record, id);
-        if (remember) saveStop.run(record.id, id, JSON.stringify({
+        if (remember && !command.managed) saveStop?.run(record.id, id, JSON.stringify({
           id, toolUseId: task.toolUseId, description: task.description, command: task.command,
           kind: task.kind === 'monitor' ? 'monitor' : 'shell', status: 'killed', stopReason: 'client-quit',
           isBackgrounded: true, startTime: task.startTime, endTime: Date.now(), exitCode: null,
@@ -60,12 +122,16 @@ export function createSessionTaskService({
       const liveTasks = state?.tasks ? Object.values(state.tasks)
         .filter((t) => t && t.type === 'local_bash')
         .map((t) => {
+          const managed = t.shellCommand?.managed?.row;
           return {
             id: t.id,
             description: t.description || '',
             command: typeof t.command === 'string' ? t.command : '',
             kind: t.kind === 'monitor' ? 'monitor' : 'shell',
-            status: t.status,
+            agentId: t.agentId || 'root',
+            status: t.stopRequested ? 'stopping' : t.stopStatus || managed?.status || t.status,
+            error: t.stopError || managed?.error,
+            ...(managed && { managed: true, version: managed.version, instanceId: managed.instanceId }),
             isBackgrounded: t.isBackgrounded !== false,
             startTime: t.startTime ?? null,
             endTime: t.endTime ?? null,
@@ -73,9 +139,25 @@ export function createSessionTaskService({
           };
         }) : [];
       const merged = new Map(liveTasks.map(task => [task.id, task]));
+      const view = hostViews.get(sessionRecord);
+      for (const task of view?.tasks || []) {
+        if (!task.isBackgrounded || task.sessionId !== sessionRecord.id) continue;
+        const local = merged.get(task.id);
+        if (local && !task.confirmed && (!['starting', 'running', 'stopping', 'unknown', 'stop_failed'].includes(local.status) ||
+            local.instanceId === task.instanceId && local.version > task.version)) continue;
+        const unknown = view.unavailable && !task.confirmed;
+        merged.set(task.id, {
+          ...local, id: task.id, agentId: task.agentId, kind: task.monitor ? 'monitor' : 'shell',
+          description: local?.description || recoveredShellLabel(task), command: local?.command || '',
+          isBackgrounded: true, managed: true, orphaned: task.orphaned, version: task.version, instanceId: task.instanceId,
+          status: unknown ? 'unknown' : task.status === 'stopped' ? 'killed' : task.status,
+          startTime: task.startTime, endTime: task.endTime ?? null, exitCode: task.exitCode ?? null,
+          error: shellStatusError(task, unknown),
+        });
+      }
       for (const row of readStops?.all(sessionRecord.id) || []) {
         const stopped = JSON.parse(row.snapshot);
-        merged.set(stopped.id, stopped);
+        if (!merged.has(stopped.id)) merged.set(stopped.id, stopped);
       }
       for (const task of appTasks) merged.set(task.id, {
         id: task.id, kind: 'app', appId: task.appId, route: task.route,
@@ -87,8 +169,8 @@ export function createSessionTaskService({
         (left, right) => (left.startTime ?? 0) - (right.startTime ?? 0),
       );
       return snapshot;
-    } catch {
-      return [];
+    } catch (error) {
+      throw new Error('无法读取后台任务状态', { cause: error });
     }
   }
 
@@ -106,13 +188,18 @@ export function createSessionTaskService({
       const current = ++revision;
       if (sessionRecord.runtime !== runtime) return;
       let appTasks;
-      try { appTasks = await getAppTaskHistory(sessionRecord.id); } catch { return; }
+      try {
+        appTasks = await getAppTaskHistory(sessionRecord.id);
+        await refreshShells(sessionRecord);
+      } catch { return; }
       if (current !== revision || sessionRecord.runtime !== runtime || sessionRecord.backgroundTaskWatcherRuntime !== runtime) return;
-      const tasks = snapshotBackgroundTasks(sessionRecord, appTasks);
-      const json = JSON.stringify(tasks);
+      let tasks;
+      try { tasks = snapshotBackgroundTasks(sessionRecord, appTasks); } catch { return; }
+      const unavailable = hostViews.get(sessionRecord)?.unavailable;
+      const json = JSON.stringify({ tasks, unavailable });
       if (json === lastJson) return;
       lastJson = json;
-      emitToRenderer('agent:background-tasks', { sessionId: sessionRecord.id, tasks });
+      emitToRenderer('agent:background-tasks', { sessionId: sessionRecord.id, tasks, unavailable });
     };
     const unsubscribe = runtime.subscribe(() => {
       scheduleSubAgentSessionSync(sessionRecord);
@@ -287,7 +374,10 @@ export function createSessionTaskService({
 
   function findTaskOutputPath(sessionRecord, taskId) {
     if (!/^[\w.-]+$/.test(String(taskId))) return null;
-    const cached = taskOutputPathCache.get(taskId);
+    const cacheKey = sessionRecord.id + ':' + taskId;
+    const hosted = hostViews.get(sessionRecord)?.tasks?.find(t => t.id === taskId && t.sessionId === sessionRecord.id);
+    if (hosted && path.basename(hosted.outputPath) === taskId + '.output') return hosted.outputPath;
+    const cached = taskOutputPathCache.get(cacheKey);
     if (cached && fs.existsSync(cached)) return cached;
 
     const engineSessionIds = [
@@ -305,7 +395,7 @@ export function createSessionTaskService({
       for (const sid of engineSessionIds) {
         const candidate = path.join(claudeTmp, dir, sid, 'tasks', `${taskId}.output`);
         if (fs.existsSync(candidate)) {
-          taskOutputPathCache.set(taskId, candidate);
+          taskOutputPathCache.set(cacheKey, candidate);
           return candidate;
         }
       }
@@ -331,7 +421,9 @@ export function createSessionTaskService({
   function registerIpc(ipcMain) {
     ipcMain.handle('agent:list-background-tasks', async (_event, { sessionId }) => {
       const sessionRecord = getSessionRecord(sessionId);
-      return { tasks: snapshotBackgroundTasks(sessionRecord, await getAppTaskHistory(sessionRecord.id)) };
+      await refreshShells(sessionRecord);
+      return { tasks: snapshotBackgroundTasks(sessionRecord, await getAppTaskHistory(sessionRecord.id)),
+        unavailable: hostViews.get(sessionRecord)?.unavailable };
     });
 
     ipcMain.handle('agent:task-output', async (_event, { sessionId, taskId, maxBytes }) => {
@@ -348,15 +440,42 @@ export function createSessionTaskService({
     ipcMain.handle('agent:kill-task', async (_event, { sessionId, taskId }) => {
       if (cancelAppTask(sessionId, taskId)) return { ok: true };
       const sessionRecord = getSessionRecord(sessionId);
+      const pending = ipcStops.get(sessionRecord) || new Map();
+      ipcStops.set(sessionRecord, pending);
+      if (!pending.has(taskId)) {
+        const result = stopSessionTask(sessionRecord, taskId).finally(() => pending.delete(taskId));
+        pending.set(taskId, result);
+      }
+      return pending.get(taskId);
+    });
+
+    async function stopSessionTask(sessionRecord, taskId) {
       const state = sessionRecord.runtime?.getAppState?.();
       const task = state?.tasks?.[taskId];
+      if (!task && shellTransport && sessionRecord.agentMode !== 'remote-direct') {
+        try {
+          await refreshShells(sessionRecord);
+          const hosted = hostViews.get(sessionRecord)?.tasks?.find(t =>
+            t.id === taskId && t.sessionId === sessionRecord.id && t.isBackgrounded);
+          if (hosted) {
+            await stopHosted(sessionRecord, hosted);
+            return { ok: true };
+          }
+        } catch (error) { return { ok: false, error: error.message }; }
+      }
+      if (task?.type === 'local_bash' && task.status === 'killed') return { ok: true };
       if (!task || task.status !== 'running') {
         return { ok: false, error: 'Task is not running.' };
       }
       try {
         if (typeof sessionRecord.runtime?.stopTask === 'function') {
-          await sessionRecord.runtime.stopTask(taskId);
-          onTaskStopped(sessionRecord, taskId);
+          const result = await sessionRecord.runtime.stopTask(taskId);
+          await refreshShells(sessionRecord);
+          const status = result?.status || task.shellCommand?.managed?.row.status;
+          if (result === false || (task.shellCommand?.managed && !task.shellCommand.managed.row.confirmed)) {
+            return { ok: false, error: '未能确认受管进程已退出' };
+          }
+          if (status !== 'completed' && status !== 'failed') onTaskStopped(sessionRecord, taskId);
           return { ok: true };
         }
         if (task.type !== 'local_bash') {
@@ -375,7 +494,7 @@ export function createSessionTaskService({
       } catch (err) {
         return { ok: false, error: String(err?.message || err) };
       }
-    });
+    }
   }
 
   return {
