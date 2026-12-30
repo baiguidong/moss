@@ -72,6 +72,7 @@ const inputSchema = lazySchema(() =>
       ])
       .describe('The LSP operation to perform'),
     filePath: z.string().describe('The absolute or relative path to the file'),
+    query: z.string().optional().describe('Symbol search text for workspaceSymbol only'),
     line: z
       .number()
       .int()
@@ -471,7 +472,7 @@ function getMethodAndParams(
       return {
         method: 'workspace/symbol',
         params: {
-          query: '', // Empty query returns all symbols
+          query: input.query ?? '',
         },
       }
     case 'goToImplementation':
