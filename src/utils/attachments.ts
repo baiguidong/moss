@@ -2295,9 +2295,8 @@ interface AtMentionedFileLines {
 export function parseAtMentionedFileLines(
   mention: string,
 ): AtMentionedFileLines {
-  // Parse mentions like "file.txt#L10-20", "file.txt#heading", or just "file.txt"
-  // Supports line ranges (#L10, #L10-20) and strips non-line-range fragments (#heading)
-  const match = mention.match(/^([^#]+)(?:#L(\d+)(?:-(\d+))?)?(?:#[^#]*)?$/)
+  // Both #10-20 and #L10-20 select lines. Other fragments are headings.
+  const match = mention.match(/^([^#]+)(?:#L?(\d+)(?:-(\d+))?)?(?:#[^#]*)?$/)
 
   if (!match) {
     return { filename: mention }
