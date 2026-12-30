@@ -44,6 +44,8 @@ import { OpenEditorsTool } from './tools/MossTool/OpenEditorsTool.js'
 import { SuggestSessionTool } from './tools/MossTool/SuggestSessionTool.js'
 import { createProjectMemoryTool, createProjectResultTool, type ProjectMemoryProvider, type ProjectResultProvider } from './tools/ProjectMemoryTool/ProjectMemoryTool.js'
 import { createProjectCreationTool, type ProjectCreationProvider } from './tools/ProjectCreationTool/ProjectCreationTool.js'
+import { createWorldRoomTools, type WorldRoomProvider } from './tools/WorldRoomTool/WorldRoomTool.js'
+export { worldRoomEngine } from './tools/WorldRoomTool/worldRoomEngine.js'
 import { createProjectResourceTool, type ProjectResourceProvider } from './tools/ProjectCreationTool/ProjectResourceTool.js'
 import { MOSS_PRESENTATION_PROMPT } from '../ui/src/shared/presentation-contracts.mjs'
 import {
@@ -544,6 +546,7 @@ export interface ClaudeSessionOptions {
   /** Dynamically expose authenticated Moss Server Agent Mail operations. */
   agentMailEnabled?: boolean
   /** Tools contributed by enabled Apps. */
+  worldRooms?: WorldRoomProvider
   projectMemory?: ProjectMemoryProvider
   projectResult?: ProjectResultProvider
   /** Host callback for the dedicated natural-language project creation session. */
@@ -614,6 +617,7 @@ type ResolvedClaudeSessionOptions = {
   coordinatorMode: boolean
   onAppEvent?: (event: MossAppEvent) => Promise<MossAppEventResult>
   agentMailEnabled: boolean
+  worldRooms?: WorldRoomProvider
   projectMemory?: ProjectMemoryProvider
   projectResult?: ProjectResultProvider
   projectCreation?: ProjectCreationProvider
@@ -963,6 +967,7 @@ export class ClaudeSession {
       projectMemory: opts.projectMemory,
       projectResult: opts.projectResult,
       projectCreation: opts.projectCreation,
+      worldRooms: opts.worldRooms,
       projectResources: opts.projectResources,
       appTools: Array.isArray(opts.appTools) ? [...opts.appTools] : [],
       readOnlyBashOnly: opts.readOnlyBashOnly === true,
@@ -1291,6 +1296,7 @@ export class ClaudeSession {
           ...(this.#opts.desktopContextEnabled ? [OpenEditorsTool, TerminalCommandsTool] : []),
           ...(this.#opts.suggestionsEnabled ? [SuggestSessionTool] : []),
           ...(this.#opts.agentMailEnabled ? [MossMailTool] : []),
+          ...(this.#opts.worldRooms ? createWorldRoomTools(this.#opts.worldRooms) : []),
           ...(this.#opts.projectMemory ? [createProjectMemoryTool(this.#opts.projectMemory)] : []),
           ...(this.#opts.projectResult ? [createProjectResultTool(this.#opts.projectResult)] : []),
           ...(this.#opts.projectCreation ? [createProjectCreationTool(this.#opts.projectCreation)] : []),

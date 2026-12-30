@@ -1252,17 +1252,17 @@ export default function App() {
     appIds: string[] = [],
     appServiceIds: string[] = [],
     onCreated?: (sessionId: string) => void,
-    projectOptions?: { workModeId?: string; projectId?: string; mode?: 'chat' | 'boss'; skillIds?: string[]; projectCreationMode?: boolean },
+    sessionOptions?: { workModeId?: string; projectId?: string; mode?: 'chat' | 'boss'; skillIds?: string[]; projectCreationMode?: boolean; worldRoom?: import('./lib/world-preferences').WorldContext },
     model?: string | null,
   ) => {
     const payload: { title?: string; workspace?: string; assistant_name?: string; appIds?: string[]; appServiceIds?: string[]; permissionMode?: PermissionMode; agentMode: 'local' | 'remote-direct'; model?: string } = { agentMode };
     if (workspace) payload.workspace = workspace;
     if (title) payload.title = title;
-    if (assistantName || projectOptions) payload.assistant_name = assistantName || '';
+    if (assistantName || sessionOptions) payload.assistant_name = assistantName || '';
     payload.appIds = agentMode === 'local' ? appIds : appIds.filter(id => connectorIdFromApp(apps.find(app => (app.id || app.name) === id))); if (agentMode === 'local') payload.appServiceIds = appServiceIds;
     if (permissionMode) payload.permissionMode = permissionMode;
     if (model?.trim()) payload.model = model.trim();
-    const created = await window.agentDesktop.createSession({ ...payload, ...projectOptions });
+    const created = await window.agentDesktop.createSession({ ...payload, ...sessionOptions });
     setSummaries((prev) => upsertSummary(prev, created.summary));
     activeSessionIdRef.current = created.summary.id;
     activeDetailRef.current = created.detail;
@@ -3991,19 +3991,18 @@ export default function App() {
           {(activeView === 'world' || worldDetached) && (
             <div className={activeView === 'world' ? 'h-full min-h-0' : 'hidden'}>
               <React.Suspense fallback={<div className="p-4 text-sm">正在打开工作室…</div>}>
-                <MossWorld key={toolScope} account={toolScope} onDetach={setWorldDetached} sessions={summaries} projects={projects} pending={pendingWorkItems}
+                <MossWorld key={toolScope} account={toolScope} onDetach={setWorldDetached} sessions={summaries} pending={pendingWorkItems}
                   notifications={appNotifications} currentId={activeSessionId} sessionState={sessionListState}
-                  refresh={projectRefreshSignal} notificationCenter={renderNotificationCenter(true)}
-                  onSession={handleSelectSession} onNew={project => project ? handleNewProjectSession(project) : handleNewSession()}
-                  onProject={(project, assets) => {
-                    if (assets) sessionStorage.setItem('ui.returnToAssets', project.id);
-                    setActiveProjectId(project.id);
-                    setActiveView('projects');
+                  notificationCenter={renderNotificationCenter(true)}
+                  onSession={handleSelectSession} onNew={()=>handleNewSession()}
+                  onDesign={async (name, worldRoom) => {
+                    await createAndOpenSession('Moss 世界 · '+name, undefined, undefined, undefined,
+                      'local', [], [], undefined, { mode:'chat', skillIds:['bob'], worldRoom });
                   }}
                   onPending={item => item.operation ? setActiveView('drafts') : void handleOpenPendingWork(item)}
                   onInbox={() => setActiveView('pending')}
                   onResources={() => setActiveView('overview')}
-                  onRefresh={refreshProjectWorkspace}
+                  onRefresh={async ()=>{await refreshSummaries();}}
                 />
               </React.Suspense>
             </div>
@@ -4045,6 +4044,14 @@ export default function App() {
               <ChatArea
                 plainConversation={plainConversation}
                 sessionNavigation={sessionNavigation}
+                onReturnToWorld={activeDetail?.id === activeSessionId && activeDetail.worldRoomId ? async () => {
+                  try {
+                    await window.agentDesktop.worldRooms({ action: 'select', id: activeDetail.worldRoomId });
+                  } catch {
+                    showPermissionNotice('原房间不可用，已打开房间列表中的当前房间。', 'error', 4000);
+                  }
+                  setActiveView('world');
+                } : undefined}
                 messages={chatMessages}
                 onRetryReply={handleRetryReply}
                 history={activeDetail?.id === activeSessionId ? activeDetail.history : undefined}

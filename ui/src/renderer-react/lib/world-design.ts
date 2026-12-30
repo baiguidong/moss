@@ -1,7 +1,5 @@
-import type { WorldTemplate } from '../../../../worlds/studio/templates';
-
 export const furniture = {
-  executive: '主桌和工椅', library: '项目陈列柜', delivery: '成果台', salon: '会客沙发',
+  executive: '主桌和工椅', library: '房间陈列柜', delivery: '陈列台', salon: '会客沙发',
   table: '茶几', board: '决策板', custom: '自定义陈设',
 };
 export type ObjectId = keyof typeof furniture;
@@ -69,18 +67,19 @@ export function designFromText(text:string, base: Design): Design {
     if (!Object.hasOwn(furniture,id) || !change || typeof change !== 'object') throw Error('未知物件 '+id);
     const item = {...identity, ...layout[id as ObjectId], ...change};
     for (const [key, [lo,hi]] of Object.entries(id === 'custom' ? decorationLimits : limits)) {
-      const v = item[key];
+      const v = item[key as keyof typeof limits];
       if (!Number.isFinite(v) || v < lo || v > hi) throw Error(id+' 的 '+key+' 超出范围');
     }
     if (item.color !== undefined && !/^#[a-f\d]{6}$/i.test(item.color)) throw Error('颜色格式应为 #RRGGBB');
-    layout[id as ObjectId] = {x:item.x,z:item.z,angle:item.angle,scale:item.scale,color:item.color};
+    const validated: Transform = { x: item.x, z: item.z, angle: item.angle, scale: item.scale, color: item.color };
     if (id === 'custom' && item.support !== undefined) {
       if (!['executive','table','floor'].includes(item.support)) throw Error('未知支撑面 '+item.support);
-      layout.custom.support = item.support;
+      validated.support = item.support;
     }
+    layout[id as ObjectId] = validated;
   }
   const pipe = 'pipe' in raw ? raw.pipe : base.pipe;
-  parsePipe(pipe);
+  if (!parsePipe(pipe).length && pipe) throw Error('没有收到有效的物件');
   const next: Design = {...base,layout,pipe};
   for (const key of ['theme','plant'] as const) {
     if ([0,1,2].includes(raw[key])) next[key] = raw[key];
@@ -120,39 +119,6 @@ export function putDecoration(base: Design, item: Decoration): Design {
   if (index < 0) items.push(item);
   else items[index] = item;
   return {...base,items};
-}
-
-export function proposalFromText(text: string, base: Design): Design {
-  const raw = JSON.parse(text.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,''));
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw Error('未收到布置方案');
-  const {layout = {}, op, pipe, target, name, transform} = raw;
-  if (op && !['add','edit','layout'].includes(op)) throw Error('请在布置面板中确认删除物件');
-  const objectOperation = op === 'edit' || op === 'add' || pipe !== undefined;
-  if (objectOperation && (Object.keys(layout).length || op === 'layout'))
-    throw Error('请一次只调整一件陈设，原有布局已保留');
-  if (Object.hasOwn(layout,'custom')) throw Error('请通过物件编号修改陈设');
-  let next = designFromText(JSON.stringify({layout}),base);
-  if (objectOperation) {
-    const existing = op === 'edit' ? decorations(base).find(item => item.id === target) : undefined;
-    if (op === 'edit' && !existing) throw Error('找不到要修改的物件');
-    const source = pipe ?? existing?.pipe;
-    if (!source || !parsePipe(source).length) throw Error('没有收到有效的物件，已保留原布局');
-    if (!existing && base.pipe && !op && source.includes(base.pipe)) throw Error('请只生成新增物件，已保留原布局');
-    const custom = {...existing?.transform,...transform};
-    const change = designFromText(JSON.stringify({layout:{custom}}),original);
-    const id = existing?.id ?? (base.pipe ? 'item-'+(crypto.randomUUID?.() ?? crypto.getRandomValues(new Uint32Array(3)).join('-')) : 'custom');
-    next = putDecoration(next,{
-      id, pipe:source, name:typeof name === 'string' && name.trim() ? name.trim().slice(0,32) :
-        existing?.name || '陈设 '+(decorations(base).length+1),
-      transform:change.layout.custom!,
-    });
-  }
-  const normalized = designFromText(JSON.stringify(next),original);
-  const signature = (value:Design) => JSON.stringify([
-    Object.keys(furniture).map(key=>({...identity,...value.layout[key]})), decorations(value),
-  ]);
-  if (signature(base) === signature(normalized)) throw Error('方案没有产生变化，已保留原布局');
-  return normalized;
 }
 
 export type SceneGeometry = { sourceIds: string[]; geometry: unknown[] };

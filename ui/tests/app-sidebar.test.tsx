@@ -131,6 +131,15 @@ describe('app sidebar more menu', () => {
       .toEqual(['overview', 'world', 'mail', 'cron']);
   });
 
+  test('room sessions enable the filter and stay searchable outside recent sessions', () => {
+    const sessions = [{ id: 'room', title: '靠窗的茶几', worldRoomId: 'skyline', busy: false }];
+    const html = renderSidebar({ sessions, activeSessionId: 'room' });
+    expect(html).toContain('aria-label="筛选会话，当前为最近会话"');
+    expect(html).not.toContain('靠窗的茶几');
+    expect(renderSidebar({ sessions, collapsed: true })).not.toContain('靠窗的茶几');
+    expect(renderSidebar({ sessions, searchQuery: '茶几' })).toContain('靠窗的茶几');
+  });
+
   test('applies the same dependency to collaborative mailbox sessions', () => {
     const mailSession = {
       id: 'mail-session',

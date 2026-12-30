@@ -1,62 +1,181 @@
 import { expect, test } from 'bun:test';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createWorkspaceFileService } from '../src/workspace-files.mjs';
-import { createWorldDesignTasks } from '../src/world-design-tasks.mjs';
+import { createWorldRooms } from '../src/world-rooms.mjs';
+import { worldRoomEngine } from '../../src/tools/WorldRoomTool/worldRoomEngine';
 import * as T from '../node_modules/three/build/three.module.js';
 import { forestOffice, skyline } from '../../worlds/studio/templates';
-import { customParts, placeItem, syncDecorations } from '../../worlds/studio/placement.js';
-import { decorations, proposalFromText, designFromText, original, parsePipe, samplePipe } from '../src/renderer-react/lib/world-design';
+import { customParts, validatePlacements, syncDecorations } from '../../worlds/studio/placement.js';
+import { createInspection } from '../../worlds/studio/inspection.js';
+import { decorations, designFromText, original, parsePipe, samplePipe } from '../src/renderer-react/lib/world-design';
 
-test('design session edits a private file copy and receives only a short task', async () => {
-  const previous = Object.getOwnPropertyDescriptor(globalThis, 'window');
-  const workspace = mkdtempSync(join(tmpdir(),'moss-room-'));
-  const id = 'world-design-'+crypto.randomUUID();
-  const summary = {id,workspace,sessionDir:workspace,agentMode:'local'};
-  let created = false;
-  const service = createWorkspaceFileService({assertWorkspaceVersionIdle(){},allowMediaRoot(){}});
-  const load = name=>readFileSync(join(workspace,name),'utf8');
-  const worldDesign = createWorldDesignTasks({
-    getSession:()=>created ? summary : undefined,
-    allowFullAccess:()=>true,
-    async createSession(request) {
-      expect(request.permissionMode).toBe('bypassPermissions');
-      created = true;
-      expect(request.skillIds).toEqual(['bob']);
-      return {summary};
-    },
-    async send({sessionId,prompt}) {
-      expect(sessionId).toBe(id);
-      expect(prompt.length).toBeLessThan(100);
-      expect(prompt).toContain('ROOM.md');
-      expect(prompt).toContain('调整布局');
-      expect(load('BOB.md')).toBe(readFileSync(new URL('../../skills/bob/SKILL.md',import.meta.url),'utf8'));
-      expect(load('scene.json')).toContain(skyline.description);
-      expect(load('template.pipe').length).toBeGreaterThan(100000);
-      expect(load('custom.pipe')).toBe(samplePipe);
-      const copy=JSON.parse(load('room.json'));
-      copy.layout.library={x:-1};
-      writeFileSync(join(workspace,'room.json'),JSON.stringify(copy));
-      writeFileSync(join(workspace,'default.json'),'{}');
-      return {ok:true,assistantText:'已完成'};
-    },
-  });
-  const agentDesktop = {worldDesign,readWorkspaceFile:({filePath})=>service.readWorkspaceFile(summary,filePath)};
+test('ordinary chats operate on one account library and keep built-ins immutable', async () => {
+  const root = mkdtempSync(join(tmpdir(),'moss-library-'));
+  let owner='one';
+  const setup = () => createWorldRooms({root,owner:()=>owner,engine:async()=>worldRoomEngine,confirmDelete:async()=>true});
+  const host = setup();
+  const record = {id:crypto.randomUUID(), sessionDir:join(root,'session'),skillIds:['bob']};
   try {
-    Object.defineProperty(globalThis,'window',{configurable:true,value:{agentDesktop}});
-    const start = {...original,pipe:samplePipe};
-    const {startDesign,awaitDesign} = await import('../src/renderer-react/lib/world-design-workspace');
-    await startDesign(id,'调整布局',start,skyline);
-    const result = await awaitDesign(id,start,skyline);
-    expect(result.layout.library.x).toBe(-1);
-    expect(result.pipe).toBe(samplePipe);
-    expect(start.layout).toEqual({});
-    expect(original).toEqual({layout:{},pipe:''});
-  } finally {
-    rmSync(workspace,{recursive:true,force:true});
-    if (previous) Object.defineProperty(globalThis,'window',previous);
-    else Reflect.deleteProperty(globalThis,'window');
+    expect(host.tools({...record,skillIds:[]})).toBeNull();
+    await host.bind(record,{roomId:'skyline',version:0,focused:'library',geometry:[['library','book',[0,0,0],[1,1,1]]]});
+    const {call,prompt}=host.tools(record)!;
+    expect(prompt).toContain('WorldQuery');
+    const list=await call('WorldList',{});
+    expect(list.templates.map(row=>row.id)).toEqual(['forest-studio','skyline']);
+    const scene=await call('WorldQuery',{geometry:true});
+    expect(scene.focused).toBe('library');
+    expect(scene.geometry).toHaveLength(1);
+    await expect(call('WorldDelete',{roomId:'skyline',version:0,name:'云端会客厅'})).rejects.toThrow('模板');
+    const created=await call('WorldSave',{roomId:'skyline',version:0,name:'云边',
+      items:[{id:'item-cup',name:'杯子',pipe:'cup=cyl(.14,.42)',support:'executive',x:3,z:.65}]});
+    const roomId=created.saved.id;
+    expect(created.saved.version).toBe(1);
+    expect((await call('WorldQuery',{roomId:'skyline'})).scene.items).toEqual([]);
+    expect((await call('WorldQuery',{objectId:'item-cup'})).scene.items[0].pipe).toContain('cyl');
+    expect((await setup().tools({...record})!.call('WorldQuery',{})).id).toBe(roomId);
+    await expect(call('WorldSave',{roomId,version:1,items:[{id:'item-cup',x:12}]})).rejects.toThrow('边界');
+    const updated=await call('WorldSave',{roomId,version:1,name:'云上',items:[{id:'item-cup',color:'#102030'}]});
+    expect(updated.saved.id).toBe(roomId);
+    expect(updated.saved.version).toBe(2);
+    expect((await call('WorldList',{})).rooms).toHaveLength(1);
+    await expect(call('WorldSave',{roomId,version:1,theme:1})).rejects.toThrow('已经更新');
+    await expect(call('WorldSave',{roomId,version:2,copy:true,name:'云上'})).rejects.toThrow('同名');
+    const copy=await call('WorldSave',{roomId,version:2,copy:true,name:'新副本',remove:['item-cup']});
+    expect(copy.saved.id).not.toBe(roomId);
+    const view = await host.library({action:'list'});
+    expect(view.rooms.filter(room => room.design).map(room => room.id)).toEqual([copy.saved.id]);
+    const selection = await host.library({action:'select', id:roomId});
+    expect(selection.rooms.find(room=>room.id===roomId)?.design.items[0].pipe).toContain('cyl');
+    expect(selection.rooms.find(room=>room.id===copy.saved.id)).not.toHaveProperty('design');
+    const builtin = await host.library({action:'select',id:'skyline'});
+    expect(builtin.rooms.some(room=>'design' in room)).toBe(false);
+    expect((await call('WorldQuery',{})).scene.items).toHaveLength(0);
+    expect((await call('WorldQuery',{roomId})).scene.items).toHaveLength(1);
+    await expect(call('WorldDelete',{roomId,version:2,name:'错误'})).rejects.toThrow('核对');
+    await call('WorldDelete',{roomId:copy.saved.id,version:1,name:'新副本'});
+    expect((await call('WorldList',{})).current).toBe('skyline');
+    owner='two';
+    expect(host.tools(record)).toBeNull();
+    expect((await host.library({action:'list'})).rooms).toEqual([]);
+    await expect(call('WorldList',{})).rejects.toThrow('账号已切换');
+  } finally {rmSync(root,{recursive:true,force:true});}
+});
+
+test('deletion requires one explicit decision on the same account, room and revision', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'moss-delete-'));
+  try {
+    let owner = 'me';
+    const base = { root, owner: () => owner, engine: async () => worldRoomEngine };
+    let decisions = 0;
+    let decide = async () => false;
+    const host = createWorldRooms({ ...base, confirmDelete: async () => { decisions++; return decide(); } });
+    const record = { id: 'design', sessionDir: join(root, 'session'), skillIds: ['bob'] };
+    await host.bind(record, { roomId: forestOffice.id, version: 0 });
+    const { call } = host.tools(record)!;
+    const { saved } = await call('WorldSave', { roomId: forestOffice.id, version: 0, name: '书房' });
+    const input = { roomId: saved.id, name: saved.name, version: saved.version };
+    await expect(call('WorldDelete', { ...input, name: '卧室' })).rejects.toThrow('核对');
+    expect(decisions).toBe(0);
+    await expect(createWorldRooms(base).tools(record)!.call('WorldDelete', input)).rejects.toThrow('未获确认');
+    expect(await call('WorldDelete', input)).toMatchObject({ cancelled: true, name: '书房' });
+    expect((await call('WorldQuery', {})).version).toBe(1);
+    decide = async () => { owner = 'other'; return true; };
+    await expect(call('WorldDelete', input)).rejects.toThrow('账号已切换');
+    owner = 'me';
+    const controller = new AbortController();
+    decide = async () => { controller.abort(); return true; };
+    await expect(call('WorldDelete', input, controller.signal)).rejects.toThrow();
+    decide = async () => {
+      // A concurrent save must finish without waiting for the pending decision.
+      await call('WorldSave', { ...input, theme: 1 });
+      return true;
+    };
+    await expect(call('WorldDelete', input)).rejects.toThrow('已经更新');
+    expect((await call('WorldQuery', {})).version).toBe(2);
+    decide = async () => true;
+    await call('WorldDelete', { ...input, version: 2 });
+    expect(decisions).toBe(5);
+    expect((await call('WorldList', {})).rooms).toHaveLength(0);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test('concurrent chats cannot overwrite each other or turn a template into a saved room', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'moss-chats-'));
+  try {
+    const host = createWorldRooms({ root, owner: () => 'owner', engine: async () => worldRoomEngine });
+    const chat = async (id, roomId, version) => {
+      const record = { id, sessionDir: join(root, id), skillIds: ['bob'] };
+      await host.bind(record, { roomId, version });
+      return host.tools(record)!.call;
+    };
+    const first = await chat('first', forestOffice.id, 0);
+    const list = await first('WorldList', {});
+    expect(list.templates.map(({ id, name }) => [id, name])).toEqual(
+      [forestOffice, skyline].map(({ id, name }) => [id, name]));
+    await expect(first('WorldSave', { roomId: forestOffice.id, version: 0 })).rejects.toThrow('名称');
+    const created = await first('WorldSave', { roomId: forestOffice.id, version: 0, name: '工作室' });
+    const roomId = created.saved.id;
+    const second = await chat('second', roomId, 1);
+    const result = await Promise.allSettled([
+      first('WorldSave', { roomId, version: 1, name: '更新后的名字' }),
+      second('WorldSave', { roomId, version: 1, theme: 2 }),
+    ]);
+    expect(result.filter(row => row.status === 'fulfilled')).toHaveLength(1);
+    expect(result.find(row => row.status === 'rejected')?.reason.message).toContain('WorldQuery');
+    const current = await second('WorldQuery', {});
+    expect(current.version).toBe(2);
+    expect(current.name).toBe('更新后的名字');
+    expect(current.scene.theme).toBe(0);
+    await second('WorldSave', { roomId, version: current.version, theme: 2 });
+    expect((await first('WorldQuery', {})).name).toBe('更新后的名字');
+    expect((await first('WorldQuery', {})).scene.theme).toBe(2);
+    expect((await first('WorldQuery', { roomId: forestOffice.id })).scene.theme).toBe(0);
+    expect((await host.library({ action: 'list' })).rooms).toHaveLength(1);
+    await expect(host.library({ action: 'delete', id: roomId })).rejects.toThrow('未知');
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test('a legacy room is imported only once, even after being deleted',async()=>{
+  const root=mkdtempSync(join(tmpdir(),'moss-migrate-'));
+  try {
+    const host=createWorldRooms({root,owner:()=>null,engine:async()=>worldRoomEngine,confirmDelete:async()=>true});
+    const legacy={rooms:[{name:'旧版',id:'a',templateId:'forest-studio',design:original}],selected:'a'};
+    const migrated=await host.library({action:'list',legacy});
+    expect(migrated.rooms).toHaveLength(1);
+    expect(migrated.selected).toBe(migrated.rooms[0].id);
+    const record={id:'one',sessionDir:join(root,'one'),skillIds:['bob']};
+    await host.bind(record,{roomId:migrated.selected,version:1});
+    await host.tools(record)!.call('WorldDelete',{roomId:migrated.selected,name:'旧版',version:1});
+    expect((await host.library({action:'list',legacy})).rooms).toHaveLength(0);
+  } finally {rmSync(root,{recursive:true,force:true});}
+});
+
+test('inspection centers visible geometry in desktop and mobile viewers',()=>{
+  const scene = new T.Scene(), root = new T.Group();
+  const mesh = new T.Mesh(new T.BoxGeometry(4,2,1));
+  root.add(mesh);
+  const hidden = new T.Mesh(new T.BoxGeometry(100,100,100));
+  hidden.visible = false;
+  root.add(hidden);
+  root.position.set(6,1,2);
+  scene.add(root);
+  for(const [width,height] of [[1280,760],[390,804]]) {
+    const camera = new T.PerspectiveCamera(40,width/height,.1,100);
+    const inspection = createInspection(camera,{groups:{salon:root},width,height},scene);
+    expect(inspection.pick(mesh)).toBe('salon');
+    inspection.select('salon');
+    inspection.frame();
+    const center = root.position.clone().project(camera);
+    expect((center.x+1)*width/2).toBeCloseTo(width/2);
+    expect((1-center.y)*height/2).toBeCloseTo((height+56)/2);
+    const distance=camera.position.distanceTo(root.position);
+    inspection.zoom(.8);
+    inspection.frame();
+    expect(camera.position.distanceTo(root.position)).toBeLessThan(distance);
+    inspection.select('');
+    inspection.frame();
+    expect(camera.view.enabled).toBe(false);
   }
 });
 
@@ -78,47 +197,59 @@ test('invalid geometry and unbounded layouts do not reach the renderer', () => {
   expect(()=>parsePipe(Array.from({length:101},(_,i)=>'p'+i+'=sphere(1)').join('\n'))).toThrow();
 });
 
-test('additional objects survive edit, undo snapshot and reload without replacing legacy geometry', () => {
-  const propose = (data,base=original) => proposalFromText(JSON.stringify(data),base);
-  const first = placeItem(propose({pipe:samplePipe}), 'custom',skyline,true);
-  const second = propose({op:'add',name:'球',pipe:'p=sphere(.3)|move(0,0,.3)'},first);
-  const target = second.items![0].id;
-  const placed = placeItem(second,target,skyline,true);
-  expect(placed.pipe).toEqual(first.pipe);
-  expect(placed.layout).toEqual(first.layout);
-  expect(placed.items![0].transform).not.toEqual(first.layout.custom);
-  const edited = propose({op:'edit',target,transform:{angle:42}},placed);
-  expect(edited.items![0].transform.angle).toBe(42);
-  expect(placed.items![0].transform.angle).toBe(0);
-  expect(decorations(designFromText(JSON.stringify(edited),original))).toEqual(decorations(edited));
-  expect(()=>propose({layout:{}},first)).toThrow();
-  expect(()=>propose({op:'edit',target:'missing',pipe:samplePipe},first)).toThrow();
-  expect(()=>propose({op:'delete',target},placed)).toThrow();
-  expect(()=>placeItem(propose({op:'edit',target,transform:{x:-8}},placed),target,skyline)).toThrow();
-  expect(()=>placeItem(propose({op:'edit',target,transform:first.layout.custom},placed),target,skyline)).toThrow();
+test('partial saves preserve imported objects and reject invalid changes atomically', () => {
+  const change = (design, patch) => worldRoomEngine.change({ templateId: 'skyline', design },
+    { roomId: 'room', version: 1, ...patch });
+  const base = worldRoomEngine.normalize({
+    pipe: samplePipe, name: '旧摆件', layout: { custom: { support: 'floor', x: -4.2, z: 2.7, angle: 0, scale: 1 } },
+  });
+  const sphere = { id: 'item-sphere', name: '球', support: 'floor', x: 5.55, z: 2.4, pipe: 'p=sphere(.3)' };
+  const placed = change(base, { items: [sphere] });
+  expect(placed.pipe).toEqual(base.pipe);
+  expect(placed.layout).toEqual(base.layout);
+  const edit = patch => change(placed, { items: [{ id: sphere.id, ...patch }] });
+  const edited = edit({ angle: 42, name: '蓝球' });
+  expect(edited.items[0].transform.angle).toBe(42);
+  expect(placed.items[0].transform.angle).toBe(0);
+  expect(decorations(worldRoomEngine.normalize(edited))).toEqual(decorations(edited));
+  expect(() => edit({ x: 14 })).toThrow('边界');
+  expect(() => edit({ x: -4.2, z: 2.7 })).toThrow('重叠');
+  expect(() => edit({ pipe: '#空脚本' })).toThrow();
+  expect(() => change(placed, { remove: ['item-missing'] })).toThrow();
+  expect(() => change(placed, { remove: [sphere.id], items: [sphere] })).toThrow('重复');
+  expect(() => change(placed, { items: [{ id: 'item-missing', pipe: samplePipe }] })).toThrow('新增');
+  expect(() => change(original, { items: [{ ...sphere, id: 'custom' }] })).toThrow('编号');
+  const removed = change(edited, { remove: ['custom'] });
+  expect(removed.layout.custom).toBeUndefined();
+  expect(decorations(removed).map(row => row.name)).toEqual(['蓝球']);
+  expect(decorations(placed).map(row => row.name)).toEqual(['旧摆件', '球']);
 });
 
-for (const template of [skyline,forestOffice]) {
+for (const template of [skyline, forestOffice]) {
   test(template.id + ' aligns the cup base with the transformed desktop after reload', () => {
-    const reply = x=>JSON.stringify({op:'add',pipe:'cup=cyl(.14,.42)|move(0,0,1.91)',transform:{support:'executive',x,z:.65}});
-    const first = placeItem(proposalFromText(reply(2.85),original),'custom',template);
-    const more = proposalFromText(reply(3.25),first);
-    const both = placeItem(more,more.items[0].id,template,true);
-    const design = designFromText(JSON.stringify({...both,layout:{...both.layout,executive:{angle:35,scale:.8,x:.5,z:-1}}}),original);
+    const change = (design, patch) => worldRoomEngine.change({ templateId: template.id, design },
+      { roomId: 'room', version: 1, ...patch });
+    const cup = { id: 'item-cup', name: '杯子', pipe: 'cup=cyl(.14,.42)|move(0,0,1.91)',
+      support: 'executive', x: 3.25, z: .65 };
+    const first = worldRoomEngine.normalize({ pipe: cup.pipe, layout: {
+      custom: { support: 'executive', x: 2.85, z: .65, angle: 0, scale: 1 },
+    } });
+    const both = change(first, { items: [cup] });
+    const moved = change(both, { layout: [{ id: 'executive', angle: 35, scale: .8, x: .5, z: -1 }] });
+    const design = worldRoomEngine.normalize(moved);
     const scene = new T.Scene();
-    const groups = {custom:new T.Group()};
+    const groups = { custom: new T.Group() };
     scene.add(groups.custom);
-    customParts(groups.custom,design.pipe);
-    syncDecorations(scene,groups,template)(design);
-    const boxes = decorations(design).map(item=>{
+    customParts(groups.custom, design.pipe);
+    syncDecorations(scene, groups, template)(design);
+    validatePlacements(design, template);
+    const boxes = decorations(design).map(item => {
       expect(item.transform.support).toBe('executive');
-      expect(placeItem(design,item.id,template)).toBe(design);
-      const box = new T.Box3().setFromObject(groups[item.id],true);
-      expect(box.min.y).toBeCloseTo((template===skyline ? .83*1.6995 : 1.69)*.8,5);
+      const box = new T.Box3().setFromObject(groups[item.id], true);
+      expect(box.min.y).toBeCloseTo((template === skyline ? .83 * 1.6995 : 1.69) * .8, 5);
       return box;
     });
     expect(boxes[0].intersectsBox(boxes[1])).toBe(false);
-    const huge = proposalFromText(JSON.stringify({op:'add',pipe:'v=box(4,4,4)',transform:{support:'executive',x:0,z:0}}),original);
-    expect(()=>placeItem(huge,'custom',template,true)).toThrow('边界');
+    expect(() => change(original, { items: [{ ...cup, pipe: 'v=box(4,4,4)' }] })).toThrow('边界');
   });
 }

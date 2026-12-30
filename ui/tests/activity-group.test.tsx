@@ -37,6 +37,30 @@ function tool(id: string, toolName: string, input: unknown = {}): ToolUseRenderM
 }
 
 describe('merged activity group', () => {
+  it('shows room names and item changes without exposing IDs or scripts in the progress row', () => {
+    const input = { roomId: 'private-id', version: 1, items: [{ name: '台灯', pipe: 'shade=cyl(.2,.1)' }] };
+    const call = { ...tool('save', 'WorldSave', input), displayName: '保存房间', inputText: JSON.stringify(input) };
+    const result = {
+      id: 'result', toolUseId: call.id, timestamp, type: 'tool_result' as const,
+      role: 'assistant' as const, toolName: call.toolName, content: JSON.stringify({ saved: { name: '山间茶室' } }),
+    };
+    const steps: ActivityStep[] = [{ kind: 'tool', toolCall: call }];
+    const resultMap = new Map([[call.id, result]]);
+    expect(buildActivitySummary(steps, resultMap)).toBe('保存房间「山间茶室」 · 台灯');
+    const html = renderToStaticMarkup(
+      <ToolDisplaySettingsProvider toolDisplayMode="merged">
+        <ActivityGroup steps={steps} toolCalls={[call]} mergeable resultMap={resultMap} childToolCallsByParent={new Map()} />
+      </ToolDisplaySettingsProvider>,
+    );
+    expect(html).toContain('已保存');
+    expect(html).toContain('山间茶室');
+    expect(html).not.toContain('private-id');
+    expect(html).not.toContain('shade=cyl');
+    const remove = { ...tool('del','WorldDelete',{ name: '山间茶室' }), displayName: '删除房间' };
+    const cancelled = { ...result, toolName: remove.toolName, toolUseId: remove.id, content: '{"cancelled":true}' };
+    expect(buildActivitySummary([{kind:'tool',toolCall:remove}],new Map([[remove.id,cancelled]]))).toBe('已取消删除「山间茶室」');
+  });
+
   it('uses the shared merged row for plan mode transitions', () => {
     for (const toolName of ['EnterPlanMode', 'ExitPlanMode']) {
       const call = tool(toolName, toolName);

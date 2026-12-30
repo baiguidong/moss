@@ -146,6 +146,8 @@ export type SessionSummary = {
   subagentStatus?: 'running' | 'completed' | 'failed' | null;
   workerName?: string | null;
   projectCreationMode?: boolean;
+  worldRoomId?: string;
+  worldRoomName?: string;
   workModeId?: string;
   modelOverride?: string | null;
   model?: string;
@@ -1589,9 +1591,10 @@ declare global {
       listSessions: () => Promise<SessionSummary[]>;
       searchSessions: (payload: { query: string; limit?: number }) => Promise<SessionSearchResult[]>;
       syncRemoteSessions: () => Promise<{ ok: boolean }>;
-      worldDesign: (payload: { id: string; action: 'start' | 'status' | 'retry'; request?: string; files?: Record<string,string> }) =>
-        Promise<{ state: 'running' | 'done' | 'failed'; workspace?: string; error?: string; retry?: boolean }>;
-      createSession: (payload?: { workModeId?: string; projectId?: string; mode?: 'chat' | 'boss'; skillIds?: string[]; agentTeamsEnabled?: boolean; projectCreationMode?: boolean; workspace?: string; title?: string; assistant_name?: string; connectorIds?: string[]; appIds?: string[]; appServiceIds?: string[]; permissionMode?: PermissionMode; agentMode?: 'local' | 'remote-direct'; model?: string }) => Promise<{ summary: SessionSummary; detail: SessionDetail }>;
+      worldRooms: (payload: {action:'list'|'select'; id?:string; legacy?: import('./lib/world-preferences').RoomLibrary}) =>
+        Promise<import('./lib/world-preferences').RoomView>;
+      onWorldRoomsChanged: (callback:()=>void)=>()=>void;
+      createSession: (payload?: { workModeId?: string; projectId?: string; mode?: 'chat' | 'boss'; skillIds?: string[]; agentTeamsEnabled?: boolean; projectCreationMode?: boolean; worldRoom?: import('./lib/world-preferences').WorldContext; workspace?: string; title?: string; assistant_name?: string; connectorIds?: string[]; appIds?: string[]; appServiceIds?: string[]; permissionMode?: PermissionMode; agentMode?: 'local' | 'remote-direct'; model?: string }) => Promise<{ summary: SessionSummary; detail: SessionDetail }>;
       startSuggestedSession: (payload: {sessionId: string; toolUseId: string}) => Promise<{sessionId: string}>;
       forkSession: (payload: { sessionId: string }) => Promise<{ summary: SessionSummary; detail: SessionDetail }>;
       createSessionShare: (payload: { sessionId: string; name?: string }) => Promise<{ id: string; name: string; url: string; createdAt: number; expiresAt: number | null }>;

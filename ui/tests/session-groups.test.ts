@@ -53,6 +53,21 @@ describe('sidebar session groups', () => {
     expect(groups[1].sessions.map((session) => session.id)).toEqual(['cron-pinned', 'cron-recent']);
   });
 
+  it('groups room chats by binding even after a rename and keeps ordinary chats separate', () => {
+    const { groups, recent, ordered } = groupSidebarSessions([
+      { id: 'ordinary', title: 'Moss 世界 · 林间办公室', skillIds: ['bob'] },
+      { id: 'room', title: '新的名字', worldRoomId: 'custom-room', updatedAt: 3 },
+      { id: 'child', isSubAgent: true, parentSessionId: 'room', updatedAt: 2 },
+      { id: 'template', worldRoomId: 'skyline', isPinned: true, updatedAt: 1 },
+    ]);
+    expect(groups.map(group => [group.id, group.label, group.sessions.map(row => row.id)])).toEqual([
+      ['chat', '普通会话', ['ordinary']],
+      ['world', 'Moss 世界', ['template', 'room', 'child']],
+    ]);
+    expect(recent.map(row => row.id)).toEqual(['template', 'ordinary']);
+    expect(ordered.map(row => row.id)).toContain('room');
+  });
+
   it('merges chats and projects by update time with pins from all categories first', () => {
     const { recent, ordered } = groupSidebarSessions([
       { id: 'older', updatedAt: 1 },

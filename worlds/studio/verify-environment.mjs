@@ -1,6 +1,7 @@
 import {chromium} from '../../ui/node_modules/playwright/index.mjs'
 import assert from 'node:assert/strict'
 import {mkdirSync} from 'node:fs'
+import {readFrame} from './verify-frame.mjs'
 
 process.chdir(import.meta.dirname)
 mkdirSync('dist',{recursive:true})
@@ -19,21 +20,8 @@ try{
     await p.screenshot({path:'dist/office-'+name+'.png'})
   }
   // Sample the WebGL canvas without DOM overlays. The top middle is entirely outside the moving robot.
-  const pixels=async()=>p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>{
-    const source=document.querySelector('canvas')
-    const c=document.createElement('canvas')
-    c.width=480;c.height=300
-    const ctx=c.getContext('2d')
-    ctx.drawImage(source,0,0,c.width,c.height)
-    const sample=(x,y,w,h)=>{
-      const pixels=ctx.getImageData(x,y,w,h).data
-      let sum=0
-      for(let i=0;i<pixels.length;i+=4)sum+=pixels[i]+pixels[i+1]+pixels[i+2]
-      return sum/(w*h*3)
-    }
-    resolve({window:sample(188,53,110,35),room:sample(0,0,480,300)})
-  })))
-  await p.goto('http://127.0.0.1:5273/tests/fixtures/moss-world.html?testTemplates=1')
+  const pixels=()=>readFrame(p,480,300)
+  await p.goto(process.env.WORLD_TEST_URL || 'http://127.0.0.1:5273/tests/fixtures/moss-world.html')
   await loaded()
   await click('更多物件')
   await click('昼夜切换')
@@ -56,31 +44,15 @@ try{
   await photo('window')
   assert.equal(await p.getByTitle('雨天').getAttribute('aria-pressed'),'true')
   await text('返回房间')
-  await click('布置房间')
-  const template=p.getByLabel('房间模板')
-  const x=p.locator('.world-editor input[type=range]').first()
-  await x.press('ArrowRight')
-  await template.selectOption('test-room')
-  await loaded()
-  assert.equal(await x.inputValue(),'0')
-  await x.press('ArrowLeft')
-  await template.selectOption('forest-studio')
-  assert.equal(await x.inputValue(),'0.05')
-  await template.selectOption('test-room')
-  assert.equal(await x.inputValue(),'-0.05')
-  await loaded()
-  await text('保存')
+  const template=p.getByLabel('切换房间')
+  await template.selectOption('saved-two')
+  await p.waitForSelector('[data-template=skyline] canvas')
   await p.reload()
-  await loaded()
-  assert.equal(await p.locator('.moss-world').getAttribute('data-template'),'test-room')
-  await click('布置房间')
-  assert.equal(await x.inputValue(),'-0.05')
+  await p.waitForSelector('[data-template=skyline] canvas')
+  assert.equal(await template.inputValue(),'saved-two')
   await template.selectOption('forest-studio')
-  assert.equal(await x.inputValue(),'0') // Saving the other template doesn't publish this trial.
-  await click('取消试摆')
-  await loaded()
+  await p.waitForSelector('[data-template=forest-studio] canvas')
   await click('更多物件')
-  assert.equal(await p.locator('.moss-world').getAttribute('data-template'),'test-room')
   assert.equal(await p.getByTitle('雨天').getAttribute('aria-pressed'),'true')
   assert.equal(await p.getByTitle('昼夜切换').getAttribute('aria-pressed'),'true')
   await click('调节灯光')
@@ -88,5 +60,5 @@ try{
   await p.setViewportSize({width:390,height:844})
   await photo('light-mobile')
   assert.deepEqual(errors,[])
-  console.log('PASS rain, dimmer, template isolation, reload and cancel')
+  console.log('PASS rain, dimmer, room switching and reload')
 }finally{await browser.close()}

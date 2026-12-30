@@ -1,68 +1,53 @@
-import { forestOffice, type WorldTemplate } from '../../../../worlds/studio/templates';
-import { designFromText, original, type Design } from './world-design';
+import { forestOffice, worldTemplates } from '../../../../worlds/studio/templates';
+import { designFromText, original, type Design, type SceneGeometry } from './world-design';
 
-export type SavedRoom = { id: string; name: string; templateId: string; design: Design };
-export type Draft = Omit<SavedRoom, 'id'> & { task?: string; preview?: string; request?: string };
-export type Room = { active: string; selected?: string; rooms: SavedRoom[]; draft?: Draft };
-
-export function nextRoomName(room: Room, template: WorldTemplate) {
-  let index = 1;
-  while (room.rooms.some(item => item.name === template.name + ' ' + index)) index++;
-  return template.name + ' ' + index;
-}
-
-export function saveRoom(room: Room, id: string) {
-  const draft = room.draft;
-  if (!draft || draft.task) throw Error('请等待设计完成');
-  const name = draft.name.trim();
-  if (!name) throw Error('请输入房间名称');
-  if (room.rooms.some(item => item.name === name)) throw Error('已有同名房间，请换个名称');
-  const saved = { id, name, design: draft.design, templateId: draft.templateId };
-  return { active: saved.templateId, selected: id, rooms: [...room.rooms, saved] };
-}
+export type SavedRoom = { id: string; name: string; templateId: string; design: Design; version: number };
+export type RoomLibrary = { selected: string; rooms: SavedRoom[] };
+export type RoomView = { selected: string; rooms: (Omit<SavedRoom, 'design'> & { design?: Design })[] };
+export type WorldContext = { roomId: string; version: number; focused?: string; geometry?: SceneGeometry['geometry'] };
 export type Atmosphere = { night: boolean; rain: boolean; brightness: number };
 
-export function roomKey(account: string | undefined, project: string | null) {
-  return JSON.stringify(['moss.office.v2', account, project]);
-}
-
-export function readRoom(account: string | undefined, project: string | null, templates: readonly WorldTemplate[]): Room {
-  const room: Room = { active: forestOffice.id, rooms: [] };
-  const available = (id: string) => templates.some(template => template.id === id);
-  const parse = (value: unknown) => designFromText(JSON.stringify(value), original);
+// Read old device-local layouts once. The host tracks imported IDs even after a room is deleted.
+export function legacyRooms(account?: string): RoomLibrary {
+  const result: RoomLibrary = { selected: forestOffice.id, rooms: [] };
+  const keys = new Set<string>();
   try {
-    const saved = JSON.parse(localStorage.getItem(roomKey(account, project)) || 'null');
-    const choice = saved?.active ?? (project ? JSON.parse(localStorage.getItem(roomKey(account, null)) || 'null')?.active : undefined);
-    if (available(choice)) room.active = choice;
-    if (Array.isArray(saved?.rooms)) {
-      for (const item of saved.rooms) {
-        try {
-          if (!item?.id || typeof item.name !== 'string' || !item.name.trim()) continue;
-          room.rooms.push({ ...item, design: parse(item.design) });
-          if (item.id === saved.selected && item.templateId === room.active) room.selected = item.id;
-        } catch { /* Ignore a broken room independently. */ }
-      }
-      if (available(saved.draft?.templateId) && typeof saved.draft.name === 'string') {
-        room.draft = { ...saved.draft, design: parse(saved.draft.design) };
-      }
-      return room;
-    }
-    // Convert each old template slot once. An empty rooms array also marks a completed migration.
-    const previous = saved?.designs ?? {};
-    if (!Object.hasOwn(previous, forestOffice.id)) {
-      const legacy = localStorage.getItem(JSON.stringify(['moss.office.v1', account, project]));
-      if (legacy) previous[forestOffice.id] = JSON.parse(legacy);
-    }
-    for (const [templateId, value] of Object.entries(previous)) {
+    for (let i=0;i<localStorage.length;i++) {
+      const key = localStorage.key(i);
+      if (!key?.startsWith('["moss.office.v')) continue;
       try {
-        const id = 'legacy-' + templateId;
-        const template = templates.find(item => item.id === templateId);
-        room.rooms.push({ id, templateId, name: (template?.name || templateId) + ' 1', design: parse(value) });
-        if (room.active === templateId) room.selected = id;
-      } catch { /* A broken design should not reset the other rooms. */ }
+        const [kind,owner,group] = JSON.parse(key);
+        if ((kind==='moss.office.v2'||kind==='moss.office.v1') && owner===(account??null)) keys.add(group);
+      } catch { /* Ignore a malformed storage key. */ }
     }
-  } catch { /* Local storage may be disabled. */ }
-  return room;
+    for (const group of keys) {
+      const read = (kind:string)=>JSON.parse(localStorage.getItem(JSON.stringify([kind,account,group])) || 'null');
+      try {
+        const saved = read('moss.office.v2');
+        const add = (id:string, templateId:string, name:string, design:unknown)=>{
+          if (!id || !worldTemplates.some(row=>row.id===templateId) || !name?.trim()) return;
+          try {
+            const key = JSON.stringify([group,id]);
+            result.rooms.push({id:key,templateId,name,design:designFromText(JSON.stringify(design),original),version:1});
+            if (!group && saved?.selected===id) result.selected = key;
+          } catch { /* A bad layout must not block the remaining rooms. */ }
+        };
+        if (Array.isArray(saved?.rooms)) {
+          for (const room of saved.rooms) if (room) add(room.id,room.templateId,room.name,room.design);
+          const draft = saved.draft;
+          if (draft?.design) add('draft',draft.templateId,draft.name || '旧版试摆',draft.design);
+        } else {
+          const designs = saved?.designs ?? {};
+          const old = read('moss.office.v1');
+          if (old && !designs[forestOffice.id]) designs[forestOffice.id]=old;
+          for (const template of worldTemplates) {
+            if (designs[template.id]) add(template.id,template.id,template.name+' 1',designs[template.id]);
+          }
+        }
+      } catch { /* Preserve valid layouts from other storage entries. */ }
+    }
+  } catch { /* Storage can be disabled. */ }
+  return result;
 }
 
 export function readAtmosphere(key: string): Atmosphere {

@@ -8,18 +8,18 @@ const charts = { x: 1758, y: 592, w: 454, h: 286, id: 'today' }
 const consoleArea = { x: 500, y: 130, w: 1240, h: 748 }
 const sidePanels = [
   { x: 28, y: 130, w: 454, h: 245, id: 'chat', title: '最近会话' },
-  { x: 28, y: 391, w: 454, h: 245, id: 'projects', title: '项目' },
-  { x: 28, y: 652, w: 454, h: 226, id: 'files', title: '资料' },
+  { x: 28, y: 391, w: 454, h: 245, id: 'rooms', title: '房间' },
+  { x: 28, y: 652, w: 454, h: 226, id: 'files', title: '物件' },
   { x: 1758, y: 130, w: 454, h: 218, id: 'pending', title: '待处理' },
-  { x: 1758, y: 364, w: 454, h: 212, id: 'output', title: '成果' },
+  { x: 1758, y: 364, w: 454, h: 212, id: 'output', title: '我的房间' },
 ]
 const nodes = [
   { x: 1120, y: 235, id: 'today', title: '今日新增', field: 'today' },
-  { x: 1463, y: 306, id: 'projects', title: '项目', field: 'projects' },
+  { x: 1463, y: 306, id: 'rooms', title: '房间', field: 'rooms' },
   { x: 1540, y: 486, id: 'pending', title: '待处理', field: 'pending' },
-  { x: 1463, y: 672, id: 'output', title: '成果', field: 'resultCount' },
+  { x: 1463, y: 672, id: 'output', title: '我的房间', field: 'resultCount' },
   { x: 1120, y: 754, id: 'mail', title: '未读通知', field: 'unread' },
-  { x: 777, y: 672, id: 'files', title: '资料', field: 'files' },
+  { x: 777, y: 672, id: 'files', title: '物件', field: 'files' },
   { x: 700, y: 486, id: 'chat', title: '会话', field: 'sessionCount' },
   { x: 777, y: 306, id: 'work', title: '运行中', field: 'active' },
 ].map(node => ({ ...node, w: 228, h: 80 }))
@@ -95,10 +95,10 @@ function icon(ctx, id, x, y, size, color) {
     ctx.moveTo(3, 4); ctx.lineTo(21, 4); ctx.lineTo(21, 17)
     ctx.lineTo(9, 17); ctx.lineTo(3, 21); ctx.closePath()
     line(7, 9, 17, 9); line(7, 13, 14, 13)
-  } else if (id === 'projects' || id === 'files') {
+  } else if (id === 'rooms' || id === 'files') {
     ctx.moveTo(3, 6); ctx.lineTo(10, 6); ctx.lineTo(12, 9)
     ctx.lineTo(21, 9); ctx.lineTo(21, 20); ctx.lineTo(3, 20); ctx.closePath()
-    if (id === 'projects') { line(8, 13, 16, 13); line(8, 16, 13, 16) }
+    if (id === 'rooms') { line(8, 13, 16, 13); line(8, 16, 13, 16) }
   } else if (id === 'today') {
     rect(3, 5, 18, 16); line(3, 10, 21, 10); line(8, 3, 8, 7); line(16, 3, 16, 7)
     line(9, 16, 15, 16); line(12, 13, 12, 19)
@@ -151,7 +151,7 @@ function header(ctx, data) {
   icon(ctx, 'bot', 43, 39, 36, '#91debd')
   label(ctx, 'MOSS', 106, 56, { size: 31, weight: 720 })
   label(ctx, 'Moss 工作台', width / 2, 55, { align: 'center', size: 51, weight: 680 })
-  const scope = data.scope ? data.project : '全部项目'
+  const scope = data.roomName || 'Moss 世界'
   label(ctx, scope, 2206, 56, { align: 'right', maxWidth: 480, size: 30, color: textMuted })
 }
 
@@ -182,14 +182,14 @@ function list(ctx, geometry, rows, empty, color = '#539ecc') {
 }
 
 function sideContent(ctx, data) {
-  const fileStatus = data.loading ? '正在读取项目资料' : data.failures ? '部分项目资料未能读取' : '暂无项目资料'
+  const fileStatus = data.loading ? '正在读取物件' : data.failures ? '物件未能读取' : '暂无物件'
   const rows = [
     { count: data.sessionCount, list: data.sessionTitles.slice(0, 3), empty: '暂无会话' },
-    { count: data.projects, list: data.names.slice(0, 3), empty: '暂无项目' },
-    { count: data.files, list: data.files ? ['已上传资料', '打开资料清单'] : [], empty: fileStatus },
+    { count: data.rooms, list: data.names.slice(0, 3), empty: '暂无房间' },
+    { count: data.files, list: data.objectNames.slice(0,3), empty: fileStatus },
     { count: data.pending, list: data.pendingTitles.slice(0, 2), empty: '暂无待处理事项', color: amber },
     { count: data.resultCount, list: data.reports.slice(0, 2).map(report => report.name),
-      empty: data.loading ? '正在读取成果' : data.failures ? '部分项目成果未能读取' : '暂无成果' },
+      empty: data.loading ? '正在读取房间' : data.failures ? '房间未能读取' : '暂无自定义房间' },
   ]
   sidePanels.forEach((geometry, index) => {
     const row = rows[index]
@@ -375,13 +375,13 @@ export function dashboard(parent) {
 
   function update(snapshot) {
     const data = {
-      enabled: snapshot.enabled, project: snapshot.project, scope: snapshot.scope, status: snapshot.status ?? '休息中',
+      enabled: snapshot.enabled, roomName: snapshot.roomName, scope: snapshot.scope, status: snapshot.status ?? '休息中',
       activity: snapshot.activity ?? 'resting', loading: snapshot.loading,
       failures: snapshot.failures, files: snapshot.files ?? 0, resultCount: snapshot.resultCount ?? 0,
-      projects: snapshot.projects ?? 0, pending: snapshot.pending ?? 0, unread: snapshot.unread ?? 0,
+      rooms: snapshot.rooms ?? 0, pending: snapshot.pending ?? 0, unread: snapshot.unread ?? 0,
       active: snapshot.active ?? 0, today: snapshot.today ?? 0, sessionCount: snapshot.sessionCount ?? 0,
       sessionTitles: (snapshot.sessionTitles ?? []).slice(0, 3), pendingTitles: (snapshot.pendingTitles ?? []).slice(0, 2),
-      names: (snapshot.names ?? []).slice(0, 3), reports: (snapshot.reports ?? []).slice(0, 2), daily: snapshot.daily ?? [],
+      objectNames: (snapshot.objectNames ?? []).slice(0,3), names: (snapshot.names ?? []).slice(0, 3), reports: (snapshot.reports ?? []).slice(0, 2), daily: snapshot.daily ?? [],
     }
     const today = new Date()
     const key = JSON.stringify([today.toDateString(), data])

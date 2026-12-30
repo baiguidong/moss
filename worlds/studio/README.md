@@ -1,4 +1,6 @@
-# Moss World · 林间工作室
+# Moss World · 林间工作室离线 Demo
+
+正式版从 Moss「更多 → Moss 世界」进入，提供林间办公室、云端会客厅和账号下的自定义房间。在全景或物件特写里点「设计」会打开带有当前房间和建模技能的普通会话。详见[正式版实现和验收](IMPLEMENTATION.md)。下文仅介绍离线演示。
 
 [打开离线 Demo](<dist/Moss World.html>) · [观看工作与休息动作](dist/work.mp4) · [组件图](dist/components.png)
 
@@ -31,8 +33,6 @@
 
 在仓库根目录运行 `bun run --cwd ui bob:download` 可更新 Bob。使用 `--target=darwin-arm64`、`darwin-x64`、`win32-x64` 或 `linux-x64` 指定目标，也可用 `--all` 预下载全部版本。打包时按目标系统和架构查询 Bndrwe/bob 最新正式版，校验 GitHub SHA-256，只复制该平台的标准 CLI。桌面包放在资源目录的 bob 子目录，Linux x64 WebUI 放在 ui/dist/bob。Linux ARM64 当前没有官方构建，WebUI 继续使用预构建场景。
 
-「让 Moss 设计」自动选择内置 `bob` 技能，将 `skills/bob/SKILL.md` 和 `scenes.md` 作为建模参考随模板和当前布局一起发送。房间试摆仍由本地预览器校验并解释受限 Pipe 语法。
-
 ```sh
 bun build.mjs --parts
 node catalog.mjs
@@ -47,4 +47,4 @@ node preview.mjs
 
 ## 后续验证
 
-先在真实手机检查内存和帧率，然后用只读项目数据替换页面内的样例。逐条对照会话归属、附件来源和成果下载权限，再接入消息发送与授权。当前仅覆盖一间工作室，项目走廊、跨房间漫游、自动日程和真实云电脑连接仍待开发。
+在真实手机检查离线演示的内存占用、帧率和触控操作。正式版的房间列表和会话工具通过单独的桌面测试验证。

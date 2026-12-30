@@ -10,6 +10,7 @@ import {
   Globe2,
   ShieldCheck,
   TerminalSquare,
+  Trash2,
   X,
 } from "lucide-react";
 import { PlanReviewCard } from "./plan-review-card";
@@ -73,6 +74,7 @@ function toolLabel(toolName: string, kind: ToolKind) {
 }
 
 function permissionTitle(toolName: string, kind: ToolKind, filePath: string) {
+  if (toolName === 'WorldDelete') return '删除自定义房间？';
   if (toolName === 'getTerminalCommands') return '分享近期终端命令和输出？';
   const label = toolLabel(toolName, kind);
   if ((kind === "edit" || kind === "write" || kind === "read") && filePath) {
@@ -140,7 +142,8 @@ export function ToolPermissionCard({ request, onSubmit, onReject }: Props) {
   }, [onReject, request, submittingLabel]);
 
   const primaryOption = options[0] ?? null;
-  const rememberedOptions = options.slice(1);
+  const deletingRoom = toolName === 'WorldDelete';
+  const rememberedOptions = deletingRoom ? [] : options.slice(1);
   const hasFileDiff = Boolean(
     filePath
     && ((kind === "edit" && (oldString || newString)) || (kind === "write" && newString)),
@@ -150,10 +153,29 @@ export function ToolPermissionCard({ request, onSubmit, onReject }: Props) {
   if (toolName === "ExitPlanMode" && question && primaryOption) return <PlanReviewCard key={request.requestId} reviewId={request.sessionId + "/" + request.requestId}
     plan={typeof input.plan === "string" ? input.plan : ""} onApprove={() => onSubmit(request, { [question.question]: primaryOption.label })}
     onReject={() => onReject(request)} onRevise={feedback => onReject(request, feedback)} />;
+  const rejectButton = (
+    <button
+      type="button"
+      onClick={() => void reject()}
+      disabled={Boolean(submittingLabel)}
+      className={`inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-background px-4 text-xs font-medium text-muted-foreground transition-colors disabled:cursor-not-allowed disabled:opacity-55 ${deletingRoom
+        ? 'hover:bg-muted hover:text-foreground'
+        : 'hover:border-destructive/30 hover:bg-destructive/10 hover:text-destructive'}`}
+    >
+      <X className="h-4 w-4" />
+      {submittingLabel === "拒绝" ? "处理中..." : deletingRoom ? "取消" : "拒绝"}
+    </button>
+  );
   return (
     <section
       role="group"
       aria-label={permissionTitle(toolName, kind, filePath)}
+      onKeyDown={event => {
+        if (!deletingRoom || event.key !== 'Escape' || event.nativeEvent.isComposing) return;
+        event.preventDefault();
+        event.stopPropagation();
+        void reject();
+      }}
       className="mb-3 overflow-hidden rounded-2xl border border-primary/35 bg-card shadow-sm"
     >
       <header className="flex items-center gap-3 bg-muted/35 px-4 py-3.5">
@@ -165,7 +187,7 @@ export function ToolPermissionCard({ request, onSubmit, onReject }: Props) {
         </h3>
         <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-medium text-primary">
           <span className="h-2 w-2 rounded-full bg-primary" />
-          等待审批
+          {deletingRoom ? "等待确认" : "等待审批"}
         </span>
       </header>
 
@@ -197,6 +219,8 @@ export function ToolPermissionCard({ request, onSubmit, onReject }: Props) {
           <pre className="max-h-[320px] overflow-auto rounded-lg border border-border/60 bg-[var(--color-code-bg)] px-4 py-3 font-mono text-xs leading-6 text-[var(--color-code-fg)]">
             <span className="select-none text-primary">$ </span>{command}
           </pre>
+        ) : deletingRoom ? (
+          <p className="break-words text-sm">{detail || question?.question}</p>
         ) : fallbackDetail ? (
           <pre className="max-h-[320px] overflow-auto whitespace-pre-wrap break-words rounded-lg bg-muted/40 px-3 py-3 font-mono text-xs leading-6 text-foreground">
             {fallbackDetail}
@@ -215,15 +239,18 @@ export function ToolPermissionCard({ request, onSubmit, onReject }: Props) {
       </div>
 
       <footer className="flex flex-wrap items-center gap-2 border-t border-border/65 bg-muted/35 px-4 py-3">
+        {deletingRoom && <><span className="flex-1" />{rejectButton}</>}
         {primaryOption ? (
           <button
             type="button"
             onClick={() => void respond(primaryOption.label)}
             disabled={Boolean(submittingLabel)}
-            className="inline-flex h-9 items-center gap-2 rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-55"
+            className={`inline-flex h-9 items-center gap-2 rounded-lg px-4 text-xs font-medium shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-55 ${deletingRoom
+              ? 'bg-destructive text-white hover:bg-destructive/90'
+              : 'bg-primary text-primary-foreground hover:bg-primary/90'}`}
           >
-            <Check className="h-4 w-4" />
-            {submittingLabel === primaryOption.label ? "处理中..." : toolName === 'getTerminalCommands' ? "分享一次" : "允许"}
+            {deletingRoom ? <Trash2 className="h-4 w-4" /> : <Check className="h-4 w-4" />}
+            {submittingLabel === primaryOption.label ? "处理中..." : deletingRoom ? "删除房间" : toolName === 'getTerminalCommands' ? "分享一次" : "允许"}
           </button>
         ) : null}
         {rememberedOptions.map((option) => (
@@ -238,16 +265,7 @@ export function ToolPermissionCard({ request, onSubmit, onReject }: Props) {
             {submittingLabel === option.label ? "处理中..." : option.label}
           </button>
         ))}
-        <span className="min-w-2 flex-1" />
-        <button
-          type="button"
-          onClick={() => void reject()}
-          disabled={Boolean(submittingLabel)}
-          className="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-background px-4 text-xs font-medium text-muted-foreground transition-colors hover:border-destructive/30 hover:bg-destructive/10 hover:text-destructive disabled:cursor-not-allowed disabled:opacity-55"
-        >
-          <X className="h-4 w-4" />
-          {submittingLabel === "拒绝" ? "处理中..." : "拒绝"}
-        </button>
+        {!deletingRoom && <><span className="min-w-2 flex-1" />{rejectButton}</>}
       </footer>
     </section>
   );

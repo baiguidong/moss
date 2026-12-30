@@ -75,6 +75,7 @@ export interface SidebarSession {
   agentMode?: 'local' | 'remote-direct';
   projectId?: string | null;
   projectName?: string | null;
+  worldRoomId?: string;
   sessionKind?: 'chat' | 'cron' | 'agent-mail';
   originChannel?: string;
   sourceSessionId?: string | null;

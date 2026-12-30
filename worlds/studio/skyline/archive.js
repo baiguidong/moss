@@ -141,14 +141,14 @@ function binders(parent, parts, materials) {
     const h = .714 + (index % 3) * .031
     group.position.set(-2.477 + set * 1.51 + gap * .219, counterHeight, -.063 + set * .024)
     parent.add(group)
-    const id = 'projects'
+    const id = 'rooms'
     const color = binderColors[index % binderColors.length]
     const cover = finishes[index % finishes.length]
     box(group, id, cover, 0, h / 2, .013, .208, h, .513, .018)
     box(group, id, materials.page, 0, h - .012, -.023, .173, .025, .386, .006, false)
     const spine = canvasSurface(144, 520)
     face(group, id, spine, 0, h / 2, .273, .198, h - .024)
-    group.traverse(mesh => { if (mesh.isMesh) mesh.userData.projectIndex = index })
+    group.traverse(mesh => { if (mesh.isMesh) mesh.userData.roomIndex = index })
     group.visible = false
     let previous
     function update(title) {
@@ -167,7 +167,7 @@ function binders(parent, parts, materials) {
       ctx.fill()
       ctx.fillStyle = '#927554'
       ctx.fillRect(33, 53, 78, 3)
-      const letters = Array.from(String(title || '未命名项目'))
+      const letters = Array.from(String(title || '未命名房间'))
       if (letters.length > 7) letters.splice(6, letters.length - 6, '…')
       ctx.textAlign = 'center'
       letters.forEach((letter, i) => printText(ctx, letter, 72, 103 + i * 46, 40, '#2c3540', 103, 660))
@@ -282,19 +282,19 @@ function reportList(surface, snapshot) {
   ctx.fillRect(0, 0, width, height)
   ctx.fillStyle = '#203b4a'
   ctx.fillRect(0, 0, width, 124)
-  printText(ctx, '项目成果', 40, 78, 49, '#f8f4e9', 430, 720)
+  printText(ctx, '我的房间', 40, 78, 49, '#f8f4e9', 430, 720)
   ctx.textAlign = 'right'
   printText(ctx, (snapshot.resultCount ?? 0) + ' 份', width - 36, 79, 37, '#acd0da', 200, 650)
   ctx.textAlign = 'left'
   const entries = snapshot.reports ?? []
   if (!entries.length) {
-    const message = snapshot.loading ? '正在读取成果' : snapshot.failures ? '成果暂未读取' : '暂无项目成果'
+    const message = snapshot.loading ? '正在读取房间' : snapshot.failures ? '房间暂未读取' : '暂无自定义房间'
     printText(ctx, message, 40, 222, 46, '#354750', 640, 630)
   }
-  entries.slice(0, 3).forEach(({ name, project }, index) => {
+  entries.slice(0, 3).forEach(({ name, template }, index) => {
     const baseline = 209 + index * 152
     printText(ctx, name, 41, baseline, 44, '#1d3442', 638, 640)
-    printText(ctx, project, 41, baseline + 55, 33, '#685e51', 630)
+    printText(ctx, template, 41, baseline + 55, 33, '#685e51', 630)
     ctx.fillStyle = '#d3c6b5'
     ctx.fillRect(41, baseline + 78, 638, 2)
   })
@@ -307,12 +307,12 @@ function printedCover(surface, file) {
   ctx.fillRect(0, 0, width, height)
   ctx.fillStyle = '#254756'
   ctx.fillRect(0, 0, width, 62)
-  printText(ctx, 'Moss · 项目交付', 32, 45, 29, '#f5f0df', 430, 630)
+  printText(ctx, 'Moss · 自定义房间', 32, 45, 29, '#f5f0df', 430, 630)
   printText(ctx, file.name, 36, 182, 44, '#253a43', 428, 680)
   ctx.fillStyle = '#8aa2a6'
   ctx.fillRect(36, 224, 427, 2)
-  printText(ctx, '所属项目', 37, 291, 27, '#64777a', 420)
-  printText(ctx, file.project, 37, 354, 40, '#253a43', 428, 630)
+  printText(ctx, '使用模板', 37, 291, 27, '#64777a', 420)
+  printText(ctx, file.template, 37, 354, 40, '#253a43', 428, 630)
   surface.map.needsUpdate = true
 }
 
@@ -359,7 +359,7 @@ export function archive(library, delivery) {
       reportKey = nextKey
       reportList(reportSurface, data)
     }
-    const key = file ? JSON.stringify([file.name, file.project]) : ''
+    const key = file ? JSON.stringify([file.name, file.template]) : ''
     if (key !== latest) {
       latest = key
       sheet.visible = Boolean(file)

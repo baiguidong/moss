@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { ThinkingBlock } from "@/components/chat/thinking-block";
 import { ToolCallBlock, formatToolDuration } from "@/components/chat/tool-call-block";
 import { ToolCallGroup } from "@/components/chat/tool-call-group";
-import { getToolKind } from "@/components/chat/tool-utils";
+import { getToolKind, worldToolProgress } from "@/components/chat/tool-utils";
 import { useToolDisplaySettings } from "@/components/chat/tool-display-settings";
 import type {
   ThinkingRenderMessage,
@@ -85,7 +85,7 @@ function ToolActivityViewport({
   );
 }
 
-function activityBucket(step: ActivityStep): Omit<SummaryBucket, "count"> {
+function activityBucket(step: ActivityStep, result?: ToolResultRenderMessage): Omit<SummaryBucket, "count"> {
   if (step.kind === "thinking") {
     return { key: "thinking", label: (count) => count === 1 ? "思考" : `思考 ${count} 次` };
   }
@@ -121,7 +121,7 @@ function activityBucket(step: ActivityStep): Omit<SummaryBucket, "count"> {
     return { key: "search", label: (count) => count === 1 ? "搜索了代码" : `搜索了 ${count} 个模式` };
   }
 
-  const name = toolCall.displayName || toolCall.toolName || "工具";
+  const name = worldToolProgress(toolCall, result)?.summary || toolCall.displayName || toolCall.toolName || "工具";
   return {
     key: `tool:${name}`,
     label: (count) => count === 1 ? name : `${name} (${count})`,
@@ -131,9 +131,10 @@ function activityBucket(step: ActivityStep): Omit<SummaryBucket, "count"> {
 export function buildActivitySummary(steps: ActivityStep[], results?: Map<string, ToolResultRenderMessage>) {
   const buckets = new Map<string, SummaryBucket>();
   for (const step of steps) {
-    const bucket = step.kind === "tool" && isQuestionPause(results?.get(step.toolCall.toolUseId))
+    const result = step.kind === "tool" ? results?.get(step.toolCall.toolUseId) : undefined;
+    const bucket = step.kind === "tool" && isQuestionPause(result)
       ? {key:"paused", label:(count: number) => `${count} 项已跳过，等待按回答重新决定`}
-      : activityBucket(step);
+      : activityBucket(step, result);
     const existing = buckets.get(bucket.key);
     if (existing) existing.count += 1;
     else buckets.set(bucket.key, { ...bucket, count: 1 });

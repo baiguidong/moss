@@ -46,6 +46,33 @@ test("tool permission renders inline with direct approval actions", () => {
   expect(markup).not.toContain("fixed inset-0");
 });
 
+test("room deletion puts cancellation first and never offers a remembered approval", () => {
+  const request: AskUserQuestionRequest = {
+    requestId: "room-delete",
+    sessionId: "room-chat",
+    requestedAt: 1,
+    input: {
+      questions: [{
+        header: "删除房间", question: "删除房间「山间茶室」？", multiSelect: false,
+        options: [
+          { label: "删除房间", description: "仅本次", preview: "「山间茶室」及其布置将永久删除。" },
+          { label: "本次会话允许", description: "本次会话不再询问。" },
+        ],
+      }],
+      metadata: { source: "session:tool-permission", toolName: "WorldDelete", title: "删除房间" },
+    },
+  };
+  const markup = renderToStaticMarkup(
+    <ToolPermissionCard request={request} onSubmit={async () => {}} onReject={async () => {}} />,
+  );
+  expect(markup).toContain("删除自定义房间？");
+  expect(markup).toContain("「山间茶室」及其布置将永久删除。");
+  expect(markup).toContain(">取消</button>");
+  expect(markup).toContain(">删除房间</button>");
+  expect(markup.indexOf(">取消</button>")).toBeLessThan(markup.indexOf(">删除房间</button>"));
+  expect(markup).not.toContain("本次会话允许");
+});
+
 test("browser permission names the current page and offers an origin-scoped session grant", () => {
   const request: AskUserQuestionRequest = {
     requestId: "permission-browser",

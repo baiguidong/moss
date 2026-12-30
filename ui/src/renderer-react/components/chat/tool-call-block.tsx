@@ -44,6 +44,7 @@ import {
   isRecord,
   stripAnsi,
   summarizeToolLabel,
+  worldToolProgress,
   ToolKind,
 } from "@/components/chat/tool-utils";
 import { CopyButton } from "@/components/shared/copy-button";
@@ -493,7 +494,8 @@ function StandardToolCallBlock({
   const copyText = [command ? `$ ${command}` : toolCall.inputText, diffText || resultText]
     .filter(Boolean)
     .join("\n");
-  const subject = buildSubject(toolCall, kind) || formatLocator(inlineDiff?.filePath) || "";
+  const world = worldToolProgress(toolCall, result);
+  const subject = world?.subject ?? (buildSubject(toolCall, kind) || formatLocator(inlineDiff?.filePath) || "");
   const notebook = (result?.structuredResult as { type?:string; file?:{startCell?:number;totalCells?:number;cells?:unknown[]} } | undefined);
   const range = notebook?.type === 'notebook' && notebook.file?.startCell && notebook.file.totalCells && notebook.file.cells?.length
     ? ` · 第 ${notebook.file.startCell}–${notebook.file.startCell + notebook.file.cells.length - 1} 个单元，共 ${notebook.file.totalCells} 个` : '';
@@ -583,8 +585,8 @@ function StandardToolCallBlock({
         </button>
         <div className="flex shrink-0 items-center gap-0.5">
           {isRow ? (
-            <span className="max-w-[38%] truncate text-[11.5px] text-muted-foreground">
-              {rowResultSummary}
+            <span className={cn("text-[11.5px] text-muted-foreground", world ? "whitespace-nowrap" : "max-w-[38%] truncate")}>
+              {world?.state ?? rowResultSummary}
             </span>
           ) : null}
           {isRow && durationSummary ? (

@@ -235,6 +235,39 @@ export function extractToolFilePayload(rawContent: unknown): {
   return { filePath, filePaths, fileKind };
 }
 
+export function worldToolProgress(call: ToolUseRenderMessage, result?: ToolResultRenderMessage) {
+  const tool = call.toolName;
+  if (tool !== "WorldList" && tool !== "WorldQuery" && tool !== "WorldSave" && tool !== "WorldDelete") return;
+  const input = getInputRecord(call);
+  let output: Record<string, unknown> = {};
+  if (result && !result.isError) {
+    try {
+      const data = isRecord(result.rawContent) ? result.rawContent : JSON.parse(result.content);
+      if (isRecord(data)) output = data;
+    } catch { /* A partial result has no confirmed room name yet. */ }
+  }
+  const room = isRecord(output.saved) ? output.saved : output;
+  const name = getInputString(room, ["name", "deleted"]) || getInputString(input, ["name"]);
+  const subject = name ? "「" + compactWhitespace(name) + "」" : "";
+  const details = [subject];
+  if (tool === "WorldSave") {
+    const items = Array.isArray(input.items) ? input.items : [];
+    const item = items.length === 1 && isRecord(items[0]) ? getInputString(items[0], ["name"]) : undefined;
+    const count = items.length + (Array.isArray(input.layout) ? input.layout.length : 0);
+    if (item && count === 1) details.push(compactWhitespace(item));
+    else if (count) details.push("调整 " + count + " 件物品");
+    if (Array.isArray(input.remove) && input.remove.length) details.push("移除 " + input.remove.length + " 件物品");
+  }
+  const failed = call.status === "error" || result?.isError;
+  const cancelled = tool === "WorldDelete" && output.cancelled === true;
+  const running = !result && (call.status === "pending" || call.status === "running");
+  const state = failed ? "失败" : cancelled ? "已取消" : running ? "进行中"
+    : tool === "WorldSave" && output.saved ? "已保存" : tool === "WorldDelete" && output.deleted ? "已删除" : "已完成";
+  const target = details.filter(Boolean).join(" · ");
+  const action = cancelled ? "已取消删除" : call.displayName;
+  return { subject: target, state, summary: action + target + (failed || running ? " · " + state : "") };
+}
+
 export function summarizeToolLabel(toolCall: ToolUseRenderMessage): string {
   const kind = getToolKind(toolCall.toolName, toolCall.input);
   const filePath = getToolFilePath(toolCall);

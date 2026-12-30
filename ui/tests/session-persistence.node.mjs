@@ -12,6 +12,7 @@ import { createSessionPaths } from '../src/session-paths.mjs';
 import { createDesktopDataPaths } from '../src/desktop-data-layout.mjs';
 import { createSessionSearchIndex } from '../src/session-search-index.mjs';
 import { createRemoteSessionDeletionStore } from '../src/remote-session-reconcile.mjs';
+import { createWorldRooms } from '../src/world-rooms.mjs';
 
 test('only local Agent transcripts warn for a truthy inherited skip marker', () => {
   for (const value of ['1', 'yes', 'ON', ' True ']) {
@@ -437,6 +438,26 @@ test('cold opening an unchanged chunked history only saves the updated metadata'
   service.persistSessionRecord(session);
   assert.equal(service.statements.loadSessionsStmt.all()[0].updated_at, session.updatedAt);
   assert.deepEqual(JSON.parse(service.statements.loadSessionHistoryStmt.get('cold').history_json), events);
+});
+
+test('room tools survive reopening an ordinary chat, independently of other Bob chats', async t => {
+  const f = fixture(t);
+  const rooms = () => createWorldRooms({ root: path.join(f.root, 'rooms'), owner: () => 'local' });
+  const initial = f.open();
+  const id = 'room-chat';
+  await rooms().bind({ id, sessionDir: f.sessionPaths.getLocalSessionDir(id) },
+    { roomId: 'skyline', version: 0, focused: 'salon' });
+  initial.persistSessionRecord(record(id, { skillIds: ['bob'] }));
+  initial.persistSessionRecord(record('other', { skillIds: ['bob'] }));
+  const restored = f.open();
+  restored.hydratePersistedSessions();
+  const chat = restored.sessions.get(id);
+  assert.equal(chat.workModeId, 'work');
+  assert.deepEqual(chat.skillIds, ['bob']);
+  const host = rooms();
+  assert.equal(host.context(chat).focused, 'salon');
+  assert.equal((await host.tools(chat).call('WorldList', {})).current, 'skyline');
+  assert.equal(host.tools(restored.sessions.get('other')), null);
 });
 
 test('work mode IDs migrate from legacy presets and survive a database reopen', t => {

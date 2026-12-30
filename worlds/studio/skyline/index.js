@@ -13,11 +13,11 @@ import {archive} from './archive.js'
 import {city} from './city.js'
 
 const anchors={
-  dashboard:[0,3.25,.1], projects:[-.3,2.6,.65], output:[0,3.18,.52],
+  dashboard:[0,3.25,.1], rooms:[-.3,2.6,.65], output:[0,3.18,.52],
   today:[0,1.54,0], chat:[-1.19,3.61,-.48], work:[1.19,3.61,-.48],
   mail:[-2.92,2.2,.55], files:[-2.03,1.9,.88],
 }
-const family={dashboard:'board',projects:'library',output:'delivery',today:'table'}
+const family={dashboard:'board',rooms:'library',output:'delivery',today:'table'}
 
 function robot(scene,room,executive){
   const parts=[],keys=[],foliage=[],keep=[]

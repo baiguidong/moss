@@ -410,6 +410,12 @@ function mapToolType(name: string): ToolStep['type'] {
 }
 
 function humanizeToolName(name: string): string {
+  switch (name) {
+    case 'WorldList': return '列出房间';
+    case 'WorldQuery': return '查看房间';
+    case 'WorldSave': return '保存房间';
+    case 'WorldDelete': return '删除房间';
+  }
   return String(name || 'Tool')
     // Enterprise App tools include an installation identity in their model-facing name.
     .replace(/^ent(?:erprise)?[a-f0-9]{24}_(?=.)/, '')

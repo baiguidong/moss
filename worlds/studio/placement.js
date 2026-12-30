@@ -1,5 +1,5 @@
 import * as T from '../../ui/node_modules/three/build/three.module.js'
-import {furniture,identity,decorationLimits,decorations,putDecoration,parsePipe} from '../../ui/src/renderer-react/lib/world-design.ts'
+import {furniture,identity,decorations,parsePipe} from '../../ui/src/renderer-react/lib/world-design.ts'
 
 export function customParts(parent,source){
   const parts=parsePipe(source)
@@ -145,14 +145,20 @@ function bounds(item,template,design){
   return {box,size}
 }
 
-export function placeItem(design,id,template,auto=false){
+// Build each model once when validating a batch, including an entire moved desk.
+export function validatePlacements(design,template,changed){
   const items=decorations(design)
-  const item=items.find(entry=>entry.id===id)
-  if(!item)return design
-  const skyline=template.id==='skyline'
-  const {box,size}=bounds(item,template,design)
+  if(!items.length||!items.some(item=>!changed||changed.has(item.id)))return
+  const measured=items.map(item=>({...bounds(item,template,design),item}))
+  for(const {item,box,size} of measured){
+    if(changed&&!changed.has(item.id))continue
+    const occupied=measured.filter(row=>row.item!==item).map(row=>row.box)
+    validateItem(design,template,item,box,size,occupied)
+  }
+}
+
+function validateItem(design,template,item,box,size,occupied){
   const room=roomBounds(template)
-  const occupied=items.filter(entry=>entry!==item).map(entry=>bounds(entry,template,design).box)
   const planes=surfaces(template)
   const dimensions=key=>[planes[key].width,planes[key].height,planes[key].depth]
   const solids={executive:dimensions('executive'),table:dimensions('table'),library:[7,2.7,1.3],
@@ -184,17 +190,5 @@ export function placeItem(design,id,template,auto=false){
     if(ellipse?u*u+v*v>1:u>1||v>1)throw Error(item.name+' 超出 '+support+' 支撑面边界')
   }
   const error=issue(box)
-  if(!auto||size){
-    if(error)throw Error(error+'，请调整位置后重试')
-    return design
-  }
-  const center=box.getCenter(new T.Vector3())
-  for(const [x,z] of (skyline?[[-4.2,2.7],[5.55,2.4],[-5.55,2.4],[5.15,.9],[-4.4,1],[-5.9,1],[-3.8,4.25]]:[[-4.4,2.6],[4,1.4],[-2.9,3.3],[2.6,3.7]])){
-    const delta=new T.Vector3(x-center.x,0,z-center.z)
-    const transform={...item.transform,x:item.transform.x+delta.x,z:item.transform.z+delta.z}
-    if(Math.abs(transform.x)<=decorationLimits.x[1]&&Math.abs(transform.z)<=decorationLimits.z[1]&&!issue(box.clone().translate(delta)))
-      return putDecoration(design,{...item,transform})
-  }
-  if(error)throw Error(error+'，请指定其他位置')
-  return design
+  if(error)throw Error(item.name+'：'+error+'，请调整位置后重试')
 }

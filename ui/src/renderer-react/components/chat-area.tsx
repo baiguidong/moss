@@ -231,6 +231,7 @@ export function SessionTabBar({
   projectName,
   mobileBack,
   onReturnToProject,
+  onReturnToWorld,
   leftCollapsed,
   rightCollapsed,
   leftPanelName,
@@ -269,6 +270,7 @@ export function SessionTabBar({
   mobileBack?: () => void;
   projectName?: string;
   onReturnToProject?: () => void;
+  onReturnToWorld?: () => void;
   leftCollapsed: boolean;
   rightCollapsed: boolean;
   leftPanelName: string;
@@ -378,6 +380,10 @@ export function SessionTabBar({
         </Button>}
 
         <div className="flex min-w-0 flex-1 items-center gap-2">
+          {onReturnToWorld && <Button variant="ghost" size="sm" className="h-8 shrink-0 gap-1 rounded-full px-2 text-xs"
+            onClick={onReturnToWorld} aria-label="返回房间">
+            <ArrowLeft className="size-3.5" />返回房间
+          </Button>}
           {onReturnToProject ? (
             <Button
               variant="ghost" size="sm" className="h-8 shrink-0 gap-1 rounded-full px-2 text-xs"
@@ -2849,6 +2855,7 @@ export function ChatArea({
   workspaceOptions,
   projectName,
   onReturnToProject,
+  onReturnToWorld,
   focusedToolUseId,
   focusedToolRequestId,
   focusedMessageId,
@@ -2955,6 +2962,7 @@ export function ChatArea({
   workspaceOptions?: string[];
   projectName?: string;
   onReturnToProject?: () => void;
+  onReturnToWorld?: () => void;
   focusedToolUseId?: string;
   focusedToolRequestId?: number;
   focusedMessageId?: string;
@@ -3348,6 +3356,7 @@ export function ChatArea({
         title={sessionTitle}
         projectName={projectName}
         onReturnToProject={onReturnToProject}
+        onReturnToWorld={onReturnToWorld}
         leftCollapsed={leftCollapsed}
         rightCollapsed={rightCollapsed}
         leftPanelName={leftPanelName}

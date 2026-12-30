@@ -1,4 +1,4 @@
-export type SessionGroupId = 'apps' | 'chat' | 'cron' | 'project';
+export type SessionGroupId = 'apps' | 'chat' | 'cron' | 'project' | 'world';
 
 export type GroupableSession = {
   id: string;
@@ -6,6 +6,7 @@ export type GroupableSession = {
   isPinned?: boolean;
   projectId?: string | null;
   projectName?: string | null;
+  worldRoomId?: string;
   parentSessionId?: string | null;
   isSubAgent?: boolean;
   sessionKind?: 'chat' | 'cron' | 'agent-mail';
@@ -85,6 +86,7 @@ export function groupSessionNodes<T extends GroupableSession>(sessions: T[]): Se
 function getSessionGroupId(session: GroupableSession): SessionGroupId {
   if (session.sessionKind === 'cron') return 'cron';
   if (session.sessionKind === 'agent-mail' || isAppSession(session)) return 'apps';
+  if (session.worldRoomId) return 'world';
   return session.projectId ? 'project' : 'chat';
 }
 
@@ -96,6 +98,7 @@ export function groupSidebarSessions<T extends GroupableSession>(sessions: T[]) 
     chat: { id: 'chat', label: '普通会话', sessions: [] },
     project: { id: 'project', label: '项目会话', sessions: [] },
     apps: { id: 'apps', label: '功能会话', sessions: [] },
+    world: { id: 'world', label: 'Moss 世界', sessions: [] },
     cron: { id: 'cron', label: '定时任务', sessions: [] },
   };
   for (const session of ordered) {

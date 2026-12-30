@@ -19,7 +19,7 @@ function fixture() {
   const context = {
     appQuitting: false,
     quitRecovery: null,
-    appQuitPending: false, isWebHost: false, previewWindow: null,
+    appQuitPending: false, isWebHost: false, isWorldDesign: () => false, previewWindow: null,
     mainWindow: {
       isDestroyed: () => false,
       webContents: {

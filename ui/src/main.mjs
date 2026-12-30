@@ -53,7 +53,7 @@ import { deriveSessionPreview, derivePendingPlanApproval, extractTextFromAssista
 import { loadSessionStartupRows, prepareSessionStatements } from './session-database.mjs';
 import { createWorkspaceWatcherService } from './workspace-watcher.mjs';
 import { createWorkspaceFileService } from './workspace-files.mjs';
-import { createWorldDesignTasks, isWorldDesign } from './world-design-tasks.mjs';
+import { createWorldRooms, isWorldDesign } from './world-rooms.mjs';
 import { createProjectAssetService } from './project-assets.mjs';
 import { createSessionTaskService } from './session-task-service.mjs';
 import { SessionRuntimePool } from './session-runtime-pool.mjs';
@@ -600,6 +600,30 @@ const desktopAgentStore = createDesktopAgentStore({
 const MOSS_REPO_ASSISTANTS_DIR = path.join(repoRoot, 'assistants');
 const RESERVED_ASSISTANT_ROOT_NAMES = ['hub', 'system', '_my-custom-assistant'];
 const SESSION_DB_PATH = path.join(MOSS_HOME, 'moss.db');
+const worldRooms = createWorldRooms({
+  root: path.join(MOSS_HOME, 'world-rooms'),
+  owner: storageOwnerSegment,
+  engine: async () => (await getClaudeRuntimeModule()).worldRoomEngine,
+  changed: () => emitToRenderer('agent:world-rooms-changed', {}),
+  async confirmDelete(record, room, signal) {
+    const question = '删除房间「' + room.name + '」？';
+    const label = '删除房间';
+    const preview = '「' + room.name + '」及其布置将永久删除。模板和设计会话会保留。';
+    const decision = await requestAskUserQuestion(record, {
+      questions: [{ question, header: label, multiSelect: false, options: [{ label, description: preview, preview }] }],
+      metadata: { source: 'session:tool-permission', toolName: 'WorldDelete', title: question },
+    }, undefined, signal);
+    return decision.behavior === 'allow' && decision.updatedInput?.answers?.[question] === label;
+  },
+  rebound(record, previousName, room) {
+    if (record.deleted) return;
+    if (record.title === 'Moss 世界 · ' + previousName && room.name !== previousName) {
+      record.title = 'Moss 世界 · ' + room.name;
+      schedulePersistSession(record, true);
+    }
+    emitSessionMeta(record);
+  },
+});
 const APP_STORAGE_FILENAME = 'storage.json';
 const PROJECT_TEMPLATES = Object.freeze([
   Object.freeze({
@@ -3334,11 +3358,15 @@ async function buildClaudeSessionConfig(cwd, sessionRecord, runtimeSystemPrompt,
     ? sessionRecord.assistantSystemPrompt.trim()
     : '';
   const projectCreationPrompt = sessionRecord?.projectCreationMode ? `${PROJECT_CREATION_SYSTEM_PROMPT}\n用户在创建入口明确选择的配置（必须保留，推荐内容只能追加）：${JSON.stringify(sessionRecord.projectDefaults?.__projectCreationSelections || {})}\n当前草稿：${JSON.stringify(await projectCreationService.get({ sessionId: sessionRecord.id }))}` : '';
+  const world = worldRooms.tools(sessionRecord);
+  const [worldSkill] = world ? resolveInstalledSkillInfos(['bob'], await getInstalledSkills()) : [];
   const appendSystemPrompt = [
     appScoped ? undefined : desktopSettings.appendSystemPrompt,
     !appScoped && sessionRecord?.projectId && !sessionRecord.isSubAgent ? PROJECT_SESSION_DEFAULTS : undefined,
     sessionRecord?.workMode?.instructions,
     sessionRecord?.workModeResourcePrompt,
+    world?.prompt,
+    worldSkill ? `设计物件前可读取 bob 技能说明：${path.join(worldSkill.path, 'SKILL.md')}。房间建模和保存遵循上述房间工具的范围。` : undefined,
     connectorSystemPrompt,
     runtimeSystemPrompt,
     appSessionResponseStylePrompt(sessionRecord),
@@ -3385,6 +3413,7 @@ async function buildClaudeSessionConfig(cwd, sessionRecord, runtimeSystemPrompt,
     webSearch: getRuntimeWebSearchSettings(),
     mcpServers,
     appTools,
+    worldRooms: world?.call,
     projectMemory: sessionRecord?.projectId && !sessionRecord.isSubAgent ? async input => {
       if (sessionRecord.deleted || !getSessionProject(sessionRecord)) throw new Error('Project session is no longer available.');
       return input.action === 'note'
@@ -3412,7 +3441,8 @@ async function buildClaudeSessionConfig(cwd, sessionRecord, runtimeSystemPrompt,
     appToolPolicy,
     serverAppFetch: name => enterpriseApps.transports.get(name),
     addDirs: [...new Set([...getSessionAddDirs(sessionRecord), ...appSkills.directories])],
-    resourceReadDirs: [...new Set([...(appSkills.readDirectories || []), ...(sessionRecord?.workModeReadDirs || [])])],
+    resourceReadDirs: [...new Set([...(appSkills.readDirectories || []), ...(sessionRecord?.workModeReadDirs || []),
+      ...(worldSkill ? [worldSkill.path] : [])])],
     disabledAgentTypes: desktopSettings.agentSettings?.disabled || ['verification'],
     allowedTools: sessionRecord?.projectCreationMode ? PROJECT_CREATION_TOOLS : sessionRecord?.appTestRunId ? (sessionRecord.appTestEvidenceReview ? TEST_REVIEW_ALLOWED_TOOLS : TEST_ALLOWED_TOOLS) : sessionRecord?.channelRuntimePolicy
       ? resolveAgentChannelToolSelectors(sessionRecord.channelRuntimePolicy, Object.keys(mcpServers))
@@ -3860,6 +3890,7 @@ function createDefaultWorkspacePath(sessionId) {
 }
 
 function getSessionSummary(sessionRecord, storedApps) {
+  const worldRoom = worldRooms.context(sessionRecord);
   const workspace = sessionRecord.agentMode === 'remote-direct'
     ? sessionRecord.remoteWorkspace || sessionRecord.workspace
     : sessionRecord.workspace;
@@ -3932,6 +3963,8 @@ function getSessionSummary(sessionRecord, storedApps) {
     subagentStatus: sessionRecord.subagentStatus || null,
     workerName: sessionRecord.workerName || null,
     projectCreationMode: Boolean(sessionRecord.projectCreationMode),
+    worldRoomId: worldRoom?.roomId,
+    worldRoomName: worldRoom?.name,
     modelOverride: sessionRecord.modelOverride || null,
     model: resolveSessionModel(sessionRecord),
   };
@@ -10493,6 +10526,13 @@ ipcMain.handle('agent:sync-remote-sessions', async () => {
 });
 
 async function createDesktopSession(payload = {}, internal = {}) {
+  if (payload.worldRoom) {
+    if (payload.projectId || payload.projectCreationMode) throw Error('请从 Moss 世界打开普通会话');
+    const mode = normalizePermissionMode(payload.permissionMode, desktopSettings.permissionMode);
+    payload = { ...payload, mode: 'chat', agentMode: 'local', workModeId: 'work',
+      permissionMode: mode === 'plan' || mode === 'dontAsk' ? mode : 'default',
+      skillIds: normalizeStringList(['bob', ...(payload.skillIds || [])]) };
+  }
   if (payload.projectCreationMode) {
     const selected = {
       workspace: typeof payload.workspace === 'string' && payload.workspace.trim() ? payload.workspace.trim() : null,
@@ -10549,6 +10589,11 @@ async function createDesktopSession(payload = {}, internal = {}) {
     assertSessionModelAllowed(String(payload.model), getRuntimeModelSettings());
   }
   const connectorIds = await validateAuthorizedConnectorIds(payload.connectorIds);
+  const id = internal.id ?? randomUUID();
+  // Check the displayed revision before publishing a new chat to the history.
+  if (payload.worldRoom) {
+    await worldRooms.bind({ id, sessionDir: getLocalSessionDir(id) }, payload.worldRoom);
+  }
   const sessionRecord = createSessionRecord({
     workspace: payload.workspace,
     title: payload.title,
@@ -10567,7 +10612,7 @@ async function createDesktopSession(payload = {}, internal = {}) {
     agentMode: payload.agentMode,
     projectCreationMode: payload.projectCreationMode === true,
     sourceSessionId: internal.sourceSessionId,
-    id: internal.id,
+    id,
   });
   if (sessionRecord.projectId) {
     await linkSessionToProject(sessionRecord.projectId, sessionRecord);
@@ -10628,13 +10673,7 @@ ipcMain.handle('agent:start-suggested-session', (event, { sessionId, toolUseId }
 });
 
 ipcMain.handle('agent:create-session', (_event, payload = {}) => createDesktopSession(payload));
-const worldDesign = createWorldDesignTasks({
-  createSession: createDesktopSession,
-  getSession: id => sessions.get(id),
-  allowFullAccess: () => getHostPermissionMode('bypassPermissions') === 'bypassPermissions',
-  send: payload => sendAgentPrompt(null, payload),
-});
-ipcMain.handle('agent:world-design', (_event, payload) => worldDesign(payload));
+ipcMain.handle('agent:world-rooms', (_event, payload) => worldRooms.library(payload));
 
 ipcMain.handle('agent:set-connector-auth-status', async (_event, payload = {}) => {
   const sessionRecord = getSessionRecord(payload.sessionId);

@@ -1,84 +1,90 @@
-import {chromium} from '../../ui/node_modules/playwright/index.mjs'
+import { chromium } from '../../ui/node_modules/playwright/index.mjs'
 import assert from 'node:assert/strict'
-import {mkdirSync} from 'node:fs'
+import { mkdirSync } from 'node:fs'
+import { readFrame } from './verify-frame.mjs'
 
 process.chdir(import.meta.dirname)
 mkdirSync('dist',{recursive:true})
+const url=process.env.WORLD_TEST_URL||'http://127.0.0.1:5273/tests/fixtures/moss-world.html'
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
-const pipe=[
-  'body=cone(.125,.16,.43)|move(0,0,1.915)|mat(color=(.86,.02,.02))',
-  'band=cyl(.156,.095)|move(0,0,1.96)|mat(color=(1,1,1))',
-  'lid=cyl(.17,.043)|move(0,0,2.15)|mat(color=(1,1,1))',
-  'straw=cyl(.016,.25)|move(.04,0,2.28)|mat(color=(.95,.75,.2))',
-].join('\n')
 try{
-  for(const template of ['skyline','forest-studio']){
-    const page=await browser.newPage({viewport:{width:1200,height:760}})
-    const pixels=async()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>{
-      const c=document.createElement('canvas')
-      const ctx=c.getContext('2d')
-      ctx.drawImage(document.querySelector('.world-stage canvas'),0,0,300,150)
-      const data=new Uint32Array(ctx.getImageData(0,0,300,150).data.buffer)
-      resolve([new Set(data).size,data.reduce((sum,n)=>sum+n,0)])
-    })))
-    const check=async()=>{
-      const [colors,hash]=await pixels()
-      assert(colors>500)
-      await page.waitForTimeout(400)
-      assert.notEqual((await pixels())[1],hash)
-    }
+  for(const template of ['forest-studio','skyline']){
+    const page=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'reduce'})
+    page.setDefaultTimeout(45000)
     const errors=[]
-    page.on('pageerror',e=>errors.push(e.message))
-    await page.goto('http://127.0.0.1:5273/tests/fixtures/moss-world.html?template='+template)
-    await page.waitForSelector('.world-stage canvas')
-    await check()
-    await page.evaluate(pipe=>{
-      window.prompts=[]
-      window.agentDesktop.send=async({prompt,sessionId})=>{
-        window.prompts.push({prompt,sessionId})
-        const n=window.prompts.length
-        window.updateRoom(sessionId,n<3?
-          {id:'custom',name:'饮料',pipe,transform:{support:'executive',x:n===1?8:3,z:.65}}:
-          {id:'item-extra',name:'摆件',pipe:'m=box(.18,.18,.3)',transform:{support:'executive',x:3.35,z:.65}})
-        return {ok:true,assistantText:'已完成'}
-      }
-    },pipe)
-    await page.getByTitle('布置房间').click()
-    const generate=async request=>{
-      await page.getByLabel('空间设计需求').fill(request)
-      await page.getByText('让 Moss 设计').click()
-      await page.waitForSelector('.world-editor :is([role=status],[role=alert])')
-      assert.deepEqual(await page.locator('[role=alert]').allInnerTexts(),[])
+    page.on('pageerror',error=>errors.push(error.message))
+    await page.goto(url+'?template='+template)
+    const room=page.getByLabel('切换房间',{exact:true})
+    await page.waitForSelector('[data-template="'+template+'"] canvas')
+    const shot=async name=>{
+      const {colors}=await readFrame(page,180,120)
+      assert(colors>500,'non-blank scene')
+      await page.screenshot({path:'dist/agent-'+template+'-'+name+'.jpg',quality:90})
+      console.log(template,name,colors)
     }
-    await generate('电脑桌上加上一个 蜜雪冰城的饮料')
-    await page.waitForTimeout(700)
-    await page.screenshot({path:'dist/design-'+template+'.jpg'})
-    await generate('在旁边加个摆件')
-    const stats=await page.evaluate(pipe=>{
-      const [first,retry,second]=window.prompts
-      const load=name=>window.files.get('/sessions/'+second.sessionId+'/'+name)
-      return {length:first.prompt.length,lines:load('template.pipe').split('\n').length,
-        retry:retry.prompt.includes('边界')&&first.sessionId===retry.sessionId,
-        isolated:first.sessionId!==second.sessionId,geometry:JSON.parse(load('geometry.json')).length,
-        complete:load('custom.pipe')===pipe}
-    },pipe)
-    console.log(template,stats)
-    assert(stats.length<100&&stats.retry&&stats.isolated&&stats.complete&&stats.geometry>20&&stats.lines>100)
-    await page.getByTitle('默认布局').click()
-    assert.equal(await page.locator('[title="移除物件"]').count(),0)
-    await page.getByTitle('撤销').click()
-    assert.equal(await page.getByLabel('家具').locator('option[value="item-extra"]').count(),1)
-    await page.getByText('保存',{exact:true}).click()
-    await page.reload()
-    await page.waitForSelector('.world-stage canvas')
+    const design=async()=>{
+      await page.getByTitle('在会话中设计').click()
+      const context=await page.evaluate(()=>window.designContext)
+      assert(context.geometry.length>20)
+      assert(!Object.hasOwn(context,'projectId'))
+      assert.equal(await page.locator('.world-editor,.world-room-manager,[title=保存],[title=删除房间],textarea').count(),0)
+      return context
+    }
+    assert.equal(await room.locator('optgroup[label=内置模板] option').count(),2)
+    assert.equal(await room.locator('optgroup[label=我的房间] option').count(),3)
+    await shot('home')
+    assert.equal((await design()).roomId,template)
+    await page.getByLabel('聚焦物件').selectOption('salon')
+    await shot('inspect')
+    const beforeZoom=await readFrame(page)
+    await page.getByTitle('放大',{exact:true}).click()
+    assert.notEqual((await readFrame(page)).hash,beforeZoom.hash,'zoom wakes a paused scene')
+    assert.equal((await design()).focused,'salon')
+    await page.keyboard.press('Escape')
+    const front=await readFrame(page)
+    await page.getByTitle('更多物件').click()
+    await page.getByTitle('右转 90°').click()
+    assert.notEqual((await readFrame(page)).hash,front.hash,'rotation wakes a paused scene')
+    await page.getByTitle('正面视角').click()
+    assert.equal((await readFrame(page)).hash,front.hash,'reset returns to the same front view')
+    await page.getByText('返回房间').click()
+    await room.selectOption('saved')
+    await page.waitForSelector('[data-template=forest-studio] canvas')
+    await page.getByLabel('聚焦物件').selectOption('custom')
+    const attached=await design()
+    assert.equal(attached.version,2)
+    assert.equal(attached.roomId,'saved')
+    assert.equal(attached.focused,'custom')
+    await page.evaluate(()=>{
+      window.library.rooms[0].name='会话中的修改'
+      window.library.rooms[0].design.name='新摆件'
+      window.library.rooms[0].version++
+      window.notifyLibrary()
+    })
+    await page.locator('.world-orbit .world-picker span').filter({hasText:'新摆件'}).waitFor()
+    assert.equal((await design()).version,3)
+    await page.evaluate(()=>{
+      const room=window.library.rooms[0]
+      room.design={layout:{},pipe:''}
+      room.version++
+      window.notifyLibrary()
+    })
+    await page.locator('.world-template span').filter({hasText:'会话中的修改'}).waitFor()
+    assert.equal(await page.locator('.world-orbit').count(),0)
+    await page.setViewportSize({width:320,height:700})
+    await page.evaluate(()=>document.documentElement.dataset.theme='dark')
+    await room.selectOption('saved-long')
+    await shot('long')
+    assert(await page.locator('.world-tools .world-toolbar').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+    await room.selectOption(template)
+    await page.waitForSelector('[data-template="'+template+'"] canvas')
     await page.setViewportSize({width:390,height:844})
-    await check()
-    await page.getByTitle('布置房间').click()
-    await page.getByLabel('家具').selectOption('custom')
-    assert.equal(await page.getByLabel('Bob 脚本').inputValue(),pipe)
-    await page.waitForTimeout(600)
-    await page.screenshot({path:'dist/design-mobile-'+template+'.jpg'})
+    await shot('mobile')
+    await page.getByLabel('聚焦物件').selectOption('library')
+    await shot('mobile-focus')
+    assert(await page.locator('.world-orbit').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
     assert.deepEqual(errors,[])
     await page.close()
   }
+  console.log('PASS two built-ins, read-only rooms, context, sync, narrow viewport and rendering')
 }finally{await browser.close()}

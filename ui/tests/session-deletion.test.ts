@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { runInNewContext } from 'node:vm';
+import { isWorldDesign } from '../src/world-rooms.mjs';
 import {
   applyRemoteSessionHistoryTitle,
   applyRemoteSessionTitle,
@@ -259,6 +260,7 @@ describe('session deletion', () => {
     const listEnd = mainSource.indexOf("ipcMain.handle('agent:list-sessions'", listStart);
     const visible = { id: 'visible', updatedAt: 1 };
     const list = runInNewContext(`${mainSource.slice(listStart, listEnd)}; listVisibleSessionSummaries;`, {
+      isWorldDesign,
       sessions: new Map([
         ['visible', visible],
         ['deleted', { id: 'deleted', deleted: true }],

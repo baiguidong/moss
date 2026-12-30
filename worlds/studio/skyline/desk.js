@@ -94,7 +94,7 @@ function paintConversation(ctx, data) {
   ctx.fillStyle = '#142334';
   ctx.fillRect(0, 0, 1024, 76);
   text(ctx, '会话', 40, 49, 35, '#f1f6fb', 650);
-  text(ctx, data.project || 'Moss', 183, 49, 26, '#94b8d2', 500, 772);
+  text(ctx, data.roomName || 'Moss', 183, 49, 26, '#94b8d2', 500, 772);
   divider(ctx, 0, 76, 1024, '#31475d');
   const sessions = data.sessionTitles || [];
   text(ctx, '当前会话', 42, 132, 25, '#9ebed7');
@@ -132,7 +132,7 @@ function paintActivity(ctx, data) {
     ['运行中', data.active, '#37678e'],
     ['待处理', data.pending, '#935521'],
     ['未读通知', data.unread, '#294f74'],
-    ['资料文件', data.files, '#426864'],
+    ['房间物件', data.files, '#426864'],
   ];
   totals.forEach(([label, count, tone], index) => {
     const x = 40 + 240 * index;
@@ -348,7 +348,7 @@ export function desk(parent) {
       light.emissiveIntensity = 2 * (data.brightness ?? 45) / 100;
       envelopes.forEach((letter, i) => { letter.visible = i < (data.unread ?? 0); });
       const key = JSON.stringify([
-        data.project, data.title, data.status, data.activity, data.messages, data.sessionCount,
+        data.roomName, data.title, data.status, data.activity, data.messages, data.sessionCount,
         data.sessionTitles, data.active, data.pending, data.unread, data.files, data.daily,
       ]);
       if (content === key) return;

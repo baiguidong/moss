@@ -9,7 +9,7 @@ const shots = {
   light: ['executive',2.42,2.42,.04,3.7,-.32,.2],
   bot: ['executive',-.1,2.24,1.52,5.15,-1.28,.24],
   seat: ['executive',-.46,1.85,3,6,.66,.29],
-  projects: ['library',-.4,1.87,.4,7.6,0,.18],
+  rooms: ['library',-.4,1.87,.4,7.6,0,.18],
   machine: ['library',2.55,.94,.65,3.57,-.13,.21],
   history: ['library',0,1.24,.52,6.35,.1,.28],
   output: ['delivery',0,1.93,.38,5.4,-.09,.29],

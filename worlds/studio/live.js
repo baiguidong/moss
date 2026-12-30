@@ -8,11 +8,11 @@ import {film} from './camera.js'
 import asset from './studio.asset.json'
 
 const anchors={
-  chat:[0,3.94,-.43],work:[-2.37,3.39,-.42],projects:[-6.3,4.06,-2],
+  chat:[0,3.94,-.43],work:[-2.37,3.39,-.42],rooms:[-6.3,4.06,-2],
   pending:[6.32,4.62,-3],output:[-4.78,3.34,1],mail:[1.4,2.18,.7],today:[2.18,1.31,3.7],
   files:[-2.52,2.05,.68],history:[-5.81,1.23,1.57],
 }
-const paths={projects:'memory',mail:'coffee',pending:'tasks',today:'notes',machine:'cloud'}
+const paths={rooms:'memory',mail:'coffee',pending:'tasks',today:'notes',machine:'cloud'}
 function display(scene,id,x,y,z,w,h){
   const canvas=document.createElement('canvas')
   canvas.width=id==='window'?1024:768
@@ -132,12 +132,12 @@ function buildForest(scene,room,cam,template){
     }
     roomLayout.update(next);mail(next.unread);records(next.today)
     for(const page of pages)page.visible=!!next.latest
-    const key=JSON.stringify([next.title,next.status,next.messages,next.active,next.pending,next.unread,next.project])
+    const key=JSON.stringify([next.title,next.status,next.messages,next.active,next.pending,next.unread,next.roomName])
     if(key!==screenKey){
       screenKey=key
       screen.paint(c=>{
         c.fillStyle='#103832';c.fillRect(0,0,768,420)
-        c.fillStyle='#b9fad3';c.font='bold 36px system-ui';c.fillText(next.project.slice(0,17),44,71,677)
+        c.fillStyle='#b9fad3';c.font='bold 36px system-ui';c.fillText(next.roomName.slice(0,17),44,71,677)
         c.font='bold 53px system-ui';c.fillStyle='#fff9e2';c.fillText(next.title.slice(0,14),44,194,676)
         c.font='36px system-ui';c.fillStyle='#97edcd';c.fillText(next.status+'   ·   '+next.messages+' 条消息',44,316)
       })

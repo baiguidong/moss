@@ -1,9 +1,10 @@
 import {syncDecorations} from './placement.js'
+import {createInspection} from './inspection.js'
 import * as T from '../../ui/node_modules/three/build/three.module.js'
 import {GLTFLoader} from '../../ui/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
 import asset from './studio.asset.json'
 
-const actions={projects:'projects',tasks:'pending',memory:'projects',cloud:'machine',notes:'today',sheet:'output',
+const actions={rooms:'rooms',tasks:'pending',memory:'rooms',cloud:'machine',notes:'today',sheet:'output',
   files:'files',history:'history',output:'output',mail:'mail',bot:'bot',coffee:'mail',
   dashboard:'dashboard',today:'today',machine:'machine',pending:'pending'}
 
@@ -47,10 +48,7 @@ export async function mountRoom(host,markers,select,signal,template,build){
   }
   const {camera,roomLayout,anchors,paths,updateScene,frame,hitTest}=world
   const sync=syncDecorations(scene,roomLayout.groups,template)
-  const highlight=new T.Box3Helper(new T.Box3(),0x7ee5b2)
-  highlight.raycast=()=>{}
-  highlight.visible=false
-  scene.add(highlight)
+  const inspection=createInspection(cam,roomLayout,scene)
   function resetHome(zone=0){
     const pose=defaults.zones.find(item=>item.x===zone)
     Object.assign(camera.home,{zone,depth:pose?.z??0,yaw:pose?.yaw??defaults.yaw,pitch:defaults.pitch,zoom:defaults.zoom})
@@ -58,24 +56,55 @@ export async function mountRoom(host,markers,select,signal,template,build){
   for(const pin of markers.querySelectorAll('[data-pin]'))pin.hidden=true
   const markers3d=Object.entries(anchors).map(([id,xyz])=>[markers.querySelector('[data-pin="'+id+'"]'),new T.Vector3(...xyz)])
   const pos=new T.Vector3()
-  let state,rest=0,last=0,raf,printed=-5000,activity='',drag=null,dirty=true,moved=false
-  let waiting=0
+  let state,snapshotKey,rest=0,last=0,printed=-5000,activity='',drag=null,dirty=true,moved=false
+  let waiting=0,raf=null,timer=null,hasSize=false
+  function suspend(){
+    if(raf!==null)win.cancelAnimationFrame(raf)
+    if(timer!==null)win.clearTimeout(timer)
+    raf=timer=null
+  }
+  function requestFrame(){
+    timer=null
+    if(state&&hasSize&&!doc.hidden&&!signal.aborted&&raf===null)raf=win.requestAnimationFrame(tick)
+  }
+  // A gesture or a scene change always preempts the slower ambient animation.
+  function invalidate(){
+    dirty=true
+    if(timer!==null)win.clearTimeout(timer)
+    requestFrame()
+  }
+  function visibility(){
+    if(doc.hidden)suspend()
+    else invalidate()
+  }
+  function motionChanged(){
+    if(motion.matches&&state){
+      const id=state.focus==='bot'&&activity==='resting'?'seat':state.focus
+      camera.begin(paths[id]||id,null,win.performance.now(),0)
+      printed=-5000
+    }
+    invalidate()
+  }
   // The portal's viewport and pixel ratio can differ from the main window's.
   function resize(){
     const w=host.clientWidth,h=host.clientHeight
-    if(!w||!h)return
+    if(!w||!h){hasSize=false;suspend();return}
     const ratio=Math.min(win.devicePixelRatio,1.5)
-    if(w===roomLayout.width&&h===roomLayout.height&&ratio===renderer.getPixelRatio())return
+    if(hasSize&&w===roomLayout.width&&h===roomLayout.height&&ratio===renderer.getPixelRatio())return
+    hasSize=true
     roomLayout.width=w;roomLayout.height=h
     cam.aspect=w/h;cam.updateProjectionMatrix()
     renderer.setDrawingBufferSize(w,h,ratio)
-    dirty=true
+    invalidate()
   }
   resize()
   host.append(canvas)
   const observer=new win.ResizeObserver(resize)
   observer.observe(host)
   win.addEventListener('resize',resize)
+  doc.addEventListener('visibilitychange',visibility)
+  motion.addEventListener('change',motionChanged)
+  canvas.addEventListener('webglcontextrestored',invalidate)
   function pins(){
     const placed=[]
     for(const [el,point] of markers3d){
@@ -91,48 +120,55 @@ export async function mountRoom(host,markers,select,signal,template,build){
   }
   function update(next){
     const prev=state
+    // The large, immutable room design is compared by identity, outside the UI snapshot.
+    const {design,...summary}=next
+    const key=JSON.stringify(summary)
+    if(prev&&design===prev.design&&key===snapshotKey)return
+    snapshotKey=key
+    const now=win.performance.now()
     state=next
     updateScene(next,prev)
     if(next.design!==prev?.design)sync(next.design)
-    const selected=roomLayout.groups[next.preview]
-    highlight.visible=!!selected
-    if(selected){
-      highlight.box.setFromObject(selected).expandByScalar(.055)
-      highlight.visible=!highlight.box.isEmpty()
-    }
-    if(prev&&next.latest&&next.latest!==prev.latest&&prev.scope===next.scope)printed=last
+    if(next.preview!==prev?.preview||next.design!==prev?.design)inspection.select(next.preview)
+    if(!motion.matches&&prev&&next.latest&&next.latest!==prev.latest&&prev.scope===next.scope)printed=now
     activity=next.activity
     if(prev&&next.turn!==prev.turn){
       camera.home.yaw+=(next.turn-prev.turn)*Math.PI/2
-      camera.begin('',null,last,motion.matches?0:490)
+      camera.begin('',null,now,motion.matches?0:490)
     }
     if(prev?.focus!==next.focus||prev?.zone!==next.zone||(next.focus==='bot'&&prev?.activity!==activity)){
       if(!next.focus&&prev?.zone!==next.zone){
         resetHome(next.zone)
       }
       const id=next.focus==='bot'&&activity==='resting'?'seat':next.focus
-      camera.begin(paths[id]||id,null,last,!prev||motion.matches?0:790)
+      camera.begin(paths[id]||id,null,now,!prev||motion.matches?0:790)
     }
-    dirty=true
+    invalidate()
   }
   const ray=new T.Raycaster()
   function hit(e){
     const rect=canvas.getBoundingClientRect()
     ray.setFromCamera(new T.Vector2((e.clientX-rect.left)*2/rect.width-1,1-(e.clientY-rect.top)*2/rect.height),cam)
     const item=ray.intersectObjects(scene.children,true).find(r=>{if(!r.object.isMesh)return false;for(let o=r.object;o;o=o.parent)if(!o.visible)return false;return true})
+    if(state.preview||item?.object.name==='custom'){
+      const object=inspection.pick(item?.object)
+      return object ? {object} : undefined
+    }
     const target=hitTest?.(item,state)
     if(target)return target
     if(state.focus==='dashboard')return
-    const index=item?.object.userData.projectIndex
-    if(index!=null&&state.projectIds[index])return {id:state.projectIds[index]}
+    const index=item?.object.userData.roomIndex
+    if(index!=null&&state.roomIds[index])return {id:state.roomIds[index]}
     const id=item?.object.name.split('_')[0]
-    return actions[id]
+    if(actions[id])return actions[id]
+    const object=inspection.pick(item?.object)
+    return object ? {object} : undefined
   }
   function available(e){
-    if(state.editing||(state.focus&&state.focus!=='dashboard'))return
+    if(state.focus&&state.focus!=='dashboard')return
     const result=hit(e)
     if(!result)return
-    if(result.id)return result
+    if(result.id||result.object)return result
     const id=result.dashboard||result
     if(id!==state.focus&&state.enabled[id])return result
   }
@@ -143,12 +179,24 @@ export async function mountRoom(host,markers,select,signal,template,build){
     canvas.style.cursor=''
     markers.parentElement.removeAttribute('data-hover')
   }
+  const pointers=new Map()
+  const span=()=>{
+    const [a,b]=pointers.values()
+    return Math.hypot(a.x-b.x,a.y-b.y)
+  }
+  function zoom(factor){
+    if(inspection.target)inspection.zoom(factor)
+    else camera.home.zoom=T.MathUtils.clamp(camera.home.zoom*factor,.64,1.16)
+    invalidate()
+  }
   canvas.onpointerleave=clearHover
   canvas.onpointerdown=e=>{
     clearHover()
-    moved=false
     if(state.focus)return
-    drag={x:e.clientX,y:e.clientY,...camera.home}
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+    moved=pointers.size>1
+    const orbit=inspection.target ? inspection.orbit : camera.home
+    drag={x:e.clientX,y:e.clientY,orbit,yaw:orbit.yaw,pitch:orbit.pitch}
     canvas.setPointerCapture(e.pointerId)
   }
   canvas.onpointermove=e=>{
@@ -160,19 +208,33 @@ export async function mountRoom(host,markers,select,signal,template,build){
         markers.parentElement.style.setProperty('--hover-x',e.clientX-rect.left+'px')
         markers.parentElement.style.setProperty('--hover-y',e.clientY-rect.top+'px')
         canvas.style.cursor=target?'pointer':''
-        markers.parentElement.dataset.hover=target?.dashboard||target?.id&&'projects'||target||''
+        markers.parentElement.dataset.hover=target?.object||target?.dashboard||target?.id&&'rooms'||target||''
       })
       return
     }
+    if(!pointers.has(e.pointerId))return
+    if(pointers.size===2){
+      const previous=span()
+      pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+      const distance=span()
+      if(distance&&previous)zoom(previous/distance)
+      return
+    }
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y
-    if(!moved&&Math.hypot(dx,dy)<3)return
+    if(!moved&&Math.hypot(dx,dy)<(e.pointerType==='touch'?8:3))return
     moved=true
-    camera.home.yaw=drag.yaw-dx*2*Math.PI/Math.max(host.clientWidth,580)
-    camera.home.pitch=T.MathUtils.clamp(drag.pitch+dy*.004,.084,.684)
-    dirty=true
+    drag.orbit.yaw=drag.yaw-dx*2*Math.PI/Math.max(host.clientWidth,580)
+    drag.orbit.pitch=T.MathUtils.clamp(drag.pitch+dy*.004,.055,inspection.target?1.4:.684)
+    invalidate()
   }
-  canvas.onpointerup=()=>{drag=null}
-  canvas.onpointercancel=()=>{drag=null;moved=true}
+  canvas.onpointerup=canvas.onpointercancel=e=>{
+    if(e.type==='pointercancel')moved=true
+    pointers.delete(e.pointerId)
+    const [finger]=pointers.values()
+    if(finger&&drag)Object.assign(drag,finger,{yaw:drag.orbit.yaw,pitch:drag.orbit.pitch})
+    else drag=null
+  }
   canvas.onclick=e=>{
     if(moved)return
     const target=available(e)
@@ -180,51 +242,51 @@ export async function mountRoom(host,markers,select,signal,template,build){
   }
   canvas.onwheel=e=>{
     if(state.focus)return
-    camera.home.zoom=T.MathUtils.clamp(camera.home.zoom*Math.exp(e.deltaY*.001),.64,1.16)
-    dirty=true
+    e.preventDefault()
+    zoom(Math.exp(e.deltaY*.001))
   }
   function tick(t){
-    raf=win.requestAnimationFrame(tick)
-    if(!state||doc.hidden||(!dirty&&t-last<32))return
+    raf=null
+    if(!state||doc.hidden||!hasSize||signal.aborted)return
     const dt=last?t-last:0
     last=t
-    rest=T.MathUtils.clamp(rest+(activity==='resting'?1:-1)*(motion.matches?1:dt/2460),0,1)
-    waiting=T.MathUtils.lerp(waiting,activity==='waiting'?1:0,motion.matches?1:.12)
-    const s=camera.frame(t,rest,state.editing)
-    if(highlight.visible){
-      const center=highlight.box.getCenter(new T.Vector3())
-      const size=highlight.box.getSize(new T.Vector3())
-      const mobile=roomLayout.width<=680
-      const half=Math.tan(T.MathUtils.degToRad(cam.fov/2))
-      const radius=Math.max(.6,size.length()/2)
-      const distance=radius*1.25/Math.sin(Math.atan(half*Math.min(mobile?.45:1,(roomLayout.width-(mobile?0:340))/roomLayout.height)))
-      const yaw=camera.home.yaw
-      if(mobile)center.y-=distance*half*.51
-      else center.addScaledVector(new T.Vector3(Math.cos(yaw),0,-Math.sin(yaw)),distance*half*340/roomLayout.height)
-      cam.position.copy(center).addScaledVector(new T.Vector3(Math.sin(yaw),.28,Math.cos(yaw)).normalize(),distance)
-      cam.lookAt(center)
-      cam.updateMatrixWorld()
-    }
+    const resting=activity==='resting'?1:0
+    const pending=activity==='waiting'?1:0
+    rest=motion.matches?resting:T.MathUtils.clamp(rest+(resting?1:-1)*dt/2460,0,1)
+    waiting=motion.matches?pending:T.MathUtils.lerp(waiting,pending,1-Math.exp(-dt/250))
+    if(Math.abs(waiting-pending)<.002)waiting=pending
+    const s=camera.frame(t,rest,false)
     const screen=roomLayout.screens[state.focus]
-    let near=.1
+    let near=inspection.frame()??.1
     if(screen&&roomLayout.width>680){
       const center=screen.getWorldPosition(new T.Vector3()).applyMatrix4(cam.matrixWorldInverse)
       near=Math.max(.1,-center.z*.84*s)
     }
     if(cam.near!==near){cam.near=near;cam.updateProjectionMatrix()}
     roomLayout.cutaway(cam)
+    if(inspection.target)inspection.target.visible=true
     if(dirty||s<1)pins()
     dirty=s<1
     const age=t-printed
     const working=activity==='working'&&!motion.matches
     frame(motion.matches?0:t/1000,rest,working,age,waiting,motion.matches,state)
     renderer.render(scene,cam)
+    if(motion.matches)return
+    if(s<1){requestFrame();return}
+    const animating=rest!==resting||waiting!==pending||age<2900
+    const fps=animating?30:working||state.rain?15:8
+    const delay=1000/fps-(win.performance.now()-t)-8
+    if(delay>0)timer=win.setTimeout(requestFrame,delay)
+    else requestFrame()
   }
-  raf=win.requestAnimationFrame(tick)
   signal.addEventListener('abort',()=>{
+    suspend()
     clearHover()
     win.removeEventListener('resize',resize)
-    win.cancelAnimationFrame(raf);observer.disconnect();canvas.remove()
+    doc.removeEventListener('visibilitychange',visibility)
+    motion.removeEventListener('change',motionChanged)
+    canvas.removeEventListener('webglcontextrestored',invalidate)
+    observer.disconnect();canvas.remove()
     release(scene);renderer.dispose();renderer.forceContextLoss()
   },{once:true})
   function describe(){
@@ -253,8 +315,9 @@ export async function mountRoom(host,markers,select,signal,template,build){
     for(const [key,box] of combined)geometry.push([...key.split(':'),coords(box.min),coords(box.max)])
     return {sourceIds,geometry}
   }
-  return {update,describe,reset:()=>{
+  return {update,describe,zoom,reset:()=>{
     resetHome()
-    camera.begin('',null,last,motion.matches?0:540)
+    camera.begin('',null,win.performance.now(),motion.matches?0:540)
+    invalidate()
   }}
 }

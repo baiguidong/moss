@@ -10,7 +10,7 @@ const locations={
 const family={
   chat:'executive',work:'executive',files:'executive',coffee:'executive',mail:'executive',keys:'executive',bot:'executive',seat:'executive',
   tasks:'board',pending:'board',lounge:'salon',notes:'table',today:'table',history:'delivery',output:'delivery',sheet:'delivery',
-  memory:'library',projects:'library',cloud:'delivery',machine:'delivery',custom:'custom'
+  memory:'library',rooms:'library',cloud:'delivery',machine:'delivery',custom:'custom'
 }
 function picture(parent,id,w,h,x,y,z,ratio=640){
   const canvas=document.createElement('canvas')
@@ -80,7 +80,7 @@ export function office(scene,template){
     if(id==='light'&&mesh.geometry.boundingBox?.min.x>2&&mesh.geometry.boundingBox?.max.y<3.5)own(mesh,'executive')
     if(family[id])own(mesh,family[id])
   }
-  // Walnut and brass joinery, paired project bays and a lower closed cabinet.
+  // Walnut and brass joinery, paired room bays and a lower closed cabinet.
   const {walnut,brass,green}=finishes
   const desk=items.executive
   for(const k of [-1,1]){
@@ -107,7 +107,7 @@ export function office(scene,template){
     const x=-6.36+(i%6-2.5)*.432,y=3.578-Math.floor(i/6)*.85
     const cover=piece(shelf,'memory','31685a',x,y,-2.272,.402,.646,.495)
     const label=picture(shelf,'memory',.402,.646,x,y,-2.02,192)
-    for(const m of [cover,label.face])m.userData.projectIndex=i
+    for(const m of [cover,label.face])m.userData.roomIndex=i
     books.push({cover,label})
   }
   const station=items.delivery
@@ -162,9 +162,9 @@ export function office(scene,template){
       piece(rear,'decor',walnut,x-.815,3,5.83,.074,7,.096)
       piece(rear,'decor',brass,x-.789,3,5.772,.015,7,.009)
     }
-    piece(rear,'projects',walnut,sign*.74,2.5,5.89,1.45,4.99,.16)
-    piece(rear,'projects','25483f',sign*.74,2.64,5.78,1.22,4.23,.066)
-    piece(rear,'projects',brass,sign*.142,2.45,5.69,.046,1.07,.087)
+    piece(rear,'rooms',walnut,sign*.74,2.5,5.89,1.45,4.99,.16)
+    piece(rear,'rooms','25483f',sign*.74,2.64,5.78,1.22,4.23,.066)
+    piece(rear,'rooms',brass,sign*.142,2.45,5.69,.046,1.07,.087)
     piece(rear,'decor',walnut,sign*4.9,.69,5.35,4.72,1.34,.92)
     for(let i=-1;i<=1;i++){
       piece(rear,'history',green,sign*4.9+i*1.52,.709,4.876,1.489,1.15,.065)
@@ -230,7 +230,7 @@ export function office(scene,template){
         c.fillStyle='#183d34';c.fillRect(0,0,w,h)
         c.fillStyle='#ebd69e';c.font='bold 36px system-ui';c.fillText('今日简报',35,65)
         c.fillStyle='#8ebba2';c.fillRect(36,92,w-72,2)
-        const stats=[['新增会话',data.today],['运行中',data.active],['待处理',data.pending],['项目成果',data.resultCount]]
+        const stats=[['新增会话',data.today],['运行中',data.active],['待处理',data.pending],['我的房间',data.resultCount]]
         stats.forEach(([title,count],i)=>{
           const x=44+(i%2)*290,y=164+Math.floor(i/2)*166
           c.fillStyle='#c1dac2';c.font='31px system-ui';c.fillText(title,x,y)
@@ -263,12 +263,12 @@ export function office(scene,template){
     page.draw((c,w,h)=>{
       c.fillStyle='#fff6dd';c.fillRect(0,0,w,h)
       c.fillStyle='#184b40';c.fillRect(0,0,w,131)
-      c.fillStyle='#fff7df';c.font='bold 48px system-ui';c.fillText('项目成果    /    '+data.resultCount,42,83)
+      c.fillStyle='#fff7df';c.font='bold 48px system-ui';c.fillText('我的房间    /    '+data.resultCount,42,83)
       c.fillStyle='#1d4236';c.font='bold 43px system-ui'
       if(!file)c.fillText(data.loading?'读取中':data.failures?'暂未读取':'暂无交付文件',42,260)
       data.reports.forEach((f,i)=>{
         c.fillStyle='#214d43';c.font='bold 38px system-ui';c.fillText(f.name.slice(0,20),42,223+181*i,556)
-        c.font='32px system-ui';c.fillStyle='#786341';c.fillText(f.project.slice(0,21),42,275+181*i,556)
+        c.font='32px system-ui';c.fillStyle='#786341';c.fillText(f.template.slice(0,21),42,275+181*i,556)
         c.fillStyle='#ccbd9d';c.fillRect(42,308+181*i,556,2)
       })
     })
@@ -277,7 +277,7 @@ export function office(scene,template){
       c.fillStyle='#fff9eb';c.fillRect(0,0,w,h)
       c.fillStyle='#25584e';c.fillRect(28,30,9,80)
       c.font='bold 40px system-ui';c.fillText(file.name,60,90,w-95)
-      c.font='32px system-ui';c.fillText(file.project,60,161,w-100)
+      c.font='32px system-ui';c.fillText(file.template,60,161,w-100)
       for(let i=0;i<6;i++)c.fillRect(60,225+i*26,i===5?290:492,5)
     })
     stack.forEach((o,i)=>{o.visible=data.resultCount>i+1})

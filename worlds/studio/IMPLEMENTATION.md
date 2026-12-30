@@ -1,77 +1,57 @@
-# Moss World 真实数据接入方案
+# Moss 世界
 
-## 产品边界
+## 房间与会话
 
-桌面和手机在「更多 → Moss 世界」挂载同一个工作室。Moss 负责身份、数据、文件打开和审批，Three.js 负责显示，Bob 离线生成零件。单独的 Moss World.html 用于演示和建模验收，不能读取生产数据。正式视图按需加载，关闭时释放 WebGL 资源。无 WebGL 时保留列表操作。
+「更多 → Moss 世界」打开上次浏览的房间。内置模板只有「林间办公室」和「云端会客厅」，第一次打开默认显示林间办公室。模板始终可用。自定义房间属于当前账号，打开、查询、保存都无需选择项目。
 
-## 数据流
+在全景或物件特写中点「设计」，Moss 会打开会话输入框，不会自动发送消息。会话保留常规工具、权限、历史和提问流程，默认带上 `bob` 技能、房间编号、聚焦物件和房间工具。其他会话没有这些房间工具。主页侧栏的会话筛选菜单按房间关联将设计会话归入「Moss 世界」，改名后仍能在这里继续设计。手动置顶的会话也会出现在「最近会话」。「返回房间」回到这条会话对应的房间。
 
-App.tsx 的会话摘要、项目、通知和待处理事项是唯一来源。利用现有订阅驱动 React 重新计算世界，按账户隔离状态。按本地日历日判断新增，过滤归档和子代理，不把回复旧会话算成新会话。跨午夜、窗口重新激活、可见性变化时更新日期。通知使用 read，待处理复用 pendingWorkNeedsAttention，合计复用 inboxCounts 去重。会话消息数量与未读通知分别展示。
-
-| 物件 | 展示和交互 |
+| 会话工具 | 行为 |
 | --- | --- |
-| 记录册、主屏、文件柜 | 今日新增、最近会话、打开会话和新建会话 |
-| 书架 | 新项目在前，进入按项目筛选的房间或正式项目工作区 |
-| 信盘 | 未读通知，复用通知中心的已读和决策操作 |
-| 白板 | 待用户处理事项，复用原审批和跳转逻辑 |
-| 副屏、Moss | 等待用户优先于工作，工作优先于休息。多个会话共用一个角色 |
-| 打印机、文件夹 | 项目成果和上传资料分开，原有项目工作区负责文件操作 |
+| `WorldList` | 列出两个模板、自定义房间以及会话当前关联的房间编号 |
+| `WorldQuery` | 按编号查询房间，默认查询当前房间。返回版本、边界、支撑面、家具和陈设。指定 `objectId` 可读取一件陈设的建模脚本 |
+| `WorldSave` | 基于模板保存时创建一间命名的自定义房间。在自定义房间里只修改提交的字段。用户明确要求另存时用 `copy` 创建副本 |
+| `WorldDelete` | 在会话里确认一次，按编号、版本和准确名称删除指定自定义房间。删除当前房间后回到其模板 |
 
-各项目可选择自己的模板，按项目 ID 限定会话与成果。通知和待处理保留全局口径。成果从 listProjectAssets 读取，限制并发，忽略失效请求，按项目变更重新核对。读取失败显式提示，不把缺失数据当成零。常用物件有数量上限，超出后由完整列表承接。
+模型根据用户意图选择工具。用户给了房间名就沿用，没给时根据设计取名，需要澄清时通过会话提问。修改前先查询，版本过期时重新查询。删除一件陈设通过 `WorldSave.remove` 完成。会话进度显示房间名、物件名或数量以及操作状态，展开后可以查看参数和结果。
 
-## 生成和更新
+新设计会话默认使用普通权限，保留更严格的计划模式和禁止询问模式。计划模式下房间工具只能列出和查询。房间写入由主会话的专用工具完成，普通会话工具仍受原有权限约束。删除整间房始终要求单次确认，即使用户把会话切换到完全访问。等待确认期间可继续查看或修改房间，主机会在删除前重新检查账号、会话、房间名称和版本。用户取消时房间保留，工具返回取消结果。
 
-构建脚本从受控几何参数生成 .pipe，按组件调用 Bob 生成 GLB，再组合房间。业务标题、正文、文件路径不写进模型或脚本。模型随构建离线发布，普通数据变化只刷新必要的屏幕纹理、实例数、状态动画。新增项目复用同一套空间和零件。
+## 数据和渲染
 
-## 独立窗口与办公室
+- [room-templates.ts](room-templates.ts) 定义几何、材质、基准位置和镜头。[templates.ts](templates.ts) 按需加载两套 Three.js 渲染器。
+- [world-rooms.mjs](../../ui/src/world-rooms.mjs) 在主机的 `MOSS_HOME/world-rooms` 中按账号存储房间库，串行校验版本并原子写入。会话目录的 `world-room.json` 记录关联与进入时的几何快照。房间独立于会话生命周期。
+- [world-preferences.ts](../../ui/src/renderer-react/lib/world-preferences.ts) 读取同一账号旧版本机布局。主机记录已导入编号，防止删除过的房间在下次打开时恢复。昼夜、雨天与亮度保留在本机。
+- [WorldRoomTool.ts](../../src/tools/WorldRoomTool/WorldRoomTool.ts) 定义工具输入。[worldRoomEngine.ts](../../src/tools/WorldRoomTool/worldRoomEngine.ts) 与渲染器共用 [placement.js](placement.js) 校验陈设位置。支持数值 Pipe 子集，每件最多 100 个零件，可用 box、sphere、cyl、cone、torus 和有序的 rot、move、mat。新增物品按地面或桌面坐标放置，自动贴合底面。
+- [moss-world.tsx](../../ui/src/renderer-react/components/moss-world.tsx) 首次读取房间列表后加载选中的模板。主机只发送当前房间的建模脚本，其他房间仅传递列表信息。主窗口切到会话后，独立窗口仍可同步看效果。当前会话、通知和待办由已有订阅驱动。
+- [runtime.js](runtime.js) 在交互和镜头切换时及时绘制。人物转身和打印等短动画目标为每秒 30 帧，工作中或下雨时为 15 帧，其余环境动画约 8 帧。窗口隐藏或尺寸为零时暂停。系统开启「减少动态效果」时，仅在场景变化、窗口尺寸变化或用户操作时重绘。
+- 顶部「物件」可切换特写，点自定义陈设也能进入。拖动旋转、滚轮或双指缩放，按 Esc 或「全景」回到原视角。切换模板或退出时释放场景，缺少 WebGL 时可以使用列表。
 
-在「更多 → Moss 世界」选择独立窗口按钮。主窗口负责数据和导航，即使主窗口切换到会话，独立窗口也会继续更新。关闭独立窗口会回收其 WebGL 上下文。主窗口退出时，独立窗口随之退出。
+## 本地验证
 
-主桌是默认环绕中心。水平拖动可以连续旋转，右下角按钮分别用于左右转向和回正。靠近镜头的墙体按机位隐藏。项目陈列柜从上往下排列，每层六本，展示前 18 项。选择书脊进入项目房间。成果台按当前范围展示交付总数、最近三份文件和托盘上的最新交付物，纸面为文件元数据，不读取正文。
-
-## 环境和模板
-
-右上角可切换昼夜、雨天和照明。点窗户或灯具可进入对应特写。三档灯光预设和亮度滑杆共享 0 至 100 的数值。雨线位于窗框与森林之间，跟随后墙显隐。开启减少动态效果时雨线静止。昼夜、天气、亮度按账号存在本机 `moss.atmosphere.v1`，主窗口、独立窗口和不同模板沿用相同设置。
-
-默认模板是「林间办公室」。主桌居中，沙发背靠右墙，朝向茶几。新风格在 [templates.ts](templates.ts) 定义唯一且稳定的 id、显示名、设计说明、物件基准位置、材质、灯光、默认镜头及竖屏分区，并把模板加入 `worldTemplates`。复用默认房间可沿用其 load 函数。更换建筑、模型或动画时可通过 load 动态导入独立渲染模块，按 `mountStudio(host, markers, select, signal, template)` 接收容器、交互回调与生命周期，返回 update 和 reset。切换时旧渲染器收到 abort，应释放画布、事件和 WebGL 资源。
-
-「布置」中可试用模板。每个模板的家具偏移、配色和脚本单独保留。保存时提交所有试摆和当前模板，取消时一起还原。记录以账号和项目为范围写入 `moss.office.v2`，旧版 v1 布置由默认房间读取。不可用的模板回退到默认房间，保留原布置。设计助手会收到当前模板的说明和初始位置。
-
-## 云端会客厅
-
-在顶部模板菜单直接切换「林间办公室」与「云端会客厅」，或者在「布置」中试摆后保存。未单独选择过模板的项目继承主房间的模板，各项目的家具偏移仍独立保存。两种模板共用 runtime.js 的窗口适配、数据快照、鼠标和触控、射线拾取及资源回收。
-
-云端会客厅沿用 Bob 机器人、工椅、键鼠及绿植。skyline 目录内的建筑、窗景、大屏、行政桌、会客区和档案区由 Three.js 组合。大屏依据真实快照显示项目、会话、成果、待办、通知和按本地日历划分的七天新增趋势。点击大屏区域可进入对应功能，点击空白或底部「大屏」可放大。竖屏下方同步提供触控菜单。进入项目后，通知和待处理仍按账号统计。
-
-[打开云端会客厅模拟数据](http://127.0.0.1:5273/tests/fixtures/moss-world.html?template=skyline)。运行 `node worlds/studio/verify-skyline.mjs` 检查桌面和竖屏渲染、大屏分区点击、项目与成果、雨夜、相机转向及模板往返。
-
-## 房间设计
-
-布置工具可以修改组合家具的左右、前后、转角、比例和主色，可在试摆期间撤销或恢复默认。布局按账户与项目保存在本机。选择「让 Moss 设计」会创建独立设计会话，消息只发送任务和当前目录的 `ROOM.md` 入口。只有按下保存才持久化预览，取消试摆不删除已创建的会话。
-
-Bob 脚本编辑区支持导出 .pipe。内置实时预览使用 Three.js 解释数值子集，每行一个命名几何体，最多 100 个零件。支持 box、sphere、cyl、cone、torus，依次可选 rot、move、mat(color=(r,g,b))。遵循 Bob 的 Z 轴向上坐标。运行时不执行任意代码、工具调用或完整 Bob 语言。预览页用固定的黄铜环示例模拟助手答复。
-
-每次设计都以当前草稿创建工作副本。模型直接编辑会话目录中的 `room.json` 和每件陈设独立的 `.pipe`，按需读取 Bob 资料、模板 Pipe、家具变换、几何范围和支撑面。由模型根据整个房间和用户要求选择位置，不按品牌、物件名称或关键词添加专用提示或预设落点。
-
-程序只从工作副本回读布局和陈设，完成坐标转换、贴合和校验。无效方案交回同一会话修正一次，校验通过后整批试摆。重置始终使用应用内置原件，不信任会话目录中的参考文件。用 `node worlds/studio/verify-design.mjs` 验证短消息、目录隔离、重置和重载。
-
-## 验收
-
-检查空账户、归档、跨天、消息去重、等待和工作优先级、项目切换及旧请求失效。浏览器验证真实组件接收替换快照、房间射线点击、窄屏、返回、挂载卸载和静态资源加载。使用独立测试数据，避免改动真实会话。
-
-## 构建与复查
-
-在仓库根目录运行以下命令。只有变更场景几何、材质或配置时需要重新发布 Bob 资源。构建会把压缩后的模型与颜色数据写入 studio.asset.json。构建缓存按 Bob 可执行文件和脚本内容计算，dist 中的缓存无需提交。
+从仓库根目录执行以下命令。修改 Bob 静态资源时才需要运行 `bun worlds/studio/build.mjs --publish`。
 
 ```sh
-bun worlds/studio/build.mjs --publish
+bun run build:electron-direct
+bun test ./src/tools/WorldRoomTool/WorldRoomTool.test.ts
 bun run --cwd ui check
-bun test --cwd ui ./tests/world-design.test.ts ./tests/world-preferences.test.ts ./tests/world-state.test.ts ./tests/app-sidebar.test.tsx
+bun test --cwd ui ./tests/world-design.test.ts ./tests/world-preferences.test.ts ./tests/world-state.test.ts
 bun run --cwd ui build:renderer
+bun run --cwd ui vite --host 127.0.0.1 --port 5273
 ```
 
-运行 `bun run --cwd ui vite --host 127.0.0.1 --port 5273` 后，可打开 [模拟状态预览](http://127.0.0.1:5273/tests/fixtures/moss-world.html)。再运行 `node worlds/studio/verify-live.mjs` 检查工作、等待、休息、空状态、项目过滤、回调和禁用 WebGL 的列表模式。测试使用真实 React 组件与模拟输入，不读取登录账户。正式数据由 Moss 内「更多 → Moss 世界」提供。
+在另一个终端执行测试。浏览器使用[模拟房间](http://127.0.0.1:5273/tests/fixtures/moss-world.html)，只记录进入会话时的场景。macOS Electron 测试使用临时账号和本机模拟模型，经过实际会话、工具执行与存储流程。
 
-运行 `node worlds/studio/verify-environment.mjs` 检查雨夜、灯光像素、调光滑杆、模板切换、取消及重新打开。额外的测试布局只在测试页带 `?testTemplates=1` 时注册。
+```sh
+export WORLD_TEST_URL=http://127.0.0.1:5273/tests/fixtures/moss-world.html
+node worlds/studio/verify-design.mjs
+node worlds/studio/verify-live.mjs
+node worlds/studio/verify-office.mjs
+node worlds/studio/verify-environment.mjs
+node worlds/studio/verify-interactions.mjs
+node worlds/studio/verify-skyline.mjs
+ui/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron worlds/studio/verify-idle.mjs
+VITE_DEV_SERVER_URL=http://127.0.0.1:5273 ui/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron ui/tests/world-design.electron.mjs
+```
 
-新版办公室可运行 `node worlds/studio/verify-office.mjs`，检查 11 个项目、三份交付物、整圈镜头、弹窗同步、脚本校验、持久化，以及桌面和手机的画布像素与连续帧。macOS 上还可运行 `ui/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron worlds/studio/verify-electron.cjs`。尚未进行登录账户、实际模型请求、独立移动设备和生产部署验收。
+浏览器测试在合成后的场景截图上检查像素。帧率测试统计 WebGL 主帧缓冲的绘制次数，模拟页面隐藏和恢复，检查缩放与数据更新会唤醒场景。它不测量整机功耗。

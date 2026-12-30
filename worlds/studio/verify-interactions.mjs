@@ -32,12 +32,21 @@ try{
     await press('.world-tools .world-toolbar button:first-child')
     await wait()
   }
-  await page.goto('http://127.0.0.1:5273/tests/fixtures/moss-world.html?template=skyline')
+  await page.goto((process.env.WORLD_TEST_URL || 'http://127.0.0.1:5273/tests/fixtures/moss-world.html') + '?template=skyline')
   await page.waitForSelector('canvas')
   await phase('waiting')
   await shot('home')
-  for(const [x,y] of [[350,284],[1122,675],[693,73],[457,676],[54,321],[80,547],[1320,270]])
+  let inspected=false
+  for(const [x,y] of [[350,284],[1122,675],[693,73],[457,676],[54,321],[80,547],[1320,270]]){
     await click(x,y,'')
+    if(await page.locator('.world-orbit').count()){
+      assert(await page.getByLabel('聚焦物件').inputValue())
+      inspected=true
+      await press('[title=回到全景]')
+      await wait()
+    }
+  }
+  assert(inspected,'click directly on furniture to inspect it')
   for(const activity of ['waiting','working','done']){
     await phase(activity)
     await click(616,540,'chat')
@@ -50,49 +59,27 @@ try{
   await shot('work')
   await back()
   await phase('empty')
-  await click(568,668,'')
+  await click(568,668,'files')
+  await page.waitForSelector('[data-station=files] .world-entry')
+  assert.equal(await page.locator('[data-station=files] .world-entry').count(),6)
+  await back()
   await click(616,540,'')
-  for(const name of ['会话','项目','待处理'])assert(await page.getByTitle(name,{exact:true}).isDisabled())
+  for(const name of ['会话','待处理'])assert(await page.getByTitle(name,{exact:true}).isDisabled())
   await press('.world-dock [title=大屏]')
   await wait()
-  await click(217,556,'dashboard')
+  await click(217,556,'files')
+  await back()
+  assert.equal(await focus(),'dashboard')
   await shot('empty')
   await back()
-  await press('[title=布置房间]')
-  const generate=async(request,reply)=>{
-    if(reply)await page.evaluate(value=>{
-      window.agentDesktop.send=async({sessionId})=>{
-        window.updateRoom(sessionId,{...value,id:value.target||'item-orb'})
-        return {ok:true,assistantText:'已完成'}
-      }
-    },reply)
-    await page.getByLabel('空间设计需求').fill(request)
-    await press('.world-editor fieldset .design-action')
-    await page.waitForSelector('.world-editor :is([role=status],[role=alert])')
-    assert.deepEqual(await page.locator('.world-editor [role=alert]').allInnerTexts(),[])
-  }
-  await generate('新增一个雕塑')
-  await generate('再加个球',{op:'add',name:'球',pipe:'orb=sphere(.38)|move(0,0,.38)|mat(color=(1,.2,.1))',transform:{support:'floor',x:5.55,z:2.4}})
-  const id=await page.getByLabel('家具').inputValue()
-  assert.match(id,/^item-/)
-  await generate('只改球的颜色',{op:'edit',target:id,transform:{color:'#3089ff'}})
-  await shot('edit')
-  await press('[title=移除物件]')
-  assert.equal(await page.getByLabel('家具').locator('option[value="'+id+'"]').count(),0)
-  await press('[title=撤销]')
-  await press('.world-editor>div:last-child .design-action')
-  await page.reload()
-  await page.waitForSelector('canvas')
-  await shot('reload')
+  await page.getByLabel('聚焦物件').selectOption('salon')
+  await shot('sofa')
   await page.setViewportSize({width:390,height:844})
-  await press('[title=布置房间]')
-  await page.getByLabel('家具').selectOption(id)
-  assert.equal(await page.getByLabel('主色').inputValue(),'#3089ff')
-  assert.equal(await page.getByLabel('家具').locator('option[value=custom]').count(),1)
-  const panel=await page.locator('.world-editor').boundingBox()
-  const reset=await page.locator('.world-orbit').boundingBox()
-  assert(reset.y+reset.height<panel.y)
+  await press('[title=在会话中设计]')
+  assert.equal(await page.evaluate(()=>window.designContext.focused),'salon')
+  assert.equal(await page.evaluate(()=>window.designContext.roomId),'skyline')
+  assert.equal(await page.locator('.world-editor').count(),0)
   await shot('mobile')
   assert.deepEqual(errors,[])
-  console.log('PASS hit targets, empty state, monitor poses, add/edit/remove/undo, reload and narrow editor')
+  console.log('PASS hit targets, empty state, monitor poses, focus and narrow viewer')
 }finally{await browser.close()}
