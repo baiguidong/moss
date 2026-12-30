@@ -59,6 +59,19 @@ function restoreInFreshBash(setup: string, inspect: string) {
 
 const bashTest = process.platform === 'win32' ? test.skip : test
 
+const shellTest = shell ? test : test.skip
+
+shellTest('exported SHELLOPTS preserve enabled options without enabling onecmd', () => {
+  const result = restoreInFreshBash(
+    `set -o pipefail
+printf '%s\\n' 'echo first' 'echo second' > "$SNAPSHOT_FILE.child"`,
+    `export SHELLOPTS
+[[ :$SHELLOPTS: == *:pipefail:* ]] || exit 1
+"$BASH" "$SNAPSHOT_FILE.child"`,
+  )
+  assert.equal(result, 'first\nsecond\n')
+})
+
 gitBashTest('Git Bash batches function encoding and restores complete definitions', () => {
   const setup = `base64() { echo call >> "$SNAPSHOT_FILE.calls"; command base64 "$@"; }
 function -first { echo 'one $two'; }

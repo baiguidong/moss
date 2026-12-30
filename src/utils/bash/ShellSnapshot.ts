@@ -255,7 +255,8 @@ export function getUserSnapshotContent(configFile: string): string {
     content += `
       echo "# Shell Options" >> "$SNAPSHOT_FILE"
       shopt -p | head -n 1000 >> "$SNAPSHOT_FILE"
-      set -o | grep "on" | awk '{print "set -o " $1}' | head -n 1000 >> "$SNAPSHOT_FILE"
+      # Match the state column only: both onecmd and monitor contain "on".
+      set -o | awk '$2 == "on" {print "set -o " $1}' | head -n 1000 >> "$SNAPSHOT_FILE"
       echo "shopt -s expand_aliases" >> "$SNAPSHOT_FILE"
     `
   }
