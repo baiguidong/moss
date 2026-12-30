@@ -100,6 +100,22 @@ test('rejects an invalid handshake, times out without giving out a plan and remo
   assert.equal(system.hasActive(), false);
 });
 
+test('iTerm2 confirmation timeout keeps the fallback available and expires the helper',
+  { skip: process.platform !== 'darwin' }, async t => {
+    const { launch, commands, trace, report } = fixture(t);
+    let helper;
+    const system = createSystemTerminals({ commands, report, timeoutMs: 80, open: command => {
+      [helper] = command.args;
+      return new EventEmitter();
+    } });
+    t.after(() => system.dispose());
+    await assert.rejects(system.open({ ...launch, terminalHost: 'iterm2' }), error =>
+      error.canFallback === true && /iTerm2.*确认/.test(error.message));
+    assert.equal(fs.existsSync(helper), false);
+    assert.equal(trace.at(-1).event, 'handshake-timeout');
+    assert.equal(system.hasActive(), false);
+  });
+
 test('exit after a committed handoff does not authorize a second launch', async t => {
   const { launch, trace, report, commands } = fixture(t);
   let socket;

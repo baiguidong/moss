@@ -36,7 +36,7 @@ jobs:
         run: node --test ui/tests/desktop-terminal-launch.test.mjs ui/tests/system-terminal.test.mjs ui/tests/terminal-runtime.test.mjs ui/tests/terminal-cli-observer.test.mjs
       - name: Exercise all six actions in real Windows consoles
         if: ${{ !cancelled() }}
-        run: node --test ui/tests/windows-terminal.smoke.mjs
+        run: node --test ui/tests/system-terminal.smoke.mjs
       - name: Test Git Bash snapshots on Windows
         if: ${{ !cancelled() }}
         run: bun test ./src/utils/bash/ShellSnapshot.test.ts
@@ -54,7 +54,7 @@ jobs:
           New-Item -ItemType File -Path (Join-Path $dir '.portable') -Force
           $env:Path = "$dir;$env:Path"
           $env:MOSS_TEST_TERMINAL_HOST = 'wt'
-          node --test ui/tests/windows-terminal.smoke.mjs
+          node --test ui/tests/system-terminal.smoke.mjs
       - name: Exercise the published Codex App against a loopback model
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         shell: pwsh
@@ -95,14 +95,17 @@ jobs:
         with:
           bun-version: ${{ env.BUN_VERSION }}
 
-      - name: Install ripgrep for source tests
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ripgrep
+      - name: Install source and Linux terminal test dependencies
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ripgrep xterm xauth xvfb
 
       - name: Install dependencies
         run: |
           bun install --frozen-lockfile
           bun install --frozen-lockfile --cwd admin
           bun install --frozen-lockfile --cwd ui
+
+      - name: Exercise all six terminal actions on Linux
+        run: xvfb-run -a node --test ui/tests/system-terminal.smoke.mjs
 
       - name: Test cloud Worker pairing and placement
         run: |
