@@ -9,6 +9,17 @@ import { Ansi, useTheme } from '../ink.js';
 import type { CliHighlight } from '../utils/cliHighlight.js';
 import { formatToken, padAligned } from '../utils/markdown.js';
 
+const MAX_TABLE_ROWS = 200;
+
+export function tablePreview<T>(rows: T[]) {
+  if (rows.length <= MAX_TABLE_ROWS) return { rows, suffix: '' };
+  const count = rows.length - MAX_TABLE_ROWS;
+  return {
+    rows: rows.slice(0, MAX_TABLE_ROWS),
+    suffix: `\n… ${count} more ${count === 1 ? 'row' : 'rows'} not shown`
+  };
+}
+
 /** Accounts for parent indentation (e.g. message dot prefix) and terminal
  *  resize races. Without enough margin the table overflows its layout box
  *  and Ink's clip truncates differently on alternating frames, causing an
@@ -71,7 +82,7 @@ function wrapText(text: string, width: number, options?: {
  * 4. Properly aligning multi-line rows with borders
  */
 export function MarkdownTable({
-  token,
+  token: source,
   highlight,
   forceWidth
 }: Props): React.ReactNode {
@@ -80,6 +91,8 @@ export function MarkdownTable({
     columns: actualTerminalWidth
   } = useTerminalSize();
   const terminalWidth = forceWidth ?? actualTerminalWidth;
+  const { rows, suffix } = tablePreview(source.rows);
+  const token = rows === source.rows ? source : { ...source, rows };
 
   // Format cell content to ANSI string
   function formatCell(tokens: Token[] | undefined): string {
@@ -291,7 +304,7 @@ export function MarkdownTable({
 
   // Choose format based on available width
   if (useVerticalFormat) {
-    return <Ansi>{renderVerticalFormat()}</Ansi>;
+    return <Ansi>{renderVerticalFormat() + suffix}</Ansi>;
   }
 
   // Build the complete horizontal table as an array of strings
@@ -315,9 +328,9 @@ export function MarkdownTable({
   // If we're within SAFETY_MARGIN characters of the edge, use vertical format
   // to account for terminal resize race conditions.
   if (maxLineWidth > terminalWidth - SAFETY_MARGIN) {
-    return <Ansi>{renderVerticalFormat()}</Ansi>;
+    return <Ansi>{renderVerticalFormat() + suffix}</Ansi>;
   }
 
   // Render as a single Ansi block to prevent Ink from wrapping mid-row
-  return <Ansi>{tableLines.join('\n')}</Ansi>;
+  return <Ansi>{tableLines.join('\n') + suffix}</Ansi>;
 }
