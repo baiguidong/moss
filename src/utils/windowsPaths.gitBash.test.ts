@@ -1,9 +1,52 @@
 import { expect, test } from 'bun:test'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+
+test.skipIf(process.platform !== 'win32')('Git Bash discovery accepts an absolute PATH entry below cwd but not implicit or relative entries', () => {
+  const root = mkdtempSync(join(tmpdir(), 'moss-git-parent-'))
+  const cwd = join(root, 'parent')
+  const install = join(cwd, 'Portable Git')
+  const cmd = join(install, 'cmd')
+  const bash = join(install, 'bin', 'bash.exe')
+  try {
+    mkdirSync(cmd, { recursive: true })
+    mkdirSync(join(install, 'bin'))
+    mkdirSync(join(root, 'bin'))
+    writeFileSync(join(cmd, 'git.exe'), '')
+    writeFileSync(bash, '')
+    writeFileSync(join(cwd, 'git.exe'), '')
+    writeFileSync(join(root, 'bin', 'bash.exe'), '')
+    const source = fileURLToPath(new URL('./windowsPaths.ts', import.meta.url))
+    const probe = (entry: string) => spawnSync(process.execPath, ['-e', [
+      "import { spyOn } from 'bun:test'",
+      "import * as fs from 'node:fs'",
+      "const stat = fs.statSync",
+      "spyOn(fs, 'statSync').mockImplementation((p,...args) => {",
+      "  if (String(p).startsWith('C:\\\\Program Files')) throw new Error('not installed')",
+      "  return stat(p,...args)",
+      "})",
+      "const { findGitBashPath } = await import(" + JSON.stringify(source) + ")",
+      "console.log(findGitBashPath())",
+    ].join('\n')], {
+      cwd, windowsHide: true, encoding: 'utf8',
+      env: {
+        ...process.env,
+        CLAUDE_CODE_GIT_BASH_PATH: '',
+        PATH: entry + ';' + join(process.env.SystemRoot!, 'System32'),
+      },
+    })
+    const child = probe(cmd)
+    expect(child.status, child.stderr).toBe(0)
+    expect(child.stdout.trim().toLowerCase()).toBe(bash.toLowerCase())
+    expect(probe('Portable Git\\cmd').status).toBe(1)
+    expect(probe(cwd).status).toBe(1)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+}, 30000)
 
 test.skipIf(process.platform !== 'win32')('invalid Git Bash overrides warn and fall back to the installed shell', () => {
   const probe = (candidate: string) => spawnSync(process.execPath, ['-e',

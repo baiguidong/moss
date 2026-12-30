@@ -1,10 +1,8 @@
 import memoize from 'lodash-es/memoize.js'
 import { statSync } from 'node:fs'
-import * as path from 'path'
 import * as pathWin32 from 'path/win32'
 import { getCwd } from './cwd.js'
 import { logForDebugging } from './debug.js'
-import { execSync_DEPRECATED } from './execSyncWrapper.js'
 import { memoizeWithLRU } from './memoize.js'
 import { getPlatform } from './platform.js'
 
@@ -25,62 +23,29 @@ function isExecutableFile(path: string): boolean {
   }
 }
 
-/**
- * Find an executable using where.exe on Windows
- * @param executable - The name of the executable to find
- * @returns The path to the executable or null if not found
- */
-function findExecutable(executable: string): string | null {
-  // For git, check common installation locations first
-  if (executable === 'git') {
-    const defaultLocations = [
-      // check 64 bit before 32 bit
-      'C:\\Program Files\\Git\\cmd\\git.exe',
-      'C:\\Program Files (x86)\\Git\\cmd\\git.exe',
-      // intentionally don't look for C:\Program Files\Git\mingw64\bin\git.exe
-      // because that directory is the "raw" tools with no environment setup
-    ]
-
-    for (const location of defaultLocations) {
-      if (isExecutableFile(location)) {
-        return location
-      }
+function findInstalledGitBash(): string | undefined {
+  for (const root of ['C:\\Program Files\\Git', 'C:\\Program Files (x86)\\Git']) {
+    const bash = pathWin32.join(root, 'bin', 'bash.exe')
+    if (isExecutableFile(pathWin32.join(root, 'cmd', 'git.exe')) && isExecutableFile(bash)) {
+      return bash
     }
   }
-
-  // Fall back to where.exe
-  try {
-    const result = execSync_DEPRECATED(`where.exe ${executable}`, {
-      stdio: 'pipe',
-      encoding: 'utf8',
-    }).trim()
-
-    // SECURITY: Filter out any results from the current directory
-    // to prevent executing malicious git.bat/cmd/exe files
-    const paths = result.split('\r\n').filter(Boolean)
-    const cwd = getCwd().toLowerCase()
-
-    for (const candidatePath of paths) {
-      // Normalize and compare paths to ensure we're not in current directory
-      const normalizedPath = path.resolve(candidatePath).toLowerCase()
-      const pathDir = path.dirname(normalizedPath).toLowerCase()
-
-      // Skip if the executable is in the current working directory
-      if (pathDir === cwd || normalizedPath.startsWith(cwd + path.sep)) {
-        logForDebugging(
-          `Skipping potentially malicious executable in current directory: ${candidatePath}`,
-        )
-        continue
-      }
-
-      // Return the first valid path that's not in the current directory
-      return candidatePath
+  const cwd = pathWin32.resolve(getCwd()).toLowerCase()
+  for (const raw of (process.env.PATH ?? '').split(';')) {
+    // Only trust an explicit installation path. where.exe also searches
+    // the current directory, even if it is not on PATH.
+    const entry = raw.replace(/^"(.*)"$/, '$1')
+    if (!/^[a-z]:[\\/]/i.test(entry)) continue
+    const dir = pathWin32.resolve(entry)
+    if (dir.toLowerCase() === cwd) continue
+    if (!/^(cmd|bin)$/i.test(pathWin32.basename(dir))) continue
+    const bash = pathWin32.join(dir, '..', 'bin', 'bash.exe')
+    if (pathWin32.dirname(bash).toLowerCase() === cwd) continue
+    if (isExecutableFile(pathWin32.join(dir, 'git.exe')) && isExecutableFile(bash)) {
+      return bash
     }
-
-    return null
-  } catch {
-    return null
   }
+  return undefined
 }
 
 /**
@@ -111,13 +76,8 @@ export const findGitBashPath = memoize((): string => {
     )
   }
 
-  const gitPath = findExecutable('git')
-  if (gitPath) {
-    const bashPath = pathWin32.join(gitPath, '..', '..', 'bin', 'bash.exe')
-    if (isExecutableFile(bashPath)) {
-      return bashPath
-    }
-  }
+  const bashPath = findInstalledGitBash()
+  if (bashPath) return bashPath
 
   // biome-ignore lint/suspicious/noConsole:: intentional console output
   console.error(
