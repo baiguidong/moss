@@ -39,10 +39,14 @@ test('the first Git status row keeps the index and worktree columns', async () =
     await writeFile(join(cwd, 'first.txt'), 'original\n')
     git('add', 'first.txt')
     git('commit', '-qm', 'initial')
+    git('config', 'color.ui', 'always')
     await writeFile(join(cwd, 'first.txt'), 'changed\n')
     process.env.NODE_ENV = 'development'
     await runWithCwdOverride(cwd, async () => {
-      assert.ok((await getGitStatus())?.includes('Status:\n M first.txt\n'))
+      const snapshot = await getGitStatus()
+      assert.ok(snapshot)
+      assert.doesNotMatch(snapshot, /\x1b/)
+      assert.ok(snapshot.includes('Status:\n M first.txt\n'))
       git('add', 'first.txt')
       getGitStatus.cache.delete(cwd)
       assert.ok((await getGitStatus())?.includes('Status:\nM  first.txt\n'))

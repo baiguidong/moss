@@ -84,14 +84,14 @@ export const getGitStatus = memoize(async (): Promise<string | null> => {
         }
         return 'main'
       })(),
-      execFileNoThrow(gitExe(), ['--no-optional-locks', 'status', '--short'], {
+      execFileNoThrow(gitExe(), ['--no-optional-locks', '-c', 'color.status=false', 'status', '--short'], {
         timeout: GIT_STATUS_TIMEOUT_MS,
         preserveOutputOnError: false,
         useCwd: true,
       }),
       execFileNoThrow(
         gitExe(),
-        ['--no-optional-locks', 'log', '--oneline', '-n', '5'],
+        ['--no-optional-locks', 'log', '--no-color', '--oneline', '-n', '5'],
         {
           preserveOutputOnError: false,
           useCwd: true,
