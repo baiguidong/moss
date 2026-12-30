@@ -444,12 +444,16 @@ test('global shutdown reaps a local MCP server during initialization', async () 
       scope: 'dynamic',
     })
     while (!(await Bun.file(process.env.PID_LOG).exists())) await Bun.sleep(20)
+    // Start the cleanup deadline only once the fixture has actually spawned.
+    const deadline = setTimeout(() => process.exit(2), 7500)
     await runCleanupFunctions()
-    process.exit((await pending).type === 'failed' ? 0 : 1)
+    const result = await pending
+    clearTimeout(deadline)
+    process.exit(result.type === 'failed' ? 0 : 1)
   `
   try {
     await promisify(execFile)(process.execPath, ['-e', script], {
-      cwd: path.dirname(fixture) + '/..', timeout: 7500,
+      cwd: path.dirname(fixture) + '/..', timeout: process.platform === 'win32' ? 25_000 : 7500,
       env: { ...process.env, MOSS_CONFIG_DIR: root, FIXTURE: fixture, PID_LOG: log },
     })
     const pid = Number((await readFile(log, 'utf8')).trim())
@@ -458,7 +462,7 @@ test('global shutdown reaps a local MCP server during initialization', async () 
   } finally {
     await rm(root, { recursive: true, force: true })
   }
-}, 10_000)
+}, process.platform === 'win32' ? 30_000 : 10_000)
 
 test('cancel during real MCP handshake closes the process and never reconnects during cleanup', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'moss-mcp-start-cancel-')), log = path.join(root, 'pids'), a = session(root)
