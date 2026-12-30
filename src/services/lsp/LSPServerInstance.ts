@@ -237,15 +237,12 @@ export function createLSPServerInstance(
       }
 
       initPromise = client.initialize(initParams)
-      if (config.startupTimeout !== undefined) {
-        await withTimeout(
-          initPromise,
-          config.startupTimeout,
-          `LSP server '${name}' timed out after ${config.startupTimeout}ms during initialization`,
-        )
-      } else {
-        await initPromise
-      }
+      const startupTimeout = config.startupTimeout ?? 60_000
+      await withTimeout(
+        initPromise,
+        startupTimeout,
+        `LSP server '${name}' timed out after ${startupTimeout}ms during initialization. If it needs longer, raise startupTimeout in the plugin's LSP config.`,
+      )
 
       state = 'running'
       startTime = new Date()
