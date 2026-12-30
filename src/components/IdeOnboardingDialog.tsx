@@ -5,7 +5,7 @@ import { Box, Text } from '../ink.js';
 import { useKeybindings } from '../keybindings/useKeybinding.js';
 import { getGlobalConfig, saveGlobalConfig } from '../utils/config.js';
 import { env } from '../utils/env.js';
-import { getTerminalIdeType, type IDEExtensionInstallationStatus, isJetBrainsIde, toIDEDisplayName } from '../utils/ide.js';
+import { getQuickLaunchShortcut, getTerminalIdeType, type IDEExtensionInstallationStatus, isJetBrainsIde, toIDEDisplayName } from '../utils/ide.js';
 import { Dialog } from './design-system/Dialog.js';
 interface Props {
   onDone: () => void;
@@ -105,16 +105,12 @@ export function IdeOnboardingDialog(t0) {
   } else {
     t11 = $[13];
   }
-  let t12;
-  if ($[14] === Symbol.for("react.memo_cache_sentinel")) {
-    t12 = <Text>• Cmd+Esc<Text dimColor={true}> for Quick Launch</Text></Text>;
-    $[14] = t12;
-  } else {
-    t12 = $[14];
-  }
+  const quickLaunchShortcut = getQuickLaunchShortcut(ideType);
   let t13;
-  if ($[15] === Symbol.for("react.memo_cache_sentinel")) {
+  if ($[14] !== quickLaunchShortcut) {
+    const t12 = <Text>• {quickLaunchShortcut}<Text dimColor={true}> for Quick Launch</Text></Text>;
     t13 = <Box flexDirection="column" gap={1}>{t9}{t11}{t12}<Text>• {mentionShortcut}<Text dimColor={true}> to reference files or lines in your input</Text></Text></Box>;
+    $[14] = quickLaunchShortcut;
     $[15] = t13;
   } else {
     t13 = $[15];
