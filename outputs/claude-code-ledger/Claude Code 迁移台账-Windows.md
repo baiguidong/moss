@@ -217,7 +217,7 @@
 | CC-346-6458cd51b0 B9526 | 待核对 | 共享 | 2.1.346 · 23 | `` Fixed built-in commands such as `/plan` and `/goal` running twice when a new message interrupts a `UserPromptSubmit` hook `` | 中断与重复执行 |  |
 | CC-332-b04151f8f4 B8158 | 部分覆盖 | 共享 | 2.1.332 · 1502 | `` Fixed freezes and runaway memory use in most cases while a hook prints output without end `` | 主流程阻塞 | Codex（Windows） 63747079 限制同步输出缓存，6 MiB CLI 与桌面通过，异步及无限输出待验。[验收](Windows验收/CC-332-b04151f8f4/验收记录.md) |
 | CC-290-9af03d41e8 B5022 | 待核对 | 共享 | 2.1.290 · 5157 | `` Fixed Claude replying in an endless loop when a plugin's async Stop hook passes an unquoted script path under a folder with a space, such as Application Support `` | 主流程阻塞 |  |
-| CC-271-b6af19b8ad B3649 | 待核对 | 共享 | 2.1.271 · 6707 | `` Fixed the interactive `/hooks` menu crashing when a hook matcher is named after an inherited object property such as `__proto__` or `constructor` `` | 主流程阻塞 |  |
+| CC-271-b6af19b8ad B3649 | 已迁移 | 共享 | 2.1.271 · 6707 | `` Fixed the interactive `/hooks` menu crashing when a hook matcher is named after an inherited object property such as `__proto__` or `constructor` `` | 主流程阻塞 | Codex（Windows） 2c94c502 修复特殊匹配器导致 /hooks 崩溃，三组正常打开。[验收](Windows验收/CC-271-b6af19b8ad/验收记录.md) |
 | CC-119-179f918a91 B607 | 待核对 | 共享 | 2.1.119 · 10180 | `` Fixed async `PostToolUse` hooks that emit no response payload writing empty entries to the session transcript `` | 主流程阻塞 |  |
 
 <a id="priority-11"></a>
