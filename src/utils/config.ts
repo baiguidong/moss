@@ -424,6 +424,23 @@ function createDefaultGlobalConfig(): GlobalConfig {
 
 export const DEFAULT_GLOBAL_CONFIG: GlobalConfig = createDefaultGlobalConfig()
 
+export function normalizeBooleanPreferences(config: GlobalConfig): GlobalConfig {
+  let normalized = config
+  for (const key of [
+    'autoCompactEnabled',
+    'fileCheckpointingEnabled',
+    'terminalProgressBarEnabled',
+    'showTurnDuration',
+    'respectGitignore',
+    'copyFullResponse',
+  ] as const) {
+    if (typeof config[key] === 'boolean') continue
+    if (normalized === config) normalized = { ...config }
+    normalized[key] = DEFAULT_GLOBAL_CONFIG[key]
+  }
+  return normalized
+}
+
 export const GLOBAL_CONFIG_KEYS = [
   'apiKeyHelper',
   'theme',
@@ -743,10 +760,10 @@ function startGlobalConfigFreshnessWatcher(): void {
           const parsed = safeParseJSON(stripBOM(content))
           if (parsed === null || typeof parsed !== 'object') return
           globalConfigCache = {
-            config: {
+            config: normalizeBooleanPreferences({
               ...createDefaultGlobalConfig(),
               ...(parsed as Partial<GlobalConfig>),
-            },
+            }),
             mtime: curr.mtimeMs,
           }
           lastReadFileStats = { mtime: curr.mtimeMs, size: curr.size }
@@ -764,7 +781,7 @@ function startGlobalConfigFreshnessWatcher(): void {
 // the file's real mtime (Date.now() is recorded after the write) so the
 // freshness watcher skips re-reading our own write on its next tick.
 function writeThroughGlobalConfigCache(config: GlobalConfig): void {
-  globalConfigCache = { config, mtime: Date.now() }
+  globalConfigCache = { config: normalizeBooleanPreferences(config), mtime: Date.now() }
   lastReadFileStats = null
 }
 
@@ -792,7 +809,9 @@ export function getGlobalConfig(): GlobalConfig {
     } catch {
       // File doesn't exist
     }
-    const config = getConfig(getGlobalMossFile(), createDefaultGlobalConfig)
+    const config = normalizeBooleanPreferences(
+      getConfig(getGlobalMossFile(), createDefaultGlobalConfig),
+    )
     globalConfigCache = {
       config,
       mtime: stats?.mtimeMs ?? Date.now(),
@@ -804,7 +823,9 @@ export function getGlobalConfig(): GlobalConfig {
     return config
   } catch {
     // If anything goes wrong, fall back to uncached behavior
-    return getConfig(getGlobalMossFile(), createDefaultGlobalConfig)
+    return normalizeBooleanPreferences(
+      getConfig(getGlobalMossFile(), createDefaultGlobalConfig),
+    )
   }
 }
 
