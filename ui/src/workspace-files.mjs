@@ -142,7 +142,7 @@ export function createWorkspaceFileService({
     };
   }
 
-  async function writeWorkspaceFile(sessionRecord, filePath, content) {
+  async function writeWorkspaceFile(sessionRecord, filePath, content, { create = false } = {}) {
     assertWorkspaceVersionIdle(sessionRecord);
     if (sessionRecord.agentMode === 'remote-direct') {
       const config = await ensureRemoteSessionConnection(sessionRecord);
@@ -155,7 +155,7 @@ export function createWorkspaceFileService({
       return decorateRemoteWorkspaceFile(sessionRecord, remoteFile);
     }
     const targetPath = ensureInsideRoot(sessionRecord.workspace, filePath);
-    await fsp.writeFile(targetPath, String(content ?? ''), 'utf8');
+    await fsp.writeFile(targetPath, String(content ?? ''), { encoding: 'utf8', flag: create ? 'wx' : 'w' });
     return readWorkspaceFile(sessionRecord, targetPath);
   }
 

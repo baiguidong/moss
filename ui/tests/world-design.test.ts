@@ -1,34 +1,54 @@
 import { expect, test } from 'bun:test';
-import { readFileSync } from 'node:fs';
-import { skyline } from '../../worlds/studio/templates';
-import { placeItem } from '../../worlds/studio/placement.js';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createWorkspaceFileService } from '../src/workspace-files.mjs';
+import * as T from '../node_modules/three/build/three.module.js';
+import { forestOffice, skyline } from '../../worlds/studio/templates';
+import { customParts, placeItem, syncDecorations } from '../../worlds/studio/placement.js';
 import { decorations, proposalFromText, designFromText, original, parsePipe, proposeDesign, samplePipe } from '../src/renderer-react/lib/world-design';
 
-test('Moss sends the current Bob skill and scene guidance with the active template', async () => {
+test('design session edits a private file copy and receives only a short task', async () => {
   const previous = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  const workspace = mkdtempSync(join(tmpdir(),'moss-room-'));
+  const summary = {id:'designer',workspace,agentMode:'local'};
+  const service = createWorkspaceFileService({assertWorkspaceVersionIdle(){},allowMediaRoot(){}});
+  const load = name=>readFileSync(join(workspace,name),'utf8');
   const agentDesktop = {
-    async createSession(request: { skillIds:string[] }) {
+    async createSession(request) {
       expect(request.skillIds).toEqual(['bob']);
-      return { summary: { id: 'designer' } };
+      return {summary};
     },
-    async send({sessionId, prompt}: {sessionId:string; prompt:string}) {
+    workspace:{writeFile:({filePath,content})=>service.writeWorkspaceFile(summary,filePath,content)},
+    readWorkspaceFile:({filePath})=>service.readWorkspaceFile(summary,filePath),
+    async send({sessionId,prompt}) {
       expect(sessionId).toBe('designer');
-      for (const file of ['SKILL.md','scenes.md']) {
-        expect(prompt).toContain(readFileSync(new URL('../../skills/bob/' + file, import.meta.url), 'utf8'));
-      }
-      expect(prompt).toContain(skyline.description);
-      expect(prompt).toContain('预览器仅接受');
-      expect(prompt).toContain('设计一盏台灯');
-      return { ok:true, assistantText:JSON.stringify({pipe:samplePipe}) };
+      expect(prompt.length).toBeLessThan(100);
+      expect(prompt).toContain('ROOM.md');
+      expect(prompt).toContain('调整布局');
+      expect(load('BOB.md')).toBe(readFileSync(new URL('../../skills/bob/SKILL.md',import.meta.url),'utf8'));
+      expect(load('scene.json')).toContain(skyline.description);
+      expect(load('template.pipe').length).toBeGreaterThan(100000);
+      expect(load('custom.pipe')).toBe(samplePipe);
+      const copy=JSON.parse(load('room.json'));
+      copy.layout.library={x:-1};
+      writeFileSync(join(workspace,'room.json'),JSON.stringify(copy));
+      writeFileSync(join(workspace,'default.json'),'{}');
+      return {ok:true,assistantText:'已完成'};
     },
   };
   try {
-    Object.defineProperty(globalThis, 'window', { configurable:true, value:{agentDesktop} });
-    const result = await proposeDesign('设计一盏台灯', original, skyline);
+    Object.defineProperty(globalThis,'window',{configurable:true,value:{agentDesktop}});
+    const start = {...original,pipe:samplePipe};
+    const result = await proposeDesign('调整布局',start,skyline);
+    expect(result.layout.library.x).toBe(-1);
     expect(result.pipe).toBe(samplePipe);
+    expect(start.layout).toEqual({});
+    expect(original).toEqual({layout:{},pipe:''});
   } finally {
-    if (previous) Object.defineProperty(globalThis, 'window', previous);
-    else Reflect.deleteProperty(globalThis, 'window');
+    rmSync(workspace,{recursive:true,force:true});
+    if (previous) Object.defineProperty(globalThis,'window',previous);
+    else Reflect.deleteProperty(globalThis,'window');
   }
 });
 
@@ -69,3 +89,28 @@ test('additional objects survive edit, undo snapshot and reload without replacin
   expect(()=>placeItem(propose({op:'edit',target,transform:{x:-8}},placed),target,skyline)).toThrow();
   expect(()=>placeItem(propose({op:'edit',target,transform:first.layout.custom},placed),target,skyline)).toThrow();
 });
+
+for (const template of [skyline,forestOffice]) {
+  test(template.id + ' aligns the cup base with the transformed desktop after reload', () => {
+    const reply = x=>JSON.stringify({op:'add',pipe:'cup=cyl(.14,.42)|move(0,0,1.91)',transform:{support:'executive',x,z:.65}});
+    const first = placeItem(proposalFromText(reply(2.85),original),'custom',template);
+    const more = proposalFromText(reply(3.25),first);
+    const both = placeItem(more,more.items[0].id,template,true);
+    const design = designFromText(JSON.stringify({...both,layout:{...both.layout,executive:{angle:35,scale:.8,x:.5,z:-1}}}),original);
+    const scene = new T.Scene();
+    const groups = {custom:new T.Group()};
+    scene.add(groups.custom);
+    customParts(groups.custom,design.pipe);
+    syncDecorations(scene,groups,template)(design);
+    const boxes = decorations(design).map(item=>{
+      expect(item.transform.support).toBe('executive');
+      expect(placeItem(design,item.id,template)).toBe(design);
+      const box = new T.Box3().setFromObject(groups[item.id],true);
+      expect(box.min.y).toBeCloseTo((template===skyline ? .83*1.6995 : 1.69)*.8,5);
+      return box;
+    });
+    expect(boxes[0].intersectsBox(boxes[1])).toBe(false);
+    const huge = proposalFromText(JSON.stringify({op:'add',pipe:'v=box(4,4,4)',transform:{support:'executive',x:0,z:0}}),original);
+    expect(()=>placeItem(huge,'custom',template,true)).toThrow('边界');
+  });
+}

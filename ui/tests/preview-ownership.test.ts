@@ -19,6 +19,18 @@ async function setup() {
   const service = createPreviewOwnership(options);
   return { service, options, events, filePath };
 }
+test('first write checks the real parent and never bypasses an active draft', async () => {
+  const {service,filePath} = await setup();
+  const root = path.dirname(filePath);
+  expect(await service.assertUnowned('a',path.join(root,'ROOM.md'))).toEqual({create:true});
+  expect(await service.assertUnowned('a',filePath)).toEqual({create:false});
+  await expect(service.assertUnowned('a',path.join(root,'missing','new.md'))).rejects.toThrow();
+  await fs.symlink(path.dirname(root),path.join(root,'outside'),'junction');
+  await expect(service.assertUnowned('a',path.join(root,'outside','new.md'))).rejects.toThrow('工作区');
+  await service.acquire({sessionId:'a',filePath},'one');
+  await fs.unlink(filePath);
+  await expect(service.assertUnowned('a',filePath)).rejects.toThrow('编辑权');
+});
 test('same physical file has one writer across sessions; persisted dirty drafts survive host restart', async () => {
   const { service, filePath, options } = await setup();
   const first = await service.acquire({ sessionId: 'a', filePath }, 'one');

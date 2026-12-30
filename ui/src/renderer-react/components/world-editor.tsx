@@ -5,7 +5,8 @@ import { Check, Trash2, LocateFixed, Download, PencilRuler, RotateCcw, Sparkles,
 import { decorationLimits, decorations, putDecoration, furniture, identity, limits, original, parsePipe, proposeDesign, samplePipe, type Design, type ObjectId } from '../lib/world-design';
 
 const labels = { x:'左右',z:'前后',angle:'转向',scale:'比例' };
-export function WorldEditor({onPreview, initial, template, templates, onTemplateChange, onChange, onFinish}: {
+export function WorldEditor({onPreview, describe, initial, template, templates, onTemplateChange, onChange, onFinish}: {
+  describe: ()=>import('../lib/world-design').SceneGeometry;
   onPreview: (id:string)=>void;
   template: WorldTemplate;
   templates: readonly WorldTemplate[];
@@ -28,7 +29,8 @@ export function WorldEditor({onPreview, initial, template, templates, onTemplate
   const item = selected?.transform || draft.layout[id] || identity;
   const source = selected?.pipe ?? draft.pipe;
   const dirty = script !== source;
-  const ranges = id === 'custom' || selected ? decorationLimits : limits;
+  const ranges = item.support === 'executive' ? {...limits,x:[-3.8,3.8],z:[-1.2,1.2]} :
+    id === 'custom' || selected ? decorationLimits : limits;
   function choose(key:string, design=draft) {
     const object = decorations(design).find(row=>row.id===key);
     setId(object || Object.hasOwn(furniture,key) ? key : 'library');
@@ -86,17 +88,21 @@ export function WorldEditor({onPreview, initial, template, templates, onTemplate
     setBusy(true);
     setError('');
     try {
-      const next = await proposeDesign(prompt,draft,template,id);
+      const scene = describe();
+      if (!scene) throw Error('房间正在加载，稍后重试');
+      const next = await proposeDesign(prompt,draft,template,id,scene);
       if (!mounted.current) return;
-      const changed = decorations(next).find(row=>JSON.stringify(row)!==JSON.stringify(objects.find(old=>old.id===row.id)));
+      const changes = decorations(next).filter(row=>JSON.stringify(row)!==JSON.stringify(objects.find(old=>old.id===row.id)));
+      const changed = changes.at(-1);
       if (changed) {
         const added = !objects.some(old=>old.id===changed.id);
-        const auto = added && !changed.transform.x && !changed.transform.z;
-        apply(placeItem(next,changed.id,template,auto),true,changed.id,(added?'已新增':'已修改')+'「'+changed.name+'」');
+        apply(next,true,changed.id,changes.length>1 ? '已更新 '+changes.length+' 件陈设' :
+          (added?'已新增':'已修改')+'「'+changed.name+'」');
       } else {
         const key = (Object.keys(furniture) as ObjectId[]).find(key=>JSON.stringify(next.layout[key])!==JSON.stringify(draft.layout[key]));
-        if (!key) throw Error('方案没有产生变化，已保留原布局');
-        apply(next,true,key,'已修改「'+furniture[key]+'」');
+        if (key) apply(next,true,key,'已修改「'+furniture[key]+'」');
+        else if (next.theme!==draft.theme || next.plant!==draft.plant) apply(next,true,id,'已更新房间配色');
+        else throw Error('方案没有产生变化，已保留原布局');
       }
       setPrompt('');
     } catch (e) { if (mounted.current) setError((e as Error).message); }
@@ -130,7 +136,7 @@ export function WorldEditor({onPreview, initial, template, templates, onTemplate
           {['苔绿','银叶','秋枫'].map((name,i)=><option key={i} value={i}>绿植 · {name}</option>)}
         </select>
       </div>
-      <textarea aria-label="空间设计需求" value={prompt} onChange={e=>setPrompt(e.target.value)} placeholder="在主桌右侧设计一座黄铜与翡翠雕塑" />
+      <textarea aria-label="空间设计需求" value={prompt} onChange={e=>setPrompt(e.target.value)} placeholder="描述你想怎样布置房间" />
       <button className="design-action" onClick={generate} disabled={!prompt.trim()||dirty}><Sparkles/>{busy?'Moss 设计中…':'让 Moss 设计'}</button>
       {message && !error && <p role="status">{message}</p>}
       {error && <p role="alert">{error}</p>}
@@ -145,7 +151,8 @@ export function WorldEditor({onPreview, initial, template, templates, onTemplate
           <button title="移除物件" onClick={remove}><Trash2/></button>
         </>}
         <input aria-label="主色" title="主色" type="color" value={item.color||'#815639'} onChange={e=>change({color:e.target.value})}/>
-        <button title="恢复本件" onClick={()=>change({...identity,color:undefined})}><RotateCcw/></button>
+        <button title="恢复本件" onClick={()=>change(item.support === 'executive' ?
+          {angle:0,scale:1,color:undefined} : {...identity,color:undefined})}><RotateCcw/></button>
       </div>
       {(Object.keys(limits) as Array<keyof typeof limits>).map(key=><label key={key}>{labels[key]}
         <input type="range" min={ranges[key][0]} max={ranges[key][1]} step={key==='angle'?1:.05}

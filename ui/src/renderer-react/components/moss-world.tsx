@@ -2,7 +2,7 @@ import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { CloudRain, RotateCcw, Compass, ExternalLink, Layers, PanelLeftClose, PencilRuler, Presentation } from 'lucide-react';
 import { WorldEditor } from './world-editor';
-import { original } from '../lib/world-design';
+import { original, type SceneGeometry } from '../lib/world-design';
 import { readRoom, readAtmosphere, roomKey, type Atmosphere } from '../lib/world-preferences';
 import { forestOffice, worldTemplates, type WorldTemplate } from '../../../../worlds/studio/templates';
 import { Armchair, ArrowLeft, BookOpen, ChevronRight, ClipboardCheck, Cloud, Folder, House, Lamp, List, Mail, MessagesSquare, Monitor, Moon, Notebook, Plus, Printer, RotateCw, Sun, Tags } from 'lucide-react';
@@ -215,7 +215,7 @@ export default function MossWorld(props: Props) {
   const [revision, setRevision] = React.useState(0);
   const host = React.useRef<HTMLDivElement>(null);
   const markers = React.useRef<HTMLDivElement>(null);
-  const studio = React.useRef<{ reset?:()=>void; update: (snapshot: unknown) => void } | null>(null);
+  const studio = React.useRef<{ reset?:()=>void; describe:()=>SceneGeometry; update: (snapshot: unknown) => void } | null>(null);
   const now = useClock();
   const state = React.useMemo(() => worldState({ projects, sessions, notifications, pending }, projectId, now),
     [projects, sessions, notifications, pending, projectId, now]);
@@ -391,7 +391,7 @@ export default function MossWorld(props: Props) {
     </div>
     </div>}
     {notice && <div role="alert" className="world-retry">{notice}</div>}
-    {editing && <WorldEditor onPreview={setPreview} key={template.id} initial={design} template={template} templates={templates}
+    {editing && <WorldEditor onPreview={setPreview} describe={()=>studio.current?.describe()} key={template.id} initial={design} template={template} templates={templates}
       onTemplateChange={active => { setPreview(''); setRoom({ ...room, active }); }}
       onChange={next => setRoom({ ...room, designs: { ...room.designs, [template.id]: next } })}
       onFinish={finish}/>}

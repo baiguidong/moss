@@ -61,15 +61,18 @@ try{
   await press('[title=布置房间]')
   const generate=async(request,reply)=>{
     if(reply)await page.evaluate(value=>{
-      window.agentDesktop.send=async()=>({ok:true,assistantText:JSON.stringify(value)})
+      window.agentDesktop.send=async({sessionId})=>{
+        window.updateRoom(sessionId,{...value,id:value.target||'item-orb'})
+        return {ok:true,assistantText:'已完成'}
+      }
     },reply)
     await page.getByLabel('空间设计需求').fill(request)
     await press('.world-editor fieldset .design-action')
-    await wait()
+    await page.waitForSelector('.world-editor :is([role=status],[role=alert])')
     assert.deepEqual(await page.locator('.world-editor [role=alert]').allInnerTexts(),[])
   }
   await generate('新增一个雕塑')
-  await generate('再加个球',{op:'add',name:'球',pipe:'orb=sphere(.38)|move(0,0,.38)|mat(color=(1,.2,.1))'})
+  await generate('再加个球',{op:'add',name:'球',pipe:'orb=sphere(.38)|move(0,0,.38)|mat(color=(1,.2,.1))',transform:{support:'floor',x:5.55,z:2.4}})
   const id=await page.getByLabel('家具').inputValue()
   assert.match(id,/^item-/)
   await generate('只改球的颜色',{op:'edit',target:id,transform:{color:'#3089ff'}})

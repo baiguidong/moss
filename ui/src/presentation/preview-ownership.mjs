@@ -23,13 +23,23 @@ export function createPreviewOwnership({ storageRoot, getSessionRecord, getSessi
     finally { await fs.rm(temp, { force: true }); }
   }
   const notify = doc => emit?.('preview-document:changed', publicState(doc));
-  async function resolve(sessionId, filePath) {
+  async function resolve(sessionId, filePath, allowCreate = false) {
     const session = getSessionRecord(sessionId);
     if (!session || session.deleted || session.agentMode === 'remote-direct' || !session.workspace) throw new Error('没有本地编辑工作区');
     const sessionBinding = binding(session);
-    const root = await fs.realpath(session.workspace), target = await fs.realpath(path.resolve(root, filePath));
+    const root = await fs.realpath(session.workspace);
+    const requested = path.resolve(root, filePath);
+    let target, create = false;
+    try {
+      target = await fs.realpath(requested);
+    } catch (error) {
+      if (!allowCreate || error.code !== 'ENOENT') throw error;
+      // Only the leaf may be missing. The writer must open it exclusively.
+      target = path.join(await fs.realpath(path.dirname(requested)), path.basename(requested));
+      create = true;
+    }
     if (!within(root, target)) throw new Error('文件不在所属工作区中');
-    return { session: { ...session, workspace: root }, sessionBinding, target, id: digest(target) };
+    return { session: { ...session, workspace: root }, sessionBinding, target, id: digest(target), create };
   }
   async function readStable(session, target) {
     for (let attempt = 0; attempt < 3; attempt++) {
@@ -160,8 +170,9 @@ export function createPreviewOwnership({ storageRoot, getSessionRecord, getSessi
       return [...documents.values()].some(doc => doc.ownerSessionId === sessionId && (doc.owner || doc.content !== doc.originalContent));
     },
     async assertUnowned(sessionId, filePath) {
-      const { id } = await resolve(sessionId, filePath), doc = documents.get(id);
+      const { id, create } = await resolve(sessionId, filePath, true), doc = documents.get(id);
       if (doc && (doc.owner || doc.content !== doc.originalContent)) throw new Error('请在持有编辑权的预览中保存，已有草稿已保留');
+      return { create };
     },
   };
 }

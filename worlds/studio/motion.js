@@ -32,6 +32,7 @@ export function createRig(scene,meshes){
     const joint=parts[name.replace(/^(seat|agents0)/,'')]
     joint.add(mesh)
     mesh.position.sub(joint.userData.origin)
+    mesh.userData.sourceId=mesh.name
     mesh.name=name.startsWith('seat')?'seat_frame':'bot_shell'
   }
   const step=T.MathUtils.smoothstep

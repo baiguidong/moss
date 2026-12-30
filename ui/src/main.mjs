@@ -9045,8 +9045,8 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
   registerWorkspaceIpcHandlers({
     getSessionRecord,
     writeWorkspaceFile: async (record, filePath, content) => {
-      if (record.agentMode !== 'remote-direct') await previewOwnership.assertUnowned(record.id, filePath);
-      return writeWorkspaceFile(record, filePath, content);
+      const options = record.agentMode === 'remote-direct' ? undefined : await previewOwnership.assertUnowned(record.id, filePath);
+      return writeWorkspaceFile(record, filePath, content, options);
     },
   });
   registerWorkspaceVersionIpcHandlers({

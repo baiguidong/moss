@@ -227,7 +227,33 @@ export async function mountRoom(host,markers,select,signal,template,build){
     win.cancelAnimationFrame(raf);observer.disconnect();canvas.remove()
     release(scene);renderer.dispose();renderer.forceContextLoss()
   },{once:true})
-  return {update,reset:()=>{
+  function describe(){
+    scene.updateMatrixWorld()
+    const sourceIds=[],geometry=[]
+    const parents=new Map(Object.entries(roomLayout.groups).map(([key,group])=>[group,key]))
+    const coords=v=>v.toArray().map(n=>Number(n.toFixed(3)))
+    const combined=new Map()
+    scene.traverse(mesh=>{
+      if(!mesh.isMesh)return
+      const id=mesh.userData.sourceId||mesh.name
+      if(Object.hasOwn(asset.colors,id))sourceIds.push(id)
+      let root=mesh
+      while(root.parent&&!parents.has(root))root=root.parent
+      const owner=parents.get(root)||'room'
+      if(owner==='custom'||owner.startsWith('item-')||!mesh.visible)return
+      const bounds=new T.Box3().setFromObject(mesh)
+      if(bounds.isEmpty())return
+      const name=mesh.name.split('_')[0]
+      if(owner==='room'||['bot','seat','keys'].includes(name)){
+        const key=owner+':'+name
+        if(!combined.has(key))combined.set(key,new T.Box3())
+        combined.get(key).union(bounds)
+      }else geometry.push([owner,name,coords(bounds.min),coords(bounds.max)])
+    })
+    for(const [key,box] of combined)geometry.push([...key.split(':'),coords(box.min),coords(box.max)])
+    return {sourceIds,geometry}
+  }
+  return {update,describe,reset:()=>{
     resetHome()
     camera.begin('',null,last,motion.matches?0:540)
   }}

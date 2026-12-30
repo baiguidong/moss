@@ -32,9 +32,28 @@ const portfolio = [project,...['产品规划','财务分析','年度预算','海
 const session = { id: 's', projectId: project.id, title: '整理渠道数据', createdAt: now, updatedAt: now, messageCount: 12 };
 const root = createRoot(document.querySelector('#root')!);
 const record = (id: string) => document.body.dataset.action = id;
+const files = new Map<string,string>();
+function updateRoom(sessionId:string, {pipe,...entry}:any) {
+  const dir='/sessions/'+sessionId+'/';
+  const room=JSON.parse(files.get(dir+'room.json')!);
+  const old=room.items.find(row=>row.id===entry.id);
+  if(old) old.transform={...old.transform,...entry.transform};
+  else room.items.push(entry);
+  if(pipe) files.set(dir+entry.id+'.pipe',pipe);
+  files.set(dir+'room.json',JSON.stringify(room));
+}
+Object.assign(window,{files,updateRoom});
 window.agentDesktop = {
-  createSession: async()=>({summary:{id:'designer'}}),
-  send: async()=>({ok:true,assistantText:JSON.stringify({pipe:samplePipe})}),
+  createSession: async()=>{
+    const id = crypto.randomUUID();
+    return {summary:{id,workspace:'/sessions/'+id}};
+  },
+  workspace:{writeFile:async({filePath,content})=>files.set(filePath,content)},
+  readWorkspaceFile:async({filePath})=>({content:files.get(filePath)}),
+  send: async({sessionId})=>{
+    updateRoom(sessionId,{id:'custom',name:'雕塑',pipe:samplePipe,transform:{support:'floor',x:-4.4,z:2.6}});
+    return {ok:true,assistantText:'已完成'};
+  },
   listProjectAssets: async () => [
   { id: 'a', name: '订单.csv', createdAt: now, sourceType: 'upload' },
   { id: 'b', name: '渠道销售周报.pdf', createdAt: now, sourceType: 'session_output' },
