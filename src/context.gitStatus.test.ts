@@ -55,17 +55,20 @@ test('the first Git status row keeps the index and worktree columns', async () =
   }
 })
 
-test('omit failed git snapshots instead of reporting a clean working tree', async () => {
+test('keep the branch and mark status unavailable when git status fails', async () => {
   const cwd = await mkdtemp(join(tmpdir(), 'moss-startup-status-'))
   const originalEnv = process.env.NODE_ENV
   try {
-    execFileSync('git', ['init', '-q'], { cwd })
+    execFileSync('git', ['init', '-q', '-b', 'status-test'], { cwd })
     process.env.NODE_ENV = 'development'
     await runWithCwdOverride(cwd, async () => {
       assert.ok((await getGitStatus())?.includes('Status:\n(clean)'))
       await writeFile(join(cwd, '.git', 'index'), 'invalid index')
       getGitStatus.cache.delete(cwd)
-      assert.equal(await getGitStatus(), null)
+      const snapshot = await getGitStatus()
+      assert.ok(snapshot?.includes('Status:\n(unavailable)'))
+      assert.ok(snapshot.includes('Current branch: status-test'))
+      assert.ok(!snapshot.includes('(clean)'))
     })
   } finally {
     getGitStatus.cache.delete(cwd)
