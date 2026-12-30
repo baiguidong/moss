@@ -34,7 +34,7 @@ export function systemTerminalCommands({
     const fallback = encode("Start-Process -ErrorAction Stop -FilePath (Join-Path $PSHOME 'powershell.exe') "
       + "-ArgumentList '-NoLogo -NoProfile -EncodedCommand " + command + "'");
     return [
-      ...(wt ? [{ file: wt, args: ['-w', 'new', 'new-tab', powershell, ...flags, command] }] : []),
+      ...(wt ? [{ file: wt, args: ['-w', 'new', 'new-tab', powershell, ...flags, command], retryHandshake: true }] : []),
       { file: powershell, args: [...flags, fallback], windowsHide: true },
     ];
   }

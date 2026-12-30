@@ -41,7 +41,7 @@ function unavailable(message, canFallback = true) {
 }
 
 export function createSystemTerminals({
-  commands = systemTerminalCommands, open = invoke, timeoutMs = 15000, report, onFailure,
+  commands = systemTerminalCommands, open = invoke, timeoutMs = 15000, retryDelayMs = 5000, report, onFailure,
 } = {}) {
   const active = new Set();
   let disposed = false;
@@ -52,10 +52,12 @@ export function createSystemTerminals({
     let server;
     let channel;
     let timer;
+    let retryTimer;
     let started = false;
     let done = false;
     const sockets = new Set();
     const releaseStage = () => {
+      clearTimeout(retryTimer);
       server?.close();
       server = null;
       for (const socket of sockets) if (socket !== channel) socket.destroy();
@@ -138,13 +140,25 @@ export function createSystemTerminals({
       try { opener = open(command); } catch { return tryCommand(remaining); }
       let retried = false;
       const retry = () => {
-        if (retried) return;
+        if (retried || done || channel) return;
         retried = true;
+        clearTimeout(retryTimer);
         tryCommand(remaining);
       };
       opener.once('error', retry);
       // open, wt and other clients can return well before their window closes.
       opener.once('exit', code => { if (code !== 0) retry(); });
+      // A rapidly closing Windows Terminal can lose a new-window request.
+      // Retry the opener once, sharing the original single-use handshake.
+      // The first authenticated helper closes the listener before delivery.
+      if (command.retryHandshake) {
+        retryTimer = setTimeout(() => {
+          if (retried || done || channel) return;
+          trace.record('window-retry');
+          remaining.unshift({ ...command, retryHandshake: false });
+          retry();
+        }, retryDelayMs);
+      }
     }
     const setup = async () => {
       const prepared = await prepareTerminalRuntime(launch, (event, details) =>
