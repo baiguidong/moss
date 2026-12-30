@@ -27,6 +27,34 @@ test('read-only agents skip Git context without dropping other overrides', async
   }
 })
 
+test('the first Git status row keeps the index and worktree columns', async () => {
+  const cwd = await mkdtemp(join(tmpdir(), 'moss-status-columns-'))
+  const originalEnv = process.env.NODE_ENV
+  const git = (...args: string[]) => execFileSync('git', [
+    '-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
+    '-c', 'commit.gpgsign=false', ...args,
+  ], { cwd, windowsHide: true })
+  try {
+    git('init', '-q')
+    await writeFile(join(cwd, 'first.txt'), 'original\n')
+    git('add', 'first.txt')
+    git('commit', '-qm', 'initial')
+    await writeFile(join(cwd, 'first.txt'), 'changed\n')
+    process.env.NODE_ENV = 'development'
+    await runWithCwdOverride(cwd, async () => {
+      assert.ok((await getGitStatus())?.includes('Status:\n M first.txt\n'))
+      git('add', 'first.txt')
+      getGitStatus.cache.delete(cwd)
+      assert.ok((await getGitStatus())?.includes('Status:\nM  first.txt\n'))
+    })
+  } finally {
+    getGitStatus.cache.delete(cwd)
+    if (originalEnv === undefined) delete process.env.NODE_ENV
+    else process.env.NODE_ENV = originalEnv
+    await rm(cwd, { recursive: true, force: true })
+  }
+})
+
 test('omit failed git snapshots instead of reporting a clean working tree', async () => {
   const cwd = await mkdtemp(join(tmpdir(), 'moss-startup-status-'))
   const originalEnv = process.env.NODE_ENV

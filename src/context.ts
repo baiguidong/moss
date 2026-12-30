@@ -110,7 +110,8 @@ export const getGitStatus = memoize(async (): Promise<string | null> => {
       })
       return null
     }
-    const status = statusResult.stdout.trim()
+    // The leading space in " M" is the clean index column of git status --short.
+    const status = statusResult.stdout.replace(/\r?\n$/, '')
     logForDiagnosticsNoPII('info', 'git_commands_completed', {
       duration_ms: Date.now() - gitCmdsStart,
       status_length: status.length,
