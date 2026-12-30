@@ -5,6 +5,11 @@ import { version } from '../../package.json';
 // eslint-disable-next-line custom-rules/no-top-level-side-effects
 process.env.COREPACK_ENABLE_AUTO_PIN = '0';
 
+// Terminal dependencies read the color level during module initialization.
+if (Number.parseInt(process.env.FORCE_COLOR ?? '', 10) < 0) {
+  process.env.FORCE_COLOR = '0';
+}
+
 /**
  * Bootstrap entrypoint - checks for special flags before loading the full CLI.
  * All imports are dynamic to minimize module evaluation for fast paths.
