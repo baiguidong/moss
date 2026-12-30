@@ -227,6 +227,8 @@ for (const change of ['file', 'commit', 'index']) {
         if (change === 'file') await writeFile(join(side, 'new.txt'), 'saved')
         if (change === 'commit') git(side, 'commit', '--allow-empty', '-m', 'new')
         if (change === 'index') await writeFile(join(git(side, 'rev-parse', '--absolute-git-dir'), 'index'), 'invalid')
+        await expect(cleanupWorktree({ interactiveExit: true, expectedSession: getCurrentWorktreeSession()! }))
+          .rejects.toThrow(/Worktree not removed/)
         await expect(cleanupWorktree()).rejects.toThrow(/Worktree not removed/)
         expect(getCurrentWorktreeSession()?.worktreePath).toBe(side)
         expect(git(side, 'branch', '--show-current')).toBe('side')

@@ -916,26 +916,45 @@ async function worktreeExitDirectory(
   return createEmptyShellDirectory()
 }
 
-/** A missing baseline or failed inspection cannot establish that removal is safe. */
-export async function inspectWorktreeChanges(session: WorktreeSession) {
-  if (!session.originalHeadCommit) return null
-  const options = { cwd: session.worktreePath }
+async function countWorktreeFiles(session: WorktreeSession, timeout?: number) {
   const status = await execFileNoThrowWithCwd(
-    gitExe(), ['status', '--porcelain', '--untracked-files=all'], options,
+    gitExe(), ['status', '--porcelain', '--untracked-files=all'],
+    { cwd: session.worktreePath, timeout },
   )
-  if (status.code !== 0) return null
+  if (status.code !== 0 || status.error) return null
+  return status.stdout.split('\n').filter(line => line.trim()).length
+}
+
+async function countWorktreeCommits(session: WorktreeSession, timeout?: number) {
+  if (!session.originalHeadCommit) return null
   // Removing the tree also deletes its original branch. HEAD alone can
   // miss commits on that branch after a switch or a detached checkout.
   const tips = ['HEAD']
   if (session.worktreeBranch) tips.push(`refs/heads/${session.worktreeBranch}`)
   const revs = await execFileNoThrowWithCwd(
-    gitExe(), ['rev-list', '--count', ...tips, `^${session.originalHeadCommit}`, '--'], options,
+    gitExe(), ['rev-list', '--count', ...tips, `^${session.originalHeadCommit}`, '--'],
+    { cwd: session.worktreePath, timeout },
   )
-  if (revs.code !== 0 || !/^\d+$/.test(revs.stdout.trim())) return null
-  return {
-    changedFiles: status.stdout.split('\n').filter(line => line.trim()).length,
-    commits: Number(revs.stdout.trim()),
-  }
+  if (revs.code !== 0 || revs.error || !/^\d+$/.test(revs.stdout.trim())) return null
+  return Number(revs.stdout.trim())
+}
+
+/** A missing baseline or failed inspection cannot establish that removal is safe. */
+export async function inspectWorktreeChanges(session: WorktreeSession) {
+  if (!session.originalHeadCommit) return null
+  const changedFiles = await countWorktreeFiles(session)
+  if (changedFiles === null) return null
+  const commits = await countWorktreeCommits(session)
+  return commits === null ? null : { changedFiles, commits }
+}
+
+/** Keep independent counts for the interactive exit prompt, even if one Git command stalls. */
+export async function inspectWorktreeForExit(session: WorktreeSession) {
+  const [changedFiles, commits] = await Promise.all([
+    countWorktreeFiles(session, 15_000).catch(() => null),
+    countWorktreeCommits(session, 5_000).catch(() => null),
+  ])
+  return { changedFiles, commits }
 }
 
 export async function worktreeRemovalBlocker(worktreePath: string): Promise<string | undefined> {
@@ -964,7 +983,8 @@ export async function worktreeRemovalBlocker(worktreePath: string): Promise<stri
 export async function cleanupWorktree({
   discardChanges = false,
   expectedSession,
-}: { discardChanges?: boolean; expectedSession?: WorktreeSession } = {}): Promise<string> {
+  interactiveExit = false,
+}: { discardChanges?: boolean; expectedSession?: WorktreeSession; interactiveExit?: boolean } = {}): Promise<string> {
   const worktreeSession = getWorktreeSlot()
   if (!worktreeSession) {
     throw new Error('Not in a worktree session')
@@ -986,8 +1006,10 @@ export async function cleanupWorktree({
 
     // Hooks and other writers may have changed the tree since validation.
     if (!discardChanges) {
-      const changes = await inspectWorktreeChanges(worktreeSession)
-      if (!changes || changes.changedFiles || changes.commits) {
+      const changes = interactiveExit
+        ? await inspectWorktreeForExit(worktreeSession)
+        : await inspectWorktreeChanges(worktreeSession)
+      if (!changes || changes.changedFiles !== 0 || changes.commits !== 0) {
         throw new Error('Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.')
       }
     }

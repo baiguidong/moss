@@ -5,7 +5,7 @@ import { logForDebugging } from 'src/utils/debug.js';
 import { Box, Text } from '../ink.js';
 import { getPlansDirectory } from '../utils/plans.js';
 import { setCwd } from '../utils/Shell.js';
-import { cleanupWorktree, getCurrentWorktreeSession, inspectWorktreeChanges, keepWorktree, killTmuxSession } from '../utils/worktree.js';
+import { cleanupWorktree, getCurrentWorktreeSession, inspectWorktreeForExit, keepWorktree, killTmuxSession } from '../utils/worktree.js';
 import { Select } from './CustomSelect/select.js';
 import { Dialog } from './design-system/Dialog.js';
 import { Spinner } from './Spinner.js';
@@ -29,25 +29,27 @@ export function WorktreeExitDialog({
   onDone,
   onCancel
 }: Props): React.ReactNode {
-  const [status, setStatus] = useState<'loading' | 'asking' | 'keeping' | 'removing' | 'done'>('loading');
-  const [changedFiles, setChangedFiles] = useState(0);
-  const [commitCount, setCommitCount] = useState<number>(0);
+  const [status, setStatus] = useState<'loading' | 'asking' | 'keeping' | 'removing' | 'stale' | 'done'>('loading');
+  const [changedFiles, setChangedFiles] = useState<number | null>(null);
+  const [commitCount, setCommitCount] = useState<number | null>(null);
   const [resultMessage, setResultMessage] = useState<string | undefined>();
-  const worktreeSession = getCurrentWorktreeSession();
+  // A pending exit must never switch to a different worktree on re-render.
+  const [worktreeSession] = useState(getCurrentWorktreeSession);
   useEffect(() => {
+    let cancelled = false;
     async function loadChanges() {
       if (worktreeSession) {
-        const summary = await inspectWorktreeChanges(worktreeSession);
-        if (!summary) {
-          setResultMessage('Worktree kept. Could not verify its files and commits.');
-          setStatus('done');
+        const summary = await inspectWorktreeForExit(worktreeSession);
+        if (cancelled) return;
+        if (getCurrentWorktreeSession() !== worktreeSession) {
+          setStatus('stale');
           return;
         }
         setChangedFiles(summary.changedFiles);
         setCommitCount(summary.commits);
         if (summary.changedFiles === 0 && summary.commits === 0) {
           setStatus('removing');
-          void cleanupWorktree({ expectedSession: worktreeSession }).then(exitCwd => {
+          void cleanupWorktree({ expectedSession: worktreeSession, interactiveExit: true }).then(exitCwd => {
             setCwd(exitCwd);
             recordWorktreeExit();
             getPlansDirectory.cache.clear?.();
@@ -67,24 +69,30 @@ export function WorktreeExitDialog({
       }
     }
     void loadChanges();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    // biome-ignore lint/correctness/useExhaustiveDependencies: intentional
+    return () => { cancelled = true; };
   }, [worktreeSession]);
   useEffect(() => {
-    if (status === 'done') {
+    if (!worktreeSession) {
+      onDone('No active worktree session found', { display: 'system' });
+    } else if (status === 'stale') {
+      if (onCancel) onCancel();
+      else onDone('Worktree session changed. No worktree was removed.');
+    } else if (status === 'done') {
       onDone(resultMessage);
     }
-  }, [status, onDone, resultMessage]);
-  if (!worktreeSession) {
-    onDone('No active worktree session found', {
-      display: 'system'
-    });
-    return null;
-  }
-  if (status === 'loading' || status === 'done') {
-    return null;
+  }, [worktreeSession, status, onCancel, onDone, resultMessage]);
+  if (!worktreeSession || status === 'done' || status === 'stale') return null;
+  if (status === 'loading') {
+    return <Box flexDirection="row" marginY={1}>
+        <Spinner />
+        <Text>Checking worktree files and commits…</Text>
+      </Box>;
   }
   function handleSelect(value: string) {
+    if (getCurrentWorktreeSession() !== worktreeSession) {
+      setStatus('stale');
+      return;
+    }
     void exitWorktree(value).catch(error => {
       logForDebugging(`Failed to exit worktree: ${error}`, { level: 'error' });
       setResultMessage('Worktree exit failed. Check the worktree before retrying.');
@@ -125,9 +133,13 @@ export function WorktreeExitDialog({
       setStatus('done');
     } else if (value === 'remove' || value === 'remove-with-tmux') {
       setStatus('removing');
-      const current = await inspectWorktreeChanges(worktreeSession);
-      if (!current || current.changedFiles !== changedFiles || current.commits !== commitCount ||
-          getCurrentWorktreeSession() !== worktreeSession) {
+      const current = await inspectWorktreeForExit(worktreeSession);
+      if (getCurrentWorktreeSession() !== worktreeSession) {
+        setStatus('stale');
+        return;
+      }
+      if (changedFiles === null || commitCount === null ||
+          current.changedFiles !== changedFiles || current.commits !== commitCount) {
         setResultMessage('Worktree kept. Review the current files and commits before removing it.');
         setStatus('done');
         return;
@@ -177,10 +189,15 @@ export function WorktreeExitDialog({
       </Box>;
   }
   const branchName = worktreeSession.worktreeBranch;
-  const hasUncommitted = changedFiles > 0;
-  const hasCommits = commitCount > 0;
+  const hasUncommitted = changedFiles !== null && changedFiles > 0;
+  const hasCommits = commitCount !== null && commitCount > 0;
+  const incomplete = changedFiles === null || commitCount === null;
   let subtitle = '';
-  if (hasUncommitted && hasCommits) {
+  if (incomplete) {
+    const files = changedFiles === null ? 'an unknown number of uncommitted files' : `${changedFiles} uncommitted ${changedFiles === 1 ? 'file' : 'files'}`;
+    const commits = commitCount === null ? 'an unknown number of commits' : `${commitCount} ${commitCount === 1 ? 'commit' : 'commits'}`;
+    subtitle = `Git could not finish checking the worktree. You have ${files} and ${commits}. Keep the worktree and review it before removing it.`;
+  } else if (hasUncommitted && hasCommits) {
     subtitle = `You have ${changedFiles} uncommitted ${changedFiles === 1 ? 'file' : 'files'} and ${commitCount} ${commitCount === 1 ? 'commit' : 'commits'} on ${branchName}. All will be lost if you remove.`;
   } else if (hasUncommitted) {
     subtitle = `You have ${changedFiles} uncommitted ${changedFiles === 1 ? 'file' : 'files'}. These will be lost if you remove the worktree.`;
@@ -223,6 +240,6 @@ export function WorktreeExitDialog({
   }];
   const defaultValue = hasTmuxSession ? 'keep-with-tmux' : 'keep';
   return <Dialog title="Exiting worktree session" subtitle={subtitle} onCancel={handleCancel}>
-      <Select defaultFocusValue={defaultValue} options={options} onChange={handleSelect} />
+      <Select defaultFocusValue={defaultValue} options={incomplete ? options.filter(option => option.value.startsWith('keep')) : options} onChange={handleSelect} />
     </Dialog>;
 }
