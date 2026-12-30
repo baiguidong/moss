@@ -40,7 +40,12 @@ test('managed shells retain orphaned writers, isolate sessions and confirm a sin
   });
   assert.ok(health.capabilities.includes('managedShells'));
   const writer = 'let ticks = 0; const timer = setInterval(() => { require("node:fs").appendFileSync(process.argv[1], "x"); if (++ticks > 200) clearInterval(timer) }, 40)';
-  const root = `const child = require("node:child_process").spawn(process.execPath, ["-e", ${JSON.stringify(writer)}, process.argv[1]], {stdio:"ignore", windowsHide:true}); child.unref()`;
+  // On Windows libuv kills non-detached children when the parent exits.
+  // A detached writer still belongs to hostd's job. On Unix it must stay
+  // in the parent's process group so hostd can stop the entire group.
+  const root = `const child = require("node:child_process").spawn(process.execPath, ["-e", ${JSON.stringify(writer)}, process.argv[1]], {
+    stdio: "ignore", windowsHide: true, detached: process.platform === "win32"
+  }); child.unref()`;
   const size = id => fs.stat(path.join(home, id)).then(stat => stat.size, () => 0);
   for (const id of ['first', 'second']) {
     const spec = {
