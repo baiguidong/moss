@@ -42,12 +42,19 @@ const hosts = process.platform === 'win32' ? ['console', 'wt'] : ['system'];
 for (const host of hosts) {
   test(host + ' / native Codex via the managed launcher', { timeout: 120000 }, async t => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'moss-native-'));
-    t.after(() => fs.rmSync(root, { recursive: true, force: true, maxRetries: 4 }));
+    let api, system;
+    t.after(async () => {
+      // Close listeners first. A locked Windows file must never keep CI alive.
+      api?.close();
+      api?.closeAllConnections();
+      system?.dispose();
+      await fs.promises.rm(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+    });
     const workspace = path.join(root, "Moss ' & $");
     fs.mkdirSync(workspace);
     const output = path.join(workspace, 'reply.txt');
     let requests = 0;
-    const api = http.createServer((req, res) => {
+    api = http.createServer((req, res) => {
       req.resume();
       if (req.method !== 'POST' || req.url !== '/v1/responses' || req.headers.authorization !== 'Bearer test-token') {
         res.writeHead(401).end();
@@ -58,7 +65,6 @@ for (const host of hosts) {
     });
     api.listen(0, '127.0.0.1');
     await once(api, 'listening');
-    t.after(() => { api.close(); api.closeAllConnections(); });
     const session = { id: 'fixture', agentMode: 'local', workspace, permissionMode: 'default' };
     const extension = { command: 'codex', launcher, bin: path.join(path.dirname(launcher), 'bin'), data: root,
       connection: () => ({ custom: true, apiKey: 'test-token', model: 'gpt-5', url: 'http://127.0.0.1:' + api.address().port }) };
@@ -69,9 +75,11 @@ for (const host of hosts) {
     });
     const launch = await resolve({ action: 'codex', sessionId: 'fixture' });
     assert.deepEqual(launch.args, [launcher, '--no-alt-screen']);
-    launch.args.push('exec', '--skip-git-repo-check', '--output-last-message', output, 'Say hello.');
+    // Keep the fixture offline. Background plugin sync can hold a Git lock
+    // under CODEX_HOME after the native CLI has exited on Windows.
+    launch.args.push('--disable', 'plugins', 'exec', '--skip-git-repo-check', '--output-last-message', output, 'Say hello.');
     const events = [];
-    const system = createSystemTerminals({
+    system = createSystemTerminals({
       commands: options => {
         const commands = systemTerminalCommands(options);
         if (host === 'wt') assert.equal(commands.length, 2);
@@ -79,7 +87,6 @@ for (const host of hosts) {
       },
       report: event => events.push(event),
     });
-    t.after(() => system.dispose());
     await system.open(launch);
     for (let i = 0; i < 900 && system.hasActive(); i++) await delay(100);
     const summary = JSON.stringify(events);

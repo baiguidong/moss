@@ -29,6 +29,40 @@ test('a regular shell keeps other App proxies after one grant is revoked', async
   await assert.rejects(info(runtime.env, 'MOSS_CLAUDE_'));
 });
 
+test('the same proxy recovers after a network outage and retains the initial failure', async t => {
+  const upstream = http.createServer((request, response) => { request.resume(); response.end('ok'); });
+  upstream.listen(0, '127.0.0.1');
+  await once(upstream, 'listening');
+  t.after(() => { upstream.close(); upstream.closeAllConnections(); });
+  const { port } = upstream.address();
+  const codex = extension('codex');
+  codex.connection = () => ({ custom: true, model: 'fixture', url: 'http://127.0.0.1:' + port });
+  const trace = createTerminalTrace('builtin');
+  const runtime = await prepareTerminalRuntime({ action: 'codex', extensions: [codex] },
+    (event, details) => trace.record(event, details, event === 'model-network-error'));
+  t.after(runtime.cleanup);
+  const { token } = await (await info(runtime.env, 'MOSS_CODEX_')).json();
+  const call = () => fetch(runtime.env.MOSS_CODEX_ENDPOINT + '/v1/responses', {
+    method: 'POST', headers: { authorization: 'Bearer ' + token }, body: 'fixture', signal: AbortSignal.timeout(5000),
+  });
+  assert.equal(await (await call()).text(), 'ok');
+  const closed = once(upstream, 'close');
+  upstream.close();
+  upstream.closeAllConnections();
+  await closed;
+  const outage = await call();
+  assert.equal(outage.status, 502);
+  await outage.text();
+  upstream.listen(port, '127.0.0.1');
+  await once(upstream, 'listening');
+  assert.equal(await (await call()).text(), 'ok');
+  runtime.cleanup();
+  const snapshot = trace.snapshot();
+  assert.equal(snapshot.firstFailure.event, 'model-network-error');
+  assert.deepEqual(snapshot.events.map(item => item.event),
+    ['model-completed', 'model-network-error', 'model-completed', 'proxy-closed']);
+});
+
 test('distinguishes a rejected model request, an interrupted stream and proxy cleanup without recording content', async t => {
   let reject = true;
   const upstream = http.createServer((request, response) => {

@@ -215,8 +215,9 @@ export function createTerminalManager({ loadPty = () => import('node-pty'), repo
       entry.trace.record('open');
       owner.once('destroyed', () => {
         if (!windows.delete(owner.id)) return;
-        detach(entry, 'window-closed');
-        finish(entry, 'window-closed');
+        const { requestId } = entry;
+        entry.requestId = null;
+        finish(entry, 'window-closed', { requestId });
       });
       owner.on('did-navigate', () => detach(entry, 'navigation'));
       owner.on('render-process-gone', () => detach(entry, 'renderer-gone'));
@@ -309,9 +310,13 @@ export function registerTerminalIpc({
         type: 'warning', title: '内置终端', message: '终端界面已断开，重新连接原终端？',
         buttons: ['重新连接', '关闭终端'], defaultId: 0, cancelId: 1,
       }).then(({ response }) => {
-        if (window.isDestroyed()) return;
-        if (response === 0) window.reload();
-        else window.close();
+        // Chromium is still detaching observers while dispatching a crash.
+        // A fast response must not recreate the renderer in that callback.
+        setImmediate(() => {
+          if (window.isDestroyed()) return;
+          if (response === 0) window.reload();
+          else window.close();
+        });
       }).catch(() => {});
     });
     window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
