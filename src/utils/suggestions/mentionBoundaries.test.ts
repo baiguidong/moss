@@ -1,5 +1,14 @@
 import { expect, test } from 'bun:test'
 import { extractAgentMentions, extractAtMentionedFiles, extractMcpResourceMentions } from '../attachments.js'
+
+test('only the first 100 distinct file mentions are looked up, with quoted paths first', () => {
+  const paths = Array.from({ length: 2000 }, (_, i) => 'file' + i + '.txt')
+  const input = '@file0.txt '.repeat(100) + paths.map(path => '@' + path).join(' ')
+  expect(extractAtMentionedFiles(input)).toEqual(paths.slice(0, 100))
+  expect(extractAtMentionedFiles(input + ' @"test file.txt" @"review (agent)"')).toEqual([
+    'test file.txt', ...paths.slice(0, 99),
+  ])
+})
 import { findMidInputSlashCommand, findSlashCommandPositions } from './commandSuggestions.js'
 
 test('agent mentions ignore trailing punctuation while preserving scoped names', () => {

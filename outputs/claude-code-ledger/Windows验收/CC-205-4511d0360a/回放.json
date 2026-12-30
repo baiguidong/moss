@@ -1,0 +1,106 @@
+{
+  "id": "CC-205-4511d0360a",
+  "rea": "7.2.0 inspect-web-network-capture",
+  "windowsGit": "2.54.0.windows.1",
+  "cases": [
+    {
+      "name": "tree376plain",
+      "evidence_id": "ev_8a1be7ac8c7d004e7e7efca870610f9da3128fd10a9c096ac815380d48685087",
+      "cliExit": [
+        0,
+        0
+      ],
+      "official": {
+        "outsideIntact": true,
+        "removed": true,
+        "remainingWorktrees": 1
+      },
+      "moss": {
+        "outsideIntact": true,
+        "removed": true,
+        "remainingWorktrees": 1
+      }
+    },
+    {
+      "name": "tree376junction",
+      "evidence_id": "ev_0f6985cd1b26211a899e8a9b0580d72b2a4cb74f28f337171f3fc5f7120aa666",
+      "cliExit": [
+        0,
+        0
+      ],
+      "official": {
+        "outsideIntact": true,
+        "removed": true,
+        "remainingWorktrees": 1
+      },
+      "moss": {
+        "outsideIntact": true,
+        "removed": false,
+        "remainingWorktrees": 1
+      },
+      "fixed": {
+        "outsideIntact": true,
+        "removed": true,
+        "remainingWorktrees": 1
+      }
+    },
+    {
+      "name": "tree376dir",
+      "evidence_id": "ev_5170f466396b8000841405b6f0922e29208e7f607bbb61b69bfb49d3690f9dc7",
+      "cliExit": [
+        0,
+        0
+      ],
+      "official": {
+        "outsideIntact": true,
+        "removed": true,
+        "remainingWorktrees": 1
+      },
+      "moss": {
+        "outsideIntact": true,
+        "removed": true,
+        "remainingWorktrees": 1
+      },
+      "fixed": {
+        "outsideIntact": true,
+        "removed": true,
+        "remainingWorktrees": 1
+      }
+    }
+  ],
+  "gitOnly": [
+    {
+      "type": "junction",
+      "nested": false,
+      "exit": 0,
+      "outsideIntact": true,
+      "removed": false,
+      "remainingWorktrees": 1
+    },
+    {
+      "type": "junction",
+      "nested": true,
+      "exit": 0,
+      "outsideIntact": true,
+      "removed": false,
+      "remainingWorktrees": 1
+    },
+    {
+      "type": "dir",
+      "nested": false,
+      "exit": 0,
+      "outsideIntact": true,
+      "removed": true,
+      "remainingWorktrees": 1
+    },
+    {
+      "type": "dir",
+      "nested": true,
+      "exit": 0,
+      "outsideIntact": true,
+      "removed": true,
+      "remainingWorktrees": 1
+    }
+  ],
+  "product_commit": "255f9074"
+}

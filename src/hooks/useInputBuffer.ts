@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useState } from 'react'
 import type { PastedContent } from '../utils/config.js'
 
 export type BufferEntry = {
@@ -18,115 +18,62 @@ export type UseInputBufferResult = {
     text: string,
     cursorOffset: number,
     pastedContents?: Record<number, PastedContent>,
+    discrete?: boolean,
   ) => void
   undo: () => BufferEntry | undefined
   canUndo: boolean
   clearBuffer: () => void
 }
 
+// Store the state *before* each edit. A deletion must not be grouped with
+// typing that preceded it, even when undo arrives in the same input batch.
+export function createInputHistory(maxBufferSize: number, debounceMs: number) {
+  const entries: BufferEntry[] = []
+  let typingSince: number | undefined
+  return {
+    push(entry: BufferEntry, discrete: boolean) {
+      if (!discrete && typingSince !== undefined &&
+          entry.timestamp - typingSince < debounceMs) return
+      typingSince = discrete ? undefined : entry.timestamp
+      entries.push(entry)
+      if (entries.length > maxBufferSize) entries.shift()
+    },
+    undo() {
+      typingSince = undefined
+      return entries.pop()
+    },
+    clear() {
+      typingSince = undefined
+      entries.length = 0
+    },
+    get canUndo() {
+      return entries.length > 0
+    },
+  }
+}
+
 export function useInputBuffer({
   maxBufferSize,
   debounceMs,
 }: UseInputBufferProps): UseInputBufferResult {
-  const [buffer, setBuffer] = useState<BufferEntry[]>([])
-  const [currentIndex, setCurrentIndex] = useState(-1)
-  const lastPushTime = useRef<number>(0)
-  const pendingPush = useRef<ReturnType<typeof setTimeout> | null>(null)
-
-  const pushToBuffer = useCallback(
-    (
-      text: string,
-      cursorOffset: number,
-      pastedContents: Record<number, PastedContent> = {},
-    ) => {
-      const now = Date.now()
-
-      // Clear any pending push
-      if (pendingPush.current) {
-        clearTimeout(pendingPush.current)
-        pendingPush.current = null
-      }
-
-      // Debounce rapid changes
-      if (now - lastPushTime.current < debounceMs) {
-        pendingPush.current = setTimeout(
-          pushToBuffer,
-          debounceMs,
-          text,
-          cursorOffset,
-          pastedContents,
-        )
-        return
-      }
-
-      lastPushTime.current = now
-
-      setBuffer(prevBuffer => {
-        // If we're not at the end of the buffer, truncate everything after current position
-        const newBuffer =
-          currentIndex >= 0 ? prevBuffer.slice(0, currentIndex + 1) : prevBuffer
-
-        // Don't add if it's the same as the last entry
-        const lastEntry = newBuffer[newBuffer.length - 1]
-        if (lastEntry && lastEntry.text === text) {
-          return newBuffer
-        }
-
-        // Add new entry
-        const updatedBuffer = [
-          ...newBuffer,
-          { text, cursorOffset, pastedContents, timestamp: now },
-        ]
-
-        // Limit buffer size
-        if (updatedBuffer.length > maxBufferSize) {
-          return updatedBuffer.slice(-maxBufferSize)
-        }
-
-        return updatedBuffer
-      })
-
-      // Update current index to point to the new entry
-      setCurrentIndex(prev => {
-        const newIndex = prev >= 0 ? prev + 1 : buffer.length
-        return Math.min(newIndex, maxBufferSize - 1)
-      })
+  const [history] = useState(() => createInputHistory(maxBufferSize, debounceMs))
+  const [canUndo, setCanUndo] = useState(false)
+  const pushToBuffer = useCallback<UseInputBufferResult['pushToBuffer']>(
+    (text, cursorOffset, pastedContents = {}, discrete = true) => {
+      history.push({ text, cursorOffset, pastedContents, timestamp: Date.now() }, discrete)
+      setCanUndo(history.canUndo)
     },
-    [debounceMs, maxBufferSize, currentIndex, buffer.length],
+    [history],
   )
-
-  const undo = useCallback((): BufferEntry | undefined => {
-    if (currentIndex < 0 || buffer.length === 0) {
-      return undefined
-    }
-
-    const targetIndex = Math.max(0, currentIndex - 1)
-    const entry = buffer[targetIndex]
-
-    if (entry) {
-      setCurrentIndex(targetIndex)
-      return entry
-    }
-
-    return undefined
-  }, [buffer, currentIndex])
-
+  const undo = useCallback(() => {
+    const entry = history.undo()
+    setCanUndo(history.canUndo)
+    return entry
+  }, [history])
   const clearBuffer = useCallback(() => {
-    setBuffer([])
-    setCurrentIndex(-1)
-    lastPushTime.current = 0
-    if (pendingPush.current) {
-      clearTimeout(pendingPush.current)
-      pendingPush.current = null
-    }
-  }, [lastPushTime, pendingPush])
+    history.clear()
+    setCanUndo(false)
+  }, [history])
 
-  const canUndo = currentIndex > 0 && buffer.length > 1
-
-  return {
-    pushToBuffer,
-    undo,
-    canUndo,
-    clearBuffer,
-  }
+  return { pushToBuffer, undo, canUndo, clearBuffer }
 }

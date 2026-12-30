@@ -1,0 +1,187 @@
+{
+  "id": "CC-316-3f71b86aba",
+  "rea": "7.2.0 inspect-web-network-capture",
+  "order": [
+    "official 2.1.346",
+    "278a15bb",
+    "38dbda7a"
+  ],
+  "cases": [
+    {
+      "name": "block366native",
+      "evidence_id": "ev_45dd9d4aa0aafae3bac77b848393d484cebe5e13ebc4baf9376d5e21afd2a57d",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "hookRan": true,
+      "programExit": 2,
+      "written": {
+        "official": false,
+        "before": true,
+        "patched": false
+      }
+    },
+    {
+      "name": "block366cast",
+      "evidence_id": "ev_a94b11d98ea5ee98a9ba46e10e4c7ebe3d87d4f044884c007a12c52793cadf08",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "hookRan": true,
+      "programExit": 2,
+      "written": {
+        "official": false,
+        "before": true,
+        "patched": false
+      }
+    },
+    {
+      "name": "block366param",
+      "evidence_id": "ev_054cd6bd4d27bd77a30404f1c3e571821eab0dbe180db3fabafddca2c8174db8",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "hookRan": true,
+      "programExit": 2,
+      "written": {
+        "official": false,
+        "before": true,
+        "patched": false
+      }
+    },
+    {
+      "name": "block366using",
+      "evidence_id": "ev_cbbeb3f1db93556d172ccd5f7a0abea1bca66c77e79f34f75a29b276fe8b63ba",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "hookRan": true,
+      "programExit": 2,
+      "written": {
+        "official": false,
+        "before": true,
+        "patched": false
+      }
+    },
+    {
+      "name": "block366attribute",
+      "evidence_id": "ev_8a38959a6c2bd68f7b3c9f8997a390ebf82659614bc8e2586ef074cbb3f22ff3",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "hookRan": true,
+      "programExit": 2,
+      "written": {
+        "official": false,
+        "before": true,
+        "patched": false
+      }
+    },
+    {
+      "name": "block366ok",
+      "evidence_id": "ev_72f9afaec2653a1fa6a247882c829c8a5d746abb613cd16bcbbcc94249227903",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "hookRan": true,
+      "programExit": 0,
+      "written": {
+        "official": true,
+        "before": true,
+        "patched": true
+      }
+    },
+    {
+      "name": "block366one",
+      "evidence_id": "ev_8facebe3304006fc2031495b7686096515c92c1eb66716e6f4ff8f3322c832fb",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "hookRan": true,
+      "programExit": 1,
+      "written": {
+        "official": true,
+        "before": true,
+        "patched": true
+      }
+    },
+    {
+      "name": "block366recover",
+      "evidence_id": "ev_864175616b014b0e1ee4b86d3438ccf6ea1c67773fddf7ae2f00749bfa69e451",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "hookRan": true,
+      "programExit": 2,
+      "written": {
+        "official": true,
+        "before": true,
+        "patched": true
+      }
+    },
+    {
+      "name": "block366accept",
+      "evidence_id": "ev_053a20d1e423ac24fd3cd7c3a0f23c015c6ce08c285eb0449b8f4fc67ebb5fe6",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "hookRan": true,
+      "programExit": 2,
+      "written": {
+        "official": true,
+        "before": true,
+        "patched": true
+      }
+    },
+    {
+      "name": "block366refuse",
+      "evidence_id": "ev_3eef80e72ca4ba1717766a72495edba9077d173f6c7950913152e5bbff09a5bd",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "hookRan": true,
+      "programExit": 0,
+      "written": {
+        "official": false,
+        "before": false,
+        "patched": false
+      }
+    }
+  ],
+  "cdp": {
+    "exit": 0,
+    "hookCalls": 2,
+    "programExit": [
+      2,
+      0
+    ],
+    "written": [
+      false,
+      true
+    ],
+    "response": [
+      "GUARD366",
+      "ALLOW366"
+    ]
+  }
+}

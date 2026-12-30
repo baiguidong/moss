@@ -7,6 +7,8 @@ import {
 } from '../services/autoMemorySettings.js'
 import { getMossConfigHomeDir, isEnvTruthy } from '../utils/envUtils.js'
 import { getSettingsForSource } from '../utils/settings/settings.js'
+import { getEnabledSettingSources } from '../utils/settings/constants.js'
+import { getOriginalCwd } from '../bootstrap/state.js'
 import { getSessionRuntimeContext } from '../utils/sessionIdContext.js'
 
 /**
@@ -22,7 +24,7 @@ export function isAutoMemoryEnabled(): boolean {
   if (isEnvTruthy(process.env.CLAUDE_CODE_SIMPLE)) {
     return false
   }
-  return getAutoMemorySettings().enabled
+  return getAutoMemorySettings().enabled && !isLocalMemoryBlocked()
 }
 
 /**
@@ -38,7 +40,7 @@ export function isAutoMemoryEnabled(): boolean {
  */
 export function isExtractModeActive(): boolean {
   if (getSessionRuntimeContext()?.appToolPolicy?.isolatedAppId) return false
-  return isAutoMemoryExtractionEnabled()
+  return isAutoMemoryExtractionEnabled() && !isLocalMemoryBlocked()
 }
 
 /**
@@ -144,6 +146,18 @@ function getAutoMemPathSetting(): string | undefined {
   return validateMemoryPath(dir, true)
 }
 
+// A repository-local override must not grant itself a memory directory
+// exemption when the user has restricted reads to working directories.
+function isLocalMemoryBlocked(): boolean {
+  if (!getSettingsForSource('localSettings')?.autoMemoryDirectory ||
+      getAutoMemPathOverride() ||
+      getSettingsForSource('policySettings')?.autoMemoryDirectory ||
+      getSettingsForSource('flagSettings')?.autoMemoryDirectory) return false
+  return getEnabledSettingSources().some(source =>
+    getSettingsForSource(source)?.permissions?.blockReadsOutsideWorkingDirectories === true,
+  )
+}
+
 /**
  * Check if CLAUDE_COWORK_MEMORY_PATH_OVERRIDE is set to a valid override.
  * Use this as a signal that the SDK caller has explicitly opted into
@@ -179,7 +193,7 @@ export const getAutoMemPath = memoize(
     }
     return (join(getMemoryBaseDir(), AUTO_MEM_DIRNAME) + sep).normalize('NFC')
   },
-  () => getMemoryBaseDir(),
+  () => JSON.stringify([getMemoryBaseDir(), getOriginalCwd()]),
 )
 
 /**
@@ -204,6 +218,7 @@ export function getAutoMemEntrypoint(): string {
  * false for it.
  */
 export function isAutoMemPath(absolutePath: string): boolean {
+  if (isLocalMemoryBlocked()) return false
   // SECURITY: Normalize to prevent path traversal bypasses via .. segments
   const normalizedPath = normalize(absolutePath)
   return normalizedPath.startsWith(getAutoMemPath())

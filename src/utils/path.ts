@@ -1,3 +1,4 @@
+import { hasUncOrDevicePrefix } from './uncPath.js'
 import { homedir } from 'os'
 import { dirname, isAbsolute, join, normalize, relative, resolve } from 'path'
 import { getCwd } from './cwd.js'
@@ -109,7 +110,7 @@ export function toRelativePath(absolutePath: string): string {
 export function getDirectoryForPath(path: string): string {
   const absolutePath = expandPath(path)
   // SECURITY: Skip filesystem operations for UNC paths to prevent NTLM credential leaks.
-  if (absolutePath.startsWith('\\\\') || absolutePath.startsWith('//')) {
+  if (hasUncOrDevicePrefix(absolutePath)) {
     return dirname(absolutePath)
   }
   try {

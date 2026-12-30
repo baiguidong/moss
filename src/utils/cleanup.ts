@@ -152,6 +152,8 @@ async function unlinkIfOld(
 
 async function tryRmdir(dirPath: string, fsImpl: FsOperations): Promise<void> {
   try {
+    // On Windows rmdir can unlink a junction even if its target is not empty.
+    if (!fsImpl.lstatSync(dirPath).isDirectory()) return
     await fsImpl.rmdir(dirPath)
   } catch {
     // not empty / doesn't exist

@@ -1,0 +1,47 @@
+{
+  "id": "CC-299-3c2c5d4aad",
+  "official": "2.1.346 win32",
+  "rea": {
+    "paths445plain": "ev_42b44aafdca20af654e4499f724c7e77fcc3a43495ee97ce14fd0a1003a1a591"
+  },
+  "cases": [
+    "paths445plain",
+    "paths445fail",
+    "paths445empty"
+  ],
+  "oldCommandExit": [
+    [
+      0,
+      0
+    ],
+    [
+      127,
+      127
+    ],
+    [
+      127,
+      127
+    ]
+  ],
+  "fixedCommandExit": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "electron": {
+    "git": true,
+    "node": true,
+    "markers": 2,
+    "exit": 0
+  },
+  "commit": "4006495b"
+}

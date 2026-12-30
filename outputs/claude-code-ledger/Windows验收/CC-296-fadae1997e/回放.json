@@ -1,0 +1,54 @@
+{
+  "id": "CC-296-fadae1997e",
+  "rea": "7.2.0 HAR",
+  "evidence_id": "ev_2d4809c309ceb0f2d12a13524bf0537df9fa6acafce4832aee6c4487bc7b3f08",
+  "padding": [
+    128,
+    2048,
+    16000,
+    30000,
+    33000
+  ],
+  "up": [
+    true,
+    true,
+    true,
+    true,
+    false
+  ],
+  "before": [
+    true,
+    false,
+    false,
+    false,
+    false
+  ],
+  "patched": [
+    true,
+    true,
+    true,
+    true,
+    false
+  ],
+  "cliExit": [
+    0,
+    0,
+    0
+  ],
+  "deny": {
+    "evidence_id": "ev_9971a997487a5f2c70b140b3f8941641a1105e58294184897f2b650b51c55de8",
+    "is_error": [
+      true,
+      true
+    ],
+    "cliExit": [
+      0,
+      0
+    ]
+  },
+  "cdp": {
+    "permission": "default",
+    "output": "START16000",
+    "exit": 0
+  }
+}

@@ -4,7 +4,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import os from 'node:os'
 import { unzipSync } from 'fflate'
-import { isRetiredAppAuthoringResource } from '../../shared/retired-app-authoring-resources.mjs'
+import { isRetiredAppAuthoringResource, mayBeRetiredResource } from '../../shared/retired-app-authoring-resources.mjs'
 import fingerprints from '../../shared/retired-app-authoring-resources.json' with { type: 'json' }
 import { MossTools } from '../../src/tools/MossTool/MossTool.ts'
 import { normalizeMossToolLoading } from '../src/tool-loading-settings.mjs'
@@ -30,8 +30,17 @@ test('CL-05/06/07/09: only unchanged former system resources retire; custom/modi
     }
     for (const resource of Object.keys(fingerprints)) {
       const directory = path.join(root, resource)
+      const alias = path.join(root, resource.replace('/', '-'))
+      await fs.symlink(directory, alias, process.platform === 'win32' ? 'junction' : 'dir')
+      const entries = await fs.readdir(root, { withFileTypes: true })
+      assert.equal(mayBeRetiredResource(entries.find(e => e.name === path.basename(alias))), true)
+      const siblings = await fs.readdir(path.dirname(directory), { withFileTypes: true })
+      assert.equal(mayBeRetiredResource(siblings.find(e => e.name === path.basename(directory))), true)
+      assert.equal(mayBeRetiredResource({ name: 'probe-scan-1', isSymbolicLink: () => false }), false)
+      assert.equal(isRetiredAppAuthoringResource(alias, root), true)
       assert.equal(isRetiredAppAuthoringResource(directory, root), true)
       await fs.writeFile(path.join(directory, 'custom.md'), 'user custom content')
+      assert.equal(isRetiredAppAuthoringResource(alias, root), false)
       assert.equal(isRetiredAppAuthoringResource(directory, root), false)
       await fs.access(directory)
     }

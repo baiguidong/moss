@@ -1,11 +1,18 @@
 import { statSync } from 'node:fs'
-import * as path from 'path'
 import * as pathWin32 from 'path/win32'
 import { getCwd } from './cwd.js'
 import { logForDebugging } from './debug.js'
-import { execSync_DEPRECATED } from './execSyncWrapper.js'
 import { memoizeWithLRU } from './memoize.js'
 import { getPlatform } from './platform.js'
+
+export function sameWindowsShellCwd(current: string, next: string): boolean {
+  // Git Bash uppercases the drive. Directory names can still be case-sensitive.
+  return current === next || (
+    /^[A-Za-z]:[\\/]/.test(current) &&
+    current.slice(1) === next.slice(1) &&
+    current.charAt(0).toUpperCase() === next.charAt(0).toUpperCase()
+  )
+}
 
 function isExecutableFile(path: string): boolean {
   try {
@@ -15,62 +22,29 @@ function isExecutableFile(path: string): boolean {
   }
 }
 
-/**
- * Find an executable using where.exe on Windows
- * @param executable - The name of the executable to find
- * @returns The path to the executable or null if not found
- */
-function findExecutable(executable: string): string | null {
-  // For git, check common installation locations first
-  if (executable === 'git') {
-    const defaultLocations = [
-      // check 64 bit before 32 bit
-      'C:\\Program Files\\Git\\cmd\\git.exe',
-      'C:\\Program Files (x86)\\Git\\cmd\\git.exe',
-      // intentionally don't look for C:\Program Files\Git\mingw64\bin\git.exe
-      // because that directory is the "raw" tools with no environment setup
-    ]
-
-    for (const location of defaultLocations) {
-      if (isExecutableFile(location)) {
-        return location
-      }
+function findInstalledGitBash(): string | undefined {
+  for (const root of ['C:\\Program Files\\Git', 'C:\\Program Files (x86)\\Git']) {
+    const bash = pathWin32.join(root, 'bin', 'bash.exe')
+    if (isExecutableFile(pathWin32.join(root, 'cmd', 'git.exe')) && isExecutableFile(bash)) {
+      return bash
     }
   }
-
-  // Fall back to where.exe
-  try {
-    const result = execSync_DEPRECATED(`where.exe ${executable}`, {
-      stdio: 'pipe',
-      encoding: 'utf8',
-    }).trim()
-
-    // SECURITY: Filter out any results from the current directory
-    // to prevent executing malicious git.bat/cmd/exe files
-    const paths = result.split('\r\n').filter(Boolean)
-    const cwd = getCwd().toLowerCase()
-
-    for (const candidatePath of paths) {
-      // Normalize and compare paths to ensure we're not in current directory
-      const normalizedPath = path.resolve(candidatePath).toLowerCase()
-      const pathDir = path.dirname(normalizedPath).toLowerCase()
-
-      // Skip if the executable is in the current working directory
-      if (pathDir === cwd || normalizedPath.startsWith(cwd + path.sep)) {
-        logForDebugging(
-          `Skipping potentially malicious executable in current directory: ${candidatePath}`,
-        )
-        continue
-      }
-
-      // Return the first valid path that's not in the current directory
-      return candidatePath
+  const cwd = pathWin32.resolve(getCwd()).toLowerCase()
+  for (const raw of (process.env.PATH ?? '').split(';')) {
+    // Only trust an explicit installation path. where.exe also searches
+    // the current directory, even if it is not on PATH.
+    const entry = raw.replace(/^"(.*)"$/, '$1')
+    if (!/^[a-z]:[\\/]/i.test(entry)) continue
+    const dir = pathWin32.resolve(entry)
+    if (dir.toLowerCase() === cwd) continue
+    if (!/^(cmd|bin)$/i.test(pathWin32.basename(dir))) continue
+    const bash = pathWin32.join(dir, '..', 'bin', 'bash.exe')
+    if (pathWin32.dirname(bash).toLowerCase() === cwd) continue
+    if (isExecutableFile(pathWin32.join(dir, 'git.exe')) && isExecutableFile(bash)) {
+      return bash
     }
-
-    return null
-  } catch {
-    return null
   }
+  return undefined
 }
 
 /**
@@ -96,27 +70,19 @@ export function setShellIfWindows(): void {
  * Git Bash is optional on native Windows, so discovery never exits the process.
  */
 export function findGitBashPath(): string | null {
-  if (process.env.CLAUDE_CODE_GIT_BASH_PATH) {
-    if (isExecutableFile(process.env.CLAUDE_CODE_GIT_BASH_PATH)) {
-      return process.env.CLAUDE_CODE_GIT_BASH_PATH
+  const configured = process.env.CLAUDE_CODE_GIT_BASH_PATH
+  if (configured) {
+    if (/^(?:bash|sh)(?:\.exe)?$/i.test(pathWin32.basename(configured)) && isExecutableFile(configured)) {
+      return configured
     }
-    logForDebugging(
-      `Claude Code was unable to find CLAUDE_CODE_GIT_BASH_PATH path "${process.env.CLAUDE_CODE_GIT_BASH_PATH}"`,
+    // biome-ignore lint/suspicious/noConsole:: intentional console output
+    console.error(
+      'Warning: ignoring CLAUDE_CODE_GIT_BASH_PATH. Expected a path to bash.exe or sh.exe. Searching for Git Bash instead.',
     )
-    return null
   }
 
-  const gitPaths = [
-    findExecutable('git'),
-    'C:\\Program Files\\Git\\cmd\\git.exe',
-    'C:\\Program Files (x86)\\Git\\cmd\\git.exe',
-  ].filter((candidate): candidate is string => candidate !== null)
-  for (const gitPath of gitPaths) {
-    const bashPath = pathWin32.join(gitPath, '..', '..', 'bin', 'bash.exe')
-    if (isExecutableFile(bashPath)) {
-      return bashPath
-    }
-  }
+  const bashPath = findInstalledGitBash()
+  if (bashPath) return bashPath
 
   logForDebugging(
     'Git Bash is not installed. Install Git for Windows or set CLAUDE_CODE_GIT_BASH_PATH to enable Bash.',

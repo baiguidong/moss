@@ -1,0 +1,27 @@
+{
+  "id": "CC-326-6535636746",
+  "official": "2.1.346 win32",
+  "rea": {
+    "paste427undo": "ev_d24f8d00b00fbb0a7b1771e424faa6f90ad6f810952edd405efc77d743966a75"
+  },
+  "terminal": "ConPTY",
+  "input": [
+    "Ctrl+W",
+    "Ctrl+U"
+  ],
+  "undo": "Ctrl+_",
+  "before": [
+    "_END427",
+    null
+  ],
+  "afterAndOfficial": [
+    "FIRST427 wordLast_END427",
+    "SECOND427 lineLast_END427"
+  ],
+  "pasteRegression": [
+    true,
+    true,
+    true
+  ],
+  "commit": "cfb0bb22"
+}

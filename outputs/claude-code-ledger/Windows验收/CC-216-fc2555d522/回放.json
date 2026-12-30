@@ -1,0 +1,18 @@
+{
+  "id": "CC-216-fc2555d522",
+  "rea": "ev_27fe51159b032cdba07a3122b10a6d81b21397a706b64e5376a9ce2aefdb2391",
+  "fixture": "unicode398",
+  "arguments": [
+    "visible",
+    "U+200B",
+    "U+202E",
+    "Chinese"
+  ],
+  "officialAndMossErrors": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "cdpPrompts": 0
+}

@@ -1,0 +1,72 @@
+{
+  "id": "CC-290-199e0a3cf0",
+  "win32": true,
+  "rea": "7.2.0 inspect-web-network-capture",
+  "cases": [
+    {
+      "c": "bashnone",
+      "evidence_id": "ev_3e45a315a27ae1a09f0caef67c0e2f3ce748af5ebcde48b865dface398dd1884",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "turns": 2,
+      "official": "FILTERED FUNCTION345 SNAPSHOT",
+      "old": "LOST MISSING LOGIN",
+      "patched": "FILTERED FUNCTION345 SNAPSHOT",
+      "ordinaryAlias": false
+    },
+    {
+      "c": "bashwin",
+      "evidence_id": "ev_645a8a513697fcbf7ccc520d67c31497a82f6b73dae975df9573dc2a21b2e3d1",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "turns": 2,
+      "official": "FILTERED FUNCTION345 SNAPSHOT",
+      "old": "LOST MISSING LOGIN",
+      "patched": "FILTERED FUNCTION345 SNAPSHOT",
+      "ordinaryAlias": false
+    },
+    {
+      "c": "bashmix",
+      "evidence_id": "ev_3d8324a07109930846b761d1c79f52ea39d9c874272f3fb4fd96eb56b39a8c63",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "turns": 2,
+      "official": "FILTERED FUNCTION345 SNAPSHOT",
+      "old": "LOST MISSING LOGIN",
+      "patched": "FILTERED FUNCTION345 SNAPSHOT",
+      "ordinaryAlias": true
+    },
+    {
+      "c": "bashdelay",
+      "evidence_id": "ev_bd6f47ae027b5e6a591981059db84f51d9a09f04921473d5959fce1bf8a7fcb6",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "turns": 2,
+      "official": "FILTERED FUNCTION345 SNAPSHOT",
+      "old": "LOST MISSING LOGIN",
+      "patched": "FILTERED FUNCTION345 SNAPSHOT",
+      "ordinaryAlias": true
+    }
+  ],
+  "beforeDelay": {
+    "commit": "7e437339",
+    "signal": "SIGTERM",
+    "elapsedMs": 10027
+  },
+  "cdp": {
+    "exit": 0,
+    "content": "FILTERED\nFUNCTION345\nALIAS345\nSNAPSHOT"
+  }
+}

@@ -167,10 +167,15 @@ export async function readPipedPrompt(stream: NodeJS.ReadableStream, ms: number)
     data += chunk
   }
   stream.setEncoding('utf8')
-  stream.on('data', onData)
   try {
-    const timedOut = await peekForStdinData(stream, ms)
-    return { data, timedOut }
+    const pending = peekForStdinData(stream, ms)
+    stream.on('data', onData)
+    const timedOut = await pending
+    return { data, timedOut, errorCode: undefined }
+  } catch (error) {
+    // A partial prompt can change the user's intent.
+    const errorCode = (error as NodeJS.ErrnoException)?.code ?? 'UNKNOWN'
+    return { data: '', timedOut: false, errorCode }
   } finally {
     stream.off('data', onData)
   }
@@ -185,17 +190,21 @@ export function peekForStdinData(
   stream: NodeJS.EventEmitter,
   ms: number,
 ): Promise<boolean> {
-  return new Promise<boolean>(resolve => {
-    const done = (timedOut: boolean) => {
+  return new Promise<boolean>((resolve, reject) => {
+    const done = (timedOut: boolean, error?: Error) => {
       clearTimeout(peek)
       stream.off('end', onEnd)
       stream.off('data', onFirstData)
-      void resolve(timedOut)
+      stream.off('error', onError)
+      if (error) reject(error)
+      else resolve(timedOut)
     }
     const onEnd = () => done(false)
+    const onError = (error: Error) => done(false, error)
     const onFirstData = () => clearTimeout(peek)
     // eslint-disable-next-line no-restricted-syntax -- not a sleep: races timeout against stream end/data events
     const peek = setTimeout(done, ms, true)
+    stream.once('error', onError)
     stream.once('end', onEnd)
     stream.once('data', onFirstData)
   })

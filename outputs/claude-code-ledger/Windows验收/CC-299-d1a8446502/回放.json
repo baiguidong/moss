@@ -1,0 +1,26 @@
+{
+  "id": "CC-299-d1a8446502",
+  "official": "2.1.346 win32",
+  "rea": {
+    "live403": "ev_e414ab01580c4a0ffe64590bed29001f71ccdb62967fb584df3b25433b86d2c1"
+  },
+  "input": {
+    "live": 1,
+    "unused": 64
+  },
+  "remaining": {
+    "up": [
+      1,
+      64
+    ],
+    "moss": [
+      1,
+      0
+    ]
+  },
+  "exit": [
+    0,
+    0
+  ],
+  "officialProbeConfirmed": false
+}

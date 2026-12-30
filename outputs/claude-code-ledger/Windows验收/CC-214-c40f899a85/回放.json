@@ -1,0 +1,9 @@
+{
+  "id": "CC-214-c40f899a85",
+  "rea": "ev_caec89c2e046a3ddcfafed529beda82b7ba967abc159a5530f5536b80023a785",
+  "fixture": "sem392",
+  "cdp": true,
+  "commit": "236fdd4b",
+  "before": "fffe2d4e87650d000a0041005000500045004e0044000d000a00",
+  "officialAndFixed": "efbbbfe4b8ade696870d0a415050454e440d0a"
+}

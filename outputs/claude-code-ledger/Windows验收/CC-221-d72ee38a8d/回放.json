@@ -1,0 +1,24 @@
+{
+  "id": "CC-221-d72ee38a8d",
+  "rea": "ev_ef6e5618a2e967076252cd29b2eae2cf9d8d6b4c43ee5e9e8916e9bf62ed4803",
+  "fixture": "quote398",
+  "commit": "3412aded",
+  "before": [
+    "plain",
+    "quoted",
+    "quoted",
+    "plain"
+  ],
+  "officialAndFixed": [
+    "plain",
+    "ask",
+    "ask",
+    "plain"
+  ],
+  "cdp": [
+    "plain",
+    "denied",
+    "quoted after approval",
+    "plain"
+  ]
+}

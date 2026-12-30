@@ -105,12 +105,18 @@ test('reentering a named worktree counts its existing unpushed commits', async (
       expect((await inspectWorktreeChanges(session))?.commits).toBe(1)
       await expect(cleanupWorktree()).rejects.toThrow(/Worktree not removed/)
       expect(git('log', '-1', '--format=%s', 'worktree-side')).toBe('local only')
+      git('-C', tree, 'switch', '--detach', 'main')
+      expect((await inspectWorktreeChanges(session))?.commits).toBe(1)
+      git('-C', tree, 'switch', '-c', 'other')
+      expect((await inspectWorktreeChanges(session))?.commits).toBe(1)
+      await expect(cleanupWorktree()).rejects.toThrow(/Worktree not removed/)
+      expect(git('log', '-1', '--format=%s', 'worktree-side')).toBe('local only')
     })
   } finally {
     restoreWorktreeSession(previous)
     await rm(root, { recursive: true, force: true })
   }
-})
+}, 30000)
 
 test('even explicit discard protects another live session in the worktree', async () => {
   const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-live-tree-')))
@@ -149,6 +155,85 @@ test('even explicit discard protects another live session in the worktree', asyn
     await rm(root, { recursive: true, force: true })
   }
 })
+
+test('worktree removal reports a branch that Git could not delete', async () => {
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-branch-lock-')))
+  const repo = join(root, 'repo')
+  const side = join(root, 'side')
+  const previous = getCurrentWorktreeSession()
+  const git = (...args: string[]) => {
+    const result = spawnSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=test@example.invalid', ...args], {
+      cwd: repo, encoding: 'utf8', env: { HOME: root, PATH: process.env.PATH },
+    })
+    expect(result.status, result.stderr).toBe(0)
+    return result.stdout.trim()
+  }
+  try {
+    await mkdir(repo)
+    git('init', '-b', 'main')
+    git('commit', '--allow-empty', '-m', 'initial')
+    git('worktree', 'add', '-b', 'side', side)
+    const head = git('rev-parse', 'side')
+    await writeFile(join(repo, '.git', 'refs', 'heads', 'side.lock'), 'held')
+    await runWithCwdOverride(side, async () => {
+      restoreWorktreeSession({
+        sessionId: 'branch-lock', worktreeName: 'side', worktreePath: side,
+        originalCwd: repo, originalHeadCommit: head, worktreeBranch: 'side',
+      })
+      const retained: string[] = []
+      const cwd = await cleanupWorktree({ onBranchDeleteFailure: name => retained.push(name) })
+      expect(cwd).toBe(repo)
+      expect(getCurrentWorktreeSession()).toBeNull()
+      expect(retained).toEqual(['side'])
+    })
+    await expect(realpath(side)).rejects.toThrow()
+    expect(git('rev-parse', 'side')).toBe(head)
+  } finally {
+    restoreWorktreeSession(previous)
+    await rm(root, { recursive: true, force: true })
+  }
+}, 30000)
+
+test('worktree removal prunes residual junctions without touching their targets', async () => {
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-junction-cleanup-')))
+  const repo = join(root, 'repo')
+  const side = join(root, 'side')
+  const outside = join(root, 'outside')
+  const previous = getCurrentWorktreeSession()
+  const git = (cwd: string, ...args: string[]) => {
+    const result = spawnSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=test@example.invalid', ...args], {
+      cwd, encoding: 'utf8', env: { HOME: root, PATH: process.env.PATH },
+    })
+    expect(result.status).toBe(0)
+  }
+  try {
+    await mkdir(repo)
+    await mkdir(outside)
+    await writeFile(join(outside, 'keep.txt'), 'KEEP-JUNCTION')
+    git(repo, 'init', '-b', 'main')
+    git(repo, 'commit', '--allow-empty', '-m', 'initial')
+    git(repo, 'worktree', 'add', '-b', 'side', side)
+    await symlink(outside, join(side, 'external'), 'junction')
+    await runWithCwdOverride(side, async () => {
+      restoreWorktreeSession({
+        sessionId: 'junction-test', worktreeName: 'side', worktreePath: side,
+        originalCwd: repo, originalHeadCommit: gitHead(repo), worktreeBranch: 'side',
+      })
+      await cleanupWorktree({ discardChanges: true })
+    })
+    await expect(realpath(side)).rejects.toThrow()
+    expect(await readFile(join(outside, 'keep.txt'), 'utf8')).toBe('KEEP-JUNCTION')
+  } finally {
+    restoreWorktreeSession(previous)
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
+function gitHead(cwd: string): string {
+  const result = spawnSync('git', ['rev-parse', 'HEAD'], { cwd, encoding: 'utf8' })
+  expect(result.status).toBe(0)
+  return result.stdout.trim()
+}
 
 test('stale cleanup preserves untracked drafts even when git status hides them', async () => {
   const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-stale-')))
@@ -206,6 +291,8 @@ for (const change of ['file', 'commit', 'index']) {
         if (change === 'file') await writeFile(join(side, 'new.txt'), 'saved')
         if (change === 'commit') git(side, 'commit', '--allow-empty', '-m', 'new')
         if (change === 'index') await writeFile(join(git(side, 'rev-parse', '--absolute-git-dir'), 'index'), 'invalid')
+        await expect(cleanupWorktree({ interactiveExit: true, expectedSession: getCurrentWorktreeSession()! }))
+          .rejects.toThrow(/Worktree not removed/)
         await expect(cleanupWorktree()).rejects.toThrow(/Worktree not removed/)
         expect(getCurrentWorktreeSession()?.worktreePath).toBe(side)
         expect(git(side, 'branch', '--show-current')).toBe('side')

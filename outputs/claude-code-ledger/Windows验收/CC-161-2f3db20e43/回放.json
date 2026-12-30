@@ -1,0 +1,15 @@
+{
+  "id": "CC-161-2f3db20e43",
+  "commit": "2c78065d",
+  "rea": "ev_d1b164207ddfac8745729baf316236c1ff3b73ec849bc34d4a718aa8f34f7a2e",
+  "commands": [
+    "git --version",
+    "Write-Output CONTROL396"
+  ],
+  "explicitHookCounts": {
+    "official": 2,
+    "before": 0,
+    "fixed": 2,
+    "cdp": 2
+  }
+}

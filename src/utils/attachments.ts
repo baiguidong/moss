@@ -2216,6 +2216,8 @@ async function getSkillListingAttachments(
 // getTurnZeroSkillDiscovery — keeps the 'skill_discovery' string literal inside
 // a feature-gated module so it doesn't leak into external builds.
 
+const MAX_FILE_MENTIONS = 100
+
 export function extractAtMentionedFiles(content: string): string[] {
   // Extract filenames mentioned with @ symbol, including line range syntax: @file.txt#L10-20
   // Also supports quoted paths for files with spaces: @"my/file with spaces.txt"
@@ -2226,29 +2228,21 @@ export function extractAtMentionedFiles(content: string): string[] {
   const quotedAtMentionRegex = /(^|[\s。、？！])@"([^"]+)"/g
   const regularAtMentionRegex = /(^|[\s。、？！])@([^\s]+)\b/g
 
-  const quotedMatches: string[] = []
-  const regularMatches: string[] = []
+  const files = new Set<string>()
 
   // Extract quoted mentions first (skip agent mentions like @"code-reviewer (agent)")
   let match
-  while ((match = quotedAtMentionRegex.exec(content)) !== null) {
+  while (files.size < MAX_FILE_MENTIONS && (match = quotedAtMentionRegex.exec(content)) !== null) {
     if (match[2] && !match[2].endsWith(' (agent)')) {
-      quotedMatches.push(match[2]) // The content inside quotes
+      files.add(match[2])
     }
   }
 
-  // Extract regular mentions
-  const regularMatchArray = content.match(regularAtMentionRegex) || []
-  regularMatchArray.forEach(match => {
-    const filename = match.slice(match.indexOf('@') + 1)
-    // Don't include if it starts with a quote (already handled as quoted)
-    if (!filename.startsWith('"')) {
-      regularMatches.push(filename)
-    }
-  })
-
-  // Combine and deduplicate
-  return uniq([...quotedMatches, ...regularMatches])
+  while (files.size < MAX_FILE_MENTIONS && (match = regularAtMentionRegex.exec(content)) !== null) {
+    const filename = match[2]
+    if (filename && !filename.startsWith('"')) files.add(filename)
+  }
+  return [...files]
 }
 
 export function extractMcpResourceMentions(content: string): string[] {

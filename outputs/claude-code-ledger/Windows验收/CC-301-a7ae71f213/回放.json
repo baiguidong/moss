@@ -1,0 +1,25 @@
+{
+  "id": "CC-301-a7ae71f213",
+  "rea": "ev_6d98ee8716f38217645e06835e5a0b671add5d95acb460c5a2a956dc391588bf",
+  "action": "background -> TaskStop -> Read",
+  "official": {
+    "alive": false,
+    "tail": "[killed]"
+  },
+  "before": {
+    "alive": false,
+    "tail": "START390"
+  },
+  "fixed": {
+    "alive": false,
+    "heartbeatStable": true,
+    "read": "NEXT390",
+    "tail": "START390\n\n[killed]"
+  },
+  "cdp": {
+    "action": "Enter on stop button",
+    "alive": false,
+    "read": "NEXT390"
+  },
+  "commit": "274f0ee6"
+}

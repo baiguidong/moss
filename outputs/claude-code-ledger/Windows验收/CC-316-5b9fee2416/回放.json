@@ -1,0 +1,59 @@
+{
+  "id": "CC-316-5b9fee2416",
+  "official": {
+    "normalMs": [
+      336,
+      91
+    ],
+    "timeoutMs": [
+      2181,
+      1161
+    ],
+    "heldPipeMs": [
+      2161,
+      1138
+    ]
+  },
+  "rea": {
+    "rg443normal": "ev_c7b034fd5430c5a0b1c1af0f197317fc78cf942cfffc19955964edec183d8223",
+    "rg443slow": "ev_47e9f9b95d9c19033efd9e01276f762a0ad1d62e46fa64f8116f889c8de80833",
+    "rg443pipe": "ev_e6cc8781b298f1e33f3d4130413d04476f98843fde164f9ec369afd8b81c9da0"
+  },
+  "order": [
+    "Grep",
+    "Glob"
+  ],
+  "delayedTermination": {
+    "beforeMs": [
+      6802,
+      6633
+    ],
+    "before": "No files found",
+    "fixedMs": [
+      1264,
+      1100
+    ],
+    "fixed": "timeout"
+  },
+  "fixed": {
+    "normalMs": [
+      354,
+      113
+    ],
+    "timeoutMs": [
+      1256,
+      1072
+    ],
+    "heldPipeMs": [
+      1257,
+      1090
+    ]
+  },
+  "electron": {
+    "testProcesses": 2,
+    "timeoutResults": 2,
+    "readAfter": "AFTER443",
+    "exit": 0
+  },
+  "commit": "e58fc5ac"
+}

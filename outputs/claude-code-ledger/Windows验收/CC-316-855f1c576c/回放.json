@@ -1,0 +1,53 @@
+{
+  "id": "CC-316-855f1c576c",
+  "win32": true,
+  "rea": "7.2.0 HAR",
+  "cases": [
+    {
+      "c": "bashtinynone",
+      "evidence_id": "ev_9acebc17d9997a70f7b7b754a7cb65885478e8fbc10d5b25e40eaddf95e1ddbd",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "turns": 2,
+      "official": "FILTERED FUNCTION345 SNAPSHOT",
+      "old": "LOST MISSING LOGIN",
+      "patched": "FILTERED FUNCTION345 SNAPSHOT",
+      "ordinaryAlias": false
+    },
+    {
+      "c": "bashtinywin",
+      "evidence_id": "ev_37c18da6ccd83a13d2c21de9016bf8e41199e748f0c3e3e42d83946a0d2529d9",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "turns": 2,
+      "official": "FILTERED FUNCTION345 SNAPSHOT",
+      "old": "LOST MISSING LOGIN",
+      "patched": "FILTERED FUNCTION345 SNAPSHOT",
+      "ordinaryAlias": false
+    },
+    {
+      "c": "bashtinymix",
+      "evidence_id": "ev_42489d9c16d1999388dbbe9784593d9e72357ce56750955f5bc2015a88428aeb",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "turns": 2,
+      "official": "FILTERED FUNCTION345 SNAPSHOT",
+      "old": "FILTERED FUNCTION345 SNAPSHOT",
+      "patched": "FILTERED FUNCTION345 SNAPSHOT",
+      "ordinaryAlias": true
+    }
+  ],
+  "cdp": {
+    "exit": 0,
+    "content": "FILTERED\nFUNCTION345\nSNAPSHOT"
+  }
+}

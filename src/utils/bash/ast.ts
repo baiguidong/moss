@@ -742,7 +742,8 @@ function collectCommands(
     // SECURITY: `for PS4 in '$(id)'; do set -x; :; done` sets PS4 directly
     // via varScope.set below — walkVariableAssignment's PS4/IFS checks never
     // fire. Trace-time RCE (PS4) or word-split bypass (IFS). No legit use.
-    if (loopVar === 'PS4' || loopVar === 'IFS') {
+    if (loopVar === 'PS4' || loopVar === 'IFS' ||
+        loopVar === 'BASHPID' || loopVar === 'BASH_ARGV0') {
       return {
         kind: 'too-complex',
         reason: `${loopVar} as loop variable bypasses assignment validation`,
@@ -1058,8 +1059,16 @@ function walkRedirectedStatement(
   }
 
   const before = commands.length
-  const err = collectCommands(innerCommand, commands, varScope)
+  // A failed redirect skips the command. Only bindings shared by both
+  // outcomes can be used to resolve arguments in subsequent commands.
+  const scope = redirects.length ? new Map(varScope) : varScope
+  const err = collectCommands(innerCommand, commands, scope)
   if (err) return err
+  if (scope !== varScope) {
+    for (const [key, value] of varScope) {
+      if (scope.get(key) !== value) varScope.delete(key)
+    }
+  }
   if (commands.length > before && redirects.length > 0) {
     const last = commands[commands.length - 1]
     if (last) last.redirects.push(...redirects)
@@ -1859,6 +1868,15 @@ function walkVariableAssignment(
       nodeType: 'variable_assignment',
     }
   }
+  // BASHPID is an integer variable. Bash evaluates its assignment as
+  // arithmetic and the assigned text does not establish its later value.
+  if (name === 'BASHPID') {
+    return {
+      kind: 'too-complex',
+      reason: 'Bash evaluates BASHPID assignments as arithmetic. Review the assignment before running it.',
+      nodeType: 'variable_assignment',
+    }
+  }
   // SECURITY: Setting IFS changes word-splitting behavior for subsequent
   // unquoted $VAR expansions. `IFS=: && VAR=a:b && rm $VAR` → bash splits
   // on `:` → `rm a b`. Our BARE_VAR_UNSAFE_RE only checks default IFS
@@ -2038,6 +2056,11 @@ function applyVarToScope(
   varScope: Map<string, string>,
   ev: { name: string; value: string; isAppend: boolean },
 ): void {
+  // Bash couples BASH_ARGV0 to $0. It is not an ordinary stored value.
+  if (ev.name === 'BASH_ARGV0') {
+    varScope.delete(ev.name)
+    return
+  }
   const existing = varScope.get(ev.name) ?? ''
   const combined = ev.isAppend ? existing + ev.value : ev.value
   varScope.set(

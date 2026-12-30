@@ -1,0 +1,79 @@
+{
+  "id": "CC-281-51a1e4f5ee",
+  "official": "2.1.346 win32",
+  "rea": {
+    "sub409": "ev_6effca51421356374b95ae1ee6f8ed510e6a2541f315a07c1c81d39b83b464b0",
+    "sub409allow": "ev_f4a75f4059aa52df3ffcfe3af1e07589392070028d60c6432326dc3fa9c2e1ff",
+    "sub409off": "ev_81455a32f2ab64a5dcacb5ef44163a7c5e62d69d3f584c73125599e2c99750c6",
+    "prefix410": "ev_0bcf423f18b37dc6e696b1372d31520c6a5290f38722fbc60759c7a62c7eff1f",
+    "prefix410off": "ev_52c13afeba1ea0cd893bc4e764448c22a846b3fb66b8eecb79f69cb0823f6cd6"
+  },
+  "order": [
+    "bypass",
+    "allowBash",
+    "optOut"
+  ],
+  "before": [
+    [],
+    [],
+    []
+  ],
+  "directFix": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    []
+  ],
+  "finalAndOfficial": [
+    [
+      0,
+      1,
+      3
+    ],
+    [
+      0,
+      1,
+      3
+    ],
+    [
+      3
+    ]
+  ],
+  "prefix": {
+    "order": [
+      "bypass",
+      "optOut"
+    ],
+    "before": [
+      [],
+      []
+    ],
+    "finalAndOfficial": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "electron": {
+    "defaultDeniedKept": [
+      true,
+      true
+    ],
+    "bypassDirectKept": false,
+    "forcedReloadCrashes": 2
+  },
+  "commits": [
+    "ad85c0d6",
+    "214606c9"
+  ]
+}

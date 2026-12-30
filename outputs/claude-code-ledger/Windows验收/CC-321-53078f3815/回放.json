@@ -1,0 +1,42 @@
+{
+  "id": "CC-321-53078f3815",
+  "rea": {
+    "watch382lower": "ev_6555a08b12a7362936371ddd4d3b99a32d7d30eddc19b8ee0159e7529d48f771",
+    "watch382upper": "ev_91b46fcf74c4612763fc86f58787e1fbce015321bc630554b7fe76646c875692"
+  },
+  "shell": "Bash pwd -P",
+  "sessionStart": {
+    "watchPaths": [
+      "<cwd>/tracked382.txt"
+    ]
+  },
+  "events": {
+    "officialBoth": [
+      "before",
+      "after"
+    ],
+    "beforeLower": [
+      "before",
+      "CwdChanged"
+    ],
+    "beforeUpper": [
+      "before",
+      "after"
+    ],
+    "fixedBoth": [
+      "before",
+      "after"
+    ],
+    "desktopLowerBeforeBootstrapFix": [],
+    "desktopLowerFixed": [
+      "before",
+      "after"
+    ]
+  },
+  "desktop": {
+    "workspaceDrive": "c",
+    "toolError": false,
+    "visibleReply": true,
+    "pageErrors": 0
+  }
+}

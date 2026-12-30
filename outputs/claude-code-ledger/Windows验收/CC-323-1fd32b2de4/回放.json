@@ -1,0 +1,18 @@
+{
+  "id": "CC-323-1fd32b2de4",
+  "official": "2.1.346 win32",
+  "moss": "f106208c",
+  "rea": {
+    "cwd426remove": "ev_676f51ae6297729dab136f4c53dd85e6d0182870a7cea8c9b19a4b7eee591f19",
+    "cwd426removebuiltin": "ev_093bd63d0ff1389d6d20050029543509ce3f76d435657c179559fe877bbfbaf5"
+  },
+  "shell": [
+    "cd",
+    "builtin cd"
+  ],
+  "both": {
+    "temporaryMarkerRetained": false,
+    "criticalDirectoryTested": false
+  },
+  "exitEach": 0
+}

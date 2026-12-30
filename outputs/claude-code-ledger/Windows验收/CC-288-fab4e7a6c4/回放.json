@@ -1,0 +1,18 @@
+{
+  "id": "CC-288-fab4e7a6c4",
+  "commit": "3ec70163",
+  "rea": {
+    "special425": "ev_9a3f7aa09dae890014d59c0aa2e5c40bdbd87439438064d3a2a1c42831fb46b0"
+  },
+  "scenario": "BASHPID 数字和算术赋值",
+  "settings": {
+    "moss_bash_ast_permissions": true
+  },
+  "before": "ok",
+  "after": "ask",
+  "electron": {
+    "denied": true,
+    "exit": 0
+  },
+  "cliExit": 0
+}

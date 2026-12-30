@@ -21,6 +21,7 @@ import {
 import { subprocessEnv } from './subprocessEnv.js'
 import { getPlatform } from './platform.js'
 import { findGitBashPath, windowsPathToPosixPath } from './windowsPaths.js'
+import { windowsBashHook } from './hooks/windowsBashHook.js'
 import { getCachedPowerShellPath } from './shell/powershellDetection.js'
 import { getDefaultHookShell } from './shell/shellProvider.js'
 import { buildPowerShellArgs } from './shell/powershellProvider.js'
@@ -909,16 +910,9 @@ async function execCommandHook(
   // reference $CLAUDE_PROJECT_DIR always resolve relative to the real repo root.
   const projectDir = getProjectRoot()
 
-  let command = hook.command
-
-  // On Windows (bash only), auto-prepend `bash` for .sh scripts so they
-  // execute instead of opening in the default file handler. PowerShell
-  // runs .ps1 files natively — no prepend needed.
-  if (isWindows && !isPowerShell && command.trim().match(/\.sh(\s|$|")/)) {
-    if (!command.trim().startsWith('bash ')) {
-      command = `bash ${command}`
-    }
-  }
+  const command = isWindows && !isPowerShell
+    ? windowsBashHook(hook.command)
+    : hook.command
 
   // CLAUDE_CODE_SHELL_PREFIX wraps the command via POSIX quoting
   // (formatShellPrefixCommand uses shell-quote). This makes no sense for
@@ -1003,7 +997,11 @@ async function execCommandHook(
           `PowerShell, or remove "shell": "powershell" to use bash.`,
       )
     }
-    child = spawn(pwshPath, buildPowerShellArgs(finalCommand), {
+    // -Command maps a native failure to 1, losing the hook's blocking status.
+    // Append after declarations and comments. A later success clears the failure.
+    const hookCommand = finalCommand +
+      '\nif (-not $?) { if ($LASTEXITCODE -eq 2) { exit 2 }; exit 1 }'
+    child = spawn(pwshPath, buildPowerShellArgs(hookCommand), {
       env: envVars,
       cwd: safeCwd,
       // Prevent visible console window on Windows (no-op on other platforms)

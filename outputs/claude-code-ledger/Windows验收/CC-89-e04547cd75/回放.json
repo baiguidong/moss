@@ -1,0 +1,18 @@
+{
+  "id": "CC-89-e04547cd75",
+  "rea": "ev_caec89c2e046a3ddcfafed529beda82b7ba967abc159a5530f5536b80023a785",
+  "fixture": "sem392",
+  "cdp": true,
+  "stderr": [
+    "PROGRESS392",
+    "ERROR392"
+  ],
+  "exit": [
+    0,
+    7
+  ],
+  "officialAndMossErrors": [
+    false,
+    true
+  ]
+}

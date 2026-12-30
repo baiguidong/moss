@@ -1,7 +1,8 @@
 import { execFileSync, spawn } from 'child_process'
+import { randomUUID } from 'node:crypto'
 import type { SandboxRuntimeConfig } from '@anthropic-ai/sandbox-runtime'
 import { constants as fsConstants, readFileSync, unlinkSync } from 'fs'
-import { type FileHandle, mkdir, mkdtemp, open, realpath, rmdir } from 'fs/promises'
+import { type FileHandle, mkdir, mkdtemp, open, realpath, rmdir, stat } from 'fs/promises'
 import { homedir } from 'os'
 import memoize from 'lodash-es/memoize.js'
 import { isAbsolute, resolve } from 'path'
@@ -36,10 +37,14 @@ import { invalidateSessionEnvCache } from './sessionEnvironment.js'
 import { createBashShellProvider } from './shell/bashProvider.js'
 import { getCachedPowerShellPath } from './shell/powershellDetection.js'
 import { createPowerShellProvider } from './shell/powershellProvider.js'
+import { prepareWindowsBashCommand, windowsBashTooLong } from './shell/windowsBashCommand.js'
 import type { ShellProvider, ShellType } from './shell/shellProvider.js'
 import { subprocessEnv } from './subprocessEnv.js'
-import { posixPathToWindowsPath } from './windowsPaths.js'
-import { findGitBashPath } from './windowsPaths.js'
+import {
+  findGitBashPath,
+  posixPathToWindowsPath,
+  sameWindowsShellCwd,
+} from './windowsPaths.js'
 
 const DEFAULT_TIMEOUT = 30 * 60 * 1000 // 30 minutes
 
@@ -166,6 +171,15 @@ export async function findSuitableShell(): Promise<string> {
   return shellPath
 }
 
+async function checkShellDirectory(directory: string): Promise<void> {
+  // Some Windows volumes support chdir but cannot report a final path.
+  if (process.platform === 'win32') {
+    if (!(await stat(directory)).isDirectory()) throw new Error('Not a directory')
+    return
+  }
+  await realpath(directory)
+}
+
 async function getShellConfigImpl(): Promise<ShellConfig> {
   const binShell = await findSuitableShell()
   const provider = await createBashShellProvider(binShell)
@@ -253,7 +267,7 @@ export async function exec(
   // Recover if the current working directory no longer exists on disk.
   // This can happen when a command deletes its own CWD (e.g., temp dir cleanup).
   try {
-    await realpath(cwd)
+    await checkShellDirectory(cwd)
   } catch (cwdError) {
     if (abortSignal.aborted) return createAbortedCommand()
     const fallback = getShellResetCwd()
@@ -261,7 +275,7 @@ export async function exec(
       `Shell CWD "${cwd}" no longer exists, recovering to "${fallback}"`,
     )
     try {
-      await realpath(fallback)
+      await checkShellDirectory(fallback)
       if (!setCurrentCwdOverride(fallback)) {
         setCwdState(fallback)
       }
@@ -325,9 +339,17 @@ export async function exec(
   }
 
   const spawnBinary = isSandboxedPowerShell ? '/bin/sh' : binShell
+  const launch = process.platform === 'win32' && shellType === 'bash' && !shouldUseSandbox
+    ? prepareWindowsBashCommand(commandString)
+    : { command: commandString, env: {} }
+  if (!launch) return createFailedCommand(windowsBashTooLong)
   const shellArgs = isSandboxedPowerShell
     ? ['-c', commandString]
-    : provider.getSpawnArgs(commandString)
+    : provider.getSpawnArgs(
+        process.platform === 'win32' && shellType === 'bash'
+          ? ': MOSS_TASK_' + randomUUID() + '; ' + launch.command
+          : launch.command,
+      )
   const envOverrides = await provider.getEnvironmentOverrides(command)
 
   // When onStdout is provided, use pipe mode: stdout flows through
@@ -372,6 +394,9 @@ export async function exec(
   }
 
   try {
+    // Windows PowerShell passes this handle to native children. An unwritten
+    // pipe would leave programs reading to EOF waiting for the whole session.
+    const stdin = process.platform === 'win32' && shellType === 'powershell' ? 'ignore' : 'pipe'
     const childProcess = spawn(spawnBinary, shellArgs, {
       env: {
         ...subprocessEnv(),
@@ -379,12 +404,13 @@ export async function exec(
         GIT_EDITOR: 'true',
         CLAUDECODE: '1',
         ...envOverrides,
+        ...launch.env,
         CLAUDE_CODE_CHILD_SESSION: '1',
       },
       cwd,
       stdio: usePipeMode
-        ? ['pipe', 'pipe', 'pipe']
-        : ['pipe', outputHandle?.fd, outputHandle?.fd],
+        ? [stdin, 'pipe', 'pipe']
+        : [stdin, outputHandle?.fd, outputHandle?.fd],
       // Don't pass the signal - we'll handle termination ourselves with tree-kill
       detached: process.platform !== 'win32' || provider.detached,
       // Prevent visible console window on Windows (no-op on other platforms)
@@ -404,6 +430,25 @@ export async function exec(
     // A short child can exit during close(). Claim its output before the
     // foreground completion path can delete it as redundant.
     if (options?.startInBackground) shellCommand.background(taskId)
+
+    // The original handle remains bound to this task even if its path is
+    // replaced. The kill request can resolve before Windows stops the writer.
+    if (outputHandle && process.platform === 'win32') {
+      const handle = outputHandle
+      childProcess.once('close', () => {
+        void (async () => {
+          try {
+            if (shellCommand.status === 'killed' && (await shellCommand.result).backgroundTaskId) {
+              const { size } = await handle.stat()
+              await handle.write('\n[killed]\n', size)
+            }
+          } finally {
+            await handle.close()
+          }
+        })().catch(error => logForDebugging('Shell output finalization: ' + errorMessage(error)))
+      })
+      outputHandle = undefined
+    }
 
     // Close our copy of the fd — the child has its own dup.
     // Must happen after wrapSpawn attaches 'error' listener, since the await
@@ -464,7 +509,11 @@ export async function exec(
           // cwd is NFC-normalized (setCwdState); newCwd from `pwd -P` may be
           // NFD on macOS APFS. Normalize before comparing so Unicode paths
           // don't false-positive as "changed" on every command.
-          if (newCwd.normalize('NFC') !== cwd) {
+          const normalized = newCwd.normalize('NFC')
+          const unchanged = getPlatform() === 'windows'
+            ? sameWindowsShellCwd(cwd, normalized)
+            : normalized === cwd
+          if (!unchanged) {
             setCwd(newCwd, cwd)
             invalidateSessionEnvCache()
             void onCwdChangedForHooks(cwd, newCwd)
@@ -495,10 +544,7 @@ export async function exec(
 
     logForDebugging(`Shell exec error: ${errorMessage(error)}`)
 
-    return createAbortedCommand(undefined, {
-      code: 126, // Standard Unix code for execution errors
-      stderr: errorMessage(error),
-    })
+    return createFailedCommand(errorMessage(error), 126)
   }
 }
 

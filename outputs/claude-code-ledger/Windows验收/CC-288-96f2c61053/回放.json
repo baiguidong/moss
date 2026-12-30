@@ -1,0 +1,29 @@
+{
+  "id": "CC-288-96f2c61053",
+  "rea": {
+    "inner412": "ev_6afa98a66b878d7e6193c7e7bf9aa3ee3909fe2d772c41d3a0fca2e146bfda6b",
+    "inner412allow": "ev_cc3cf53b3b0414a1c28d8d4225395083dc305b72130d6f61eb42aa8bb5822458"
+  },
+  "cases": [
+    "bash -c",
+    "sh -c",
+    "bash -lc",
+    "echo",
+    "literal"
+  ],
+  "beforeKept": [
+    3
+  ],
+  "officialAndFixedKept": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "cdp": {
+    "mode": "default",
+    "kept": true,
+    "exit": 0
+  },
+  "commit": "c425af9d"
+}

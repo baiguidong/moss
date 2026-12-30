@@ -1,0 +1,9 @@
+{
+  "id": "CC-292-4fda21247a",
+  "rea": "7.2.0 inspect-web-network-capture",
+  "evidence_id": "ev_2af958e2e93a4f9c740240261cf75531f0847184f551bc60866ff4b10908ec8b",
+  "command": "rm -rf C:\\PROGRA~1",
+  "official": {"result": "dangerous removal prompt", "executed": false},
+  "moss": {"result": "suspicious Windows path prompt", "executed": false},
+  "status": "sample-consistent"
+}

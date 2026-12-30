@@ -1,0 +1,30 @@
+{
+  "id": "CC-147-9b899df507",
+  "commit": "419fe308",
+  "rea": "ev_d1b164207ddfac8745729baf316236c1ff3b73ec849bc34d4a718aa8f34f7a2e",
+  "patterns": [
+    "git --version*",
+    "git status*",
+    "*"
+  ],
+  "before": [
+    0,
+    0,
+    2
+  ],
+  "official": [
+    1,
+    0,
+    2
+  ],
+  "fixed": [
+    1,
+    0,
+    2
+  ],
+  "cdp": [
+    1,
+    0,
+    2
+  ]
+}

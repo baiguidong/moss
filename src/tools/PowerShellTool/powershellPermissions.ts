@@ -201,6 +201,8 @@ function filterRulesByContentsMatchingInput(
   const rawCmdName = command.split(/\s+/)[0] ?? ''
   const inputCmdName = stripModulePrefix(rawCmdName)
   const inputCanonical = resolveToCanonical(inputCmdName)
+  const inputIsApplication = classifyCommandName(rawCmdName) === 'application'
+  const preserveApplicationRuleName = inputIsApplication && behavior === 'allow'
 
   // Build a version of the command with the canonical name substituted
   // e.g., 'rm foo.txt' -> 'remove-item foo.txt' so deny rules on Remove-Item also block rm.
@@ -251,7 +253,7 @@ function filterRulesByContentsMatchingInput(
 
       // Also check against the canonical form of the command
       // This ensures 'deny Remove-Item' also blocks 'rm', 'del', 'ri', etc.
-      if (matchesCommand(canonicalCommand)) {
+      if (!preserveApplicationRuleName && matchesCommand(canonicalCommand)) {
         return true
       }
 
@@ -262,7 +264,7 @@ function filterRulesByContentsMatchingInput(
       // `Microsoft.PowerShell.Management\Remove-Item:*` is bypassed by `rm`,
       // `del`, or plain `Remove-Item` — resolveToCanonical won't match the
       // module-qualified form against COMMON_ALIASES.
-      if (rule.type === 'exact') {
+      if (!preserveApplicationRuleName && rule.type === 'exact') {
         const rawRuleCmdName = rule.command.split(/\s+/)[0] ?? ''
         const ruleCanonical = resolveToCanonical(
           stripModulePrefixForRule(rawRuleCmdName),
@@ -281,7 +283,7 @@ function filterRulesByContentsMatchingInput(
             return true
           }
         }
-      } else if (rule.type === 'prefix') {
+      } else if (!preserveApplicationRuleName && rule.type === 'prefix') {
         const rawRuleCmdName = rule.prefix.split(/\s+/)[0] ?? ''
         const ruleCanonical = resolveToCanonical(
           stripModulePrefixForRule(rawRuleCmdName),
@@ -304,7 +306,7 @@ function filterRulesByContentsMatchingInput(
             }
           }
         }
-      } else if (rule.type === 'wildcard') {
+      } else if (!preserveApplicationRuleName && rule.type === 'wildcard') {
         // Resolve the wildcard pattern's command name to canonical and re-match
         // This ensures 'deny rm *' also blocks 'Remove-Item secret.txt'
         const rawRuleCmdName = rule.pattern.split(/\s+/)[0] ?? ''
@@ -652,6 +654,20 @@ export async function powershellToolHasPermission(
         type: 'other',
         reason: 'Empty command is safe',
       },
+    }
+  }
+
+  const cmdRemoval = command.match(
+    /^cmd(?:\.exe)?\s+\/c\s+(?:rd|rmdir|del|erase)\b([\s\S]*)$/i,
+  )
+  if (cmdRemoval) {
+    const pathToken = cmdRemoval[1]!
+      .trim()
+      .split(/\s+/)
+      .filter(token => !token.startsWith('/') && !token.startsWith('-'))
+      .at(-1)
+    if (pathToken && isDangerousRemovalRawPath(pathToken)) {
+      return dangerousRemovalDeny(pathToken)
     }
   }
 
@@ -1283,7 +1299,7 @@ export async function powershellToolHasPermission(
   // allow. Reduce enforces deny > ask > allow, so the exact allow only
   // surfaces when no deny or ask fired — same as sequential.
   //
-  // SECURITY: nameType gate — mirrors the parse-failed guard at L696-700.
+  // Explicit rules may target native applications and scripts as well as cmdlets.
   // Input-side stripModulePrefix is unconditional: `scripts\Get-Content`
   // strips to `Get-Content`, canonicalCommand matches exact allow. Without
   // this gate, allow enters decisions[] and reduce returns it before step 5
@@ -1308,7 +1324,6 @@ export async function powershellToolHasPermission(
     allSubCommands[0] !== undefined &&
     allSubCommands.every(
       sc =>
-        sc.element.nameType !== 'application' &&
         !argLeaksValue(sc.text, sc.element),
     )
   ) {
@@ -1455,17 +1470,15 @@ export async function powershellToolHasPermission(
       continue
     }
 
-    // Explicitly allowed by a user rule — BUT NOT for applications/scripts.
+    // Explicitly allowed by a user rule, including native applications/scripts.
     // SECURITY: INPUT-side stripModulePrefix is unconditional, so
     // `scripts\Get-Content /etc/shadow` strips to 'Get-Content' and matches
     // an allow rule `Get-Content:*`. Without the nameType guard, continue
     // skips all checks and the local script runs. nameType is classified from
     // the RAW name pre-strip — `scripts\Get-Content` → 'application' (has `\`).
     // Module-qualified cmdlets also classify 'application' — fail-safe over-fire.
-    // An application should NEVER be auto-allowed by a cmdlet allow rule.
     if (
       subResult.behavior === 'allow' &&
-      element.nameType !== 'application' &&
       !hasSymlinkCreate
     ) {
       // SECURITY: User allow rule asserts the cmdlet is safe, NOT that
@@ -1491,10 +1504,7 @@ export async function powershellToolHasPermission(
       continue
     }
     if (subResult.behavior === 'allow') {
-      // nameType === 'application' with a matching allow rule: the rule was
-      // written for a cmdlet, but this is a script/executable masquerading.
-      // Don't continue; fall through to approval (NOT deny — the user may
-      // actually want to run `scripts\Get-Content` and will see a prompt).
+      // An application rule that matched its raw command token may continue.
       if (statement !== null) {
         statementsSeenInLoop.add(statement)
       }

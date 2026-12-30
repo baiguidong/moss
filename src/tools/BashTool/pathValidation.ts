@@ -27,10 +27,13 @@ import {
   validatePath,
 } from '../../utils/permissions/pathValidation.js'
 import { getEnabledSettingSources } from '../../utils/settings/constants.js'
+import { hasUncOrDevicePrefix } from '../../utils/uncPath.js'
 import { getSettingsForSource } from '../../utils/settings/settings.js'
 import type { BashTool } from './BashTool.js'
+import { findGitBashLink } from './gitBashLinks.js'
 import { stripSafeWrappers } from './bashPermissions.js'
 import { sedCommandIsAllowedByAllowlist } from './sedValidation.js'
+import { containsVulnerableUncPath } from '../../utils/shell/readOnlyCommandValidation.js'
 
 export type PathCommand =
   | 'cd'
@@ -99,7 +102,7 @@ function checkDangerousRemovalPaths(
         behavior: 'ask',
         message: `Dangerous ${command} operation detected: '${absolutePath}'\n\nThis command would remove a critical system directory. This requires explicit approval and cannot be auto-allowed by permission rules.`,
         decisionReason: {
-          type: 'other',
+          type: 'safetyCheck',
           reason: `Dangerous ${command} operation on critical path: ${absolutePath}`,
         },
         // Don't provide suggestions - we don't want to encourage saving dangerous commands
@@ -608,6 +611,45 @@ const COMMAND_VALIDATOR: Partial<
   cp: (args: string[]) => !args.some(arg => arg?.startsWith('-')),
 }
 
+export function blocksOutsideReads(): boolean {
+  return getEnabledSettingSources().some(
+    source =>
+      getSettingsForSource(source)?.permissions?.blockReadsOutsideWorkingDirectories === true,
+  )
+}
+
+export function checkBashReadPaths(
+  commands: SimpleCommand[],
+  cwd: string,
+  context: ToolPermissionContext,
+): PermissionResult | undefined {
+  let changedDirectory = false
+  for (const { argv } of commands) {
+    const [name, ...args] = stripWrappersFromArgv(argv)
+    if (!name) continue
+    if (!SUPPORTED_PATH_COMMANDS.includes(name as PathCommand)) continue
+    const command = name as PathCommand
+    if (COMMAND_OPERATION_TYPE[command] !== 'read') continue
+    if (changedDirectory) {
+      return askForReadBlock('The working directory changes before this command.')
+    }
+    if (name === 'cd') changedDirectory = true
+    for (const path of PATH_EXTRACTORS[command](args)) {
+      if (hasUncOrDevicePrefix(path)) return askForReadBlock('This path may access network resources.')
+      const resolved = resolve(cwd, expandTilde(path))
+      if (!pathInAllowedWorkingPath(resolved, context)) {
+        const reason = 'Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories).'
+        return { behavior: 'deny', message: reason, decisionReason: { type: 'other', reason } }
+      }
+    }
+  }
+}
+
+export function askForReadBlock(detail: string): PermissionResult {
+  const reason = detail + ' Confirm this command because permissions.blockReadsOutsideWorkingDirectories is enabled.'
+  return { behavior: 'ask', message: reason, decisionReason: { type: 'safetyCheck', reason }, suggestions: [] }
+}
+
 // The shell expands patterns even where the command expects an option value.
 // Check hard read boundaries only. This never grants permission to run a glob.
 export function checkReadGlobRestrictions(
@@ -627,10 +669,7 @@ export function checkReadGlobRestrictions(
     }
   }
   if (!bases.size) return
-  const blockOutside = getEnabledSettingSources().some(
-    source =>
-      getSettingsForSource(source)?.permissions?.blockReadsOutsideWorkingDirectories === true,
-  )
+  const blockOutside = blocksOutsideReads()
   for (const base of bases) {
     const paths = getPathsForPermissionCheck(base)
     for (const path of paths) {
@@ -652,6 +691,21 @@ export function checkReadGlobRestrictions(
         decisionReason: { type: 'other', reason },
       }
     }
+  }
+}
+
+function validateBashPath(...args: Parameters<typeof validatePath>): ReturnType<typeof validatePath> {
+  const result = validatePath(...args)
+  if (!result.allowed || args[3] === 'read') return result
+  const link = findGitBashLink(result.resolvedPath)
+  if (!link) return result
+  return {
+    allowed: false,
+    resolvedPath: link,
+    decisionReason: {
+      type: 'safetyCheck',
+      reason: `Git Bash may follow a link at ${link}. Check its destination before approving this write.`,
+    },
   }
 }
 
@@ -710,7 +764,7 @@ function validateCommandPaths(
   }
 
   for (const path of paths) {
-    const { allowed, resolvedPath, decisionReason } = validatePath(
+    const { allowed, resolvedPath, decisionReason } = validateBashPath(
       path,
       cwd,
       toolPermissionContext,
@@ -765,6 +819,16 @@ export function createPathChecker(
     context: ToolPermissionContext,
     compoundCommandHasCd?: boolean,
   ): PermissionResult => {
+    if (args.some(arg => containsVulnerableUncPath(arg))) {
+      return {
+        behavior: 'ask',
+        message: 'UNC network paths require manual approval',
+        decisionReason: {
+          type: 'safetyCheck',
+          reason: 'UNC path detected in Bash command',
+        },
+      }
+    }
     // First check normal path validation (which includes explicit deny rules)
     const result = validateCommandPaths(
       command,
@@ -1003,7 +1067,7 @@ function validateOutputRedirections(
     if (target === '/dev/null') {
       continue
     }
-    const { allowed, resolvedPath, decisionReason } = validatePath(
+    const { allowed, resolvedPath, decisionReason } = validateBashPath(
       target,
       cwd,
       toolPermissionContext,

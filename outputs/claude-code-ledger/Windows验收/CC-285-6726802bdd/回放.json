@@ -1,0 +1,19 @@
+{
+  "id": "CC-285-6726802bdd",
+  "rea": "7.2.0 inspect-web-network-capture",
+  "official": {
+    "denyEvidence": "ev_5901becb187ddb99613274010b0bbfe09a61fb08ddedbf2e021d5d6ee309ff49",
+    "askEvidence": "ev_fd2ac6f1a717d84bf6a7fcf6d3f1b3a96a3374072d168ee7b4ded317b55804e9",
+    "deny": "permission denied",
+    "ask": "permission requested",
+    "toolExecuted": false
+  },
+  "moss": {
+    "deny": "permission denied",
+    "ask": "permission requested",
+    "toolExecuted": false,
+    "parserTimeoutMs": 1,
+    "transientFailureCache": "evicted"
+  },
+  "status": "sample-consistent"
+}

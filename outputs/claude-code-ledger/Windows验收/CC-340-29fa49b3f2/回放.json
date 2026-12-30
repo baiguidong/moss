@@ -1,0 +1,61 @@
+{
+  "id": "CC-340-29fa49b3f2",
+  "official": "2.1.346 win32",
+  "rea": {
+    "tree376slow450status": "ev_763d462f61f5bccab56ac0ab6380267fe3a1f7b4a38d3abdbc8754095a298e3f",
+    "tree376slow450revs": "ev_48b0e738c7e5c40a8a3af8cb6bd2294a7436f2dae07ecb619cf0e6a3e0530e01",
+    "pty421slow450longstatus": "ev_1c37cba389fe0203759e89f840e64c65e1570c34547c2b5bfadf614603f01e04",
+    "tree376slow450longstatus": "ev_98dbcdc2b273ceb57e6bf93f5fc14186b64cf66f0cad639b5f021eaf8fc3c0e7",
+    "tree376slow450longrevs": "ev_619292c1ce967ee0c1ec834e649142d7b62c64c6ae73198c68be94a924c1bb79",
+    "pty421slow450longrevs": "ev_872a94b764e34e7fb03237245cbc489859381f3b98f4e119fc109e0938b71e94",
+    "tree376slow450maxstatus": "ev_3e1c27f82e97ed9b0ec4d0ee590d414378e45f324936ce4a66536813178cd67b"
+  },
+  "commit": "72417920",
+  "terminal": {
+    "commands": [
+      "status",
+      "rev-list"
+    ],
+    "injectedMs": 45000,
+    "officialMs": [
+      16614,
+      6491
+    ],
+    "beforeMs": [
+      47243,
+      46794
+    ],
+    "fixedMs": [
+      15837,
+      5696
+    ],
+    "fixedPreservedFiles": [
+      3,
+      3
+    ],
+    "fixedPreservedBranch": true,
+    "exit": [
+      0,
+      0
+    ],
+    "incompleteActions": "keep only"
+  },
+  "officialTool": {
+    "injectedMs": [
+      45000,
+      45000,
+      75000
+    ],
+    "elapsedMs": [
+      45739,
+      46731,
+      75713
+    ],
+    "kept": true,
+    "next": "AFTER450"
+  },
+  "tests": {
+    "passed": 24,
+    "assertions": 127
+  }
+}

@@ -44,7 +44,8 @@ describe('global manual dream', () => {
     const previous = await locks.tryAcquireConsolidationLock()
     await locks.releaseConsolidationLock(previous!)
     const run = spyOn(forked, 'runForkedAgent').mockImplementation(async params => {
-      expect(JSON.stringify(params.promptMessages)).toContain(options.transcriptDir)
+      const prompt = params.promptMessages.find(message => message.type === 'user')
+      expect(prompt?.message.content).toContain(options.transcriptDir)
       params.onMessage?.(message)
       return result
     })

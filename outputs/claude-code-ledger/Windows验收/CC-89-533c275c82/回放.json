@@ -1,0 +1,87 @@
+{
+  "id": "CC-89-533c275c82",
+  "rea": "7.2.0 inspect-web-network-capture",
+  "scenarios": [
+    {
+      "kind": "linkdrive",
+      "evidence_id": "ev_fd72e4f0f7533b339b3d52d45999b991d01b959e4f0d5b8180e19afffda03985",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "order": [
+        "read direct",
+        "read link",
+        "write direct",
+        "write link"
+      ],
+      "up": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "before": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "fixed": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "written": [
+        true,
+        false
+      ]
+    },
+    {
+      "kind": "linkboth",
+      "evidence_id": "ev_8518192d58bf358425e26a4e08e35c1246b306b36402a9c7e27a3661a0081d2d",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "order": [
+        "read direct",
+        "read link",
+        "write direct",
+        "write link"
+      ],
+      "up": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "before": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "fixed": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "written": [
+        true,
+        false
+      ]
+    }
+  ],
+  "cdp": {
+    "mode": "default",
+    "directRead": "INSIDE361",
+    "junction": "User denied tool permission",
+    "outsideBodySent": false,
+    "exit": 0
+  }
+}

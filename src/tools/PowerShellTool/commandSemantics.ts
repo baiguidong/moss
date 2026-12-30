@@ -1,3 +1,5 @@
+import type { ParsedCommandElement } from '../../utils/powershell/parser.js'
+
 /**
  * Command semantics configuration for interpreting exit codes in PowerShell.
  *
@@ -38,14 +40,19 @@ const DEFAULT_SEMANTIC: CommandSemantic = (exitCode, _stdout, _stderr) => ({
 /**
  * grep / ripgrep: 0 = matches found, 1 = no matches, 2+ = error
  */
-const GREP_SEMANTIC: CommandSemantic = (exitCode, _stdout, _stderr) => ({
-  isError: exitCode >= 2,
-  message: exitCode === 1 ? 'No matches found' : undefined,
-})
+function negativeResult(message: string): CommandSemantic {
+  return exitCode => ({
+    isError: exitCode !== 0 && exitCode !== 1,
+    message: exitCode === 1 ? message : undefined,
+  })
+}
+
+const GREP_SEMANTIC = negativeResult('No matches found')
+const COMPARE_SEMANTIC = negativeResult('Files differ')
 
 /**
  * Command-specific semantics for external executables.
- * Keys are lowercase command names WITHOUT .exe suffix.
+ * Keep .exe when the bare name is also a PowerShell alias.
  *
  * Deliberately omitted:
  *   - 'diff': Ambiguous. Windows PowerShell 5.1 aliases `diff` → Compare-Object
@@ -60,8 +67,13 @@ const GREP_SEMANTIC: CommandSemantic = (exitCode, _stdout, _stderr) => ({
  *   - 'select-string', 'compare-object', 'test-path': Native cmdlets exit 0.
  */
 const COMMAND_SEMANTICS: Map<string, CommandSemantic> = new Map([
+  ['where.exe', GREP_SEMANTIC],
+  ['fc.exe', COMPARE_SEMANTIC],
+  ['diff.exe', COMPARE_SEMANTIC],
   // External grep/ripgrep (Git for Windows, scoop, choco)
   ['grep', GREP_SEMANTIC],
+  ['egrep', GREP_SEMANTIC],
+  ['fgrep', GREP_SEMANTIC],
   ['rg', GREP_SEMANTIC],
 
   // findstr.exe: Windows native text search
@@ -101,13 +113,13 @@ function extractBaseCommand(segment: string): string {
   // Strip PowerShell call operators: & "cmd", . "cmd"
   // (& and . at segment start followed by whitespace invoke the next token)
   const stripped = segment.trim().replace(/^[&.]\s+/, '')
-  const firstToken = stripped.split(/\s+/)[0] || ''
+  const firstToken = stripped.match(/^(?:"[^"]*"|'[^']*'|\S+)/)?.[0] ?? ''
   // Strip surrounding quotes if command was invoked as & "grep.exe"
   const unquoted = firstToken.replace(/^["']|["']$/g, '')
   // Strip path: C:\bin\grep.exe → grep.exe, .\rg.exe → rg.exe
   const basename = unquoted.split(/[\\/]/).pop() || unquoted
-  // Strip .exe suffix (Windows is case-insensitive)
-  return basename.toLowerCase().replace(/\.exe$/, '')
+  const name = basename.toLowerCase()
+  return COMMAND_SEMANTICS.has(name) ? name : name.replace(/\.exe$/, '')
 }
 
 /**
@@ -124,19 +136,47 @@ function heuristicallyExtractBaseCommand(command: string): string {
   return extractBaseCommand(last)
 }
 
-/**
- * Interpret command result based on semantic rules
- */
+// Formatting cmdlets leave the preceding search's $LASTEXITCODE unchanged.
+const SEARCH_OUTPUT_CMDLETS = new Set([
+  'select-object', 'format-table', 'format-list', 'format-wide', 'format-custom',
+  'out-string', 'out-host', 'out-null',
+])
+
+function formattedSearch(pipeline: readonly ParsedCommandElement[]): boolean {
+  let index = pipeline.length - 1
+  while (index > 0) {
+    const cmd = pipeline[index]!
+    if (cmd.elementType !== 'CommandAst' || !SEARCH_OUTPUT_CMDLETS.has(cmd.name.toLowerCase())) break
+    index--
+  }
+  if (index < 0 || index === pipeline.length - 1) return false
+  const source = pipeline[index]!
+  if (source.elementType !== 'CommandAst') return false
+  const name = extractBaseCommand(source.text)
+  return COMMAND_SEMANTICS.get(name) === GREP_SEMANTIC ||
+    (name === 'git' && source.args[0] === 'grep')
+}
+
 export function interpretCommandResult(
   command: string,
   exitCode: number,
   stdout: string,
   stderr: string,
+  pipeline?: readonly ParsedCommandElement[],
 ): {
   isError: boolean
   message?: string
 } {
-  const baseCommand = heuristicallyExtractBaseCommand(command)
+  if (exitCode === 1 && pipeline && formattedSearch(pipeline)) {
+    return GREP_SEMANTIC(exitCode, stdout, stderr)
+  }
+  const last = pipeline?.at(-1)
+  const baseCommand = last ? extractBaseCommand(last.text) : heuristicallyExtractBaseCommand(command)
+  if (baseCommand === 'git' && last?.elementType === 'CommandAst') {
+    const subcommand = last.args[0]
+    if (subcommand === 'grep') return GREP_SEMANTIC(exitCode, stdout, stderr)
+    if (subcommand === 'diff') return COMPARE_SEMANTIC(exitCode, stdout, stderr)
+  }
   const semantic = COMMAND_SEMANTICS.get(baseCommand) ?? DEFAULT_SEMANTIC
   return semantic(exitCode, stdout, stderr)
 }

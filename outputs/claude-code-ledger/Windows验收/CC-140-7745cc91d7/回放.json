@@ -1,0 +1,21 @@
+{
+  "id": "CC-140-7745cc91d7",
+  "rea": "ev_7cd690b9ac94442babc077ba866914c46924bce1337e200077fd8752cdc266dc",
+  "controlReads": 3,
+  "node": "22.22.2",
+  "misses": 12,
+  "before": {
+    "syncWhere": 12,
+    "ms": 7283
+  },
+  "fixed": {
+    "syncWhere": 0,
+    "ms": 284
+  },
+  "cdp": {
+    "read": true,
+    "write": true,
+    "exit": 0
+  },
+  "commit": "385c767c"
+}

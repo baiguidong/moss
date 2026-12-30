@@ -1,0 +1,35 @@
+{
+  "id": "CC-219-d75cd6a006",
+  "commit": "f60a1fa3",
+  "rea": [
+    "ev_327af05b375b59e20d31cff3b027e0e502ea39e7015b0606b4d748ce2296b1a3",
+    "ev_2cf1dddb545d8605f0886fbf771da44ecbbbd9682bf8b97c798b17d786354f10",
+    "ev_e8585656acae068811a481df98d6c314384f1f42bae8d12ab42c5a0608c8abe1"
+  ],
+  "cases": [
+    "missing bash.exe",
+    "node.exe",
+    "sh.exe"
+  ],
+  "officialExit": [
+    0,
+    0,
+    0
+  ],
+  "beforeExit": [
+    1,
+    0,
+    0
+  ],
+  "fixedExit": [
+    0,
+    0,
+    0
+  ],
+  "fixedWarning": [
+    true,
+    true,
+    false
+  ],
+  "cdp": "SHELL396"
+}

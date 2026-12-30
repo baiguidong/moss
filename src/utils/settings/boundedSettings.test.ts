@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { fileURLToPath } from 'node:url'
@@ -8,7 +8,7 @@ import { join } from 'node:path'
 import { parseSettingsFile, updateSettingsForSource } from './settings.js'
 import { formatPrintSettingsErrors } from './printSettingsErrors.js'
 import { resetSettingsCache } from './settingsCache.js'
-import { lockSync } from '../lockfile.js'
+import * as lockfile from '../lockfile.js'
 
 let directory: string
 let file: string
@@ -57,10 +57,43 @@ test.skipIf(process.platform !== 'win32')('cold concurrent Windows writers retai
   expect(saved.permissions.allow.sort()).toEqual([0, 1, 2, 3, 4].map(id => 'Read(./' + id + '.txt)'))
 }, 25000)
 
+test.skipIf(process.platform !== 'win32')('Windows retries temporary lock directory contention before merging settings', () => {
+  const original = '{"language":"English"}'
+  writeFileSync(file, original)
+  const blocked = () => {
+    throw Object.assign(new Error('lock pending deletion'), {
+      code: 'EPERM', syscall: 'mkdir', path: file + '.lock',
+    })
+  }
+  const realLock = lockfile.lockSync
+  const lock = spyOn(lockfile, 'lockSync').mockImplementationOnce(blocked).mockImplementation(realLock)
+  try {
+    const result = updateSettingsForSource('userSettings', { permissions: { allow: ['Read(./sample.txt)'] } })
+    expect(result.error).toBeNull()
+    expect(lock).toHaveBeenCalledTimes(2)
+    expect(JSON.parse(readFileSync(file, 'utf8'))).toMatchObject({
+      language: 'English', permissions: { allow: ['Read(./sample.txt)'] },
+    })
+    const saved = readFileSync(file, 'utf8')
+    lock.mockClear().mockImplementation(blocked)
+    expect(updateSettingsForSource('userSettings', { language: 'Spanish' }).error).not.toBeNull()
+    expect(lock).toHaveBeenCalledTimes(4)
+    expect(readFileSync(file, 'utf8')).toBe(saved)
+    lock.mockClear().mockImplementation(() => {
+      throw Object.assign(new Error('read denied'), { code: 'EPERM', syscall: 'read' })
+    })
+    expect(updateSettingsForSource('userSettings', { language: 'Spanish' }).error).not.toBeNull()
+    expect(lock).toHaveBeenCalledTimes(1)
+    expect(readFileSync(file, 'utf8')).toBe(saved)
+  } finally {
+    lock.mockRestore()
+  }
+})
+
 test('settings never merge without the file lock and release it on error or a no-op', () => {
   const original = '{"language":"English"}'
   writeFileSync(file, original)
-  const release = lockSync(file)
+  const release = lockfile.lockSync(file)
   try {
     expect(updateSettingsForSource('userSettings', { language: 'Spanish' }).error).not.toBeNull()
     expect(readFileSync(file, 'utf8')).toBe(original)

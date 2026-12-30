@@ -1,0 +1,36 @@
+{
+  "id": "CC-321-af097ba02d",
+  "evidence_id": "ev_92b6a4800291e82dbb40694eb83463c7275940e029faba4241ec49f57a3f412c",
+  "rea": "7.2.0 HAR",
+  "waitMs": 5300,
+  "cliExit": [
+    0,
+    0,
+    0
+  ],
+  "official": [
+    "OLD354",
+    "Unknown skill",
+    "NEW354"
+  ],
+  "before": [
+    "OLD354",
+    "OLD354",
+    "OLD354"
+  ],
+  "normalizedOnly": "EPERM on rename",
+  "fixed": [
+    "OLD354",
+    "Unknown skill",
+    "NEW354"
+  ],
+  "cdp": {
+    "exit": 0,
+    "markers": [
+      "OLD354",
+      "Unknown skill",
+      "NEW354"
+    ],
+    "errors": 0
+  }
+}

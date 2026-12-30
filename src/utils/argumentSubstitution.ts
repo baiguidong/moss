@@ -11,6 +11,10 @@
  */
 
 import { tryParseShellCommand } from './bash/shellQuote.js'
+import { escapeRegExp } from './stringUtils.js'
+
+const MAX_NAMED_ARGUMENTS = 64
+const MAX_ARGUMENT_NAME_LENGTH = 64
 
 /**
  * Parse an arguments string into an array of individual arguments.
@@ -108,14 +112,17 @@ export function substituteArguments(
 
   // Replace named arguments (e.g., $foo, $bar) with their values
   // Named arguments map to positions: argumentNames[0] -> parsedArgs[0], etc.
-  for (let i = 0; i < argumentNames.length; i++) {
+  // Bound full prompt scans without shifting arguments after an oversized name.
+  let remaining = MAX_NAMED_ARGUMENTS
+  for (let i = 0; i < argumentNames.length && remaining > 0; i++) {
     const name = argumentNames[i]
-    if (!name) continue
+    if (!name || name.length > MAX_ARGUMENT_NAME_LENGTH) continue
+    remaining--
 
     // Match $name but not $name[...] or $nameXxx (word chars)
     // Also ensure we match word boundaries to avoid partial matches
     content = content.replace(
-      new RegExp(`\\$${name}(?![\\[\\w])`, 'g'),
+      new RegExp(`\\$${escapeRegExp(name)}(?![\\[\\w])`, 'g'),
       parsedArgs[i] ?? '',
     )
   }

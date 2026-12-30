@@ -1,0 +1,18 @@
+{
+  "id": "CC-309-ee197d80b9",
+  "official": "2.1.346 win32",
+  "rea": {
+    "vars424": "ev_9c6c22bf48121b9d6768ad6fe074e9b66ecd594e39b77b9f18ee9b8ecb2b38f5"
+  },
+  "defaultCliBefore": "input redirection asks",
+  "astBefore": "simple",
+  "astAfter": "too-complex",
+  "normal": "OK424",
+  "cliExit": 0,
+  "electron": {
+    "prompt": true,
+    "denied": true,
+    "exit": 0
+  },
+  "commit": "45eba572"
+}

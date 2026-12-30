@@ -5,6 +5,7 @@ import { getSessionEngineDir, getSessionId } from 'src/bootstrap/state.js'
 
 import { type BufferedWriter, createBufferedWriter } from './bufferedWriter.js'
 import { registerCleanup } from './cleanupRegistry.js'
+import { redactDebugJson } from './debugRedaction.js'
 import {
   type DebugFilter,
   parseDebugFilter,
@@ -210,6 +211,7 @@ export function logForDebugging(
     return
   }
 
+  message = redactDebugJson(message)
   // Multiline messages break the jsonl output format, so make any multiline messages JSON.
   if (hasFormattedOutput && message.includes('\n')) {
     message = jsonStringify(message)

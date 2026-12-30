@@ -16,7 +16,7 @@ import {
   getCommandSubcommandPrefix,
   splitCommand_DEPRECATED,
 } from '../../utils/bash/commands.js'
-import { parseCommandRaw } from '../../utils/bash/parser.js'
+import { type Node as BashNode, parseCommandRaw } from '../../utils/bash/parser.js'
 import { tryParseShellCommand } from '../../utils/bash/shellQuote.js'
 import { getCwd } from '../../utils/cwd.js'
 import { logForDebugging } from '../../utils/debug.js'
@@ -56,7 +56,7 @@ import {
   stripSafeHeredocSubstitutions,
 } from './bashSecurity.js'
 import { checkPermissionMode } from './modeValidation.js'
-import { checkPathConstraints, checkReadGlobRestrictions } from './pathValidation.js'
+import { askForReadBlock, blocksOutsideReads, checkBashReadPaths, checkPathConstraints, checkReadGlobRestrictions } from './pathValidation.js'
 import { checkSedConstraints } from './sedValidation.js'
 import { shouldUseSandbox } from './shouldUseSandbox.js'
 
@@ -1329,6 +1329,66 @@ function checkSemanticsDeny(
   return null
 }
 
+function isSubstitutionArgument(arg: BashNode): boolean {
+  return arg.type === 'command_substitution' ||
+    (arg.type === 'string' && arg.children.length === 3 &&
+      arg.children[1]?.type === 'command_substitution')
+}
+
+async function substitutionRemovalCommands(root: BashNode) {
+  const pending = [root]
+  let scriptBudget = 8
+  const commands: string[] = []
+  let found = false
+  let workspaceTarget = false
+  while (pending.length) {
+    const node = pending.pop()!
+    for (const child of node.children) pending.push(child)
+    if (node.type !== 'command') continue
+    commands.push(node.text)
+    const name = node.children.findIndex(child => child.type === 'command_name')
+    if (name < 0) continue
+    const executable = node.children[name]!.text
+    if (/(?:^|\/)(?:ba)?sh(?:\.exe)?$/.test(executable)) {
+      const flag = node.children[name + 1]
+      const script = node.children[name + 2]
+      // A single-quoted -c script is literal in the outer shell.
+      if (flag && /^-[a-zA-Z]*c$/.test(flag.text) && script?.type === 'raw_string' &&
+          script.text.includes('rm')) {
+        const inner = scriptBudget-- > 0
+          ? await parseCommandRaw(script.text.slice(1, -1), true)
+          : null
+        if (inner && typeof inner !== 'symbol') pending.push(inner)
+        else found = true
+      }
+      continue
+    }
+    if (!/(?:^|\/)rm$/.test(executable)) continue
+    let recursive = false
+    let options = true
+    let computed = false
+    let fromCwd = false
+    for (const arg of node.children.slice(name + 1)) {
+      if (options && arg.text === '--') {
+        options = false
+      } else if (options && (arg.text === '--recursive' || /^-[a-zA-Z]*[rR]/.test(arg.text))) {
+        recursive = true
+      } else if (isSubstitutionArgument(arg)) {
+        computed = true
+      } else if (
+        arg.type === 'concatenation' && arg.children.length === 2 &&
+        arg.children[0]?.text === './' && isSubstitutionArgument(arg.children[1]!)
+      ) {
+        // Empty output would leave the working directory as the target.
+        fromCwd = true
+      }
+    }
+    if (recursive && computed) found = true
+    if (recursive && fromCwd) workspaceTarget = true
+  }
+  return found || workspaceTarget ? { commands, workspaceTarget } : null
+}
+
 /**
  * The main implementation to check if we need to ask for user permission to call BashTool with a given input
  */
@@ -1355,12 +1415,67 @@ export async function bashToolHasPermission(
   let astRoot = injectionCheckDisabled
     ? null
     : await parseCommandRaw(input.command)
+  if (input.command.includes('rm') && /\$\(|`/.test(input.command)) {
+    const root = astRoot ?? await parseCommandRaw(input.command, true)
+    const removal = root && typeof root !== 'symbol' ? await substitutionRemovalCommands(root) : null
+    if (removal) {
+      const { commands, workspaceTarget } = removal
+      for (const command of new Set([input.command, ...commands])) {
+        const denied = matchingRulesForInput(
+          { ...input, command }, appState.toolPermissionContext, 'prefix',
+        ).matchingDenyRules[0]
+        if (denied) {
+          return {
+            behavior: 'deny',
+            message: 'Permission to use Bash for this command has been denied.',
+            decisionReason: { type: 'rule', rule: denied },
+          }
+        }
+      }
+      if (workspaceTarget || !isEnvTruthy(process.env.CLAUDE_CODE_DISABLE_SUBSTITUTION_RM_PROMPT)) {
+        const reason = workspaceTarget
+          ? 'An empty command substitution would leave the working directory as the recursive rm target.'
+          : 'The recursive rm target comes from a command substitution and cannot be checked before execution.'
+        return {
+          behavior: 'ask',
+          message: reason + ' Run the substitution separately to review the paths first.',
+          decisionReason: { type: 'safetyCheck', reason },
+          suggestions: [],
+        }
+      }
+    }
+  }
   let astResult: ParseForSecurityResult = astRoot
     ? parseForSecurityFromAst(input.command, astRoot)
     : { kind: 'parse-unavailable' }
   let astSubcommands: string[] | null = null
   let astRedirects: Redirect[] | undefined
   let astCommands: SimpleCommand[] | undefined
+
+  if (blocksOutsideReads()) {
+    const root = astRoot ?? await parseCommandRaw(input.command, true)
+    const parsed = root && parseForSecurityFromAst(input.command, root)
+    const pending = root && typeof root !== 'symbol' ? [root] : []
+    let subshell = false
+    while (pending.length) {
+      const node = pending.pop()!
+      if (node.type === 'subshell') {
+        subshell = true
+        break
+      }
+      for (const child of node.children) pending.push(child)
+    }
+    const restriction = subshell || parsed?.kind !== 'simple'
+      ? askForReadBlock('The shell command cannot be checked against the working directories before execution.')
+      : checkBashReadPaths(parsed.commands, getCwd(), appState.toolPermissionContext)
+    if (restriction) {
+      const denied = parsed?.kind === 'simple'
+        ? checkSemanticsDeny(input, appState.toolPermissionContext, parsed.commands)
+        : checkEarlyExitDeny(input, appState.toolPermissionContext)
+      if (denied?.behavior === 'deny') return denied
+      return restriction
+    }
+  }
 
   if (astResult.kind === 'too-complex') {
     // Parse succeeded but found structure we can't statically analyze
@@ -2068,7 +2183,13 @@ export function isNormalizedCdCommand(command: string): boolean {
   const stripped = stripSafeWrappers(command)
   const parsed = tryParseShellCommand(stripped)
   if (parsed.success && parsed.tokens.length > 0) {
-    const cmd = parsed.tokens[0]
+    // Bash's builtin executes in the current shell, so its cd persists.
+    let index = 0
+    while (parsed.tokens[index] === 'builtin') {
+      index++
+      if (parsed.tokens[index] === '--') index++
+    }
+    const cmd = parsed.tokens[index]
     return cmd === 'cd' || cmd === 'pushd' || cmd === 'popd'
   }
   return /^(?:cd|pushd|popd)(?:\s|$)/.test(stripped)

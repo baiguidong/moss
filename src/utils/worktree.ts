@@ -8,8 +8,10 @@ import {
   readdir,
   readFile,
   realpath,
+  rmdir,
   stat,
   symlink,
+  unlink,
   utimes,
 } from 'fs/promises'
 import ignore from 'ignore'
@@ -246,6 +248,8 @@ type WorktreeCreateResult =
 // GIT_ASKPASS='' disables askpass GUI programs.
 // stdin: 'ignore' closes stdin so interactive prompts can't block.
 const GIT_NO_PROMPT_ENV = {
+  // Git Credential Manager can still open a GUI with terminal prompts disabled.
+  GCM_INTERACTIVE: 'never',
   GIT_TERMINAL_PROMPT: '0',
   GIT_ASKPASS: '',
 }
@@ -922,22 +926,45 @@ async function worktreeExitDirectory(
   return createEmptyShellDirectory()
 }
 
+async function countWorktreeFiles(session: WorktreeSession, timeout?: number) {
+  const status = await execFileNoThrowWithCwd(
+    gitExe(), ['status', '--porcelain', '--untracked-files=all'],
+    { cwd: session.worktreePath, timeout },
+  )
+  if (status.code !== 0 || status.error) return null
+  return status.stdout.split('\n').filter(line => line.trim()).length
+}
+
+async function countWorktreeCommits(session: WorktreeSession, timeout?: number) {
+  if (!session.originalHeadCommit) return null
+  // Removing the tree also deletes its original branch. HEAD alone can
+  // miss commits on that branch after a switch or a detached checkout.
+  const tips = ['HEAD']
+  if (session.worktreeBranch) tips.push(`refs/heads/${session.worktreeBranch}`)
+  const revs = await execFileNoThrowWithCwd(
+    gitExe(), ['rev-list', '--count', ...tips, `^${session.originalHeadCommit}`, '--'],
+    { cwd: session.worktreePath, timeout },
+  )
+  if (revs.code !== 0 || revs.error || !/^\d+$/.test(revs.stdout.trim())) return null
+  return Number(revs.stdout.trim())
+}
+
 /** A missing baseline or failed inspection cannot establish that removal is safe. */
 export async function inspectWorktreeChanges(session: WorktreeSession) {
   if (!session.originalHeadCommit) return null
-  const options = { cwd: session.worktreePath }
-  const status = await execFileNoThrowWithCwd(
-    gitExe(), ['status', '--porcelain', '--untracked-files=all'], options,
-  )
-  if (status.code !== 0) return null
-  const revs = await execFileNoThrowWithCwd(
-    gitExe(), ['rev-list', '--count', `${session.originalHeadCommit}..HEAD`], options,
-  )
-  if (revs.code !== 0 || !/^\d+$/.test(revs.stdout.trim())) return null
-  return {
-    changedFiles: status.stdout.split('\n').filter(line => line.trim()).length,
-    commits: Number(revs.stdout.trim()),
-  }
+  const changedFiles = await countWorktreeFiles(session)
+  if (changedFiles === null) return null
+  const commits = await countWorktreeCommits(session)
+  return commits === null ? null : { changedFiles, commits }
+}
+
+/** Keep independent counts for the interactive exit prompt, even if one Git command stalls. */
+export async function inspectWorktreeForExit(session: WorktreeSession) {
+  const [changedFiles, commits] = await Promise.all([
+    countWorktreeFiles(session, 15_000).catch(() => null),
+    countWorktreeCommits(session, 5_000).catch(() => null),
+  ])
+  return { changedFiles, commits }
 }
 
 export async function worktreeRemovalBlocker(worktreePath: string): Promise<string | undefined> {
@@ -966,7 +993,14 @@ export async function worktreeRemovalBlocker(worktreePath: string): Promise<stri
 export async function cleanupWorktree({
   discardChanges = false,
   expectedSession,
-}: { discardChanges?: boolean; expectedSession?: WorktreeSession } = {}): Promise<string> {
+  interactiveExit = false,
+  onBranchDeleteFailure,
+}: {
+  discardChanges?: boolean
+  expectedSession?: WorktreeSession
+  interactiveExit?: boolean
+  onBranchDeleteFailure?: (branch: string) => void
+} = {}): Promise<string> {
   const worktreeSession = getWorktreeSlot()
   if (!worktreeSession) {
     throw new Error('Not in a worktree session')
@@ -988,8 +1022,10 @@ export async function cleanupWorktree({
 
     // Hooks and other writers may have changed the tree since validation.
     if (!discardChanges) {
-      const changes = await inspectWorktreeChanges(worktreeSession)
-      if (!changes || changes.changedFiles || changes.commits) {
+      const changes = interactiveExit
+        ? await inspectWorktreeForExit(worktreeSession)
+        : await inspectWorktreeChanges(worktreeSession)
+      if (!changes || changes.changedFiles !== 0 || changes.commits !== 0) {
         throw new Error('Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.')
       }
     }
@@ -1031,6 +1067,7 @@ export async function cleanupWorktree({
       if (removeCode !== 0) {
         throw new Error(`Failed to remove linked worktree: ${removeError}`)
       } else {
+        await removeResidualWorktreeLinks(worktreePath)
         logForDebugging(`Removed linked worktree at: ${worktreePath}`)
       }
     }
@@ -1061,6 +1098,8 @@ export async function cleanupWorktree({
           `Could not delete worktree branch: ${deleteBranchError}`,
           { level: 'error' },
         )
+        onBranchDeleteFailure?.(worktreeBranch)
+        return exitCwd
       } else {
         logForDebugging(`Deleted worktree branch: ${worktreeBranch}`)
       }
@@ -1074,6 +1113,38 @@ export async function cleanupWorktree({
     })
     throw error
   }
+}
+
+/**
+ * Git for Windows can unregister a worktree while leaving junctions inside
+ * its directory. Remove only links and empty directories left in that path.
+ * Never follow a link or delete ordinary files that Git did not remove.
+ */
+async function removeResidualWorktreeLinks(worktreePath: string): Promise<void> {
+  const root = await lstat(worktreePath).catch(() => undefined)
+  if (!root || !root.isDirectory() || root.isSymbolicLink()) return
+
+  const prune = async (directory: string): Promise<void> => {
+    const entries = await readdir(directory)
+    for (const name of entries) {
+      const entryPath = join(directory, name)
+      const entry = await lstat(entryPath).catch(() => undefined)
+      if (!entry) continue
+      if (entry.isSymbolicLink()) {
+        await unlink(entryPath).catch(() => undefined)
+      } else if (entry.isDirectory()) {
+        await prune(entryPath)
+      }
+    }
+    if (directory !== worktreePath) {
+      const remaining = await readdir(directory).catch(() => ['残留'])
+      if (remaining.length === 0) await rmdir(directory).catch(() => undefined)
+    }
+  }
+
+  await prune(worktreePath)
+  const remaining = await readdir(worktreePath).catch(() => ['残留'])
+  if (remaining.length === 0) await rmdir(worktreePath).catch(() => undefined)
 }
 
 /**
@@ -1182,6 +1253,7 @@ export async function removeAgentWorktree(
     })
     return false
   }
+  await removeResidualWorktreeLinks(worktreePath)
   logForDebugging(`Removed agent worktree at: ${worktreePath}`)
 
   if (!worktreeBranch) {

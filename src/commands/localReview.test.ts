@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, test } from 'bun:test'
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync, symlinkSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import { localReviewPrompt } from './localReview.js'
 
 let cwd: string
@@ -65,7 +65,7 @@ test('path, branch and PR select root rules only', async () => {
 
 test('skips rules when disabled, restricted by Read, or missing a local base', async () => {
   expect(await prompt('', { skipRules: 'project instructions are disabled' })).not.toContain('git show')
-  const text = await prompt('', { canRead: p => !p.endsWith('/REVIEW.md') })
+  const text = await prompt('', { canRead: p => basename(p) !== 'REVIEW.md' })
   expect(text).not.toContain('git show')
   expect(text).toContain('permissions')
   git('symbolic-ref', '--delete', 'refs/remotes/origin/HEAD')

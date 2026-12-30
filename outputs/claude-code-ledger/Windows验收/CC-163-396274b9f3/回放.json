@@ -1,0 +1,61 @@
+{
+  "id": "CC-163-396274b9f3",
+  "official": "2.1.346 win32",
+  "rea": {
+    "bg444bashshort": "ev_353567123a091be88a89565345207a1a9fcd00087f8e447127c30d3370aa770c",
+    "bg444bashlong": "ev_550fb4d4d9c719b8fc44c376c0c22945decc521c81d47f7ef8cbe3d079245614",
+    "bg444psshort": "ev_5ffde51f2e1b1587c15d84a9316b317ada9b84190de058d436b4cfa6b9936c1b",
+    "bg444pslong": "ev_fbde7900ee7fd7c2cd9141bea0228db4ec4f1f25e65d700b1c720ac2e21ac86e",
+    "bg444bashstream": "ev_1051b03a9a08b45dcfe84fe0655e6d41d5a23678e115ebce5377e48ee01aedf2",
+    "bg444psstreamafter": "ev_08f8dc585043ece2823f215bb9a8b7ac7de877daacbf96cd887d810380e18194"
+  },
+  "moss": "e992829f",
+  "order": [
+    "bg444bashshort",
+    "bg444bashlong",
+    "bg444psshort",
+    "bg444pslong"
+  ],
+  "completionMs": {
+    "official": [
+      2834,
+      15889,
+      6083,
+      18958
+    ],
+    "moss": [
+      2797,
+      15990,
+      5578,
+      18703
+    ]
+  },
+  "streamOrder": [
+    "bg444bashstream",
+    "bg444psstreamafter"
+  ],
+  "resultMs": {
+    "official": [
+      [
+        3330,
+        19215
+      ],
+      [
+        5480,
+        24499
+      ]
+    ],
+    "moss": [
+      [
+        7642,
+        23550
+      ],
+      [
+        10013,
+        28562
+      ]
+    ]
+  },
+  "exitEach": 0,
+  "completionMarker": true
+}

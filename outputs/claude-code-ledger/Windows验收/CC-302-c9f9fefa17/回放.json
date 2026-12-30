@@ -1,0 +1,40 @@
+{
+  "id": "CC-302-c9f9fefa17",
+  "rea": "ev_9614be9bc0875dfaf28ba0037669c6391840ebd738f2e7b1b8938b9eb24378fa",
+  "commands": [
+    "rg MISSING393 a.txt | Select-Object -First 1",
+    "grep MISSING393 a.txt | Format-Table",
+    "findstr MISSING393 a.txt | Out-String",
+    "git grep MISSING393 | Select-Object -First 2",
+    "rg MISSING393 absent.txt | Select-Object -First 1",
+    "git status --invalid-option | Out-String"
+  ],
+  "beforeErrors": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "officialFixedAndCdpErrors": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true
+  ],
+  "errorCodes": [
+    2,
+    129
+  ],
+  "commit": "9028273b",
+  "plugin": {
+    "rea": "ev_4d5dfb1be8dae917299130c2675488872edfc3d01c920bab3bb4fb33fceb3e39",
+    "official": "FOUND395",
+    "moss": "unknown option --plugin-dir",
+    "exit": 1,
+    "requests": 0
+  }
+}

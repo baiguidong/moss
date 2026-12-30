@@ -1,0 +1,12 @@
+{
+  "id": "CC-325-02b5e1ea10",
+  "entry": "--resume",
+  "keys": [
+    "Ctrl+A",
+    "Enter"
+  ],
+  "rea": "ev_42e09cace9f7c0d12952caf5cb2e4d116a2e95ee2fad675ce84065c8db96375c",
+  "official": "history",
+  "before": "different directory",
+  "fixed": "history"
+}

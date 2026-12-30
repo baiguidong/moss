@@ -1,0 +1,33 @@
+{
+  "id": "CC-314-da57b3dbb7",
+  "evidence_id": "ev_b9ff9bcbfb8e55b91fb1f3be7e8470a89f83f26b135ec5f100a63942a634de1b",
+  "rea": "7.2.0 HAR",
+  "cliExit": [
+    0,
+    0,
+    0
+  ],
+  "hookFiles": {
+    "up": [
+      "SKILL.md"
+    ],
+    "before": [
+      "old.md",
+      "SKILL.md"
+    ],
+    "after": [
+      "SKILL.md"
+    ]
+  },
+  "cdp": {
+    "exit": 0,
+    "hookFiles": [
+      "SKILL.md"
+    ],
+    "markers": [
+      "OLD354",
+      "OLD354",
+      "NEW354"
+    ]
+  }
+}

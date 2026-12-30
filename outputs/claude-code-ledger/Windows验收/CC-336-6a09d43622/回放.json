@@ -1,0 +1,25 @@
+{
+  "id": "CC-336-6a09d43622",
+  "rea": {
+    "pty421fail453large455": "ev_5a6728d4abfe4ab3090c61f71ec4cfeb59cba80426088d07f2b91fd90db385fc",
+    "pty421fail453pre456": "ev_693208b2871ef250914cc9ce821e3fa3a0968eaafaf063270606eb6eff37a330"
+  },
+  "beforePrompt": {
+    "files": 12000,
+    "official": {
+      "ms": 19944,
+      "ticks": 5,
+      "maxGap": 18522
+    },
+    "moss": {
+      "ms": 31069,
+      "ticks": 196,
+      "maxGap": 1211
+    },
+    "bothDeleted": true
+  },
+  "addedAfterPrompt": {
+    "officialRemaining": 0,
+    "mossRemaining": 12000
+  }
+}

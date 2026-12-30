@@ -5,13 +5,73 @@ import { join } from 'path'
 import { getEmptyToolPermissionContext, type ToolUseContext } from '../../Tool.js'
 import { resetCurrentSessionSettingsCache } from '../../utils/settings/settingsCache.js'
 import { checkCommandOperatorPermissions } from './bashCommandHelpers.js'
-import { bashToolHasPermission } from './bashPermissions.js'
+import { bashToolHasPermission, isNormalizedCdCommand } from './bashPermissions.js'
 import { checkReadGlobRestrictions } from './pathValidation.js'
+import { BashTool } from './BashTool.js'
+import { hasPermissionsToUseTool } from '../../utils/permissions/permissions.js'
+
+test('working directory read restrictions precede Bash bypass permission', async () => {
+  const original = process.env.MOSS_CONFIG_DIR
+  const dir = await mkdtemp(join(tmpdir(), 'moss-read-block-'))
+  const outside = join(dir, 'outside.txt').replaceAll('\\', '/')
+  const check = async (command: string, roots?: string[]) => {
+    const toolPermissionContext = {
+      ...getEmptyToolPermissionContext(),
+      mode: 'bypassPermissions',
+      workingDirectoriesOverride: roots,
+      alwaysAllowRules: { session: ['Bash'] },
+    }
+    const result = await hasPermissionsToUseTool(BashTool, { command }, {
+      abortController: new AbortController(),
+      getAppState: () => ({ toolPermissionContext }),
+    } as never)
+    return result.behavior
+  }
+  try {
+    process.env.MOSS_CONFIG_DIR = dir
+    for (const enabled of [true, false]) {
+      await writeFile(join(dir, 'settings.json'), JSON.stringify({
+        permissions: { blockReadsOutsideWorkingDirectories: enabled },
+      }))
+      resetCurrentSessionSettingsCache()
+      expect(await check('cat package.json')).toBe('allow')
+      expect(await check('cat "' + outside + '"')).toBe(enabled ? 'deny' : 'allow')
+      expect(await check('cat "' + outside + '"', [dir])).toBe('allow')
+      for (const cmd of ['(cat package.json)', 'cd src && cd .. && pwd', 'cd src && git --version', 'cd src && cat ../package.json', 'cat "$(printf package.json)"']) {
+        expect(await check(cmd)).toBe(enabled ? 'ask' : 'allow')
+      }
+    }
+  } finally {
+    if (original === undefined) delete process.env.MOSS_CONFIG_DIR
+    else process.env.MOSS_CONFIG_DIR = original
+    resetCurrentSessionSettingsCache()
+    await rm(dir, { recursive: true, force: true })
+  }
+})
 
 const checkers = {
   isNormalizedCdCommand: (cmd: string) => cmd.startsWith('cd '),
   isNormalizedGitCommand: (cmd: string) => cmd.startsWith('git '),
 }
+
+test('granting builtin cd does not grant a following git command in the new directory', async () => {
+  const context = {
+    getAppState: () => ({
+      toolPermissionContext: {
+        ...getEmptyToolPermissionContext(),
+        alwaysAllowRules: { session: ['Bash(builtin cd *)'] },
+      },
+    }),
+    options: { isNonInteractiveSession: true },
+    abortController: new AbortController(),
+  } as ToolUseContext
+  const result = await bashToolHasPermission(
+    { command: 'builtin cd src && git status --short' }, context,
+  )
+  expect(result.behavior).toBe('ask')
+  expect(isNormalizedCdCommand('builtin cd src')).toBe(true)
+  expect(isNormalizedCdCommand('echo builtin cd src')).toBe(false)
+})
 
 for (const command of ['cd sub | cd sub | echo ok', 'cd sub | git --version']) {
   test('pipeline deny precedes the directory change prompt for ' + command, async () => {

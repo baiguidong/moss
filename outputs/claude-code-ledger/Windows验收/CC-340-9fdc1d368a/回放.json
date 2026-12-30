@@ -1,0 +1,19 @@
+{
+  "id": "CC-340-9fdc1d368a",
+  "official": "2.1.346 win32",
+  "moss": "3960055d",
+  "rea": {
+    "paste427": "ev_5c092c36255f5d6df5f92bdd3ec9e401b4effe1b9c9a08baf2a0becac4b91578"
+  },
+  "mode": "ConPTY",
+  "bracketed": true,
+  "delayMs": [
+    0,
+    30
+  ],
+  "bothInputsComplete": true,
+  "exit": [
+    0,
+    0
+  ]
+}

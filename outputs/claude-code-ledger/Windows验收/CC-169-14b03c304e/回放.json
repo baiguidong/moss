@@ -1,0 +1,30 @@
+{
+  "id": "CC-169-14b03c304e",
+  "official": "2.1.346 win32",
+  "rea": {
+    "git402": "ev_44f7bd74f53aa96e64e31d14ccc7baeeb8458923e259914c258b11712540e3f2",
+    "git402tree": "ev_fff239688db61b07f24f0f5368b0f90b7cbd50086b87a75e5d20073274b3a03e"
+  },
+  "git": "2.54.0.windows.1",
+  "trace2": {
+    "fetchGcm": {
+      "up": "never",
+      "before": null,
+      "fixed": "never"
+    },
+    "userGitVersionGcm": null
+  },
+  "exit": {
+    "worktree": 0,
+    "missingOrigin": 0,
+    "missingPR": 1
+  },
+  "electron": {
+    "requests": 2,
+    "worktreeCreated": true,
+    "fetchGcm": "never",
+    "text": "PATH400",
+    "exit": 0
+  },
+  "commit": "30321e9f"
+}

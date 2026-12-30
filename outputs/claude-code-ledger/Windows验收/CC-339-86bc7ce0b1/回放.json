@@ -1,0 +1,66 @@
+{
+  "id": "CC-339-86bc7ce0b1",
+  "platform": "win32-x64",
+  "order": [
+    "@anthropic-ai/claude-code-win32-x64@2.1.346",
+    "Moss c2a1533d"
+  ],
+  "rea": "7.2.0 inspect-web-network-capture <gateway.har> har (normalized responses, native process exits collected separately)",
+  "cases": {
+    "links407": {
+      "rea": {
+        "cfg407broken": "ev_77c2935e5cc94815c70ba3fc84cc2d7ed38206d6dfea4c3c96cd36c73d7a71a6",
+        "cfg407ready": "ev_47c448ad772b84e50a953415a44852e73fd45f9868b0c25729b2ae4ad48b1618",
+        "cfg407new": "ev_75cf21205a1003b5c68a47df634f62f46b46e376b16edd994e1090f0f316b958"
+      },
+      "moss": "7c4f4d8",
+      "both": {
+        "broken": {
+          "linkKept": true,
+          "targetCreated": true
+        },
+        "ready": {
+          "linkKept": true,
+          "marker": true
+        },
+        "fresh": {
+          "exit": 0
+        },
+        "requestsEach": 1,
+        "exitEach": 0
+      }
+    },
+    "locked": {
+      "fileShare": "Write, Delete",
+      "cliExit": [
+        0,
+        0
+      ],
+      "sameBytes": [
+        true,
+        true
+      ],
+      "modelRequests": [
+        1,
+        1
+      ],
+      "mossError": "EBUSY",
+      "evidence_id": "ev_184a3ee9f97976f067bb9dbf26ebfbb7f785def88d3335534f5da02e964513bc"
+    },
+    "normal": {
+      "cliExit": [
+        0,
+        0
+      ],
+      "sameBytes": [
+        false,
+        false
+      ],
+      "markerRetained": [
+        true,
+        true
+      ],
+      "evidence_id": "ev_943f63bc2f3c8d697e7e66075d959dfc84a054b67e168946fb4e274b38ee11d7"
+    }
+  }
+}

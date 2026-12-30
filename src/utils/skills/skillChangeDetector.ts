@@ -66,7 +66,8 @@ const POLLING_INTERVAL_MS = 2000
  * Workaround: use stat() polling under Bun. No FSWatcher = no deadlock.
  * The fix is pending upstream; remove this once the Bun PR lands.
  */
-const USE_POLLING = typeof Bun !== 'undefined'
+// Native Windows directory handles can block moving a watched skills tree.
+const USE_POLLING = typeof Bun !== 'undefined' || process.platform === 'win32'
 
 let watcher: FSWatcher | null = null
 let reloadTimer: ReturnType<typeof setTimeout> | null = null
@@ -142,12 +143,19 @@ export function watchSkillDirectories(
     },
     // Ignore special file types (sockets, FIFOs, devices) - they cannot be watched
     // and will error with EOPNOTSUPP on macOS. Only allow regular files and directories.
-    ignored: (path, stats) => {
+    ignored: (candidate, stats) => {
       if (stats && !stats.isFile() && !stats.isDirectory()) return true
-      if (path.split(platformPath.sep).includes('.git')) return true
-      return !parents.has(path) && !paths.some(root =>
-        path === root || path.startsWith(root + platformPath.sep),
-      )
+      // Chokidar passes forward slashes to its filters even on Windows.
+      const path = platformPath.normalize(candidate)
+      if (parents.has(path)) return false
+      return !paths.some(root => {
+        if (path === root) return true
+        if (!path.startsWith(root + platformPath.sep)) return false
+        const parts = path.slice(root.length + 1).split(platformPath.sep)
+        if (parts[0] === '.trash' && platformPath.basename(root) === 'skills') return false
+        // Only skip Git metadata inside this root, not an ancestor worktree.
+        return !parts.includes('.git')
+      })
     },
     ignorePermissionErrors: true,
     usePolling: USE_POLLING,

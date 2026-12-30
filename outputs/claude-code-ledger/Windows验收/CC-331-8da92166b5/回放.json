@@ -1,0 +1,52 @@
+{
+  "id": "CC-331-8da92166b5",
+  "official": "2.1.346 win32",
+  "rea": {
+    "reg447control": "ev_a7a60922a881987e888c5019296d3ab6f85c2c8a365e04e900f921389c32d10a",
+    "reg447utf": "ev_ee6a15a3de8f5cd4d08e13f9400989ae5b6e1a6ef48a46725e5b64acdeee1d7a",
+    "reg447gb": "ev_01f4047e536d8395387b1b79dbeb6939d771a44c5607330db7f96e33d6cf78b4"
+  },
+  "officialRegistryMockHits": 0,
+  "officialFileControl": [
+    "deny",
+    "deny",
+    "read"
+  ],
+  "cli": {
+    "order": [
+      "Chinese",
+      "English",
+      "ordinary"
+    ],
+    "before936": [
+      "read",
+      "deny",
+      "read"
+    ],
+    "fixed936": [
+      "deny",
+      "deny",
+      "read"
+    ],
+    "fixedUtf8": [
+      "deny",
+      "deny",
+      "read"
+    ]
+  },
+  "electron": {
+    "registryQueryFixtures": 2,
+    "protectedMarker": false,
+    "ordinaryMarker": true,
+    "exit": 0
+  },
+  "test": {
+    "passed": 93,
+    "skipped": 1,
+    "assertions": 601
+  },
+  "commits": [
+    "0768c737",
+    "e4a7a71c"
+  ]
+}
