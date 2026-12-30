@@ -51,9 +51,8 @@ export type FrontmatterData = {
   // Uses the same format as project-instruction paths frontmatter
   paths?: string | string[] | null
   // Shell to use for !`cmd` and ```! blocks in skill/command .md content.
-  // 'bash' (default) or 'powershell'. File-scoped — applies to all !-blocks.
-  // Never consults settings.defaultShell: skills are portable across platforms,
-  // so the author picks the shell, not the reader. See docs/design/ps-shell-selection.md §5.3.
+  // 'bash' or 'powershell'. File-scoped — applies to all !-blocks. When
+  // omitted, execution follows the active platform/default-shell selection.
   shell?: string | null
   [key: string]: unknown
 }
@@ -343,9 +342,9 @@ const FRONTMATTER_SHELLS: readonly FrontmatterShell[] = ['bash', 'powershell']
 /**
  * Parse and validate the `shell:` frontmatter field.
  *
- * Returns undefined for absent/null/empty (caller defaults to bash).
+ * Returns undefined for absent/null/empty (caller selects the platform default).
  * Logs a warning and returns undefined for unrecognized values — we fall
- * back to bash rather than failing the skill load, matching how `effort`
+ * back to the platform default rather than failing the skill load, matching how `effort`
  * and other fields degrade.
  */
 export function parseShellFrontmatter(
@@ -363,7 +362,7 @@ export function parseShellFrontmatter(
     return normalized as FrontmatterShell
   }
   logForDebugging(
-    `Frontmatter 'shell: ${value}' in ${source} is not recognized. Valid values: ${FRONTMATTER_SHELLS.join(', ')}. Falling back to bash.`,
+    `Frontmatter 'shell: ${value}' in ${source} is not recognized. Valid values: ${FRONTMATTER_SHELLS.join(', ')}. Falling back to the platform default shell.`,
     { level: 'warn' },
   )
   return undefined

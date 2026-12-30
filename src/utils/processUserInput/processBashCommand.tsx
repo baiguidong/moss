@@ -10,7 +10,7 @@ import { logEvent } from '../../services/analytics/index.js';
 import { errorMessage, ShellError } from '../errors.js';
 import { createSyntheticUserCaveatMessage, createUserInterruptionMessage, createUserMessage, prepareUserContent } from '../messages.js';
 import { resolveDefaultShell } from '../shell/resolveDefaultShell.js';
-import { isPowerShellToolEnabled } from '../shell/shellToolUtils.js';
+import { isBashToolEnabled, isPowerShellToolEnabled } from '../shell/shellToolUtils.js';
 import { processToolResultBlock } from '../toolResultStorage.js';
 import { escapeXml } from '../xml.js';
 import type { ProcessUserInputContext } from './processUserInput.js';
@@ -19,11 +19,18 @@ export async function processBashCommand(inputString: string, precedingInputBloc
   shouldQuery: boolean;
 }> {
   // Shell routing (docs/design/ps-shell-selection.md §5.2): consult
-  // defaultShell, fall back to bash. isPowerShellToolEnabled() applies the
-  // same platform + env-var gate as tools.ts so input-box routing matches
+  // defaultShell, falling back to the available platform shell. The same
+  // capability gates used by tools.ts apply here so input-box routing matches
   // tool-list visibility. Computed up front so telemetry records the
   // actual shell, not the raw setting.
-  const usePowerShell = isPowerShellToolEnabled() && resolveDefaultShell() === 'powershell';
+  const selectedShell = resolveDefaultShell();
+  const usePowerShell = selectedShell === 'powershell';
+  if (usePowerShell && !isPowerShellToolEnabled()) {
+    throw new Error('PowerShell is disabled. Remove CLAUDE_CODE_USE_POWERSHELL_TOOL=0 or select Bash.');
+  }
+  if (!usePowerShell && !isBashToolEnabled()) {
+    throw new Error('Git Bash is not available. Install Git for Windows or select PowerShell.');
+  }
   logEvent('tengu_input_bash', {
     powershell: usePowerShell
   });

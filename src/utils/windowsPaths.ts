@@ -1,4 +1,3 @@
-import memoize from 'lodash-es/memoize.js'
 import { statSync } from 'node:fs'
 import * as path from 'path'
 import * as pathWin32 from 'path/win32'
@@ -75,49 +74,55 @@ function findExecutable(executable: string): string | null {
 }
 
 /**
- * If Windows, set the SHELL environment variable to git-bash path.
- * This is used by BashTool and Shell.ts for user shell commands.
- * COMSPEC is left unchanged for system process execution.
+ * If Windows and Git Bash is installed, expose it through SHELL for the
+ * Bash provider. Git Bash is optional on native Windows because PowerShell
+ * is the default shell there. COMSPEC is left unchanged.
  */
 export function setShellIfWindows(): void {
   if (getPlatform() === 'windows') {
     const gitBashPath = findGitBashPath()
-    process.env.SHELL = gitBashPath
-    logForDebugging(`Using bash path: "${gitBashPath}"`)
+    if (gitBashPath) {
+      process.env.SHELL = gitBashPath
+      logForDebugging(`Using bash path: "${gitBashPath}"`)
+    } else {
+      delete process.env.SHELL
+      logForDebugging('Git Bash was not found; native Windows shell support will use PowerShell')
+    }
   }
 }
 
 /**
- * Find the path where `bash.exe` included with git-bash exists, exiting the process if not found.
+ * Find the path where `bash.exe` included with Git for Windows exists.
+ * Git Bash is optional on native Windows, so discovery never exits the process.
  */
-export const findGitBashPath = memoize((): string => {
+export function findGitBashPath(): string | null {
   if (process.env.CLAUDE_CODE_GIT_BASH_PATH) {
     if (isExecutableFile(process.env.CLAUDE_CODE_GIT_BASH_PATH)) {
       return process.env.CLAUDE_CODE_GIT_BASH_PATH
     }
-    // biome-ignore lint/suspicious/noConsole:: intentional console output
-    console.error(
+    logForDebugging(
       `Claude Code was unable to find CLAUDE_CODE_GIT_BASH_PATH path "${process.env.CLAUDE_CODE_GIT_BASH_PATH}"`,
     )
-    // eslint-disable-next-line custom-rules/no-process-exit
-    process.exit(1)
+    return null
   }
 
-  const gitPath = findExecutable('git')
-  if (gitPath) {
+  const gitPaths = [
+    findExecutable('git'),
+    'C:\\Program Files\\Git\\cmd\\git.exe',
+    'C:\\Program Files (x86)\\Git\\cmd\\git.exe',
+  ].filter((candidate): candidate is string => candidate !== null)
+  for (const gitPath of gitPaths) {
     const bashPath = pathWin32.join(gitPath, '..', '..', 'bin', 'bash.exe')
     if (isExecutableFile(bashPath)) {
       return bashPath
     }
   }
 
-  // biome-ignore lint/suspicious/noConsole:: intentional console output
-  console.error(
-    'Claude Code on Windows requires git-bash (https://git-scm.com/downloads/win). If installed but not in PATH, set environment variable pointing to your bash.exe, similar to: CLAUDE_CODE_GIT_BASH_PATH=C:\\Program Files\\Git\\bin\\bash.exe',
+  logForDebugging(
+    'Git Bash is not installed. Install Git for Windows or set CLAUDE_CODE_GIT_BASH_PATH to enable Bash.',
   )
-  // eslint-disable-next-line custom-rules/no-process-exit
-  process.exit(1)
-})
+  return null
+}
 
 /** Convert a Windows path to a POSIX path using pure JS. */
 export const windowsPathToPosixPath = memoizeWithLRU(

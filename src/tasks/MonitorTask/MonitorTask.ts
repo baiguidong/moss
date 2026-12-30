@@ -213,7 +213,7 @@ export async function startMonitorTask(
     const finalOutput = result.stdout.slice(-4096);
     let wasKilled = false;
     updateTaskState<LocalShellTaskState>(taskId, input.setAppState, (task) => {
-      if (task.status === "killed") {
+      if (task.status === "killed" || task.stopRequested) {
         wasKilled = true;
         return task;
       }
@@ -271,7 +271,10 @@ export const MonitorTask = {
   async kill(
     taskId: string,
     setAppState: (updater: (prev: AppState) => AppState) => void,
+    getAppState?: () => AppState,
   ) {
-    killTask(taskId, setAppState);
+    if (!(await killTask(taskId, setAppState, getAppState))) {
+      throw new Error(`Unable to confirm monitor task ${taskId} stopped`);
+    }
   },
 };

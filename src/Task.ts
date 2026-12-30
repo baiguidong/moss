@@ -82,7 +82,11 @@ export type LocalShellSpawnInput = {
 export type Task = {
   name: string
   type: TaskType
-  kill(taskId: string, setAppState: SetAppState): Promise<void>
+  kill(
+    taskId: string,
+    setAppState: SetAppState,
+    getAppState?: () => AppState,
+  ): Promise<void>
 }
 
 // Task ID prefixes

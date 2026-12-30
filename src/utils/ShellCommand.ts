@@ -370,7 +370,10 @@ class ShellCommandImpl implements ShellCommand {
     // as soon as the shell exits, even if its descendants still exist.
     const child = this.#shutdownTarget ?? this.#childProcess
     if (!child?.pid) return false
-    if (!this.#shutdownTarget && (child.exitCode !== null || child.signalCode !== null)) return false
+    // The child may have exited between the task-state snapshot and this
+    // call. That is already a confirmed stop, so let the caller finalize the
+    // task instead of leaving a stale running record behind.
+    if (!this.#shutdownTarget && (child.exitCode !== null || child.signalCode !== null)) return true
     const pid = child.pid
     if (this.ownsProcessGroup) {
       const signalGroup = (signal: NodeJS.Signals | 0) => {

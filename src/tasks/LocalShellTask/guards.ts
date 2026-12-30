@@ -22,6 +22,8 @@ export type LocalShellTaskState = TaskStateBase & {
   // Whether the task has been backgrounded (false = foreground running, true = backgrounded)
   isBackgrounded: boolean
   queuedHandoff?: boolean
+  /** Stop has been requested and completion handlers must wait for confirmation. */
+  stopRequested?: boolean
   // Agent that spawned this task. Used to kill orphaned bash tasks when the
   // agent exits (see killShellTasksForAgent). Undefined = main thread.
   agentId?: AgentId

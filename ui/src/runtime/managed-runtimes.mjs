@@ -100,15 +100,27 @@ function pythonExecutablePath() {
 }
 
 function gitRoot() {
+  return path.join(RUNTIME_HOME, 'git', 'MinGit');
+}
+
+function legacyGitRoot() {
   return path.join(RUNTIME_HOME, 'git', 'PortableGit');
 }
 
 function gitBashExecutablePath() {
-  return path.join(gitRoot(), 'bin', 'bash.exe');
+  const candidates = [
+    path.join(gitRoot(), 'bin', 'bash.exe'),
+    path.join(legacyGitRoot(), 'bin', 'bash.exe'),
+  ];
+  return candidates.find((candidate) => fs.existsSync(candidate)) || candidates[0];
 }
 
 function gitExecutablePath() {
-  return path.join(gitRoot(), 'cmd', 'git.exe');
+  const candidates = [
+    path.join(gitRoot(), 'cmd', 'git.exe'),
+    path.join(legacyGitRoot(), 'cmd', 'git.exe'),
+  ];
+  return candidates.find((candidate) => fs.existsSync(candidate)) || candidates[0];
 }
 
 function archiveCandidates(name) {
@@ -122,7 +134,7 @@ function archiveCandidates(name) {
     return [`python-${id}.tar.gz`, `python-${id}.zip`];
   }
   if (name === 'git' && process.platform === 'win32') {
-    return [`portablegit-${id}.zip`, `portablegit-${id}.7z.exe`];
+    return [`mingit-${id}.zip`, `portablegit-${id}.zip`, `portablegit-${id}.7z.exe`];
   }
   return [];
 }
@@ -155,7 +167,7 @@ async function extractZip(archivePath, targetDir) {
   await run('unzip', ['-q', archivePath, '-d', targetDir]);
 }
 
-async function extractPortableGit(archivePath, targetDir) {
+async function extractGitRuntime(archivePath, targetDir) {
   if (archivePath.endsWith('.zip')) {
     await extractZip(archivePath, targetDir);
     return;
@@ -307,30 +319,34 @@ async function ensureGitRuntime() {
   }
   const version = MANAGED_RUNTIME_VERSIONS.git;
   const installDir = gitRoot();
-  const executablePath = gitBashExecutablePath();
-  if (await verifyExecutable(executablePath) && await verifyExecutable(gitExecutablePath())) {
-    await markInstalled('git', version, executablePath, installDir);
-    return { ok: true, executablePath, installPath: installDir, installed: false };
+  const executablePath = gitExecutablePath();
+  if (await verifyExecutable(executablePath)) {
+    const existingInstallDir = path.dirname(path.dirname(executablePath));
+    await markInstalled('git', version, executablePath, existingInstallDir);
+    return { ok: true, executablePath, installPath: existingInstallDir, installed: false };
   }
   const resource = findResource('git');
   if (!resource) return { ok: false, missing: true, name: 'git' };
-  await extractPortableGit(resource, installDir);
-  if (!(await verifyExecutable(executablePath) && await verifyExecutable(gitExecutablePath()))) {
-    throw new Error(`Managed Git Bash runtime failed verification: ${executablePath}`);
+  await extractGitRuntime(resource, installDir);
+  const verifiedPath = gitExecutablePath();
+  if (!(await verifyExecutable(verifiedPath))) {
+    throw new Error(`Managed Git runtime failed verification: ${verifiedPath}`);
   }
-  await markInstalled('git', version, executablePath, installDir);
-  return { ok: true, executablePath, installPath: installDir, installed: true };
+  await markInstalled('git', version, verifiedPath, installDir);
+  return { ok: true, executablePath: verifiedPath, installPath: installDir, installed: true };
 }
 
 function managedPathEntries() {
   const entries = [path.dirname(nodeExecutablePath()), path.dirname(pythonExecutablePath())];
   if (process.platform === 'win32') {
     entries.push(
-      path.join(path.dirname(pythonExecutablePath()), 'Scripts'),
-      path.dirname(gitBashExecutablePath()),
-      path.join(gitRoot(), 'usr', 'bin'),
       path.dirname(gitExecutablePath()),
     );
+    const bashPath = gitBashExecutablePath();
+    if (fs.existsSync(bashPath)) {
+      entries.push(path.dirname(bashPath), path.join(path.dirname(bashPath), '..', 'usr', 'bin'));
+    }
+    entries.push(path.join(path.dirname(pythonExecutablePath()), 'Scripts'));
   }
   return entries;
 }
@@ -374,11 +390,18 @@ export function applyManagedRuntimeEnv(options = {}) {
   if (process.platform === 'win32' && gitEnabled) {
     const bashPath = gitBashExecutablePath();
     const gitPath = gitExecutablePath();
-    if (fs.existsSync(bashPath)) {
-      entries.push(path.dirname(bashPath), path.join(gitRoot(), 'usr', 'bin'), path.dirname(gitPath));
-      process.env.MOSS_GIT_BASH_PATH = bashPath;
-      process.env.CLAUDE_CODE_GIT_BASH_PATH = bashPath;
+    delete process.env.MOSS_GIT_BASH_PATH;
+    delete process.env.CLAUDE_CODE_GIT_BASH_PATH;
+    if (fs.existsSync(gitPath)) {
+      entries.push(path.dirname(gitPath));
       process.env.MOSS_GIT_PATH = gitPath;
+      if (fs.existsSync(bashPath)) {
+        entries.push(path.dirname(bashPath), path.join(path.dirname(bashPath), '..', 'usr', 'bin'));
+        process.env.MOSS_GIT_BASH_PATH = bashPath;
+        process.env.CLAUDE_CODE_GIT_BASH_PATH = bashPath;
+      }
+    } else {
+      delete process.env.MOSS_GIT_PATH;
     }
   } else {
     delete process.env.MOSS_GIT_BASH_PATH;
@@ -438,8 +461,10 @@ export function getManagedRuntimeStatus() {
     },
     git: process.platform === 'win32'
       ? {
-          path: gitBashExecutablePath(),
-          installed: fs.existsSync(gitBashExecutablePath()),
+          path: gitExecutablePath(),
+          installed: fs.existsSync(gitExecutablePath()),
+          bashPath: gitBashExecutablePath(),
+          bashInstalled: fs.existsSync(gitBashExecutablePath()),
           resourceAvailable: Boolean(findResource('git')),
         }
       : { skipped: true },

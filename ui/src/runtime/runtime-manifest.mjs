@@ -29,9 +29,9 @@ export const RUNTIME_ARTIFACTS = Object.freeze({
       sha256: '63d263ab0162f34a241a56dc5b283c22d6e131f5516117e6a921350c69ba7d4f',
     }),
     git: Object.freeze({
-      filename: 'portablegit-win32-x64.7z.exe',
-      url: 'https://github.com/git-for-windows/git/releases/download/v2.47.1.windows.1/PortableGit-2.47.1-64-bit.7z.exe',
-      sha256: '4f3f21f4effcb659566883ee1ed3ae403e5b3d7a0699cee455f6cd765e1ac39c',
+      filename: 'mingit-win32-x64.zip',
+      url: 'https://github.com/git-for-windows/git/releases/download/v2.47.1.windows.1/MinGit-2.47.1-64-bit.zip',
+      sha256: '50b04b55425b5c465d076cdb184f63a0cd0f86f6ec8bb4d5860114a713d2c29a',
     }),
   }),
 });

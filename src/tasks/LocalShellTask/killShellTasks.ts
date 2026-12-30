@@ -11,45 +11,97 @@ import { dequeueAllMatching } from '../../utils/messageQueueManager.js'
 import { evictTaskOutput } from '../../utils/task/diskOutput.js'
 import { updateTaskState } from '../../utils/task/framework.js'
 import { isLocalShellTask } from './guards.js'
+import type { ShellCommand } from '../../utils/ShellCommand.js'
 
 type SetAppStateFn = (updater: (prev: AppState) => AppState) => void
 
-export function killTask(taskId: string, setAppState: SetAppStateFn): void {
+const pendingKills = new Set<string>()
+
+export async function killTask(
+  taskId: string,
+  setAppState: SetAppStateFn,
+  getAppState?: () => AppState,
+): Promise<boolean> {
+  if (pendingKills.has(taskId)) return false
+  pendingKills.add(taskId)
+
+  if (getAppState && getAppState().tasks?.[taskId]?.status !== 'running') {
+    pendingKills.delete(taskId)
+    return false
+  }
+
+  let shellCommand: ShellCommand | null = null
+  let canKill = false
   updateTaskState(taskId, setAppState, task => {
     if (task.status !== 'running' || !isLocalShellTask(task)) {
       return task
     }
-
-    try {
-      logForDebugging(`LocalShellTask ${taskId} kill requested`)
-      task.shellCommand?.kill()
-      task.shellCommand?.cleanup()
-    } catch (error) {
-      logError(error)
-    }
-
-    task.unregisterCleanup?.()
-    if (task.cleanupTimeoutId) {
-      clearTimeout(task.cleanupTimeoutId)
-    }
-
-    return {
-      ...task,
-      status: 'killed',
-      notified: true,
-      shellCommand: null,
-      unregisterCleanup: undefined,
-      cleanupTimeoutId: undefined,
-      endTime: Date.now(),
-    }
+    shellCommand = task.shellCommand
+    canKill = true
+    return { ...task, stopRequested: true }
   })
-  void evictTaskOutput(taskId)
+
+  if (!canKill) {
+    pendingKills.delete(taskId)
+    return false
+  }
+
+  try {
+    logForDebugging(`LocalShellTask ${taskId} kill requested`)
+    if (shellCommand?.stopForShutdown) {
+      const stopped = await shellCommand.stopForShutdown()
+      if (!stopped) {
+        logForDebugging(`LocalShellTask ${taskId} could not confirm process termination`)
+        updateTaskState(taskId, setAppState, task =>
+          isLocalShellTask(task) && task.status === 'running'
+            ? { ...task, stopRequested: undefined }
+            : task,
+        )
+        return false
+      }
+    } else {
+      shellCommand?.kill()
+    }
+
+    updateTaskState(taskId, setAppState, task => {
+      if (task.status !== 'running' || !isLocalShellTask(task)) return task
+      task.unregisterCleanup?.()
+      if (task.cleanupTimeoutId) clearTimeout(task.cleanupTimeoutId)
+      try {
+        task.shellCommand?.cleanup()
+      } catch (error) {
+        logError(error)
+      }
+      return {
+        ...task,
+        status: 'killed',
+        notified: true,
+        shellCommand: null,
+        stopRequested: undefined,
+        unregisterCleanup: undefined,
+        cleanupTimeoutId: undefined,
+        endTime: Date.now(),
+      }
+    })
+    void evictTaskOutput(taskId)
+    return true
+  } catch (error) {
+    logError(error)
+    updateTaskState(taskId, setAppState, task =>
+      isLocalShellTask(task) && task.status === 'running'
+        ? { ...task, stopRequested: undefined }
+        : task,
+    )
+    return false
+  } finally {
+    pendingKills.delete(taskId)
+  }
 }
 
 export function killHandedOffShells(state: AppState, setAppState: SetAppStateFn): void {
   for (const task of Object.values(state.tasks)) {
     if (isLocalShellTask(task) && task.queuedHandoff && task.status === 'running') {
-      killTask(task.id, setAppState)
+      void killTask(task.id, setAppState, () => state)
     }
   }
 }
@@ -59,11 +111,11 @@ export function killHandedOffShells(state: AppState, setAppState: SetAppStateFn)
  * Called from runAgent.ts finally block so background processes don't outlive
  * the agent that started them (prevents 10-day fake-logs.sh zombies).
  */
-export function killShellTasksForAgent(
+export async function killShellTasksForAgent(
   agentId: AgentId,
   getAppState: () => AppState,
   setAppState: SetAppStateFn,
-): void {
+): Promise<void> {
   const tasks = getAppState().tasks ?? {}
   for (const [taskId, task] of Object.entries(tasks)) {
     if (
@@ -74,13 +126,12 @@ export function killShellTasksForAgent(
       logForDebugging(
         `killShellTasksForAgent: killing orphaned shell task ${taskId} (agent ${agentId} exiting)`,
       )
-      killTask(taskId, setAppState)
+      await killTask(taskId, setAppState, getAppState)
     }
   }
-  // Purge any queued notifications addressed to this agent — its query loop
-  // has exited and won't drain them. killTask fires 'killed' notifications
-  // asynchronously; drop the ones already queued and any that land later sit
-  // harmlessly (no consumer matches a dead agentId).
+  // Purge any queued notifications addressed to this agent. Its query loop
+  // has exited and will not drain them, and late notifications have no live
+  // consumer to match the agent ID.
   const owner = getSessionIdContext()
   dequeueAllMatching(cmd => cmd.agentId === agentId && (!owner || cmd.sessionId === owner))
 }

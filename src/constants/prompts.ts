@@ -17,6 +17,7 @@ import { TASK_CREATE_TOOL_NAME } from '../tools/TaskCreateTool/constants.js'
 import type { Tools } from '../Tool.js'
 import type { Command } from '../types/command.js'
 import { BASH_TOOL_NAME } from '../tools/BashTool/toolName.js'
+import { POWERSHELL_TOOL_NAME } from '../tools/PowerShellTool/toolName.js'
 import {
   getCanonicalName,
   getMarketingNameForModel,
@@ -57,6 +58,7 @@ import { TICK_TAG } from './xml.js'
 import { logForDebugging } from '../utils/debug.js'
 import { loadMemoryPrompt } from '../memdir/memdir.js'
 import { isMcpInstructionsDeltaEnabled } from '../utils/mcpInstructionsDelta.js'
+import { resolveDefaultShell } from '../utils/shell/resolveDefaultShell.js'
 
 // Dead code elimination: conditional imports for feature-gated modules
 /* eslint-disable @typescript-eslint/no-require-imports */
@@ -221,6 +223,9 @@ When you encounter an obstacle, do not use destructive actions as a shortcut to 
 
 function getUsingYourToolsSection(enabledTools: Set<string>): string {
   const hasTaskTools = enabledTools.has(TASK_CREATE_TOOL_NAME)
+  const shellToolName = enabledTools.has(POWERSHELL_TOOL_NAME)
+    ? POWERSHELL_TOOL_NAME
+    : BASH_TOOL_NAME
 
   // In REPL mode, Read/Write/Edit/Glob/Grep/Bash/Agent are hidden from direct
   // use (REPL_ONLY_TOOLS). The "prefer dedicated tools over Bash" guidance is
@@ -249,11 +254,11 @@ function getUsingYourToolsSection(enabledTools: Set<string>): string {
           `To search for files use ${GLOB_TOOL_NAME} instead of find or ls`,
           `To search the content of files, use ${GREP_TOOL_NAME} instead of grep or rg`,
         ]),
-    `Reserve using the ${BASH_TOOL_NAME} exclusively for system commands and terminal operations that require shell execution. If you are unsure and there is a relevant dedicated tool, default to using the dedicated tool and only fallback on using the ${BASH_TOOL_NAME} tool for these if it is absolutely necessary.`,
+    `Reserve using the ${shellToolName} exclusively for system commands and terminal operations that require shell execution. If you are unsure and there is a relevant dedicated tool, default to using the dedicated tool and only fallback on using the ${shellToolName} tool for these if it is absolutely necessary.`,
   ]
 
   const items = [
-    `Do NOT use the ${BASH_TOOL_NAME} to run commands when a relevant dedicated tool is provided. Using dedicated tools allows the user to better understand and review your work. This is CRITICAL to assisting the user:`,
+    `Do NOT use the ${shellToolName} to run commands when a relevant dedicated tool is provided. Using dedicated tools allows the user to better understand and review your work. This is CRITICAL to assisting the user:`,
     providedToolSubitems,
     hasTaskTools
       ? `Break down and manage your work with the ${TASK_CREATE_TOOL_NAME} and TaskUpdate tools. These tools are helpful for planning your work and helping the user track your progress. Mark each task as completed as soon as you are done with the task. Do not batch up multiple tasks before marking them as completed.`
@@ -308,8 +313,11 @@ function getSessionSpecificGuidanceSection(
   const hasSkills =
     skillToolCommands.length > 0 && enabledTools.has(SKILL_TOOL_NAME)
   const hasAgentTool = enabledTools.has(AGENT_TOOL_NAME)
+  const shellToolName = enabledTools.has(POWERSHELL_TOOL_NAME)
+    ? POWERSHELL_TOOL_NAME
+    : BASH_TOOL_NAME
   const searchTools = hasEmbeddedSearchTools()
-    ? `\`find\` or \`grep\` via the ${BASH_TOOL_NAME} tool`
+    ? `\`find\` or \`grep\` via the ${shellToolName} tool`
     : `the ${GLOB_TOOL_NAME} or ${GREP_TOOL_NAME}`
 
   const items = [
@@ -630,6 +638,10 @@ async function getShellInfoLine(): Promise<string> {
       ? 'bash'
       : shell
   if (env.platform === 'win32') {
+    const defaultShell = resolveDefaultShell()
+    if (defaultShell === 'powershell') {
+      return 'Shell: PowerShell (use Windows paths and PowerShell syntax)'
+    }
     return `Shell: ${shellName} (use Unix shell syntax, not Windows — e.g., /dev/null not NUL, forward slashes in paths)`
   }
   const login = shell.split('/').pop() || 'unknown'

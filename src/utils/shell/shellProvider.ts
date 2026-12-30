@@ -1,6 +1,16 @@
+import { getPlatform } from '../platform.js'
+import { isBashToolEnabled, isPowerShellToolEnabled } from './shellToolUtils.js'
+
 export const SHELL_TYPES = ['bash', 'powershell'] as const
 export type ShellType = (typeof SHELL_TYPES)[number]
 export const DEFAULT_HOOK_SHELL: ShellType = 'bash'
+
+export function getDefaultHookShell(): ShellType {
+  if (getPlatform() === 'windows' && isPowerShellToolEnabled()) {
+    return 'powershell'
+  }
+  return isBashToolEnabled() ? 'bash' : 'powershell'
+}
 
 export type ShellProvider = {
   type: ShellType

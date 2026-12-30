@@ -903,7 +903,7 @@ export async function* runAgent({
     // Kill any background bash tasks this agent spawned. Without this, a
     // `run_in_background` shell loop (e.g. test fixture fake-logs.sh) outlives
     // the agent as a PPID=1 zombie once the main session eventually exits.
-    killShellTasksForAgent(agentId, toolUseContext.getAppState, rootSetAppState)
+    await killShellTasksForAgent(agentId, toolUseContext.getAppState, rootSetAppState)
   }
 }
 

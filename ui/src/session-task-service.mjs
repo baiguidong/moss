@@ -362,7 +362,13 @@ export function createSessionTaskService({
         if (task.type !== 'local_bash') {
           return { ok: false, error: 'Task cannot be stopped here.' };
         }
-        task.shellCommand?.kill();
+        if (typeof task.shellCommand?.stopForShutdown !== 'function') {
+          return { ok: false, error: 'Unable to confirm that the task stopped.' };
+        }
+        const stopped = await task.shellCommand.stopForShutdown();
+        if (!stopped) {
+          return { ok: false, error: 'Unable to confirm that the task stopped.' };
+        }
         task.shellCommand?.cleanup?.();
         onTaskStopped(sessionRecord, taskId);
         return { ok: true };

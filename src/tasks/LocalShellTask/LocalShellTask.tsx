@@ -156,8 +156,10 @@ function enqueueShellNotification(taskId: string, description: string, status: '
 export const LocalShellTask: Task = {
   name: 'LocalShellTask',
   type: 'local_bash',
-  async kill(taskId, setAppState) {
-    killTask(taskId, setAppState);
+  async kill(taskId, setAppState, getAppState) {
+    if (!(await killTask(taskId, setAppState, getAppState))) {
+      throw new Error(`Unable to confirm shell task ${taskId} stopped`)
+    }
   }
 };
 function registerShellCleanup(shellCommand: ShellCommand, setAppState: SetAppState) {
@@ -166,14 +168,7 @@ function registerShellCleanup(shellCommand: ShellCommand, setAppState: SetAppSta
     if (shellCommand.status !== 'running' && shellCommand.status !== 'backgrounded') return;
     // Shutdown awaits a snapshot of cleanup handlers. A tree kill registered
     // during cleanup can still be pending when the CLI exits.
-    if (process.platform !== 'win32' && shellCommand.stopForShutdown) {
-      try {
-        if (await shellCommand.stopForShutdown()) return;
-      } catch (error) {
-        logError(error);
-      }
-    }
-    killTask(taskId, setAppState);
+    await killTask(taskId, setAppState);
   });
   void shellCommand.result.then(unregister, unregister);
   return unregister;
@@ -224,9 +219,14 @@ export async function spawnShellTask(input: LocalShellSpawnInput & {
     await flushAndCleanup(shellCommand);
     const completion = shellCompletion(command, result);
     let wasKilled = false;
+    let wasStopping = false;
     updateTaskState<LocalShellTaskState>(taskId, setAppState, task => {
       if (task.status === 'killed') {
         wasKilled = true;
+        return task;
+      }
+      if (task.stopRequested) {
+        wasStopping = true;
         return task;
       }
       return {
@@ -241,7 +241,9 @@ export async function spawnShellTask(input: LocalShellSpawnInput & {
         endTime: Date.now()
       };
     });
-    enqueueShellNotification(taskId, description, wasKilled ? 'killed' : completion.status, result.code, setAppState, toolUseId, agentId, completion.reason);
+    if (!wasStopping) {
+      enqueueShellNotification(taskId, description, wasKilled ? 'killed' : completion.status, result.code, setAppState, toolUseId, agentId, completion.reason);
+    }
     void evictTaskOutput(taskId);
   });
   return {
@@ -331,10 +333,15 @@ function backgroundTask(taskId: string, getAppState: () => AppState, setAppState
     await flushAndCleanup(shellCommand);
     const completion = shellCompletion(task.command, result);
     let wasKilled = false;
+    let wasStopping = false;
     let cleanupFn: (() => void) | undefined;
     updateTaskState<LocalShellTaskState>(taskId, setAppState, t => {
       if (t.status === 'killed') {
         wasKilled = true;
+        return t;
+      }
+      if (t.stopRequested) {
+        wasStopping = true;
         return t;
       }
 
@@ -355,9 +362,12 @@ function backgroundTask(taskId: string, getAppState: () => AppState, setAppState
 
     // Call cleanup outside of the state updater (avoid side effects in updater)
     cleanupFn?.();
+    if (wasStopping) {
+      return;
+    }
     if (wasKilled) {
       enqueueShellNotification(taskId, description, 'killed', result.code, setAppState, toolUseId, agentId);
-    } else {
+    } else if (!wasKilled) {
       const finalStatus = completion.status;
       enqueueShellNotification(taskId, description, finalStatus, result.code, setAppState, toolUseId, agentId, completion.reason);
     }
@@ -449,10 +459,15 @@ export function backgroundExistingForegroundTask(taskId: string, shellCommand: S
     await flushAndCleanup(shellCommand);
     const completion = shellCompletion(command, result);
     let wasKilled = false;
+    let wasStopping = false;
     let cleanupFn: (() => void) | undefined;
     updateTaskState<LocalShellTaskState>(taskId, setAppState, t => {
       if (t.status === 'killed') {
         wasKilled = true;
+        return t;
+      }
+      if (t.stopRequested) {
+        wasStopping = true;
         return t;
       }
       cleanupFn = t.unregisterCleanup;
@@ -470,7 +485,9 @@ export function backgroundExistingForegroundTask(taskId: string, shellCommand: S
     });
     cleanupFn?.();
     const finalStatus = wasKilled ? 'killed' : completion.status;
-    enqueueShellNotification(taskId, description, finalStatus, result.code, setAppState, toolUseId, undefined, agentId, completion.reason);
+    if (!wasStopping) {
+      enqueueShellNotification(taskId, description, finalStatus, result.code, setAppState, toolUseId, undefined, agentId, completion.reason);
+    }
     void evictTaskOutput(taskId);
   });
   return true;

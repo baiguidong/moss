@@ -168,10 +168,10 @@ async function extractAndVerifyRuntimes(resourcesDir, platform, arch) {
       "const{DatabaseSync}=require('node:sqlite');const d=new DatabaseSync(':memory:');d.exec('CREATE VIRTUAL TABLE smoke USING fts5(content)');d.close()",
     ]);
     if (platform === 'win32') {
-      const gitDir = path.join(temporary, 'PortableGit');
-      run(path.join(runtimesDir, artifacts.git.filename), ['-y', `-o${gitDir}`]);
+      const gitDir = path.join(temporary, 'MinGit');
+      await fsp.mkdir(gitDir);
+      run('tar', ['-xf', path.join(runtimesDir, artifacts.git.filename), '-C', gitDir]);
       const gitVersion = run(requireFile(path.join(gitDir, 'cmd', 'git.exe'), 'managed Git'), ['--version']);
-      run(requireFile(path.join(gitDir, 'bin', 'bash.exe'), 'managed Git Bash'), ['--version']);
       if (!gitVersion.includes('2.47.1.windows.1')) {
         throw new Error(`Managed Git version mismatch: ${gitVersion}`);
       }

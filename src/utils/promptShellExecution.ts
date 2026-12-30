@@ -25,7 +25,8 @@ type PromptShellTool = Tool & {
   ): Promise<{ data: ShellOut }>
 }
 
-import { isPowerShellToolEnabled } from './shell/shellToolUtils.js'
+import { isBashToolEnabled, isPowerShellToolEnabled } from './shell/shellToolUtils.js'
+import { resolvePlatformDefaultShell } from './shell/resolveDefaultShell.js'
 
 // Lazy: this file is on the startup import chain (main → commands →
 // loadSkillsDir → here). A static import would load PowerShellTool.ts
@@ -78,10 +79,8 @@ export function maskDisabledShellCommands(text: string): string {
  * - Code blocks: ```! command ```
  * - Inline: !`command`
  *
- * @param shell - Shell to route commands through. Defaults to bash.
- *   This is *never* read from settings.defaultShell — it comes from .md
- *   frontmatter (author's choice) or is undefined for built-in commands.
- *   See docs/design/ps-shell-selection.md §5.3.
+ * @param shell - Shell to route commands through. An omitted value uses the
+ *   current platform default. Explicit frontmatter values remain respected.
  */
 export async function executeShellCommandsInPrompt(
   text: string,
@@ -97,13 +96,33 @@ export async function executeShellCommandsInPrompt(
   }
   let result = text
 
-  // Resolve the tool once. `shell === undefined` and `shell === 'bash'` both
-  // hit BashTool. PowerShell only when the runtime gate allows — a skill
-  // author's frontmatter choice doesn't override the user's opt-in/out.
-  const shellTool: PromptShellTool =
-    shell === 'powershell' && isPowerShellToolEnabled()
-      ? getPowerShellTool()
-      : BashTool
+  const selectedShell = shell ?? resolvePlatformDefaultShell()
+  if (selectedShell === 'powershell') {
+    if (!isPowerShellToolEnabled()) {
+      throw new Error(
+        "PowerShell is disabled. Remove CLAUDE_CODE_USE_POWERSHELL_TOOL=0 or set the skill shell to 'bash'.",
+      )
+    }
+    // Resolve the tool once. A frontmatter choice cannot enable a disabled
+    // runtime, but an omitted choice follows the platform default.
+    const shellTool: PromptShellTool = getPowerShellTool()
+    return executePromptShellCommands(text, context, slashCommandName, shellTool)
+  }
+  if (!isBashToolEnabled()) {
+    throw new Error(
+      `Shell '${selectedShell}' is not available. Install Git for Windows to run Bash skill blocks.`,
+    )
+  }
+  return executePromptShellCommands(text, context, slashCommandName, BashTool)
+}
+
+async function executePromptShellCommands(
+  text: string,
+  context: ToolUseContext,
+  slashCommandName: string,
+  shellTool: PromptShellTool,
+): Promise<string> {
+  let result = text
 
   // INLINE_PATTERN's lookbehind is ~100x slower than BLOCK_PATTERN on large
   // skill content (265µs vs 2µs @ 17KB). 93% of skills have no !` at all,
