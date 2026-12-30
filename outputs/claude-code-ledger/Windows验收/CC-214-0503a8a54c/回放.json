@@ -1,0 +1,23 @@
+{
+  "id": "CC-214-0503a8a54c",
+  "rea": {
+    "doctor467file": "ev_e54a5c8081406ac16858deac256e8a662e4b068ade72d3a9f9286df21da0215a",
+    "doctor467dir": "ev_9b68d9571b1a62d2623d92ccaf0919403dee6c9436cb719a78f1543f790f846b"
+  },
+  "cases": [
+    "files",
+    "directories"
+  ],
+  "officialExit": [
+    0,
+    0
+  ],
+  "mossExit": [
+    0,
+    0
+  ],
+  "mossSearchOK": [
+    true,
+    true
+  ]
+}
