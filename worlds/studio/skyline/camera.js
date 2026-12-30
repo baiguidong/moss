@@ -1,10 +1,9 @@
+import {screenPose} from '../framing.js'
 import * as T from '../../../ui/node_modules/three/build/three.module.js'
 
 // Each shot is relative to its furniture pivot, including user rotation and scale.
 const shots = {
   dashboard: ['board',0,0,.09,10.6,0,0],
-  chat: ['executive',-1.19,2.64,-.48,2.54,.12,.07],
-  work: ['executive',1.19,2.64,-.48,2.54,-.12,.07],
   files: ['executive',-2.03,1.72,.88,2.58,0,1.24],
   mail: ['executive',-2.92,1.79,.55,2.64,.16,1.12],
   light: ['executive',2.42,2.42,.04,3.7,-.32,.2],
@@ -26,7 +25,9 @@ export function skylineCamera(cam,layout,groups){
   let active='',last,transition
   function pose(editing){
     const narrow=cam.aspect<.94
-    const isPanel=active&&active!=='dashboard'
+    const screen=screenPose(cam,layout,active)
+    if(screen)return screen
+    const isPanel=shots[active]&&active!=='dashboard'
     const mobile=layout.width<=680
     const inset=editing?340:430
     const margin=(editing||isPanel)&&!mobile?Math.min(.65,inset/layout.width):0
@@ -58,7 +59,7 @@ export function skylineCamera(cam,layout,groups){
     }
     if(mobile&&(isPanel||editing))aim.y-=distance*.17
     if(margin){
-      const shift=distance*.394*margin
+      const shift=distance*.394*margin*cam.aspect
       aim.x+=Math.cos(yaw)*shift
       aim.z-=Math.sin(yaw)*shift
     }

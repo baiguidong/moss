@@ -1,7 +1,8 @@
 import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { skyline } from '../../worlds/studio/templates';
-import { designFromText, original, parsePipe, proposeDesign, samplePipe } from '../src/renderer-react/lib/world-design';
+import { placeItem } from '../../worlds/studio/placement.js';
+import { decorations, proposalFromText, designFromText, original, parsePipe, proposeDesign, samplePipe } from '../src/renderer-react/lib/world-design';
 
 test('Moss sends the current Bob skill and scene guidance with the active template', async () => {
   const previous = Object.getOwnPropertyDescriptor(globalThis, 'window');
@@ -47,4 +48,24 @@ test('invalid geometry and unbounded layouts do not reach the renderer', () => {
   expect(()=>designFromText('{"layout":{"library":{"scale":90}}}',original)).toThrow();
   expect(()=>designFromText('{"layout":{"unknown":{}}}',original)).toThrow();
   expect(()=>parsePipe(Array.from({length:101},(_,i)=>'p'+i+'=sphere(1)').join('\n'))).toThrow();
+});
+
+test('additional objects survive edit, undo snapshot and reload without replacing legacy geometry', () => {
+  const propose = (data,base=original) => proposalFromText(JSON.stringify(data),base);
+  const first = placeItem(propose({pipe:samplePipe}), 'custom',skyline,true);
+  const second = propose({op:'add',name:'球',pipe:'p=sphere(.3)|move(0,0,.3)'},first);
+  const target = second.items![0].id;
+  const placed = placeItem(second,target,skyline,true);
+  expect(placed.pipe).toEqual(first.pipe);
+  expect(placed.layout).toEqual(first.layout);
+  expect(placed.items![0].transform).not.toEqual(first.layout.custom);
+  const edited = propose({op:'edit',target,transform:{angle:42}},placed);
+  expect(edited.items![0].transform.angle).toBe(42);
+  expect(placed.items![0].transform.angle).toBe(0);
+  expect(decorations(designFromText(JSON.stringify(edited),original))).toEqual(decorations(edited));
+  expect(()=>propose({layout:{}},first)).toThrow();
+  expect(()=>propose({op:'edit',target:'missing',pipe:samplePipe},first)).toThrow();
+  expect(()=>propose({op:'delete',target},placed)).toThrow();
+  expect(()=>placeItem(propose({op:'edit',target,transform:{x:-8}},placed),target,skyline)).toThrow();
+  expect(()=>placeItem(propose({op:'edit',target,transform:first.layout.custom},placed),target,skyline)).toThrow();
 });

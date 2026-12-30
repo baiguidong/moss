@@ -59,7 +59,7 @@ function grains() {
 
 function model(parent) {
   const batches = new Map();
-  function add(material, geometry, position, rotation, name = 'today') {
+  function add(material, geometry, position, rotation, name = 'decor') {
     if (geometry.index) {
       const expanded = geometry.toNonIndexed();
       geometry.dispose();
@@ -184,7 +184,7 @@ export function lounge(salon, table) {
 
   const rugMaterial = new T.MeshStandardMaterial({ map: rug, roughness: .98, bumpMap: rug, bumpScale: .004 });
   const carpet = new T.Mesh(new RoundedBoxGeometry(8.46, .018, 4.6, 2, .009), rugMaterial);
-  carpet.name = 'today';
+  carpet.name = 'decor';
   carpet.position.set(0, .012, 1.47);
   carpet.receiveShadow = true;
   salon.add(carpet);

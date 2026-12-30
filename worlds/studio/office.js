@@ -1,5 +1,5 @@
 import * as T from '../../ui/node_modules/three/build/three.module.js'
-import {parsePipe} from '../../ui/src/renderer-react/lib/world-design.ts'
+import {customParts} from './placement.js'
 import {surface} from './lighting.js'
 
 // Pivot coordinates are in room space. Each group carries its own labels and camera targets.
@@ -42,32 +42,6 @@ function boxShadow(parent,x,z,w,d){
   const sheet=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map:new T.CanvasTexture(canvas),transparent:true,depthWrite:false}))
   sheet.rotation.x=-Math.PI/2;sheet.position.set(x,.071,z);sheet.raycast=()=>{}
   parent.add(sheet)
-}
-export function customParts(parent,source){
-  const parts=parsePipe(source)
-  for(const obj of [...parent.children]){
-    obj.geometry.dispose()
-    obj.material.dispose()
-    parent.remove(obj)
-  }
-  for(const part of parts){
-    const [a,b,c]=part.size
-    let shape
-    switch(part.type){
-      case 'box':shape=new T.BoxGeometry(a,c,b);break
-      case 'cyl':shape=new T.CylinderGeometry(a,a,b,48);break
-      case 'sphere':shape=new T.SphereGeometry(a,40,24);break
-      case 'cone':shape=new T.CylinderGeometry(b,a,c,48);break
-      case 'torus':shape=new T.TorusGeometry(a,b,16,60);shape.rotateX(-Math.PI/2);break
-    }
-    const mat=new T.MeshStandardMaterial({color:new T.Color(...part.color),roughness:.41})
-    const o=new T.Mesh(shape,mat)
-    const [x,y,z]=part.position
-    const [rx,ry,rz]=part.rotation.map(T.MathUtils.degToRad)
-    o.position.set(x,z,-y);o.rotation.set(rx,rz,-ry,'YZX')
-    o.name='custom';o.castShadow=o.receiveShadow=true
-    parent.add(o)
-  }
 }
 export function office(scene,template){
   const {placement,finishes}=template
@@ -319,7 +293,7 @@ export function office(scene,template){
       walls[2].visible=z<4.72
       walls[3].visible=x<7.8
     },
-    attach:own,update,print:print.face,
+    groups:{...groups},attach:own,update,print:print.face,
     parent:items.executive,
     shown(id){return groups[family[id]]?.visible!==false},
     point(id,position){

@@ -75,8 +75,8 @@ function buildForest(scene,room,cam,template){
   })
   const sky=display(scene,'window',0,3,-5,19,12)
   const weather=rainfall(sky.mesh)
-  const screen=display(scene,'chat',0,2.82,-.425,3.13,1.59).paint
-  const side=display(scene,'work',-2.38,2.48,-.37,1.03,1.41).paint
+  const screen=display(scene,'chat',0,2.82,-.425,3.13,1.59)
+  const side=display(scene,'work',-2.38,2.48,-.37,1.03,1.41)
   const parts=[],keys=[],pages=[],decor=[]
   room.traverse(o=>{
     if(!o.isMesh)return
@@ -99,6 +99,7 @@ function buildForest(scene,room,cam,template){
   scene.traverse(o=>{
     if(o.material?.emissive?.getHex()===0xfff09a)bulbs.push(o.material)
   })
+  roomLayout.screens={chat:screen.mesh,work:side.mesh}
   const camera=film(cam,roomLayout)
   roomLayout.parent.add(shade,lamps[2])
   const move=createRig(roomLayout.parent,parts)
@@ -134,13 +135,13 @@ function buildForest(scene,room,cam,template){
     const key=JSON.stringify([next.title,next.status,next.messages,next.active,next.pending,next.unread,next.project])
     if(key!==screenKey){
       screenKey=key
-      screen(c=>{
+      screen.paint(c=>{
         c.fillStyle='#103832';c.fillRect(0,0,768,420)
         c.fillStyle='#b9fad3';c.font='bold 36px system-ui';c.fillText(next.project.slice(0,17),44,71,677)
         c.font='bold 53px system-ui';c.fillStyle='#fff9e2';c.fillText(next.title.slice(0,14),44,194,676)
         c.font='36px system-ui';c.fillStyle='#97edcd';c.fillText(next.status+'   ·   '+next.messages+' 条消息',44,316)
       })
-      side(c=>{
+      side.paint(c=>{
         c.fillStyle='#222d38';c.fillRect(0,0,768,1100)
         c.font='bold 102px system-ui'
         ;['MOSS','执行 '+next.active,'待办 '+next.pending,'未读 '+next.unread].forEach((label,i)=>{
@@ -159,5 +160,9 @@ function buildForest(scene,room,cam,template){
     for(const page of pages)page.position.z=reduced?0:-.82*(1-T.MathUtils.clamp(age/2000,0,1))
     keys.forEach((key,i)=>{if(i===7||i===43)key.position.y=working&&!rest?-.032*Math.max(0,Math.sin(time*15)*(i===7?1:-1)):0})
   }
-  return {camera,roomLayout,anchors,paths,updateScene,frame}
+  function hitTest(item){
+    if(item?.object===screen.mesh)return 'chat'
+    if(item?.object===side.mesh)return item.uv.y<.23?'mail':item.uv.y<.46?'pending':'work'
+  }
+  return {camera,roomLayout,anchors,paths,updateScene,frame,hitTest}
 }

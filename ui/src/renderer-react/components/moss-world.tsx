@@ -5,7 +5,7 @@ import { WorldEditor } from './world-editor';
 import { original } from '../lib/world-design';
 import { readRoom, readAtmosphere, roomKey, type Atmosphere } from '../lib/world-preferences';
 import { forestOffice, worldTemplates, type WorldTemplate } from '../../../../worlds/studio/templates';
-import { Armchair, ArrowLeft, BookOpen, ChevronRight, ClipboardCheck, Cloud, Folder, House, Lamp, Leaf, List, Mail, MessagesSquare, Monitor, Moon, Notebook, Palette, Plus, Printer, RotateCw, Sun, Tags } from 'lucide-react';
+import { Armchair, ArrowLeft, BookOpen, ChevronRight, ClipboardCheck, Cloud, Folder, House, Lamp, List, Mail, MessagesSquare, Monitor, Moon, Notebook, Plus, Printer, RotateCw, Sun, Tags } from 'lucide-react';
 import { loadWorldAssets, localDay, worldState, type WorldAsset, type WorldSource } from '../lib/world-state';
 import type { PendingWorkItem } from '../lib/pending-work-items';
 import type { Project } from '../types';
@@ -17,7 +17,7 @@ const stations = {
   chat: ['会话', Monitor], projects: ['项目', BookOpen], today: ['今日新增', Notebook],
   history: ['会话记录', MessagesSquare], work: ['运行中', List], pending: ['待处理', ClipboardCheck],
   mail: ['通知', Mail], output: ['成果', Printer], files: ['资料', Folder], bot: ['Moss', Armchair],
-  machine: ['计算资源', Cloud], window: ['窗景', Moon], light: ['照明', Lamp], plants: ['绿植', Leaf], decor: ['房间配色', Palette],
+  machine: ['计算资源', Cloud],
 } as const;
 type Station = keyof typeof stations;
 const ids = Object.keys(stations) as Station[];
@@ -148,9 +148,7 @@ export default function MossWorld(props: Props) {
     setZone(0);
     setFocus('');
     setFromDashboard(false);
-    setLabels(!template.dashboard);
-    setTheme(0);
-    setPlant(0);
+    setLabels(false);
   }, [template]);
   function switchTemplate(active: string) {
     const next = { ...room, active };
@@ -200,8 +198,6 @@ export default function MossWorld(props: Props) {
   const [ready, setReady] = React.useState(false);
   const [turn,setTurn] = React.useState(0);
   const [zone, setZone] = React.useState(0);
-  const [theme, setTheme] = React.useState(0);
-  const [plant, setPlant] = React.useState(0);
   const atmosphereKey = JSON.stringify(['moss.atmosphere.v1',props.account]);
   const [atmosphere, setAtmosphere] = React.useState(() => readAtmosphere(atmosphereKey));
   React.useEffect(() => setAtmosphere(readAtmosphere(atmosphereKey)), [atmosphereKey]);
@@ -211,7 +207,7 @@ export default function MossWorld(props: Props) {
     try { localStorage.setItem(atmosphereKey, JSON.stringify(next)); }
     catch { setNotice('环境设置只在本次打开时生效'); }
   }
-  const [labels, setLabels] = React.useState(true);
+  const [labels, setLabels] = React.useState(false);
   const [fallback, setFallback] = React.useState(false);
   const [failed, setFailed] = React.useState(false);
   const [filter, setFilter] = React.useState('');
@@ -238,8 +234,17 @@ export default function MossWorld(props: Props) {
     pending: state.pending.length, mail: state.counts.unread, work: state.active.length,
     files: uploads.length, output: results.length,
   };
+  const enabled = {
+    dashboard: !!template.dashboard && !fallback, menu: true, machine: true,
+    chat: !!state.sessions.length, history: !!state.sessions.length, work: !!state.active.length,
+    bot: !!(state.sessions.length || state.pending.length), mail: !!notifications.length,
+    pending: !!state.pending.length, projects: !!state.projects.length, today: !!state.newSessions.length,
+    files: !!uploads.length, output: !!results.length,
+  };
+  const [preview, setPreview] = React.useState('');
   const snapshot = {
-    ...atmosphere, plant, theme, zone, turn, focus, design, editing,
+    ...atmosphere, plant: design.plant ?? 0, theme: design.theme ?? 0, zone, turn,
+    focus: focus === 'menu' ? '' : focus, design, editing, enabled, preview: editing ? preview : '',
     daily: state.daily, sessionCount: state.sessions.length, files: uploads.length,
     sessionTitles: state.sessions.slice(0, 4).map(session => session.title || '新会话'),
     pendingTitles: state.pending.slice(0, 4).map(item => item.title),
@@ -289,7 +294,7 @@ export default function MossWorld(props: Props) {
     const close = (event: KeyboardEvent) => { if (event.key === 'Escape' && !event.defaultPrevented) goBack(); };
     const target=popup||window;
     target.addEventListener('keydown', close);
-    const timer = setTimeout(() => setShowPanel(true), fallback || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 720);
+    const timer = setTimeout(() => setShowPanel(true), focus === 'menu' || fallback || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400);
     return () => { target.removeEventListener('keydown', close); clearTimeout(timer); };
   }, [focus, fallback, popup, fromDashboard]);
   React.useEffect(() => { if (projectId && !project) setProjectId(null); }, [projectId, project]);
@@ -309,7 +314,18 @@ export default function MossWorld(props: Props) {
     const search = <input type="search" value={filter} placeholder="搜索" onChange={event => setFilter(event.target.value)} />;
     if (focus === 'menu') return <>
       {fallback && <p>此设备无法显示 3D 场景</p>}
-      {ids.filter(id => id !== 'menu' && (id !== 'dashboard' || (template.dashboard && !fallback)) && !(fallback && ['window','light','plants','decor'].includes(id))).map(id => {
+      {!fallback && <>
+        <div className="world-menu-actions">
+          <button title="左转 90°" onClick={()=>setTurn(n=>n-1)}><RotateCcw /></button>
+          <button title="正面视角" onClick={()=>{setZone(0);studio.current?.reset?.();}}><Compass/></button>
+          <button title="右转 90°" onClick={()=>setTurn(n=>n+1)}><RotateCw /></button>
+          <button title="切换物件标签" aria-pressed={labels} onClick={()=>{setLabels(!labels);goBack();}}><Tags /></button>
+          <button title="刷新" onClick={refresh}><RotateCw /></button>
+        </div>
+        <Environment value={atmosphere} adjust={adjust}/>
+      </>}
+      <button onClick={() => props.onNew(project)}><Plus />新建会话</button>
+      {ids.filter(id => id !== 'menu' && enabled[id]).map(id => {
         const [label, Icon] = stations[id];
         return <button key={id} className="world-entry" onClick={() => setFocus(id)}>
           <Icon /><span className="flex-1 text-left">{label}</span>{counts[id]}<ChevronRight />
@@ -339,13 +355,6 @@ export default function MossWorld(props: Props) {
       </>;
     }
     if (focus === 'machine') return <button onClick={props.onResources}><Cloud />打开资源概览</button>;
-    if (focus === 'window') return <Weather value={atmosphere} adjust={adjust} />;
-    if (focus === 'light') return <Lighting value={atmosphere} adjust={adjust} />;
-    if (focus === 'plants' || focus === 'decor') {
-      const plants = focus === 'plants';
-      return (plants ? ['苔绿','银叶','秋枫'] : ['松林','青苔','桉树']).map((name, i) =>
-        <button key={name} aria-pressed={(plants ? plant : theme) === i} onClick={() => plants ? setPlant(i) : setTheme(i)}><Palette />{name}</button>);
-    }
     const list = focus === 'today' ? state.newSessions : focus === 'work' ? state.active : state.sessions;
     return <>
       {focus === 'bot' && <p>{status} · {state.active.length} 个会话运行中</p>}
@@ -361,16 +370,13 @@ export default function MossWorld(props: Props) {
   const view = <div className="moss-world" data-activity={state.activity} data-template={template.id} data-focus={focus}
     style={popup ? { position: 'fixed', inset: 0 } : undefined}>
     <div ref={host} className="world-stage" />
+    <div className="world-hover" aria-hidden="true" />
     {!ready && !fallback && <div className="world-loading">正在布置工作室…</div>}
     {!editing && <div className="world-tools">
     <div className="world-toolbar">
       {focus ? <button onClick={goBack}><ArrowLeft />{fromDashboard ? '返回大屏' : '返回房间'}</button> : <>
         {project && <button title="返回主工作室" onClick={() => goRoom(null)}><House /></button>}
         {project && <button className="world-project" onClick={() => props.onProject(project)}><span className="truncate">{project.name}</span></button>}
-        <button onClick={() => setFocus('today')}><Notebook />今日会话 {props.sessionState === 'loading' ? '…' : '+' + state.newSessions.length}</button>
-        <button onClick={() => setFocus('projects')}><BookOpen />新项目 {state.newProjects.length}</button>
-        <button title="切换物件标签" aria-pressed={labels} onClick={() => setLabels(!labels)}><Tags /></button>
-        <button title="刷新" onClick={refresh}><RotateCw /></button>
       </>}
       {!focus && templates.length > 1 && <label className="world-template" title="切换房间模板">
         <Layers /><span>{template.name}</span>
@@ -378,39 +384,36 @@ export default function MossWorld(props: Props) {
           {templates.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}
         </select>
       </label>}
-      {!focus && <button title="布置房间" onClick={()=>{setZone(0);setEditing(true);}}><PencilRuler /><span>布置</span></button>}
+      {!focus && <button title="布置房间" onClick={()=>{setZone(0);setPreview('');setEditing(true);}}><PencilRuler /><span>布置</span></button>}
       <button title={popup?'回到主窗口':'独立窗口'} onClick={()=>popup?popup.close():detach()}>
         {popup?<PanelLeftClose/>:<ExternalLink/>}
       </button>
     </div>
-    {!focus && !fallback && <Environment value={atmosphere} adjust={adjust}/>}
     </div>}
     {notice && <div role="alert" className="world-retry">{notice}</div>}
-    {editing && <WorldEditor key={template.id} initial={design} template={template} templates={templates}
-      onTemplateChange={active => setRoom({ ...room, active })}
+    {editing && <WorldEditor onPreview={setPreview} key={template.id} initial={design} template={template} templates={templates}
+      onTemplateChange={active => { setPreview(''); setRoom({ ...room, active }); }}
       onChange={next => setRoom({ ...room, designs: { ...room.designs, [template.id]: next } })}
       onFinish={finish}/>}
-    {!focus && !fallback && <div className="world-orbit">
-      <button title="左转 90°" onClick={()=>setTurn(n=>n-1)}><RotateCcw /></button>
-      <button title="正面视角" onClick={()=>{setZone(0);studio.current?.reset?.();}}><Compass/></button>
-      <button title="右转 90°" onClick={()=>setTurn(n=>n+1)}><RotateCw /></button>
+    {editing && <div className="world-orbit">
+      <button title="回到全景" onClick={()=>{setPreview('');studio.current?.reset?.();}}><Compass/></button>
     </div>}
-    {(failed || props.sessionState === 'error') && <button className="world-retry" onClick={refresh}>读取失败，重试</button>}
+    {(failed || assets.failures > 0 || props.sessionState === 'error') && <button className="world-retry" onClick={refresh}>读取失败，重试</button>}
     <div ref={markers} hidden={!ready || !!focus || editing || !labels}>
       {ids.map(id => {
         const [text, Icon] = stations[id];
-        return <button key={id} hidden className="world-pin" data-pin={id} onClick={() => setFocus(id)}><Icon />{text} {counts[id]}</button>;
+        return <button key={id} hidden disabled={!enabled[id]} className="world-pin" data-pin={id} onClick={() => setFocus(id)}><Icon />{text} {counts[id]}</button>;
       })}
     </div>
     {(!focus || focus === 'dashboard') && !editing && <div className="world-dock">
-      {((template.dashboard && !fallback ? ['dashboard','chat','projects','pending','output','bot'] : ['chat','projects','pending','mail','output','bot']) as Station[]).map(id => {
+      {((enabled.dashboard ? ['dashboard','chat','projects','pending'] : ['chat','projects','pending']) as Station[]).map(id => {
         const [name, Icon] = stations[id];
-        return <button key={id} title={name} aria-label={name} aria-pressed={id === focus} onClick={() => {
+        return <button key={id} disabled={!enabled[id]} title={name} aria-label={name} aria-pressed={id === focus} onClick={() => {
           setFromDashboard(focus === 'dashboard' && id !== 'dashboard');
           setFocus(id === focus ? '' : id);
-        }}><Icon /><span>{id === 'bot' ? status : name}</span>{counts[id]}</button>;
+        }}><Icon /><span>{name}</span>{id === 'pending' && !!state.pending.length && <b>{state.pending.length}</b>}</button>;
       })}
-      <button title="更多物件" aria-label="更多物件" onClick={() => setFocus('menu')}><List /></button>
+      <button title="更多物件" aria-label="更多物件" onClick={() => { setFromDashboard(focus === 'dashboard'); setFocus('menu'); }}><List /></button>
     </div>}
     {!focus && !editing && !fallback && <div className="world-zones">
       {template.camera.zones.map(({x, name}) => <button key={x} aria-pressed={zone === x} onClick={() => setZone(x)}>{name}</button>)}
@@ -418,7 +421,7 @@ export default function MossWorld(props: Props) {
     {focus === 'dashboard' && <div className="world-dashboard-links">
       {(['chat','projects','today','work','pending','mail','files','output','history','machine','bot'] as Station[]).map(id => {
         const [name, Icon] = stations[id];
-        return <button key={id} onClick={() => { setFromDashboard(true); setFocus(id); }}>
+        return <button key={id} disabled={!enabled[id]} onClick={() => { setFromDashboard(true); setFocus(id); }}>
           <Icon size={17}/>{name}<span>{id === 'bot' ? status : counts[id]}</span>
         </button>;
       })}

@@ -20,7 +20,13 @@ try{
     await page.screenshot({path:'dist/office-'+name+'.png'})
     console.log(name)
   }
-  const dock=name=>p.locator('.world-dock').getByTitle(name,{exact:true}).click()
+  const dock=async name=>{
+    if(name==='成果'){
+      await p.getByTitle('更多物件').click()
+      return p.locator('.world-entry').filter({hasText:name}).click()
+    }
+    return p.locator('.world-dock').getByTitle(name,{exact:true}).click()
+  }
   async function pixelCheck(){
     const read=()=>p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>{
       const c=document.createElement('canvas')
@@ -37,11 +43,12 @@ try{
   }
   await shot('day')
   await pixelCheck()
-  await p.getByTitle('切换物件标签').click()
+  await p.getByTitle('更多物件').click()
   for(const side of ['right','back','left','front']){
     await p.getByTitle('右转 90°').click()
     await shot(side)
   }
+  await p.getByText('返回房间').click()
   const box=await p.locator('canvas').boundingBox()
   for(let i=0;i<2;i++){
     await p.mouse.move(box.x+box.width*.75,box.y+box.height*.5)
@@ -50,6 +57,7 @@ try{
     await p.mouse.up()
   }
   await shot('drag')
+  await p.getByTitle('更多物件').click()
   await p.getByTitle('正面视角').click()
   await p.getByTitle('切换物件标签').click()
   for(const [name,key] of [['项目','projects'],['成果','output']]){
@@ -64,6 +72,7 @@ try{
   await p.getByText('让 Moss 设计').click()
   await p.waitForFunction(()=>document.querySelector('.script').value.includes('torus'))
   await shot('design')
+  await p.locator('.world-editor summary').click()
   const script=p.locator('.script')
   const valid=await script.inputValue()
   await script.fill('x = box(1,2,-2)')

@@ -163,7 +163,7 @@ function panel(ctx, { x, y, w, h, id, title }, count) {
   if (count !== undefined) label(ctx, numeral.format(count), x + w - 53, y + 39, {
     size: 29, weight: 620, color: accent, align: 'right',
   })
-  path(ctx, [[x + w - 35, y + 32], [x + w - 27, y + 39], [x + w - 35, y + 46]], textMuted, 2.5)
+  if(count)path(ctx, [[x + w - 35, y + 32], [x + w - 27, y + 39], [x + w - 35, y + 46]], textMuted, 2.5)
   path(ctx, [[x + 20, y + 75], [x + w - 20, y + 75]], '#274156')
 }
 
@@ -280,7 +280,7 @@ function network(ctx, data, statusColor) {
     icon(ctx, id, x - w / 2 + 20, y - 15, 30, highlight)
     label(ctx, title, x - w / 2 + 70, y - 13, { size: 29, weight: 650, maxWidth: w - 91 })
     label(ctx, numeral.format(data[field]), x - w / 2 + 70, y + 18, { size: 28, color: highlight, weight: 570 })
-    path(ctx, [[x + w / 2 - 23, y - 5], [x + w / 2 - 17, y + 1], [x + w / 2 - 23, y + 7]], '#64a1b7')
+    if(data.enabled?.[id])path(ctx, [[x + w / 2 - 23, y - 5], [x + w / 2 - 17, y + 1], [x + w / 2 - 23, y + 7]], '#64a1b7')
   })
 }
 
@@ -292,7 +292,7 @@ function shortcuts(ctx, data) {
     icon(ctx, id, x + 37, y + 39, 36, accent)
     label(ctx, title, x + 107, y + 38, { size: 34, weight: 640 })
     label(ctx, detail(data), x + 107, y + 80, { size: 29, color: textMuted, maxWidth: w - 160 })
-    path(ctx, [[x + w - 39, y + 49], [x + w - 30, y + 57], [x + w - 39, y + 65]], textMuted, 3)
+    if(data.enabled?.[id])path(ctx, [[x + w - 39, y + 49], [x + w - 30, y + 57], [x + w - 39, y + 65]], textMuted, 3)
   }
 }
 
@@ -375,7 +375,7 @@ export function dashboard(parent) {
 
   function update(snapshot) {
     const data = {
-      project: snapshot.project, scope: snapshot.scope, status: snapshot.status ?? '休息中',
+      enabled: snapshot.enabled, project: snapshot.project, scope: snapshot.scope, status: snapshot.status ?? '休息中',
       activity: snapshot.activity ?? 'resting', loading: snapshot.loading,
       failures: snapshot.failures, files: snapshot.files ?? 0, resultCount: snapshot.resultCount ?? 0,
       projects: snapshot.projects ?? 0, pending: snapshot.pending ?? 0, unread: snapshot.unread ?? 0,

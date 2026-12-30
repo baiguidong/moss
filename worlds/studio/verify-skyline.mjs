@@ -53,6 +53,7 @@ try{
   }
   await text('返回房间')
   await p.selectOption('#phase','waiting')
+  await title('更多物件')
   await title('昼夜切换')
   await title('雨天')
   await shot('night')
@@ -65,6 +66,7 @@ try{
   await title('左转 90°')
   await shot('city')
   await title('正面视角')
+  await text('返回房间')
   await p.setViewportSize({width:390,height:844})
   await shot('portrait')
   await moving()

@@ -261,7 +261,7 @@ export function desk(parent) {
     face.position.set(x, y, z);
     face.translateZ(.058);
     parent.add(face);
-    return { context, map };
+    return { context, map, face };
   });
 
   // Brushed brass task lamp with a curved arm and recessed diffuser.
@@ -334,6 +334,16 @@ export function desk(parent) {
 
   let content = '';
   return {
+    screens: { chat: screens[0].face, work: screens[1].face },
+    hit(item) {
+      if (item?.object === screens[0].face) return 'chat';
+      if (item?.object !== screens[1].face) return;
+      const x = item.uv.x * 1024 - 40;
+      const y = (1 - item.uv.y) * 584;
+      if (y >= 102 && y <= 234 && x >= 0 && x % 240 <= 222)
+        return ['work', 'pending', 'mail', 'files'][Math.floor(x / 240)];
+      return y > 258 ? 'history' : 'work';
+    },
     update(data) {
       light.emissiveIntensity = 2 * (data.brightness ?? 45) / 100;
       envelopes.forEach((letter, i) => { letter.visible = i < (data.unread ?? 0); });

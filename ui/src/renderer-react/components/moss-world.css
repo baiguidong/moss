@@ -36,8 +36,8 @@
 .world-lighting button:is([aria-pressed=true],:hover),.world-environment button[aria-expanded=true] {
   color:var(--primary-foreground); background:var(--primary);
 }
-.world-environment .world-lighting {
-  position:absolute; right:0; top:calc(100% + 6px);
+.world-detail .world-environment .world-lighting {
+  flex-basis:100%;
   width:min(266px,calc(100cqw - 26px)); padding:14px;
   background:var(--background); border-radius:8px; border:1px solid var(--border);
   box-shadow:0 4px 20px #0c211d29;
@@ -79,15 +79,14 @@
   box-shadow:0 8px 38px #06171040;
 }
 .world-detail h3{font-weight:600;font-size:16px;margin:0 0 12px}
-.world-detail:is([data-station=light],[data-station=window]) {height:max-content; width:min(280px,calc(100% - 28px))}
-.world-detail[data-station=window]>button{display:inline-flex; margin-right:6px}
+
 .world-detail>input{background:var(--muted);color:var(--foreground);width:100%;padding:8px 10px;border-radius:6px;margin:6px 0}
 .world-detail>p {padding:10px;color:var(--muted-foreground)}
 .world-detail .world-entry {width:100%;text-align:left;min-height:42px;border-bottom:1px solid var(--border)}
 .world-entry small{opacity:.8}
 .world-dock>p{white-space:normal;max-width:160px}
 @container (max-width: 940px){
-  .world-environment>button>span{display:none}
+  .world-toolbar .world-project{max-width:100px}
 }
 @container (max-width: 680px){
   .world-zones{display:flex}
@@ -113,13 +112,19 @@
 .world-editor button.design-action{background:var(--primary);color:var(--primary-foreground)}
 .world-editor button:disabled{opacity:.45}
 .world-editor p[role=alert]{color:var(--destructive)}
-@container (max-width:680px){.world-editor{top:auto;bottom:10px;max-height:50%;width:calc(100% - 20px)}}
+@container (max-width:680px){
+  .world-editor{
+    top:50%;bottom:10px;max-height:none;width:calc(100% - 20px);
+    clip-path:inset(0 round 8px);
+  }
+  .world-editor>div:last-child{position:sticky;bottom:-16px;padding:8px 0;background:var(--background)}
+}
 .world-orbit{position:absolute;bottom:14px;right:12px;display:flex;background:var(--background);border-radius:8px;padding:4px;border:1px solid var(--border)}
 .world-orbit button{padding:8px;cursor:pointer;border-radius:5px}
 .world-orbit button:hover{color:var(--primary)}
 .world-orbit svg{width:16px;height:16px}
 @container (max-width:920px){.world-orbit{bottom:74px;flex-direction:column}}
-.world-editor ~ .world-orbit{left:12px;right:auto}
+.world-editor ~ .world-orbit{left:12px;right:auto;bottom:auto;top:12px}
 .world-dashboard-links { display:none }
 @container (max-aspect-ratio: 6/5) {
   .moss-world[data-focus=dashboard] .world-stage { top:68px; height:min(43%,63cqw); }
@@ -135,4 +140,60 @@
   }
   .world-dashboard-links :is(svg,button:hover) {color:var(--primary)}
   .world-dashboard-links span {margin-left:auto;font-variant-numeric:tabular-nums}
+}
+
+.moss-world {
+  --world-glass:color-mix(in srgb,#161c1b 82%,transparent);
+  --world-edge:color-mix(in srgb,var(--border) 26%,transparent);
+}
+.moss-world :is(.world-tools .world-toolbar,.world-dock,.world-zones,.world-pin,.world-orbit,.world-detail:not(.world-editor)) {
+  background:var(--world-glass);
+  border-color:var(--world-edge);
+  color:#faf9f5;
+  backdrop-filter:blur(16px);
+  box-shadow:0 4px 16px #12161024;
+}
+.moss-world .world-detail:not(.world-editor){
+  --background:#192120;
+  --foreground:#faf9f5;
+  --muted:#ffffff14;
+  --muted-foreground:#d1d8d6;
+  --border:#ffffff24;
+  background:color-mix(in srgb,var(--background) 94%,transparent);
+  height:fit-content;
+  max-height:calc(100% - 90px);
+  bottom:auto;
+  color-scheme:dark;
+}
+.world-detail:not(.world-editor) input::placeholder{color:#bdc7c5}
+.world-detail:not(.world-editor) h3+button:has(+input){position:absolute;top:10px;right:14px}
+.world-detail .world-environment,.world-menu-actions{
+  position:static;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  background:none;box-shadow:none;border:0;border-bottom:1px solid var(--border);border-radius:0;
+  max-width:100%;padding:4px 0 8px;
+}
+.world-menu-actions button{padding:9px;cursor:pointer;border-radius:6px}
+.world-menu-actions svg{width:16px;height:16px}
+.world-menu-actions button:is(:hover,[aria-pressed=true]),.world-template:hover,.world-orbit button:hover{
+  color:#fff;background:#ffffff24;
+}
+.world-dock b{font-size:11px;line-height:18px;min-width:18px;padding:0 4px;border-radius:9px;background:#f6bd79;color:#362419}
+.moss-world :is(.world-dock,.world-dashboard-links) button:disabled{opacity:.5;cursor:default;background:none;color:inherit}
+.world-toolbar .world-template{margin-right:4px;border-right:1px solid var(--world-edge);border-radius:0}
+.world-template option{color:var(--foreground);background:var(--background)}
+.world-hover{position:absolute;pointer-events:none;display:none}
+.moss-world[data-hover]:not([data-hover=""]) .world-hover{
+  display:block;left:var(--hover-x);top:var(--hover-y);width:20px;height:20px;
+  border:1px solid #fff9;border-radius:50%;box-shadow:0 0 12px #ffffff70;transform:translate(-50%,-50%);
+}
+.world-editor .world-finish{display:flex;align-items:center;gap:8px}
+.world-editor .world-finish select{min-width:0;flex:1}
+.world-editor [role=status]{color:var(--foreground);padding:8px 0}
+@container(max-width:680px){
+  .moss-world .world-detail:not(.world-editor){top:auto;bottom:10px;max-height:52%}
+  .world-tools .world-toolbar{flex-wrap:nowrap}
+  .world-toolbar .world-project{min-width:0}
+  .world-toolbar .world-project span{min-width:0}
+  .world-dock button{min-width:40px;min-height:38px}
+  .world-dock{bottom:10px}
 }

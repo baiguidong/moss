@@ -1,3 +1,4 @@
+import {screenPose} from './framing.js'
 import * as T from '../../ui/node_modules/three/build/three.module.js'
 const v=(...a)=>new T.Vector3(...a)
 const path={
@@ -15,6 +16,8 @@ export function film(cam,office){
   const home={zone:0,yaw:-.29,pitch:.405,zoom:1}
   let transit,previous='',active='',focus
   function shot(editing=false){
+    const screen=office&&screenPose(cam,office,active)
+    if(screen)return screen
     const narrow=cam.aspect<.85
     let [x,y,z,r,a,b]=path[active]||[narrow?(home.zone||-.1):-.32,1.95,narrow&&home.zone?(home.zone<0?-.42:1.78):.92,home.zoom*(narrow?12:Math.max(13.2,27/cam.aspect)),home.yaw,home.pitch]
     if(focus&&['plants','light'].includes(active)){
@@ -24,7 +27,7 @@ export function film(cam,office){
     if(active&&narrow)r*=active==='seat'||active==='bot'?1.83:1.28
     if(office){
       const narrow=cam.aspect<.91
-      if(!active){
+      if(!active||!path[active]||office.screens[active]){
         x=narrow?home.zone:0
         y=1.97;z=narrow?(home.depth??0):0
         a=home.yaw
@@ -41,7 +44,7 @@ export function film(cam,office){
       x=aim.x;y=aim.y;z=aim.z
       a+=office.angle(active)
       r*=office.scale(active)
-      if(active||editing){
+      if((path[active]&&!office.screens[active])||editing){
         if(office.width<=680)y-=r*.139
         else {
           const width=editing?334:430

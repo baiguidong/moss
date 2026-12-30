@@ -2,7 +2,7 @@ import * as T from '../../../ui/node_modules/three/build/three.module.js'
 import {mountRoom} from '../runtime.js'
 import {surface} from '../lighting.js'
 import {createRig} from '../motion.js'
-import {customParts} from '../office.js'
+import {customParts} from '../placement.js'
 import asset from '../studio.asset.json'
 import {architecture} from './architecture.js'
 import {skylineCamera} from './camera.js'
@@ -132,6 +132,7 @@ function build(scene,room,cam,template,renderer){
   const light=luminaires(scene,groups,template.light)
   const rootFor=id=>groups[family[id]||'executive']
   const roomLayout={
+    groups:{...groups},screens:office.screens,
     cutaway(cam){
       shell.cutaway(cam)
       groups.board.visible=cam.position.z>groups.board.position.z-.1
@@ -182,6 +183,7 @@ function build(scene,room,cam,template,renderer){
   }
   function hitTest(item){
     if(item?.object===board.screen)return {dashboard:board.hit(item.uv)}
+    return office.hit(item)
   }
   return {camera,roomLayout,anchors,paths:{},updateScene,frame,hitTest}
 }
