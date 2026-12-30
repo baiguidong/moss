@@ -449,7 +449,8 @@ export function getSnippetForTwoFileDiff(
   const cutoff = full.lastIndexOf('\n', DIFF_SNIPPET_MAX_BYTES)
   const kept =
     cutoff > 0 ? full.slice(0, cutoff) : full.slice(0, DIFF_SNIPPET_MAX_BYTES)
-  const remaining = countCharInString(full, '\n', kept.length) + 1
+  // At a line boundary the separator already counts the first omitted line.
+  const remaining = countCharInString(full, '\n', kept.length) + (cutoff > 0 ? 0 : 1)
   return `${kept}\n\n... [${remaining} lines truncated] ...`
 }
 
