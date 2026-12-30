@@ -81,6 +81,7 @@ export function createMossClient(transport, platform = {}) {
   getCapabilities: () => transport.invoke('host:capabilities'),
   screenCapture: {
     start: (payload = {}) => transport.invoke('screen-capture:start', payload),
+    abort: requestId => transport.invoke('screen-capture:abort', requestId),
     onShortcut: (callback) => {
       const handler = payload => callback(payload);
       transport.on('screen-capture:shortcut', handler);

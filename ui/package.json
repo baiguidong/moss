@@ -28,6 +28,7 @@
     "test:session-task-inbox": "node scripts/build-hostd.mjs && node scripts/build-direct.mjs && electron tests/session-task-inbox.electron.mjs",
     "test:managed-shells-cdp": "node scripts/build-hostd.mjs && node scripts/build-direct.mjs && node scripts/build-renderer.mjs && node scripts/test-managed-shells-cdp.mjs",
     "test:chat-selection": "node scripts/test-chat-selection.mjs",
+    "test:screen-capture": "node scripts/build-hostd.mjs && node scripts/build-direct.mjs && node scripts/build-renderer.mjs && node scripts/test-screen-capture-cdp.mjs",
     "test:app-ui-bridge": "electron tests/app-ui-bridge.electron.mjs",
     "check": "node ../packages/host-contracts/scripts/generate.mjs --check && node ../packages/app-sdk/scripts/export-types.mjs --check && node ../packages/app-sdk/scripts/export-contracts.mjs --check && node --check scripts/test-main-services.mjs && node --check tests/helpers/main-services-smoke.mjs && node --check src/main.mjs && node --check src/session-control-ipc.mjs && node --check src/session-database.mjs && node --check src/project-store.mjs && node --check src/session-paths.mjs && node --check src/session-persistence.mjs && node --check src/session-history-service.mjs && node --check src/shared/project-normalization.mjs && node --check src/shared/session-normalization.mjs && node --check src/shared/session-history-display.mjs && node --check src/shared/json-files.mjs && node --check src/shared/keyed-queue.mjs && node --check src/shared/string-list.mjs && node --check src/project-assets.mjs && node --check src/session-task-service.mjs && node --check src/session-prompt-preparation.mjs && node --check src/workspace-files.mjs && node --check src/workspace-watcher.mjs && node --check src/workspace-paths.mjs && node --check src/shared/file-path-utils.mjs && node --check src/preload.mjs && node --check src/terminal-preload.mjs && node --check src/terminal-service.mjs && node --check src/desktop-agents.mjs && node --check src/apps/app-launch-policy.mjs && node --check src/apps/app-runtime-ipc.mjs && node --check src/apps/app-platform-host.mjs && node --check src/apps/app-local-host.mjs && node --check src/apps/app-resources.mjs && node --check src/apps/cloud-storage.mjs && node --check src/desktop-settings.mjs && node --check src/desktop-mcp-settings.mjs && node --check src/apps/app-trace-host.mjs && node --check src/apps/app-session-source-host.mjs && node --check src/enterprise-account-client.mjs && node --check src/remote-session-reconcile.mjs && node --check src/remote-direct-oauth.mjs && node --check src/remote-direct-auth-window.mjs && node --check src/remote-direct-tls.mjs && node --check src/remote-direct-transport.mjs && node --check src/moss-cron-scheduler.mjs && node --check src/agent-mail-client.mjs && node --check src/agent-mail-store.mjs && node --check src/agent-mail-poller.mjs && node --check src/file-system-ipc.mjs && node --check src/update-capabilities.mjs && node --check src/update-release-service.mjs && node --check src/update-download-service.mjs && node --check src/update-coordinator.mjs && node --check src/update-install-lifecycle.mjs && node --check src/update-ipc-handlers.mjs && node --check src/update-ipc.mjs && node --check src/auto-updater-service.mjs && node --check scripts/write-update-checksums.mjs && node --check src/runtime/runtime-manifest.mjs && node --check scripts/dev.mjs && node --check scripts/build-renderer.mjs && node --check scripts/build-direct.mjs && node --check scripts/prepare-terminal.mjs && node --check scripts/clean-installers.mjs && node --check scripts/copy-build-resources.mjs && node --check scripts/download-runtimes.mjs && node --check scripts/after-pack.mjs && node --check scripts/verify-package.mjs && tsc --noEmit && tsc --noEmit -p src/apps/mcp-app-ui/tsconfig.json",
     "verify:package": "node scripts/verify-package.mjs",
@@ -235,7 +236,7 @@
         "NSMicrophoneUsageDescription": "Moss uses the microphone only when you start voice input or authorize an App.",
         "NSSpeechRecognitionUsageDescription": "Moss uses system speech recognition only when you start voice input.",
         "NSCameraUsageDescription": "Moss uses the camera only when an authorized App requests it.",
-        "NSScreenCaptureUsageDescription": "Moss reads windows of applications you authorize for Computer Use.",
+        "NSScreenCaptureUsageDescription": "Moss captures screenshots you request and reads windows you authorize for Computer Use.",
         "NSAccessibilityUsageDescription": "Moss controls applications only after you enable Computer Use and authorize the application."
       },
       "target": [
@@ -359,6 +360,7 @@
   },
   "patchedDependencies": {
     "@aiden0z/pptx-renderer@1.3.0": "patches/@aiden0z%2Fpptx-renderer@1.3.0.patch",
-    "@open-file-viewer/core@0.1.45": "patches/@open-file-viewer%2Fcore@0.1.45.patch"
+    "@open-file-viewer/core@0.1.45": "patches/@open-file-viewer%2Fcore@0.1.45.patch",
+    "react-screenshots@0.6.2": "patches/react-screenshots@0.6.2.patch"
   }
 }

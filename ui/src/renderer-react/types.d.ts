@@ -1482,7 +1482,9 @@ declare global {
       getStatus: () => Promise<any>;
       getCapabilities: () => Promise<import('../shared/host-capabilities.mjs').HostCapabilities>;
       screenCapture: {
-        start: (payload?: { hideMoss?: boolean }) => Promise<{ name: string; path: string; size: number } | null>;
+        start: (payload?: { hideMoss?: boolean; requestId?: string; dark?: boolean }) =>
+          Promise<{ name: string; path: string; size: number } | { files: { name: string; path: string; size: number }[] } | null>;
+        abort: (requestId: string) => Promise<void>;
         onShortcut: (callback: (payload: { hideMoss: boolean }) => void) => () => void;
       };
       confirmations: {
