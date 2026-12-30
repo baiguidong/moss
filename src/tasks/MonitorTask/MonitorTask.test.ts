@@ -142,7 +142,7 @@ test("killing a monitor aborts it without a completed monitor receipt", async ()
   });
   await new Promise((resolve) => setTimeout(resolve, 100));
   killTask(handle.taskId, setAppState);
-  await new Promise((resolve) => setTimeout(resolve, 200));
+  await waitForMonitor(() => state, handle.taskId);
   expect(
     (state.tasks[handle.taskId] as { status: string } | undefined)?.status,
   ).toBe("killed");

@@ -13,7 +13,7 @@ import * as config from './hooks/hooksConfigSnapshot.js'
 async function preTool(stdout: string, status: number, extra: string[] = [], tool = 'Read', matcher = tool) {
   const commands = [`echo '${stdout}'; echo blocked-marker >&2; exit ${status}`, ...extra]
   using snapshot = spyOn(config, 'getHooksConfigFromSnapshot').mockReturnValue({
-    PreToolUse: [{ matcher, hooks: commands.map(command => ({ type: 'command' as const, command })) }],
+    PreToolUse: [{ matcher, hooks: commands.map(command => ({ type: 'command' as const, shell: 'bash' as const, command })) }],
   })
   using enabled = spyOn(config, 'shouldDisableAllHooksIncludingManaged').mockReturnValue(false)
   using headless = spyOn(state, 'getIsNonInteractiveSession').mockReturnValue(true)
@@ -83,8 +83,8 @@ test('a late Bash allow cannot erase a Monitor rewrite', async () => {
   } })
   using snapshot = spyOn(config, 'getHooksConfigFromSnapshot').mockReturnValue({
     PreToolUse: [
-      { matcher: 'Monitor', hooks: [{ type: 'command', command: `echo '${reply('echo monitor')}'` }] },
-      { matcher: 'Bash', hooks: [{ type: 'command', command: `sleep 0.1 && echo '${reply('echo bash')}'` }] },
+      { matcher: 'Monitor', hooks: [{ type: 'command', shell: 'bash', command: `echo '${reply('echo monitor')}'` }] },
+      { matcher: 'Bash', hooks: [{ type: 'command', shell: 'bash', command: `sleep 0.1 && echo '${reply('echo bash')}'` }] },
     ],
   })
   using enabled = spyOn(config, 'shouldDisableAllHooksIncludingManaged').mockReturnValue(false)
@@ -179,7 +179,7 @@ test('async hooks deliver single and multiline responses once, including after a
     '{"async":true}\n' + JSON.stringify(response, null, 2),
   ]) {
     using snapshot = spyOn(config, 'getHooksConfigFromSnapshot').mockReturnValue({
-      PreToolUse: [{ matcher: 'Read', hooks: [{ type: 'command', async: true, command: `echo '${output}'` }] }],
+      PreToolUse: [{ matcher: 'Read', hooks: [{ type: 'command', shell: 'bash', async: true, command: `echo '${output}'` }] }],
     })
     for await (const _ of executePreToolHooks('Read', 'call', {}, context)) { /* drain */ }
     for (let attempt = 0; attempt < 100; attempt++) {
@@ -206,7 +206,7 @@ test('async exit 2 reports stderr without blocking or replacing hook context', a
   for (const [code, json] of [[2, false], [2, true], [1, false]] as const) {
     const command = (json ? `echo '{"systemMessage":"prior"}'; ` : '') + `echo late-error >&2; exit ${code}`
     using snapshot = spyOn(config, 'getHooksConfigFromSnapshot').mockReturnValue({
-      PreToolUse: [{ matcher: 'Read', hooks: [{ type: 'command', async: true, command }] }],
+      PreToolUse: [{ matcher: 'Read', hooks: [{ type: 'command', shell: 'bash', async: true, command }] }],
     })
     for await (const result of executePreToolHooks('Read', 'call', {}, context)) {
       expect(result.blockingError).toBeUndefined()
