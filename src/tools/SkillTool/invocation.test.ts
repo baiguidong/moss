@@ -21,6 +21,15 @@ test('named arguments stop at 64 eligible names without shifting positional valu
     .toBe('v1|$' + names[1] + '|v3|v64|v65|$name66|v65')
 })
 
+test('skill argument values remain literal even when they contain template markers', () => {
+  const args = "'$second' '$0' '$ARGUMENTS[2]' '$&' 'plain'"
+  const template = '$first|$second|$third|$fourth|$fifth|$ARGUMENTS[0]|$1|$ARGUMENTS[2]'
+  expect(substituteArguments(template, args, true, ['first', 'second', 'third', 'fourth', 'fifth']))
+    .toBe('$second|$0|$ARGUMENTS[2]|$&|plain|$second|$0|$ARGUMENTS[2]')
+  expect(substituteArguments('$ARGUMENTS[0] $0', "'$ARGUMENTS' x")).toBe('$ARGUMENTS $ARGUMENTS')
+  expect(substituteArguments('$first', "'$first'", true, ['first'])).toBe('$first')
+})
+
 test('named arguments match literal punctuation', () => {
   expect(substituteArguments('$a.b|$axb|$plus+|$[', 'one two three', true, ['a.b', 'plus+', '[']))
     .toBe('one|$axb|two|three')
