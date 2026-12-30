@@ -866,6 +866,8 @@ export type DesktopSettings = {
   };
   toolLoading: Record<string, 'always' | 'deferred'>;
   shareOpenEditors?: boolean;
+  terminalHost?: 'system' | 'builtin' | 'iterm2';
+  codexScrollback?: boolean;
   automaticSessionRecap?: boolean;
   runtimeLifecycle?: import('../runtime-lifecycle-settings.mjs').RuntimeLifecycleSettings;
   workspaceVersionLimits?: { maxFiles: number; maxTotalMB: number };
@@ -1454,13 +1456,20 @@ declare global {
       managed?: boolean; generation?: number; pendingBrowserUrl?: string; authorizationWindow?: Window; identity?: { hostId: string; userId: string; generation?: number }; capabilities?: import('../shared/host-capabilities.mjs').HostCapabilities;
     };
     mossTerminal: {
-      start: (payload: { requestId: string; cols: number; rows: number; restart?: boolean }) => Promise<{ title: string; cwd: string; shell: string; status?: string; exitCode?: number; buffer?: string } | null>;
+      start: (payload: { requestId: string; cols: number; rows: number; restart?: boolean; resume?: boolean }) => Promise<{
+        title: string; cwd: string; shell: string; status?: string; exitCode?: number; signal?: number;
+        reason?: string; buffer?: string; sequence?: number; canResume?: boolean;
+        issue?: { event: string; code?: number } | null;
+      } | null>;
       terminate?: () => Promise<void>;
       write: (payload: { requestId: string; data: string }) => Promise<void>;
       resize: (payload: { requestId: string; cols: number; rows: number }) => Promise<void>;
       stop: (payload: { requestId: string }) => Promise<void>;
-      onData: (callback: (payload: { requestId: string; data: string }) => void) => () => void;
-      onExit: (callback: (payload: { requestId: string; exitCode: number }) => void) => () => void;
+      detach?: (payload: { requestId: string }) => Promise<void>;
+      diagnostics?: () => Promise<unknown>;
+      onModel?: (callback: (payload: { requestId: string; issue: { event: string; code?: number } | null }) => void) => () => void;
+      onData: (callback: (payload: { requestId: string; data: string; sequence?: number }) => void) => () => void;
+      onExit: (callback: (payload: { requestId: string; exitCode?: number; signal?: number; reason?: string }) => void) => () => void;
     };
     agentDesktop: {
       computerUse: {

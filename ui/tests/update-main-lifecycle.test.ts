@@ -34,6 +34,7 @@ function fixture(extra: Record<string, any> = {}) {
     appArtifacts: { close: async () => { calls.push('artifacts-close'); } },
     fsp: { rm: async () => {} }, REMOTE_PREVIEW_CACHE_DIR: '/test-only',
     webTerminals: null, webInteractions: null, webApps: null, webOAuth: null,
+    terminalManager: { dispose: () => calls.push('terminals-stop') },
     hostConfirmations: null, webServer: null, tunnelWebHostController: null, ...extra,
   };
   const shutdown = runInNewContext(`${body}\nshutdownDesktop`, context);
@@ -57,6 +58,8 @@ test('desktop shutdown waits for asynchronous services and persists every sessio
   expect(calls).toContain('apps-close');
   expect(calls.indexOf('artifacts-close')).toBeGreaterThan(calls.indexOf('apps-close'));
   expect(calls).toContain('transcript-sync-stop');
+  expect(calls.filter(call => call === 'terminals-stop')).toHaveLength(1);
+  expect(calls.indexOf('terminals-stop')).toBeLessThan(calls.indexOf('apps-close'));
   expect(calls.indexOf('runtime-pool-stop')).toBeLessThan(calls.indexOf('dispose-chat'));
   expect(calls.indexOf('computer-use-stop')).toBeLessThan(calls.indexOf('apps-close'));
   expect(calls.indexOf('trace-close')).toBeLessThan(calls.indexOf('apps-close'));
@@ -103,7 +106,7 @@ test('shutdown cancels App restoration before closing the runtime', async () => 
   await pending;
   expect(calls).toEqual(['abort-restore', 'runtime-close']);
 });
-for (const component of ['appRuntimeRestorePromise', 'appAuthoring', 'webApps', 'localTranscriptSync']) {
+for (const component of ['appRuntimeRestorePromise', 'appAuthoring', 'webApps', 'localTranscriptSync', 'terminalManager']) {
   test(`shutdown still closes Apps and persists sessions when ${component} fails`, async () => {
     const failure = new Error(`${component} failed`);
     const extra = component === 'appRuntimeRestorePromise'
