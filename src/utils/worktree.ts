@@ -984,7 +984,13 @@ export async function cleanupWorktree({
   discardChanges = false,
   expectedSession,
   interactiveExit = false,
-}: { discardChanges?: boolean; expectedSession?: WorktreeSession; interactiveExit?: boolean } = {}): Promise<string> {
+  onBranchDeleteFailure,
+}: {
+  discardChanges?: boolean
+  expectedSession?: WorktreeSession
+  interactiveExit?: boolean
+  onBranchDeleteFailure?: (branch: string) => void
+} = {}): Promise<string> {
   const worktreeSession = getWorktreeSlot()
   if (!worktreeSession) {
     throw new Error('Not in a worktree session')
@@ -1082,6 +1088,8 @@ export async function cleanupWorktree({
           `Could not delete worktree branch: ${deleteBranchError}`,
           { level: 'error' },
         )
+        onBranchDeleteFailure?.(worktreeBranch)
+        return exitCwd
       } else {
         logForDebugging(`Deleted worktree branch: ${worktreeBranch}`)
       }

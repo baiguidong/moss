@@ -1,6 +1,7 @@
 import { c as _c } from "react/compiler-runtime";
 import sample from 'lodash-es/sample.js';
 import React from 'react';
+import stripAnsi from 'strip-ansi';
 import { gracefulShutdown } from '../utils/gracefulShutdown.js';
 import { WorktreeExitDialog } from './WorktreeExitDialog.js';
 const GOODBYE_MESSAGES = ['Goodbye!', 'See ya!', 'Bye!', 'Catch you later!'];
@@ -23,7 +24,12 @@ export function ExitFlow(t0) {
   if ($[0] !== onDone) {
     t1 = async function onExit(resultMessage) {
       onDone(resultMessage ?? getRandomGoodbyeMessage());
-      await gracefulShutdown(0, "prompt_input_exit");
+      // Worktree paths may contain control characters. The final line goes
+      // directly to stderr after the terminal leaves the alternate screen.
+      const finalMessage = resultMessage
+        ? stripAnsi(resultMessage).replace(/[\p{Cc}\u2028\u2029\u202a-\u202e\u2066-\u2069]/gu, ' ')
+        : undefined;
+      await gracefulShutdown(0, "prompt_input_exit", { finalMessage });
     };
     $[0] = onDone;
     $[1] = t1;

@@ -130,6 +130,44 @@ test('even explicit discard protects another live session in the worktree', asyn
   }
 })
 
+test('worktree removal reports a branch that Git could not delete', async () => {
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-branch-lock-')))
+  const repo = join(root, 'repo')
+  const side = join(root, 'side')
+  const previous = getCurrentWorktreeSession()
+  const git = (...args: string[]) => {
+    const result = spawnSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=test@example.invalid', ...args], {
+      cwd: repo, encoding: 'utf8', env: { HOME: root, PATH: process.env.PATH },
+    })
+    expect(result.status, result.stderr).toBe(0)
+    return result.stdout.trim()
+  }
+  try {
+    await mkdir(repo)
+    git('init', '-b', 'main')
+    git('commit', '--allow-empty', '-m', 'initial')
+    git('worktree', 'add', '-b', 'side', side)
+    const head = git('rev-parse', 'side')
+    await writeFile(join(repo, '.git', 'refs', 'heads', 'side.lock'), 'held')
+    await runWithCwdOverride(side, async () => {
+      restoreWorktreeSession({
+        sessionId: 'branch-lock', worktreeName: 'side', worktreePath: side,
+        originalCwd: repo, originalHeadCommit: head, worktreeBranch: 'side',
+      })
+      const retained: string[] = []
+      const cwd = await cleanupWorktree({ onBranchDeleteFailure: name => retained.push(name) })
+      expect(cwd).toBe(repo)
+      expect(getCurrentWorktreeSession()).toBeNull()
+      expect(retained).toEqual(['side'])
+    })
+    await expect(realpath(side)).rejects.toThrow()
+    expect(git('rev-parse', 'side')).toBe(head)
+  } finally {
+    restoreWorktreeSession(previous)
+    await rm(root, { recursive: true, force: true })
+  }
+}, 30000)
+
 test('worktree removal prunes residual junctions without touching their targets', async () => {
   const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-junction-cleanup-')))
   const repo = join(root, 'repo')

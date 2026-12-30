@@ -49,16 +49,23 @@ export function WorktreeExitDialog({
         setCommitCount(summary.commits);
         if (summary.changedFiles === 0 && summary.commits === 0) {
           setStatus('removing');
-          void cleanupWorktree({ expectedSession: worktreeSession, interactiveExit: true }).then(exitCwd => {
+          let retainedBranch: string | undefined;
+          void cleanupWorktree({
+            expectedSession: worktreeSession,
+            interactiveExit: true,
+            onBranchDeleteFailure: branch => { retainedBranch = branch; }
+          }).then(exitCwd => {
             setCwd(exitCwd);
             recordWorktreeExit();
             getPlansDirectory.cache.clear?.();
-            setResultMessage('Worktree removed (no changes)');
+            setResultMessage(retainedBranch
+              ? `Worktree removed. Git could not delete branch ${retainedBranch}. Check the branch before deleting it manually.`
+              : 'Worktree removed (no changes)');
           }).catch(error => {
             logForDebugging(`Failed to clean up worktree: ${error}`, {
               level: 'error'
             });
-            setResultMessage('Worktree cleanup failed, exiting anyway');
+            setResultMessage(`Worktree cleanup failed. Check for remaining files at ${worktreeSession.worktreePath}.`);
           }).then(() => {
             setStatus('done');
           });
@@ -151,20 +158,28 @@ export function WorktreeExitDialog({
       if (worktreeSession.tmuxSessionName) {
         await killTmuxSession(worktreeSession.tmuxSessionName);
       }
+      let retainedBranch: string | undefined;
       try {
-        setCwd(await cleanupWorktree({ discardChanges: true, expectedSession: worktreeSession }));
+        setCwd(await cleanupWorktree({
+          discardChanges: true,
+          expectedSession: worktreeSession,
+          onBranchDeleteFailure: branch => { retainedBranch = branch; }
+        }));
         recordWorktreeExit();
         getPlansDirectory.cache.clear?.();
       } catch (error) {
         logForDebugging(`Failed to clean up worktree: ${error}`, {
           level: 'error'
         });
-        setResultMessage('Worktree cleanup failed, exiting anyway');
+        setResultMessage(`Worktree cleanup failed. Check for remaining files at ${worktreeSession.worktreePath}.`);
         setStatus('done');
         return;
       }
       const tmuxNote = hasTmux ? ' Tmux session terminated.' : '';
-      if (commitCount > 0 && changedFiles > 0) {
+      if (retainedBranch) {
+        const discarded = changedFiles > 0 ? ' Uncommitted changes were discarded.' : '';
+        setResultMessage(`Worktree removed.${discarded} Git could not delete branch ${retainedBranch}. Check the branch before deleting it manually.${tmuxNote}`);
+      } else if (commitCount > 0 && changedFiles > 0) {
         setResultMessage(`Worktree removed. ${commitCount} ${commitCount === 1 ? 'commit' : 'commits'} and uncommitted changes were discarded.${tmuxNote}`);
       } else if (commitCount > 0) {
         setResultMessage(`Worktree removed. ${commitCount} ${commitCount === 1 ? 'commit' : 'commits'} on ${worktreeSession.worktreeBranch} ${commitCount === 1 ? 'was' : 'were'} discarded.${tmuxNote}`);
