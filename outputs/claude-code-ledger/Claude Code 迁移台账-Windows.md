@@ -131,7 +131,7 @@
 | CC-295-13dfec7d7b B5258 | 待核对 | 共享 | 2.1.295 · 4777 | `` Fixed Bash permission checks for for-loops over glob patterns, improving permission-check accuracy `` | 权限与隐私 |  |
 | CC-216-8a6dd70179 B2238 | 待核对 | 共享 | 2.1.216 · 8303 | `` Fixed workflow saves and scheduled-task writes following a symlink at `.claude`, which could redirect writes outside the project `` | 权限与隐私 |  |
 | CC-98-4f0bcff016 B265 | 待核对 | 共享 | 2.1.98 · 10589 | `` Fixed `DISABLE_AUTOUPDATER` not fully suppressing the npm registry version check and symlink modification on npm-based installs `` | 权限与隐私 |  |
-| CC-340-02bdda65c4 B9310 | 待核对 | 共享 | 2.1.340 · 325 | `` Fixed a freeze when a long file or notebook cell is shown in a very narrow window `` | 主流程阻塞 |  |
+| CC-340-02bdda65c4 B9310 | 已迁移 | 共享 | 2.1.340 · 325 | `` Fixed a freeze when a long file or notebook cell is shown in a very narrow window `` | 主流程阻塞 | Codex（Windows） 35dcc8cd 18 列长文件和单元预览约 0.5 秒切换，终端正常退出。[验收](Windows验收/CC-340-02bdda65c4/验收记录.md) |
 | CC-330-e63e983149 B7883 | 待核对 | 共享 | 2.1.330 · 1790 | `` Fixed WebFetch freezing the session for minutes on some pages, and returning an empty result for some others `` | 主流程阻塞 |  |
 | CC-327-88636cf710 B7471 | 已迁移 | 共享 | 2.1.327 · 2245 | `` Fixed a message with thousands of `@` mentions stalling before Claude replies; only the first 100 mentions are now looked up as files `` | 主流程阻塞 | Codex（Windows） 87ebf52b 已限制每条消息检索 100 个唯一文件引用，CLI 与桌面 CDP 通过。[验收](Windows验收/CC-327-88636cf710/验收记录.md) |
 | CC-326-3218abeefc B7185 | 待核对 | 共享 | 2.1.326 · 2502 | `` Fixed a hang on malformed glob patterns in settings, plugin marketplace entries and Grep file filters `` | 主流程阻塞 |  |
