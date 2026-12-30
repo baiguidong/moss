@@ -34,6 +34,8 @@
 
 Windows Terminal 首次请求窗口后 5 秒仍未收到任何助手握手时，Moss 只重试一次窗口启动请求。两次请求共享同一个握手凭据，只有首个认证通过的助手可以收到启动计划。交付后不再重试，即使进程启动确认尚未返回。
 
+iTerm2 打开 `Moss.command` 时可能要求确认运行，等待时间为 60 秒。若已超时，请取消旧确认并重新打开。Moss 不修改 iTerm2 的确认设置。
+
 | 模块 | 责任 |
 | --- | --- |
 | `src/desktop-terminal-launch.mjs` | 仅接受桌面主窗口入口，复核主会话和企业策略，向用户确认本次完全放行。重启、恢复均使用默认保护。 |
@@ -50,11 +52,11 @@ Codex 与 OpenCode 的受管启动器通过 Node 的 `diagnostics_channel` 观�
 
 2026-12-30，macOS arm64，本地开发工作区，Codex App 0.1.1，CLI 0.172.0。涉及请求的实验使用本机模拟模型服务，未连接真实账号。
 
-- Terminal.app 启动真实子进程，标准输入输出均为 TTY。中文、空格、单引号、`&` 和 `$` 组成的目录按原值传入。单独运行受管 Codex 版本命令时，模型代理握手成功一次，进程退出后活动计数归零并释放代理。
+- Terminal.app 六个入口均已通过真实 TTY 测试，中文、空格、单引号、`&` 和 `$` 组成的目录按原值传入。另用受管 Codex 访问本地模拟模型，确认回复、原生退出码、启动器退出码和代理关闭。iTerm2 3.4.9 在手动确认前超时，尚未验证确认后的启动。
 - Chromium 145 加载实际 React 组件，26 行可视区域内输出 100 行。默认全屏模式使用备用屏幕，滚轮由 Codex 接管，普通拖选没有选区。启用保留历史后可滚到第一行并拖选，复制回调收到正确文本。再追加 50 行时视口保持原位。重连后第 150 行只出现一次，进程只启动一次。
 - Electron 正式渲染包、真实预加载脚本和 PTY 验证了窗口重载保留终端 ID、进程只启动一次、主动停止保留最后输出、诊断不含输出。
 - 真实 CLI 在内置 PTY 完成 12 轮模拟响应，用时 137.5 秒，含两次导航重绑和 120 秒空闲。意外退出和模拟模型异常均为 0 次。测试结束后主动发送中断，启动器退出码为 130。
-- [Windows Server 2022 CI](https://github.com/baiguidong/moss/actions/runs/52707482253/job/163121338810) 在独立 PowerShell 控制台和便携版 Windows Terminal 1.25.3551.0 各验证了六个入口。两种终端都通过 TTY、目录、受管运行时、代理、跟随记录与退出清理检查。PowerShell 会改变部分目录的字符表示，测试以卷、文件 ID 和相对访问验证目录身份。
+- [Windows Server 2022 CI](https://github.com/baiguidong/moss/actions/runs/52710177614/job/163130284068) 在独立 PowerShell 控制台和便携版 Windows Terminal 1.25.3551.0 各验证了六个入口。两种终端都通过 TTY、目录、受管运行时、代理、跟随记录与退出清理检查。PowerShell 会改变部分目录的字符表示，测试以卷、文件 ID 和相对访问验证目录身份。两种终端另用发布版 Windows Codex App 0.1.1 完成本地模拟模型请求，真实 CLI 和启动器均以 0 退出。
 - 模拟启动器统一返回 1 时，原生子进程的退出码 73 与 SIGTERM 仍能分别记录。Windows 专项测试覆盖退出码，信号通过 macOS 子进程验证。
 - 单元测试覆盖系统命令参数、一次性握手、无效连接、超时、交付后失联、撤权隔离、HTTP 401、流中断、主动停止和权限矩阵。手工模拟没有证明 Windows 用户原始意外停止的根因。
 - 在 `origin/main` 的 `b934b7f93` 上单独应用本次终端补丁，UI 类型与合约检查通过。完整 UI 测试通过 2,167 项，其中 Bun 1,872 项、Node 295 项。含并行截图改动的开发目录另有一项截图测试在 `frame.image.toBitmap` 处失败，独立目录未出现该错误。
@@ -69,7 +71,11 @@ bun run --cwd ui build:renderer
 ui/node_modules/.bin/electron ui/tests/terminal-window.electron.mjs
 ```
 
-在 Windows 上运行 `node --test ui/tests/windows-terminal.smoke.mjs`。该测试会为六个入口打开真实控制台，使用本地探针验证 TTY、目录、恢复路径、启动参数、模型代理授权和退出清理。始终测试独立 PowerShell 控制台，检测到 `wt.exe` 时再测试 Windows Terminal。测试使用独立工作目录，不连接外部模型。
+运行 `node --test ui/tests/system-terminal.smoke.mjs` 为六个入口打开真实终端，使用本地探针验证 TTY、目录、恢复路径、启动参数、模型代理授权和退出清理。测试使用独立工作目录，不连接外部模型。
+
+- Windows 始终测试独立 PowerShell 控制台，检测到 `wt.exe` 时再测试 Windows Terminal。
+- macOS 默认测试 Terminal.app。设置 `MOSS_TEST_TERMINAL_HOST=iterm2` 可测试 iTerm2，需在场处理每次运行确认。
+- 无桌面的 Linux 需安装 xterm、Xvfb 和 xauth，运行 `xvfb-run -a node --test ui/tests/system-terminal.smoke.mjs`。
 
 运行 `node ui/tests/native-codex.smoke.mjs <Codex App 的 dist/launcher.mjs 绝对路径>` 验证真实 Codex App。该测试只模拟模型端响应，检查真实 CLI 写入的回复、原生退出码、启动器退出码、代理关闭和脱敏。Windows 上需要 `wt.exe`，会同时验证两种终端。
 

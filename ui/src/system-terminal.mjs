@@ -41,7 +41,7 @@ function unavailable(message, canFallback = true) {
 }
 
 export function createSystemTerminals({
-  commands = systemTerminalCommands, open = invoke, timeoutMs = 15000, retryDelayMs = 5000, report, onFailure,
+  commands = systemTerminalCommands, open = invoke, timeoutMs, retryDelayMs = 5000, report, onFailure,
 } = {}) {
   const active = new Set();
   let disposed = false;
@@ -174,9 +174,12 @@ export function createSystemTerminals({
       } catch {
         return finish('setup-failed', unavailable('无法准备系统终端启动文件。'));
       }
+      // iTerm2 may ask the user to approve opening the .command file.
+      const iterm = launch.terminalHost === 'iterm2' && process.platform === 'darwin';
       timer = setTimeout(() => finish('handshake-timeout', channel
         ? unavailable('未收到启动结果，请检查系统终端。', false)
-        : unavailable('系统终端未在限定时间内连接。')), timeoutMs);
+        : unavailable(iterm ? 'iTerm2 连接超时。请取消过期的运行确认，重新打开时留意 iTerm2 提示。'
+          : '系统终端未在限定时间内连接。')), timeoutMs ?? (iterm ? 60000 : 15000));
       server = net.createServer(connect);
       server.on('error', () => finish('channel-error', unavailable('无法创建终端本地连接。', !channel)));
       server.listen(stage.endpoint, () => tryCommand(remaining));

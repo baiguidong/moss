@@ -1,4 +1,4 @@
-// Executed inside the real Windows console. Return observations only, never
+// Executed inside the real terminal. Return observations only, never
 // the launch environment, local tickets, URLs or full command line.
 import fs from 'node:fs';
 
