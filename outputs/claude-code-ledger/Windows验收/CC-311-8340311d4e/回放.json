@@ -1,0 +1,40 @@
+{
+  "id": "CC-311-8340311d4e",
+  "rea": {
+    "diff460write": "ev_c923314cbe17c6a2f6b658184bee72564531f6a5e310bc4317375f6b80977701",
+    "diff460edit": "ev_07259f854b3c3cc79ba0ca21d37815b9f871b7cb4f9a9e59641cbdc8e2111476"
+  },
+  "order": [
+    "Write",
+    "Edit"
+  ],
+  "ms": {
+    "official": [
+      273,
+      78
+    ],
+    "before": [
+      5147,
+      5261
+    ],
+    "fixed": [
+      304,
+      322
+    ]
+  },
+  "patch": {
+    "officialAndFixed": {
+      "hunks": 1,
+      "added": 6000,
+      "removed": 6000
+    },
+    "before": {
+      "hunks": 0
+    }
+  },
+  "filesCorrect": true,
+  "desktop": {
+    "requests": 4,
+    "lines": 6000
+  }
+}
