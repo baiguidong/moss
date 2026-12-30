@@ -21,7 +21,7 @@ export function bobArtifact(target, release) {
   const name = assetName(target);
   const tag = release.tag_name;
   const asset = release.assets?.find(item => item.name === name);
-  if (release.draft || release.prerelease || !/^v\d+\.\d+\.\d+$/.test(tag)) {
+  if (release.draft || release.prerelease || !/^v\d+\.\d+(?:\.\d+)?$/.test(tag)) {
     throw new Error(`Invalid Bob release: ${tag}`);
   }
   if (!/^sha256:[a-f0-9]{64}$/.test(asset?.digest)) {

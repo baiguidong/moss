@@ -57,7 +57,16 @@ test('managed shells retain orphaned writers, isolate sessions and confirm a sin
   }
   const deadline = Date.now() + 6000;
   while (await size('first') < 3 || await size('second') < 3) {
-    if (Date.now() >= deadline) assert.fail('writers never started');
+    if (Date.now() >= deadline) {
+      const writers = [];
+      for (const [id] of started) {
+        const { tasks } = await client.shells(id, 'list', { history: true });
+        const { status, exitCode, signal } = tasks.find(task => task.id === id) || {};
+        const output = await fs.readFile(path.join(home, id + '.output'), 'utf8').catch(() => '');
+        writers.push({ id, status, exitCode, signal, bytes: await size(id), error: output.match(/\b(?:ERR_[A-Z_]+|E[A-Z]{2,}|\w+Error)\b/)?.[0] });
+      }
+      assert.fail('writers never started: ' + JSON.stringify(writers));
+    }
     await delay(40);
   }
   const reopened = createHostdClient(options);

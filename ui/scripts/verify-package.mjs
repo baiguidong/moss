@@ -400,6 +400,12 @@ async function main() {
     '/src/shared/screen-capture-geometry.mjs',
     '/src/terminal-preload.mjs',
     '/src/terminal-service.mjs',
+    '/src/terminal-runtime.mjs',
+    '/src/terminal-cli-observer.mjs',
+    '/src/desktop-terminal-launch.mjs',
+    '/src/system-terminal.mjs',
+    '/src/system-terminal-helper.mjs',
+    '/src/system-terminal-command.mjs',
     '/dist/renderer/index.html',
     '/dist/renderer/screen-capture.html',
     '/dist/mcp-app/index.html',
@@ -526,7 +532,7 @@ async function main() {
   const bob = requireFile(path.join(bobDir, platform === 'win32' ? 'bob.exe' : 'bob'), 'Bob');
   if ((await fsp.readdir(bobDir)).length !== 1) throw new Error('Only the Bob executable belongs in the Bob directory');
   const bobVersion = run(bob, ['--version']).split(/\r?\n/)[0];
-  if (!/^bob \d+\.\d+\.\d+$/.test(bobVersion)) throw new Error(`Unexpected Bob version: ${bobVersion}`);
+  if (!/^bob \d+\.\d+(?:\.\d+)?$/.test(bobVersion)) throw new Error(`Unexpected Bob version: ${bobVersion}`);
   const runtimeVersions = await extractAndVerifyRuntimes(paths.resourcesDir, platform, arch);
 
   const installerFiles = fs.readdirSync(paths.installersDir)

@@ -26,7 +26,17 @@ test('selects the standard Bob CLI for the packaging target, independent of the 
   }
 });
 
+test('preserves two-part stable Bob tags when downloading a verified asset', () => {
+  const artifact = bobArtifact('darwin-arm64', { ...release, tag_name: 'v1.4' });
+  expect(artifact.url).toBe('https://github.com/Bndrwe/bob/releases/download/v1.4/bob-macos-arm64');
+  expect(artifact.sha256).toBe(sha);
+});
+
 test('rejects missing, unverified and unsupported Bob releases', () => {
+  for (const tag of ['v1', 'v1.4.', 'v1.4.0.1', 'v1.4-rc', 'v1.4/other']) {
+    expect(() => bobArtifact('darwin-arm64', { ...release, tag_name: tag })).toThrow('Invalid Bob release');
+  }
+  expect(() => bobArtifact('darwin-arm64', { ...release, tag_name: 'v1.4', draft: true })).toThrow('Invalid Bob release');
   for (const target of ['linux-arm64', 'win32-arm64', '../other', 'constructor']) {
     expect(() => bobArtifact(target, release)).toThrow('Unsupported Bob target');
   }

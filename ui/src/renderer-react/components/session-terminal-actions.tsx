@@ -22,7 +22,7 @@ function useSessionTerminalMenu(session: SessionSummary | null | undefined, onOp
     .map(app => app.navigation?.terminal));
   const pendingRef = React.useRef(false);
   const disabledReason = !session ? '会话尚未加载完成'
-    : session.agentMode === 'remote-direct' ? '内置终端仅支持本地会话' : '';
+    : session.agentMode === 'remote-direct' ? '终端仅支持本地会话' : '';
   const resumeDisabledReason = disabledReason || session?.resumeReadOnlyReason
     || (session?.busy ? '请等待当前回复完成后再跟随会话' : '')
     || (!session?.sessionId || !session?.messageCount ? '当前会话尚无可恢复的记录' : '');
