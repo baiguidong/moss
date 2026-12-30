@@ -1,0 +1,6 @@
+{
+  "id": "CC-277-13578574f5",
+  "official": "2.1.346",
+  "rea": "ev_b611cf330e61ccf0152328aef8e0b3123cb71bdb8accabebfd74883ef8ccc1a9",
+  "result": "临时目录依次运行六条 Bash 命令，普通 echo 成功，PROBE481 环境值为空，中文、全角空格和重音字母参数分别输出，TMPDIR 非空。"
+}

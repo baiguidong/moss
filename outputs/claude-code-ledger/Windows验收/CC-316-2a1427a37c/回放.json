@@ -1,0 +1,14 @@
+{
+  "id": "CC-316-2a1427a37c",
+  "hasPlan": true,
+  "commit": "b2fc2c0d",
+  "official": "2.1.346",
+  "rea": {
+    "shell481": "ev_b611cf330e61ccf0152328aef8e0b3123cb71bdb8accabebfd74883ef8ccc1a9",
+    "ca481": "ev_5fe949ad234862e9f094fe3d4fe589e77f3e0a6efc9dd0b62488a8a1d71f340e",
+    "opts482": "ev_43929cef68b9610d4c2aa4bb432c5976df25e4ed6ef377ac0b04e326465282de",
+    "shell483": "ev_ed04bef8594f73484868fdf1d8ed41f8063da6c25b13a909002e2f07828a1215",
+    "shell484": "ev_3795615950cf4b0c11abaf1453e583d54843702d38c89772518c97e36f45170d"
+  },
+  "result": "无启动文件的五次重复脚本两端均成功。使用临时 .bashrc 和 .bash_profile 时，旧版将 onecmd off 与 monitor off 误判为开启。原始输入两次只取得首行，导出选项后的子进程缺第二行文件标记，手动关闭 onecmd 可恢复。修复版两组均输出两行，子进程不含 onecmd 和 monitor。快照回归 4 通过、2 跳过，build:electron-direct 成功。"
+}
