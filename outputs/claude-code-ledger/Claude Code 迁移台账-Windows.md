@@ -269,7 +269,7 @@
 | 编号与依据 | 状态 | 环境 | 版本 · 原文行 | 官方症状 | 原注与已有证据 | 负责人 · 结论 · 提交 · 验收 |
 |---|---|---|---|---|---|---|
 | CC-340-9fdc1d368a B9286 | 样本一致 | 共享 | 2.1.340 · 301 | `` Fixed pasted text being lost when you paste twice in quick succession, and some garbled non-English characters `` | 数据丢失 | Codex（Windows） ConPTY 两段连续和间隔 30ms 的中文粘贴均完整。[验收](Windows验收/CC-340-9fdc1d368a/验收记录.md) |
-| CC-336-a00a98d05e B8886 | 待核对 | 共享 | 2.1.336 · 633 | `` Fixed a freeze when an edit or overwrite changed thousands of lines; very long diffs now show their line counts, and ctrl+o shows the whole diff `` | 数据丢失 |  |
+| CC-336-a00a98d05e B8886 | 已迁移 | 共享 | 2.1.336 · 633 | `` Fixed a freeze when an edit or overwrite changed thousands of lines; very long diffs now show their line counts, and ctrl+o shows the whole diff `` | 数据丢失 | Codex（Windows） c3cf6c0b 长差异默认显示增删统计，Ctrl+O 展开至末行。[验收](Windows验收/CC-336-a00a98d05e/验收记录.md) |
 | CC-335-ec639474e9 B8771 | 待核对 | 共享 | 2.1.335 · 827 | `` Fixed code display: syntax highlighting breaking a line before `${` in some CSS template literals, and inline code losing its formatting or turning into a link after a `~` right before a backtick `` | 数据丢失 |  |
 | CC-330-344fefa668 B7897 | 待核对 | 共享 | 2.1.330 · 1804 | `` Fixed the rest of what you were typing being lost when a plan arrived in fullscreen mode `` | 数据丢失 |  |
 | CC-328-d8fe995637 B7616 | 待核对 | 共享 | 2.1.328 · 2075 | `` Fixed Esc often being lost at a permission prompt or question when you typed straight after it; in terminals that send Alt as Esc and a key, an unused Alt or Option key now declines there `` | 数据丢失 |  |

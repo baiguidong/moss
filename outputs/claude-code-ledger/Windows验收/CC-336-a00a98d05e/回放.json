@@ -1,0 +1,17 @@
+{
+  "id": "CC-336-a00a98d05e",
+  "rea": {
+    "paste427diff6000": "ev_e95464d8dff668a0dc6483693b273b7a293e0bc28439907c8ecb1d247e12f5a7",
+    "paste427diff10": "ev_64b09258f3d721ade5f05ff6b04a10e42521d391c061f0e17adc15783395e194"
+  },
+  "normalLargeChars": {
+    "before": 863395,
+    "fixed": 3854
+  },
+  "expandMs": {
+    "color": 16238,
+    "text": 2287
+  },
+  "normalSmallVisible": true,
+  "verboseLastLine": 6000
+}
