@@ -47,19 +47,38 @@ export async function resolveAppTerminal(command, runtime, getMossConnection, tr
 
 // Each PTY owns its loopback endpoint. The shell receives a revocable local ticket.
 // Upstream credentials stay in Core, including when a project changes Claude settings.
-export async function startTerminalConnection(extension, onEvent = () => {}) {
+export async function startTerminalConnection(extension, onEvent = () => {}, onCliEvent) {
   const command = extension.command;
   const prefix = 'MOSS_' + command.toUpperCase() + '_';
   const ticket = randomBytes(32).toString('hex');
   const signingKey = randomBytes(32);
   const upstreamRequests = new Set();
   let closed = false;
+  let cliState = 'pending';
   const server = http.createServer(async (req, res) => {
     const fail = (code, error) => {
       if (!res.headersSent) res.writeHead(code, { 'content-type': 'application/json' });
       res.end(JSON.stringify({ error }));
     };
     const route = req.url?.split('?')[0];
+    if (onCliEvent && req.method === 'POST' && req.url === '/cli-event') {
+      if (closed || req.headers.origin || req.headers.authorization !== 'Bearer ' + ticket) return fail(403, '终端未授权。');
+      const event = req.headers['x-moss-cli-event'];
+      const value = req.headers['x-moss-cli-code'];
+      const signal = req.headers['x-moss-cli-signal'];
+      if (cliState === 'pending' && (event === 'started' || event === 'spawn-failed')) {
+        cliState = event;
+        onCliEvent('cli-' + event, {});
+      } else if (cliState === 'started' && event === 'exit') {
+        if ((value == null) === (signal == null)
+            || (value != null && !/^-?\d{1,10}$/.test(value))
+            || (signal != null && !/^SIG[A-Z0-9]{1,12}$/.test(signal))) return fail(400, '无效的退出状态。');
+        cliState = 'exited';
+        onCliEvent('cli-exit', value == null ? { signal } : { code: Number(value) });
+      } else return fail(409, '终端状态已变更。');
+      res.writeHead(204);
+      return res.end();
+    }
     const info = req.method === 'GET' && req.url === '/connection';
     const responses = route === '/v1/responses' && command === 'codex';
     if (!info && (req.method !== 'POST' || (!responses && !['/v1/messages', '/v1/messages/count_tokens'].includes(route)))) return fail(404, '未知接口。');
@@ -136,6 +155,7 @@ export async function startTerminalConnection(extension, onEvent = () => {}) {
     close() {
       if (closed) return;
       closed = true;
+      if (cliState === 'started') onCliEvent('cli-exit-unknown', {});
       onEvent('proxy-closed');
       if (upstreamRequests.size) onEvent('model-cancelled');
       server.close();

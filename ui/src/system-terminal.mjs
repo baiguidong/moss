@@ -148,7 +148,7 @@ export function createSystemTerminals({
     }
     const setup = async () => {
       const prepared = await prepareTerminalRuntime(launch, (event, details) =>
-        trace.record(event, details, !done && event !== 'model-completed'));
+        trace.record(event, details, !done && event !== 'model-completed'), trace);
       if (done) return prepared.cleanup();
       runtime = prepared;
       entry.revalidate = prepared.revalidate;

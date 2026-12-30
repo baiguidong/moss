@@ -4,10 +4,14 @@ import { FitAddon } from '@xterm/addon-fit';
 import { Check, Copy, History, RotateCw, Square, Unplug } from 'lucide-react';
 import '@xterm/xterm/css/xterm.css';
 
-function exitStatus({ reason, signal, exitCode }: { reason?: string; signal?: number; exitCode?: number }) {
+function exitStatus({ reason, signal, exitCode, cliExit }: {
+  reason?: string; signal?: number; exitCode?: number; cliExit?: { signal?: string; code?: number };
+}) {
   if (reason === 'permission-revoked') return 'App 授权已变更，终端已停止';
   if (reason === 'user-stop') return '已主动停止';
   if (reason === 'spawn-failed') return '启动失败';
+  if (cliExit?.signal) return `已退出（CLI 信号 ${cliExit.signal}）`;
+  if (cliExit?.code && cliExit.code !== exitCode) return `已退出（CLI 退出码 ${cliExit.code}）`;
   if (signal) return `已退出（信号 ${signal}）`;
   return exitCode == null ? '已退出（原因未知）' : `已退出（${exitCode}）`;
 }

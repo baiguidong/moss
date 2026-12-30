@@ -401,6 +401,7 @@ async function main() {
     '/src/terminal-preload.mjs',
     '/src/terminal-service.mjs',
     '/src/terminal-runtime.mjs',
+    '/src/terminal-cli-observer.mjs',
     '/src/desktop-terminal-launch.mjs',
     '/src/system-terminal.mjs',
     '/src/system-terminal-helper.mjs',

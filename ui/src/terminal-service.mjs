@@ -131,7 +131,9 @@ export function createTerminalManager({ loadPty = () => import('node-pty'), repo
     entry.pty = null;
     entry.history = null;
     entry.status = 'exited';
-    entry.exit = { reason, exitCode: details.code, signal: details.signal };
+    const cliExit = natural && trace.snapshot().cliExit;
+    entry.exit = { reason, exitCode: details.code, signal: details.signal,
+      ...(cliExit && { cliExit: { code: cliExit.code, signal: cliExit.signal } }) };
     if (pty && !natural) {
       try { pty.kill(); } catch { trace.record('kill-failed', {}, true); }
     }
@@ -168,7 +170,7 @@ export function createTerminalManager({ loadPty = () => import('node-pty'), repo
       if (!active) return;
       entry.issue = event === 'model-completed' ? null : { event, code: details?.code };
       send(entry, 'terminal:model', { issue: entry.issue });
-    });
+    }, trace);
     if (entry.starting !== attempt) { prepared.cleanup(); return; }
     const { shell, args, cwd, env } = prepared;
     let pty;
@@ -341,7 +343,9 @@ export function registerTerminalIpc({
       if (!canOpen(sender)) return;
       const canResume = action === 'codex' && reason === 'process-exit';
       const exit = trace.events.findLast(item => item.event === 'process-exit');
-      const details = [exit?.signal ? '退出信号：' + exit.signal : exit?.code != null ? '退出码：' + exit.code : '',
+      const details = [trace.cliExit?.signal ? 'CLI 退出信号：' + trace.cliExit.signal
+        : trace.cliExit?.code != null ? 'CLI 退出码：' + trace.cliExit.code : '',
+        exit?.signal ? '进程退出信号：' + exit.signal : exit?.code != null ? '进程退出码：' + exit.code : '',
         '终端 ID：' + trace.terminalId].filter(Boolean).join('\n');
       const { response } = await confirm({
         type: 'warning', title: '系统终端', message, detail: details,

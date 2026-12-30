@@ -40,7 +40,9 @@
 | `src/terminal-runtime.mjs`、`src/apps/app-terminal.mjs` | 托管模型连接、跟踪请求错误、限制诊断字段。普通 Shell 中撤销单个 App 只回收该 App 的连接。 |
 | `src/terminal-service.mjs`、`src/renderer-react/TerminalWindow.tsx` | 监控内置进程、重绑视图、保留最近 524,288 个 UTF-16 码元的输出，按序号消除重复数据。关闭窗口会终止内置进程。 |
 
-内置终端的「重新连接」绑定原进程，「重新启动」创建新实例。Codex 退出后可选「恢复会话」，由 `codex resume` 展示历史选择器。系统终端中的 Codex 异常退出时提供同一恢复入口。用户可以复制诊断，里面包含终端 ID、首个异常和最多 48 条近期事件。系统终端无输出回放，保留内容由系统终端管理。进程退出码指受管启动器或 Shell 的退出码，App 内部原生 CLI 的信号可能已被启动器转换。
+内置终端的「重新连接」绑定原进程，「重新启动」创建新实例。Codex 退出后可选「恢复会话」，由 `codex resume` 展示历史选择器。系统终端中的 Codex 异常退出时提供同一恢复入口。用户可以复制诊断，里面包含终端 ID、首个异常和最多 48 条近期事件。系统终端无输出回放，保留内容由系统终端管理。
+
+Codex 与 OpenCode 的受管启动器通过 Node 的 `diagnostics_channel` 观察 App 运行目录中的原生子进程。诊断中的 `cli-exit` 表示原生程序退出，`process-exit` 表示启动器或 Shell 退出。如果启动器先消失，已观测到启动但未收到原生退出事件时记录 `cli-exit-unknown`。Claude Code 在启动器进程内运行。普通 Shell 中手动执行的命令不安装此观察模块。
 
 ## 本地验证记录
 
@@ -61,6 +63,8 @@ bun run --cwd ui test
 bun run --cwd ui build:renderer
 ui/node_modules/.bin/electron ui/tests/terminal-window.electron.mjs
 ```
+
+在 Windows 上运行 `node --test ui/tests/windows-terminal.smoke.mjs`。该测试会为六个入口打开真实控制台，使用本地探针验证 TTY、目录、恢复路径、启动参数、模型代理授权和退出清理。始终测试独立 PowerShell 控制台，检测到 `wt.exe` 时再测试 Windows Terminal。测试使用独立工作目录，不连接外部模型。
 
 ### 发布前仍需验收
 
