@@ -1,0 +1,51 @@
+{
+  "id": "CC-98-05ece671d4",
+  "official": "2.1.346",
+  "rea": "ev_e9f8e0c82c987145c3a3f0c61bb44a4f7b0e6918ca4ca58c75b3dbea639c7f82",
+  "baseline": "480eafd1",
+  "tested": "a8db1ad2",
+  "hasPlan": true,
+  "order": [
+    "mkdir",
+    "touch",
+    "grep inside",
+    "grep outside",
+    "rg outside",
+    "cut",
+    "paste",
+    "awk",
+    "percent path",
+    "echo"
+  ],
+  "beforeError": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false
+  ],
+  "officialAndFixedError": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+  ],
+  "fileCreated": {
+    "before": false,
+    "official": true,
+    "fixed": true
+  },
+  "commit": "fc3c4847",
+  "result": "cut -d / 和 paste -d / 在旧版被误认为读取盘根，修复后与官方一致。column 有分隔符和拒绝目标单测，未跑真实可执行文件。awk 与带百分号路径在本次两端仍需审批。"
+}
