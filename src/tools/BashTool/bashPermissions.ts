@@ -1436,6 +1436,11 @@ export async function bashToolHasPermission(
   let astRoot = injectionCheckDisabled
     ? null
     : await parseCommandRaw(input.command)
+  // The legacy splitter drops a dangling operator. Inspect the actual tokens
+  // before treating a possible fragment as a complete command.
+  if (!astRoot && !injectionCheckDisabled && /(?:&&|\|\|)\s*(?:#.*)?$/.test(input.command)) {
+    astRoot = await parseCommandRaw(input.command, true)
+  }
   if (input.command.includes('rm') && /\$\(|`/.test(input.command)) {
     const root = astRoot ?? await parseCommandRaw(input.command, true)
     const removal = root && typeof root !== 'symbol' ? await substitutionRemovalCommands(root) : null

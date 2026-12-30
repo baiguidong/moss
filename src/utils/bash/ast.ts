@@ -505,6 +505,13 @@ function collectCommands(
   }
 
   if (STRUCTURAL_TYPES.has(node.type)) {
+    // The parser can leave a logical operator as the last child of a list.
+    // Never authorize the left-hand command as a complete statement.
+    const last = node.children.at(-1)
+    if (node.type === 'list' && (last?.type === '&&' || last?.type === '||')) {
+      return { kind: 'too-complex', reason: 'Missing command after logical operator' }
+    }
+
     // SECURITY: `||`, `|`, `|&`, `&` must NOT carry varScope linearly. In bash:
     //   `||` RHS runs conditionally → vars set there MAY not be set
     //   `|`/`|&` stages run in subshells → vars set there are NEVER visible after

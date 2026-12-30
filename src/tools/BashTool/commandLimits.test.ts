@@ -20,3 +20,12 @@ test('commands exceeding the parser length limit need review', async () => {
   expect((await decision(limit + 'x')).behavior).toBe('ask')
   expect((await decision(limit + 'x', true)).behavior).toBe('deny')
 })
+
+test('a trailing logical operator cannot authorize only the left side', async () => {
+  for (const command of ['echo ok &&', 'echo ok ||', 'echo ok && # missing command']) {
+    expect((await decision(command)).behavior).toBe('ask')
+  }
+  expect((await decision('echo ok &&', true)).behavior).toBe('deny')
+  expect((await decision('echo ok && echo yes')).behavior).toBe('allow')
+  expect((await decision("echo 'ok &&'")).behavior).toBe('allow')
+})
