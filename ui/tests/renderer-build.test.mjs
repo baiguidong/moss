@@ -16,13 +16,17 @@ test('rebuilding keeps the lazy chunks referenced by an already open window', as
   await fs.mkdir(path.dirname(mobileEntry));
   await fs.writeFile(mobileEntry, '<script type="module" src="/mobile.js"></script>');
   await fs.writeFile(path.join(root, 'mobile.js'), 'document.body.dataset.mode = "mobile";');
+  const captureEntry = path.join(root, 'screen-capture.html');
+  await fs.writeFile(captureEntry, '<script type="module" src="/capture.js"></script>');
+  await fs.writeFile(path.join(root, 'capture.js'), 'document.body.dataset.mode = "capture";');
   const options = {
     root, configFile: fileURLToPath(new URL('../vite.config.ts', import.meta.url)), logLevel: 'silent',
-    build: { outDir, rollupOptions: { input: { index: path.join(root, 'index.html'), mobile: mobileEntry } } },
+    build: { outDir, rollupOptions: { input: { index: path.join(root, 'index.html'), mobile: mobileEntry, capture: captureEntry } } },
   };
   await fs.writeFile(path.join(root, 'preview.js'), 'export default "old preview";');
   await build(options);
   const oldHtml = await fs.readFile(path.join(outDir, 'index.html'), 'utf8');
+  assert.match(await fs.readFile(path.join(outDir, 'screen-capture.html'), 'utf8'), /\.\/assets\/capture-/);
   assert.match(await fs.readFile(path.join(outDir, 'm', 'index.html'), 'utf8'), /\.\.\/assets\/mobile-/);
   const previousFiles = await fs.readdir(path.join(outDir, 'assets'));
   assert.ok(previousFiles.some(name => name.startsWith('preview-')));

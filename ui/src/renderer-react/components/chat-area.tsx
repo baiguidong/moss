@@ -633,6 +633,15 @@ export function ComposerPanel({
   const [attachmentError, setAttachmentError] = React.useState('');
   const [draggingFiles, setDraggingFiles] = React.useState(false);
   const [screenCaptureBusy, setScreenCaptureBusy] = React.useState(false);
+  const captureRequest = React.useRef<string | null>(null);
+  React.useLayoutEffect(() => {
+    setScreenCaptureBusy(false);
+    return () => {
+      const id = captureRequest.current;
+      captureRequest.current = null;
+      if (id && !window.mossWeb) void window.agentDesktop.screenCapture?.abort?.(id)?.catch(() => {});
+    };
+  }, [sessionId, readOnlyReason]);
   React.useEffect(() => {
     importGeneration.current += 1;
     pendingImports.current = 0;
@@ -1220,27 +1229,33 @@ export function ComposerPanel({
   }, []);
 
   const captureScreen = React.useCallback(async (hideMoss: boolean) => {
-    if (readOnlyReason || screenCaptureBusy) return;
+    if (readOnlyReason || captureRequest.current) return;
+    const requestId = composerId.current + '-' + performance.now();
+    captureRequest.current = requestId;
     setScreenCaptureBusy(true);
     setAttachmentError('');
     try {
       const screenshot = window.mossWeb
         ? await captureWebScreen()
-        : await window.agentDesktop.screenCapture.start({ hideMoss });
-      if (screenshot) {
-        setAttachments(prev => mergeFileAttachments(prev, [{ name: screenshot.name, path: screenshot.path }]));
+        : await window.agentDesktop.screenCapture.start({ hideMoss, requestId, dark: document.documentElement.dataset.theme === 'dark' });
+      if (screenshot && captureRequest.current === requestId) {
+        const files = 'files' in screenshot ? screenshot.files : [screenshot];
+        setAttachments(prev => mergeFileAttachments(prev, files.map(({ name, path }) => ({ name, path }))));
         textareaRef.current?.focus();
       }
     } catch (error) {
       const canceled = error instanceof DOMException && ['AbortError', 'NotAllowedError'].includes(error.name)
         || error instanceof Error && error.message === '截图已取消';
-      if (!canceled) {
+      if (!canceled && captureRequest.current === requestId) {
         setAttachmentError(error instanceof Error ? error.message : String(error));
       }
     } finally {
-      setScreenCaptureBusy(false);
+      if (captureRequest.current === requestId) {
+        captureRequest.current = null;
+        setScreenCaptureBusy(false);
+      }
     }
-  }, [captureWebScreen, readOnlyReason, screenCaptureBusy, setAttachments]);
+  }, [captureWebScreen, readOnlyReason, setAttachments]);
 
   React.useEffect(() => {
     const onShortcut = (payload: { hideMoss: boolean }) => {

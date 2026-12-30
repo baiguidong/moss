@@ -98,6 +98,7 @@ import { createOfflineAwareFetch } from './remote-network-fetch.mjs';
 import { registerProcessOutputErrorHandlers } from './process-output.mjs';
 import { closeWindowBeforeQuit, createMacQuitRecovery } from './desktop-quit.mjs';
 import { createScreenCaptureController } from './screen-capture.mjs';
+import { createEditorCaptureController } from './screen-capture-controller.mjs';
 import { createNativeVoiceInputController } from './native-voice-input.mjs';
 import { screenCaptureShortcuts } from './shared/screen-capture-shortcuts.mjs';
 const { app, BrowserWindow, WebContentsView, clipboard, desktopCapturer, dialog, nativeImage, nativeTheme, net, screen, session, shell, systemPreferences, Menu, protocol, webContents, powerMonitor, globalShortcut } = electron;
@@ -676,17 +677,24 @@ const nativeVoiceInput = createNativeVoiceInputController({
   emit: (channel, payload) => emitToRenderer(channel, payload),
   packaged: app.isPackaged,
 });
-const screenCapture = createScreenCaptureController({
+const legacyCapture = process.env.MOSS_LEGACY_SCREEN_CAPTURE === '1';
+const screenCapture = (legacyCapture ? createScreenCaptureController : createEditorCaptureController)({
   app,
   BrowserWindow,
   desktopCapturer,
+  dialog,
   clipboard,
   nativeImage,
   screen,
   systemPreferences,
   shell,
   getMainWindow: () => mainWindow,
-  preloadPath: path.join(__dirname, 'screen-capture-preload.mjs'),
+  preloadPath: path.join(__dirname, legacyCapture ? 'screen-capture-preload.mjs' : 'screen-capture-editor-preload.cjs'),
+  editorUrl: rendererDevServerUrl
+    ? new URL('screen-capture.html', rendererDevServerUrl).href
+    : pathToFileURL(path.join(uiRoot, 'dist', 'renderer', 'screen-capture.html')).href,
+  allowScroll: process.env.MOSS_DISABLE_SCROLL_CAPTURE !== '1' &&
+    !(process.platform === 'linux' && (process.env.XDG_SESSION_TYPE === 'wayland' || process.env.WAYLAND_DISPLAY)),
   isWebHost,
 });
 let previewWindow = null;
@@ -9237,6 +9245,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
       for (const { accelerator, hideMoss } of screenCaptureShortcuts) {
         globalShortcut.register(accelerator, () => {
           if (!mainWindow || mainWindow.isDestroyed()) return;
+          if (screenCapture.shortcut?.(hideMoss)) return;
           mainWindow.webContents.send('screen-capture:shortcut', { hideMoss });
         });
       }
@@ -9519,9 +9528,16 @@ ipcMain.handle('screen-capture:start', async (event, payload = {}) => {
   if (event.sender !== mainWindow?.webContents) throw new Error('截图请求来源无效');
   return screenCapture.capture(payload);
 });
-ipcMain.handle('screen-capture:complete', (event, payload = {}) => screenCapture.complete(payload, event.sender));
-ipcMain.handle('screen-capture:save', event => screenCapture.save(event.sender));
-ipcMain.handle('screen-capture:cancel', event => screenCapture.cancel(event.sender));
+if (legacyCapture) {
+  ipcMain.handle('screen-capture:complete', (event, payload = {}) => screenCapture.complete(payload, event.sender));
+  ipcMain.handle('screen-capture:save', event => screenCapture.save(event.sender));
+  ipcMain.handle('screen-capture:cancel', event => screenCapture.cancel(event.sender));
+} else {
+  ipcMain.handle('screen-capture:editor', (event, action, data) => screenCapture.editor(event.sender, action, data));
+}
+ipcMain.handle('screen-capture:abort', (event, requestId) => {
+  if (event.sender === mainWindow?.webContents) screenCapture.abort?.(requestId);
+});
 ipcMain.handle('agent:get-managed-runtime-status', () => ({
   ...getManagedRuntimeStatus(),
   installing: Boolean(managedRuntimeInstallPromise),

@@ -1,0 +1,226 @@
+diff --git a/lib/Screenshots/ScreenshotsBackground/index.js b/lib/Screenshots/ScreenshotsBackground/index.js
+index 55136a3..3fbb0a1 100644
+--- a/lib/Screenshots/ScreenshotsBackground/index.js
++++ b/lib/Screenshots/ScreenshotsBackground/index.js
+@@ -5,5 +5,4 @@ import useStore from "../hooks/useStore.js";
+ import ScreenshotsMagnifier from "../ScreenshotsMagnifier/index.js";
+ import getBoundsByPoints from "./getBoundsByPoints.js";
+-import "./index.css";
+ const Screenshots_ScreenshotsBackground = /*#__PURE__*/ memo(function() {
+     const { url, image, width, height } = useStore();
+diff --git a/lib/Screenshots/ScreenshotsButton/index.js b/lib/Screenshots/ScreenshotsButton/index.js
+index dfdc73f..8f41211 100644
+--- a/lib/Screenshots/ScreenshotsButton/index.js
++++ b/lib/Screenshots/ScreenshotsButton/index.js
+@@ -2,5 +2,5 @@ import { jsx } from "react/jsx-runtime";
+ import { memo, useCallback } from "react";
+ import ScreenshotsOption from "../ScreenshotsOption/index.js";
+-import "./index.css";
++import useStore from "../hooks/useStore.js";
+ const Screenshots_ScreenshotsButton = /*#__PURE__*/ memo(function({ title, icon, checked, disabled, option, onClick }) {
+     const classNames = [
+@@ -16,4 +16,6 @@ const Screenshots_ScreenshotsButton = /*#__PURE__*/ memo(function({ title, icon,
+     if (checked) classNames.push('screenshots-button-checked');
+     if (disabled) classNames.push('screenshots-button-disabled');
++    const { renderButton } = useStore();
++    if (renderButton) return renderButton({ title, icon, checked, disabled, option, onClick: onButtonClick });
+     return /*#__PURE__*/ jsx(ScreenshotsOption, {
+         open: checked,
+diff --git a/lib/Screenshots/ScreenshotsCanvas/index.js b/lib/Screenshots/ScreenshotsCanvas/index.js
+index fc0c6e7..a398398 100644
+--- a/lib/Screenshots/ScreenshotsCanvas/index.js
++++ b/lib/Screenshots/ScreenshotsCanvas/index.js
+@@ -10,5 +10,4 @@ import { HistoryItemType } from "../types.js";
+ import getBoundsByPoints from "./getBoundsByPoints.js";
+ import getPoints from "./getPoints.js";
+-import "./index.css";
+ import isPointInDraw from "./isPointInDraw.js";
+ const borders = [
+@@ -52,5 +51,5 @@ const Screenshots_ScreenshotsCanvas = /*#__PURE__*/ memo(/*#__PURE__*/ forwardRe
+     const canvasRef = useRef(null);
+     const ctxRef = useRef(null);
+-    const isCanResize = bounds && !history.stack.length && !operation;
++    const isCanResize = bounds && history.index < 0 && !operation;
+     const draw = useCallback(()=>{
+         if (!bounds || !ctxRef.current) return;
+@@ -70,8 +69,9 @@ const Screenshots_ScreenshotsCanvas = /*#__PURE__*/ memo(/*#__PURE__*/ forwardRe
+         if (0 !== e.button || !bounds) return;
+         if (operation) {
++            if (operation === 'Text') e.preventDefault();
+             const draw = isPointInDraw(bounds, canvasRef.current, history, e.nativeEvent);
+             if (draw) emitter.emit("drawselect", draw, e.nativeEvent);
+             else emitter.emit("pointerdown", e.nativeEvent);
+-        } else {
++        } else if (isCanResize) {
+             resizeOrMoveRef.current = resizeOrMove;
+             pointRef.current = {
+@@ -89,4 +89,5 @@ const Screenshots_ScreenshotsCanvas = /*#__PURE__*/ memo(/*#__PURE__*/ forwardRe
+         bounds,
+         operation,
++        isCanResize,
+         emitter,
+         history
+diff --git a/lib/Screenshots/ScreenshotsColor/index.js b/lib/Screenshots/ScreenshotsColor/index.js
+index 007ae77..60aa5d7 100644
+--- a/lib/Screenshots/ScreenshotsColor/index.js
++++ b/lib/Screenshots/ScreenshotsColor/index.js
+@@ -1,5 +1,4 @@
+ import { jsx } from "react/jsx-runtime";
+ import { memo } from "react";
+-import "./index.css";
+ const Screenshots_ScreenshotsColor = /*#__PURE__*/ memo(function({ value, onChange }) {
+     const colors = [
+diff --git a/lib/Screenshots/ScreenshotsMagnifier/index.js b/lib/Screenshots/ScreenshotsMagnifier/index.js
+index 8a86274..420cb05 100644
+--- a/lib/Screenshots/ScreenshotsMagnifier/index.js
++++ b/lib/Screenshots/ScreenshotsMagnifier/index.js
+@@ -3,5 +3,4 @@ import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
+ import useLang from "../hooks/useLang.js";
+ import useStore from "../hooks/useStore.js";
+-import "./index.css";
+ const magnifierWidth = 100;
+ const magnifierHeight = 80;
+diff --git a/lib/Screenshots/ScreenshotsOperations/index.js b/lib/Screenshots/ScreenshotsOperations/index.js
+index 716ac8f..6de0ce6 100644
+--- a/lib/Screenshots/ScreenshotsOperations/index.js
++++ b/lib/Screenshots/ScreenshotsOperations/index.js
+@@ -4,5 +4,4 @@ import useBounds from "../hooks/useBounds.js";
+ import useStore from "../hooks/useStore.js";
+ import operations from "../operations/index.js";
+-import "./index.css";
+ const ScreenshotsOperationsCtx = /*#__PURE__*/ react.createContext(null);
+ const Screenshots_ScreenshotsOperations = /*#__PURE__*/ memo(function() {
+diff --git a/lib/Screenshots/ScreenshotsOption/index.js b/lib/Screenshots/ScreenshotsOption/index.js
+index d238aff..bb884ef 100644
+--- a/lib/Screenshots/ScreenshotsOption/index.js
++++ b/lib/Screenshots/ScreenshotsOption/index.js
+@@ -3,5 +3,4 @@ import { cloneElement, memo, useContext, useEffect, useRef, useState } from "rea
+ import { createPortal } from "react-dom";
+ import { ScreenshotsOperationsCtx } from "../ScreenshotsOperations/index.js";
+-import "./index.css";
+ var ScreenshotsOption_Placement = /*#__PURE__*/ function(Placement) {
+     Placement["Bottom"] = "bottom";
+diff --git a/lib/Screenshots/ScreenshotsSize/index.js b/lib/Screenshots/ScreenshotsSize/index.js
+index e851d3e..7f9cd9e 100644
+--- a/lib/Screenshots/ScreenshotsSize/index.js
++++ b/lib/Screenshots/ScreenshotsSize/index.js
+@@ -1,5 +1,4 @@
+ import { jsx } from "react/jsx-runtime";
+ import { memo } from "react";
+-import "./index.css";
+ const Screenshots_ScreenshotsSize = /*#__PURE__*/ memo(function({ value, onChange }) {
+     const sizes = [
+diff --git a/lib/Screenshots/ScreenshotsSizeColor/index.js b/lib/Screenshots/ScreenshotsSizeColor/index.js
+index 10a754d..fa0059b 100644
+--- a/lib/Screenshots/ScreenshotsSizeColor/index.js
++++ b/lib/Screenshots/ScreenshotsSizeColor/index.js
+@@ -3,5 +3,4 @@ import { memo } from "react";
+ import ScreenshotsColor from "../ScreenshotsColor/index.js";
+ import ScreenshotsSize from "../ScreenshotsSize/index.js";
+-import "./index.css";
+ const Screenshots_ScreenshotsSizeColor = /*#__PURE__*/ memo(function({ size, color, onSizeChange, onColorChange }) {
+     return /*#__PURE__*/ jsxs("div", {
+diff --git a/lib/Screenshots/ScreenshotsTextarea/index.js b/lib/Screenshots/ScreenshotsTextarea/index.js
+index e86ed48..5226d81 100644
+--- a/lib/Screenshots/ScreenshotsTextarea/index.js
++++ b/lib/Screenshots/ScreenshotsTextarea/index.js
+@@ -3,5 +3,4 @@ import { memo, useLayoutEffect, useRef, useState } from "react";
+ import { createPortal } from "react-dom";
+ import calculateNodeSize from "./calculateNodeSize.js";
+-import "./index.css";
+ const Screenshots_ScreenshotsTextarea = /*#__PURE__*/ memo(function({ x, y, maxWidth, maxHeight, size, color, value, onChange, onBlur }) {
+     const popoverRef = useRef(null);
+@@ -16,7 +15,5 @@ const Screenshots_ScreenshotsTextarea = /*#__PURE__*/ memo(function({ x, y, maxW
+         if (popoverRef.current) {
+             document.body.appendChild(popoverRef.current);
+-            requestAnimationFrame(()=>{
+-                textareaRef.current?.focus();
+-            });
++            textareaRef.current?.focus();
+         }
+         return ()=>{
+diff --git a/lib/Screenshots/index.d.ts b/lib/Screenshots/index.d.ts
+index e6a5ef2..992443d 100644
+--- a/lib/Screenshots/index.d.ts
++++ b/lib/Screenshots/index.d.ts
+@@ -1,5 +1,8 @@
+ import type { ReactElement } from 'react';
+-import './icons/iconfont.less';
+-import './screenshots.less';
++export { default as ScreenshotsContext } from "./ScreenshotsContext.js";
++export { default as useHistory } from "./hooks/useHistory.js";
++export { HistoryItemType } from "./types.js";
++export { default as operations } from "./operations/index.js";
++export type { History, Bounds } from "./types.js";
+ import type { Lang } from './zh_CN.js';
+ export interface ScreenshotsProps {
+diff --git a/lib/Screenshots/index.js b/lib/Screenshots/index.js
+index 6cd885d..2e8eecd 100644
+--- a/lib/Screenshots/index.js
++++ b/lib/Screenshots/index.js
+@@ -2,6 +2,9 @@ import { jsx, jsxs } from "react/jsx-runtime";
+ import { useCallback, useLayoutEffect, useRef, useState } from "react";
+ import composeImage from "./composeImage.js";
+-import "./icons/iconfont.css";
+-import "./screenshots.css";
++import "../../dist/static/css/index.81175d2ae7.css";
++export { default as ScreenshotsContext } from "./ScreenshotsContext.js";
++export { default as useHistory } from "./hooks/useHistory.js";
++export { HistoryItemType } from "./types.js";
++export { default as operations } from "./operations/index.js";
+ import ScreenshotsBackground from "./ScreenshotsBackground/index.js";
+ import ScreenshotsCanvas from "./ScreenshotsCanvas/index.js";
+@@ -24,4 +27,5 @@ function Screenshots({ url, width, height, lang, className, ...props }) {
+     const [operation, setOperation] = useState(void 0);
+     const store = {
++        renderButton: props.renderButton,
+         url,
+         width,
+@@ -128,6 +132,6 @@ function Screenshots({ url, width, height, lang, className, ...props }) {
+                 height
+             },
+-            onDoubleClick: onDoubleClick,
+-            onContextMenu: onContextMenu,
++            onDoubleClick: props.children ? undefined : onDoubleClick,
++            onContextMenu: props.children ? undefined : onContextMenu,
+             children: [
+                 /*#__PURE__*/ jsx(ScreenshotsBackground, {}),
+@@ -135,5 +139,5 @@ function Screenshots({ url, width, height, lang, className, ...props }) {
+                     ref: canvasContextRef
+                 }),
+-                /*#__PURE__*/ jsx(ScreenshotsOperations, {})
++                props.children ?? /*#__PURE__*/ jsx(ScreenshotsOperations, {})
+             ]
+         })
+diff --git a/lib/Screenshots/operations/Mosaic/index.js b/lib/Screenshots/operations/Mosaic/index.js
+index 695aa3c..efdc553 100644
+--- a/lib/Screenshots/operations/Mosaic/index.js
++++ b/lib/Screenshots/operations/Mosaic/index.js
+@@ -21,6 +21,8 @@ function getColor(x, y, imageData) {
+         0
+     ];
+-    const { data, width } = imageData;
+-    const index = y * width * 4 + 4 * x;
++    const { data, width, height } = imageData;
++    const ix = Math.max(0, Math.min(width - 1, Math.floor(x)));
++    const iy = Math.max(0, Math.min(height - 1, Math.floor(y)));
++    const index = (iy * width + ix) * 4;
+     return Array.from(data.slice(index, index + 4));
+ }
+@@ -44,5 +46,5 @@ function Mosaic() {
+     const [bounds] = useBounds();
+     const [, cursorDispatcher] = useCursor();
+-    const [size, setSize] = useState(3);
++    const [size, setSize] = useState(9);
+     const imageDataRef = useRef(null);
+     const mosaicRef = useRef(null);
+@@ -144,5 +146,8 @@ function Mosaic() {
+     useCanvasPointerUp(onPointerUp);
+     useEffect(()=>{
+-        if (!bounds || !image || !checked) return;
++        if (!bounds || !image || !checked) {
++            imageDataRef.current = null;
++            return;
++        }
+         const $canvas = document.createElement('canvas');
+         const canvasContext = $canvas.getContext('2d');

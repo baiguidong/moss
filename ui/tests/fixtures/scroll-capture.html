@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>长图验收样本</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font: 14px -apple-system, BlinkMacSystemFont, sans-serif; margin: 0; color: #183c34; background: #eef3f0; }
+    main { width: 880px; margin: 64px 0 0 100px; }
+    article { height: 480px; overflow: auto; background: white; scrollbar-width: none; }
+    h2, footer { display: flex; padding: 0 24px; align-items: center; margin: 0; height: 48px; background: #19694d; color: white; }
+    footer { height: 32px; background: #dceae3; color: #155340; }
+    section { display: grid; grid-template-columns: 180px 1fr 180px 160px; padding: 0 24px; height: 40px; align-items: center; border-bottom: 1px solid #e7eeeb; }
+    section:nth-child(2n) { background: #f8faf9; }
+    b { font-weight: 600; font-variant-numeric: tabular-nums; }
+    span { color: #47655e; }
+  </style>
+</head>
+<body>
+  <main>
+    <h2>工作区 · 版本记录</h2>
+    <article></article>
+    <footer>Moss　/　测试样本</footer>
+  </main>
+  <script>
+    const sample = new URLSearchParams(location.search).get('sample');
+    if (sample !== null) {
+      const shade = 35 + Number(sample) * 90;
+      document.querySelector('h2').style.background = 'rgb(' + [shade, shade, shade].join(',') + ')';
+      document.querySelector('h2').textContent += ' · ' + (Number(sample) + 1);
+    }
+    const items = ['增加选区移动快捷键', '核对多屏缩放与边界', '检查长图拼接位置', '验证嵌入字体显示', '更新对话附件预览', '校验原图输出宽高', '整理离线构建清单'];
+    for (let i = 1; i <= 128; i++) {
+      const row = document.createElement('section');
+      row.innerHTML = '<b>记录 ' + String(i).padStart(3, '0') + '</b><span>' + items[i % items.length]
+        + '</span><span>修订 ' + (307 + i * 31) + '</span><span>批次 ' + (i * 113 % 997) + '</span>';
+      document.querySelector('article').append(row);
+    }
+  </script>
+</body>
+</html>
