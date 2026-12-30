@@ -1,0 +1,40 @@
+{
+  "id": "CC-208-2c5c1bc568",
+  "hasPlan": true,
+  "commit": "ee02200",
+  "official": "2.1.346",
+  "rea": {
+    "env498default": "ev_6ba95d9bbc62cc998f2b323c68fe6014e67e55993d14663f4379559bd3f5a479",
+    "env498scientific": "ev_438771eb74b67c14540f4a9db140e7dc2f0dc63d28b8d0b33bf0db7c4dc140ae",
+    "env498kilo": "ev_b101cd002afd452aa1272ab8e703a24a23358eec169c80f9dace6b4e8296b64c",
+    "env498duration": "ev_b4d2bced0196dd66525c9c76457c8c7337bf831ef6c09d1a80f340fd010f890f",
+    "env498plain": "ev_9a61c450f2c10fcd111c84adc8c4f14c83f9968814759c9fec817ef85f82b7f7",
+    "env498small": "ev_aad5951d02fbfb72d7df5eabf788dc769bfb527c2f29e595d999d0960a63d5a2"
+  },
+  "variable": "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+  "inputs": [
+    null,
+    "1e4",
+    "64k",
+    "60s",
+    "10000",
+    "1.5k"
+  ],
+  "before": [
+    32000,
+    1,
+    64,
+    60,
+    10000,
+    1
+  ],
+  "officialAndFixed": [
+    32000,
+    10000,
+    64000,
+    32000,
+    10000,
+    1500
+  ],
+  "result": "官方、旧版与新版各六次请求。检查本地网关实际收到的 max_tokens，科学计数与小数千位单位均按完整数值解析，时长后缀回退默认。两项单测共 18 个断言通过，另验了 1e6 受上限约束。CLI 与桌面运行时构建通过。"
+}
