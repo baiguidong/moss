@@ -81,13 +81,13 @@ test("startMonitorTask streams lines and records a terminal task notification", 
   ).toBe(true);
 });
 
-test("max_events ends a monitor after the requested number of events", async () => {
+test.each(["first\\nsecond\\n", "first\\npartial"])("max_events caps monitor notifications for %s", async output => {
   let state = { tasks: {} } as unknown as AppState;
   const setAppState = (update: (previous: AppState) => AppState) => {
     state = update(state);
   };
   const handle = await startMonitorTask({
-    command: "printf 'first\\nsecond\\n'; sleep 1",
+    command: `printf '${output}'; sleep 1`,
     description: "stop after one",
     timeoutMs: 5_000,
     maxEvents: 1,
