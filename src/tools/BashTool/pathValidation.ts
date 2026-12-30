@@ -134,14 +134,18 @@ function checkDangerousRemovalPaths(
  * deleted without a prompt. With `--` handling, the path IS extracted and
  * validated (blocked by isMossConfigFilePath / pathInAllowedWorkingPath).
  */
-function filterOutFlags(args: string[]): string[] {
+function filterOutFlags(args: string[], valueFlags?: readonly string[]): string[] {
   const result: string[] = []
   let afterDoubleDash = false
-  for (const arg of args) {
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i]!
     if (afterDoubleDash) {
       result.push(arg)
     } else if (arg === '--') {
       afterDoubleDash = true
+    } else if (valueFlags?.includes(arg)) {
+      // These options take a literal separator or column list, not a path.
+      i++
     } else if (!arg?.startsWith('-')) {
       result.push(arg)
     }
@@ -308,9 +312,9 @@ export const PATH_EXTRACTORS: Record<
   sort: filterOutFlags,
   uniq: filterOutFlags,
   wc: filterOutFlags,
-  cut: filterOutFlags,
-  paste: filterOutFlags,
-  column: filterOutFlags,
+  cut: args => filterOutFlags(args, ['-d', '--delimiter', '-f', '--fields']),
+  paste: args => filterOutFlags(args, ['-d', '--delimiters']),
+  column: args => filterOutFlags(args, ['-s', '--separator']),
   file: filterOutFlags,
   stat: filterOutFlags,
   diff: filterOutFlags,

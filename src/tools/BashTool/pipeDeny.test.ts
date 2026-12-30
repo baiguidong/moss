@@ -107,6 +107,16 @@ async function checkGlobPermission(command: string, rule = 'Read(./rules/**)') {
   )
 }
 
+test('separator options are not paths, while file operands still require approval', async () => {
+  for (const [tool, flag] of [['cut', '-d'], ['paste', '-d'], ['column', '-s']] as const) {
+    expect(PATH_EXTRACTORS[tool]([flag, '/', 'data'])).toEqual(['data'])
+    expect(PATH_EXTRACTORS[tool](['--', flag, '/'])).toEqual([flag, '/'])
+    expect((await checkGlobPermission(tool + ' ' + flag + ' / rules/file')).behavior).toBe('deny')
+  }
+  expect(PATH_EXTRACTORS.cut(['-d', '/', '-f', '1', 'in.txt'])).toEqual(['in.txt'])
+  expect(PATH_EXTRACTORS.paste(['--delimiters', '/', 'first', 'second'])).toEqual(['first', 'second'])
+})
+
 test('grep pattern files and search paths both participate in read checks', async () => {
   for (const tool of ['grep', 'rg'] as const) {
     for (const args of ['-f rules/a', '-frules/a', '--file=rules/a', '--file rules/a', '-if rules/a']) {
