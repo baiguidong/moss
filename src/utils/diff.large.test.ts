@@ -1,6 +1,16 @@
 import { expect, test } from 'bun:test'
 import { applyPatch } from 'diff'
-import { getPatchFromContents } from './diff.js'
+import { formatLargeDiff, getPatchFromContents, isLargeDiff } from './diff.js'
+
+test('large previews count all hunks and retain line numbers in the transcript', () => {
+  const part = { lines: Array<string>(500).fill('+line') }
+  expect(isLargeDiff([part, part])).toBe(false)
+  expect(isLargeDiff([part, part, part])).toBe(true)
+  expect(formatLargeDiff([{
+    oldStart: 7, newStart: 8, oldLines: 2, newLines: 3,
+    lines: ['-a', '+b', '+c\x1b[0m', ' d'],
+  }])).toBe('7 -a\n8 +b\n9 +c\\x1b[0m\n10  d')
+})
 
 test('large replacements keep a complete patch and line counts', () => {
   const filePath = 'example.txt'

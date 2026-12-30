@@ -10,6 +10,32 @@ import { countCharInString } from './stringUtils.js'
 export const CONTEXT_LINES = 3
 export const DIFF_TIMEOUT_MS = 5_000
 
+export function isLargeDiff(
+  hunks: readonly Pick<StructuredPatchHunk, 'lines'>[],
+): boolean {
+  let lineCount = 0
+  for (const hunk of hunks) {
+    lineCount += hunk.lines.length
+    if (lineCount > 1000) return true
+  }
+  return false
+}
+
+export function formatLargeDiff(hunks: readonly StructuredPatchHunk[]): string {
+  return hunks.map(hunk => {
+    let oldLine = hunk.oldStart
+    let newLine = hunk.newStart
+    return hunk.lines.map(line => {
+      if (line.startsWith('\\')) return line
+      const number = line.startsWith('-') ? oldLine : newLine
+      if (!line.startsWith('+')) oldLine++
+      if (!line.startsWith('-')) newLine++
+      return number + ' ' + line
+    }).join('\n')
+  }).join('\n...\n').replace(/(?![\n\t])\p{Cc}/gu, char =>
+    '\\x' + char.charCodeAt(0).toString(16).padStart(2, '0'))
+}
+
 /**
  * Shifts hunk line numbers by offset. Use when getPatchForDisplay received
  * a slice of the file (e.g. readEditContext) rather than the whole file —

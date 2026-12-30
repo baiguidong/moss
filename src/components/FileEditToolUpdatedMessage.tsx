@@ -4,6 +4,7 @@ import * as React from 'react';
 import { useTerminalSize } from '../hooks/useTerminalSize.js';
 import { Box, Text } from '../ink.js';
 import { count } from '../utils/array.js';
+import { formatLargeDiff, isLargeDiff } from '../utils/diff.js';
 import { MessageResponse } from './MessageResponse.js';
 import { StructuredDiffList } from './StructuredDiffList.js';
 type Props = {
@@ -76,6 +77,9 @@ export function FileEditToolUpdatedMessage(t0) {
     if (style === "condensed" && !verbose) {
       return text;
     }
+  }
+  if (isLargeDiff(structuredPatch)) {
+    return <MessageResponse><Box flexDirection="column">{text}{verbose && <Text>{formatLargeDiff(structuredPatch)}</Text>}</Box></MessageResponse>;
   }
   let t5;
   if ($[11] !== text) {
