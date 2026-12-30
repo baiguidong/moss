@@ -801,7 +801,7 @@
 | CC-335-9560557654 B8786 | 待核对 | 共享 | 2.1.335 · 842 | `` Fixed `/config` not saying so when "Show tips" or "Reduce motion" could not be saved `` | 功能与兼容 |  |
 | CC-335-df2d41073f B8779 | 待核对 | 共享 | 2.1.335 · 835 | `` Fixed `/import` destroying an existing `CLAUDE.md` that isn't saved as UTF-8 `` | 功能与兼容 |  |
 | CC-334-f615c438b8 B8611 | 待核对 | 共享 | 2.1.334 · 987 | `` Fixed settings changes going unnoticed when the file was replaced just as Claude Code began watching it `` | 功能与兼容 |  |
-| CC-331-8da92166b5 B8052 | 待核对 | Win | 2.1.331 · 1682 | `` Windows: Fixed Claude Code refusing to start when managed settings in the registry contain non-ASCII characters such as Japanese (anthropics/claude-code#93280) `` | 功能与兼容 |  |
+| CC-331-8da92166b5 B8052 | 部分覆盖 | Win | 2.1.331 · 1682 | `` Windows: Fixed Claude Code refusing to start when managed settings in the registry contain non-ASCII characters such as Japanese (anthropics/claude-code#93280) `` | 功能与兼容 | Codex（Windows） 0768c737、e4a7a71c 修复托管设置解码和桌面加载，模拟 936 通过，真实注册表启动待验。[验收](Windows验收/CC-331-8da92166b5/验收记录.md) |
 | CC-329-5d123818ba B7814 | 待核对 | 共享 | 2.1.329 · 1996 | `` Fixed `/config` saying nothing, or "dismissed", after changing many settings `` | 功能与兼容 |  |
 | CC-327-4cc5b85b88 B7447 | 待核对 | 共享 | 2.1.327 · 2221 | `` Fixed some `--disallowedTools` rules with parentheses in their content `` | 功能与兼容 |  |
 | CC-326-0ad1604bb9 B7247 | 待核对 | 共享 | 2.1.326 · 2564 | `` Fixed Reduce motion and Show tips in `/config` applying only to the current folder `` | 功能与兼容 |  |
