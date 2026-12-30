@@ -24,6 +24,6 @@
     "M  first489.txt",
     "snapshot absent"
   ],
-  "commit": "c8817e4c",
+  "commit": "7a49e833",
   "result": "三个临时仓库分别执行 git status --short，检查请求正文。未暂存时保留首列空格，已暂存时第一列 M，修复前未暂存文件丢失空格。src/context.gitStatus.test.ts 三项通过，CLI 与桌面运行时构建通过。"
 }

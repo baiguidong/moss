@@ -5,6 +5,6 @@
   "rea": {
     "args491": "ev_a9eb70152c3131ddec78f1db9239429bcb3288afc6e1c705831c55ad74d7730c"
   },
-  "commit": "2785d9f6",
+  "commit": "683b9c3f",
   "result": "技能和旧式命令各一组。原始输入含 $second、$0、$ARGUMENTS[2] 和 $&，旧版把 $0 改为 $second，将 $& 换回占位符。新版和官方均原样保留。独立桌面 CDP 两种调用均通过，技能回归 8 项 30 断言通过。"
 }

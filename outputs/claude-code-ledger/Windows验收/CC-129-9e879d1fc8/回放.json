@@ -46,6 +46,6 @@
     "official": true,
     "fixed": true
   },
-  "commit": "a8db1ad2",
+  "commit": "0c6434fc",
   "result": "命令行显式允许 mkdir 和 touch，临时项目内文件实际生成。新增测试覆盖未授权、工作区之外、敏感路径、文件拒绝和询问、目录变化及重定向。未将结论外推到其他创建命令。"
 }

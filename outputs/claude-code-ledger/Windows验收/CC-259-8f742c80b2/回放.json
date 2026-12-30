@@ -2,6 +2,6 @@
   "id": "CC-259-8f742c80b2",
   "official": "2.1.346",
   "rea": "ev_e9f8e0c82c987145c3a3f0c61bb44a4f7b0e6918ca4ca58c75b3dbea639c7f82",
-  "commit": "b17f145a",
+  "commit": "e07614c7",
   "result": "本轮直接覆盖 grep 和 rg 的 -f 参数；B269 的单元测试另覆盖附着写法和读取拒绝。Git 和目录递归分支没有完成对照。"
 }

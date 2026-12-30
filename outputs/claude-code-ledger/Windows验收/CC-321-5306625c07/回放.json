@@ -24,6 +24,6 @@
     "M  first489.txt",
     "snapshot absent"
   ],
-  "commit": "6066b186",
+  "commit": "7dd8052f",
   "result": "只在测试仓库内破坏索引。旧版未发送 Git 快照，新版与官方均显示 (unavailable)，仍含最近提交。测试还检查分支存在及不含 (clean)。三项回归通过。"
 }

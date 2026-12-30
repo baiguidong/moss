@@ -46,6 +46,6 @@
     "official": true,
     "fixed": true
   },
-  "commit": "fc3c4847",
+  "commit": "1824862d",
   "result": "cut -d / 和 paste -d / 在旧版被误认为读取盘根，修复后与官方一致。column 有分隔符和拒绝目标单测，未跑真实可执行文件。awk 与带百分号路径在本次两端仍需审批。"
 }
