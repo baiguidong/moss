@@ -20,7 +20,7 @@ import {
   initTaskOutput,
 } from "../../utils/task/diskOutput.js";
 import { registerTask, updateTaskState } from "../../utils/task/framework.js";
-import type { LocalShellTaskState } from "../LocalShellTask/guards.js";
+import { markShellUnconfirmed, type LocalShellTaskState } from "../LocalShellTask/guards.js";
 import { killTask } from "../LocalShellTask/killShellTasks.js";
 
 export type MonitorTaskInput = {
@@ -116,7 +116,7 @@ export async function startMonitorTask(
   const pendingEventLines: string[] = [];
 
   const emitEvent = (line: string): void => {
-    if (!line || finalized) return;
+    if (!line || finalized || eventLimitReached) return;
     // exec() may observe an exceptionally fast command before it returns the
     // ShellCommand metadata. Hold those lines until the task id and output
     // path are available so the model never receives an empty task reference.
@@ -148,6 +148,7 @@ export async function startMonitorTask(
     "bash",
     {
       timeout: input.timeoutMs,
+      owner: { agentId: input.agentId, toolUseId: input.toolUseId },
       sandboxConfig: input.sandboxConfig,
       shouldUseSandbox:
         input.sandboxConfig !== undefined ||
@@ -169,10 +170,16 @@ export async function startMonitorTask(
   // Monitors expose a stable output file even when the process emits less than
   // the normal in-memory spill threshold. Force TaskOutput into disk mode so
   // Read can inspect the full event stream after the monitor completes.
-  await initTaskOutput(taskId).catch(() => undefined);
-  shellCommand.taskOutput.spillToDisk();
+  if (!shellCommand.managed) {
+    await initTaskOutput(taskId).catch(() => undefined);
+    shellCommand.taskOutput.spillToDisk();
+  }
 
   const unregisterCleanup = registerCleanup(async () => {
+    if (shellCommand.managed) {
+      await shellCommand.managed.stop("shutdown");
+      return;
+    }
     monitorAbortController.abort("monitor-cleanup");
     shellCommand.kill();
   });
@@ -201,6 +208,11 @@ export async function startMonitorTask(
   }
 
   void shellCommand.result.then(async (result) => {
+    if (result.unconfirmed) {
+      finalized = true;
+      unregisterCleanup();
+      return markShellUnconfirmed(taskId, shellCommand, input.setAppState);
+    }
     if (lineBuffer) {
       const consumed = consumeMonitorLines(lineBuffer, true);
       lineBuffer = consumed.remainder;

@@ -394,9 +394,20 @@ async function main() {
     '/src/main.mjs',
     '/src/preload.mjs',
     '/src/screen-capture-preload.mjs',
+    '/src/screen-capture-editor-preload.cjs',
+    '/src/screen-capture-controller.mjs',
+    '/src/screen-capture-output.mjs',
+    '/src/shared/screen-capture-geometry.mjs',
     '/src/terminal-preload.mjs',
     '/src/terminal-service.mjs',
+    '/src/terminal-runtime.mjs',
+    '/src/terminal-cli-observer.mjs',
+    '/src/desktop-terminal-launch.mjs',
+    '/src/system-terminal.mjs',
+    '/src/system-terminal-helper.mjs',
+    '/src/system-terminal-command.mjs',
     '/dist/renderer/index.html',
+    '/dist/renderer/screen-capture.html',
     '/dist/mcp-app/index.html',
     '/dist/mcp-app/main.js',
     '/dist/mcp-app/main.css',
@@ -473,6 +484,7 @@ async function main() {
   }
   requireFile(path.join(paths.resourcesDir, 'shared', 'security', 'credential-crypto.mjs'), 'credential crypto');
   requireFile(path.join(paths.resourcesDir, 'shared', 'message-context.mjs'), 'message context');
+  requireFile(path.join(paths.resourcesDir, 'shared', 'hostd-transport.mjs'), 'Moss host transport');
   run(paths.executable, ['--input-type=module', '-e',
     "import { pathToFileURL } from 'node:url'; await Promise.all(process.argv.slice(1).map(file => import(pathToFileURL(file).href)));",
     ...['session-history-display.mjs', 'session-search-messages.mjs'].map(name =>
@@ -520,7 +532,7 @@ async function main() {
   const bob = requireFile(path.join(bobDir, platform === 'win32' ? 'bob.exe' : 'bob'), 'Bob');
   if ((await fsp.readdir(bobDir)).length !== 1) throw new Error('Only the Bob executable belongs in the Bob directory');
   const bobVersion = run(bob, ['--version']).split(/\r?\n/)[0];
-  if (!/^bob \d+\.\d+\.\d+$/.test(bobVersion)) throw new Error(`Unexpected Bob version: ${bobVersion}`);
+  if (!/^bob \d+\.\d+(?:\.\d+)?$/.test(bobVersion)) throw new Error(`Unexpected Bob version: ${bobVersion}`);
   const runtimeVersions = await extractAndVerifyRuntimes(paths.resourcesDir, platform, arch);
 
   const installerFiles = fs.readdirSync(paths.installersDir)

@@ -23,6 +23,7 @@ import {
   wrapSpawn,
 } from './ShellCommand.js'
 import { getTaskOutputDir } from './task/diskOutput.js'
+import { currentShellHost, startManagedShell, type ShellOwner } from './shell/managedShell.js'
 import { TaskOutput } from './task/TaskOutput.js'
 import { which } from './which.js'
 
@@ -203,6 +204,7 @@ const resolveProvider: Record<ShellType, () => Promise<ShellProvider>> = {
 }
 
 export type ExecOptions = {
+  owner?: ShellOwner
   timeout?: number
   onProgress?: (
     lastLines: string,
@@ -357,7 +359,18 @@ export async function exec(
   // This lets callers receive real-time stdout callbacks.
   const usePipeMode = !!onStdout
   const taskId = generateTaskId('local_bash')
-  const taskOutput = new TaskOutput(taskId, onProgress ?? null, !usePipeMode)
+  const host = options?.owner ? currentShellHost() : undefined
+  let taskOutput = new TaskOutput(taskId, onProgress ?? null, !usePipeMode || !!host)
+  const env = {
+    ...subprocessEnv(),
+    SHELL: shellType === 'bash' ? binShell : undefined,
+    GIT_EDITOR: 'true',
+    CLAUDECODE: '1',
+    ...envOverrides,
+    ...launch.env,
+    CLAUDE_CODE_CHILD_SESSION: '1',
+  }
+  let managed
 
   // In file mode, both stdout and stderr go to the same file fd.
   // On POSIX, O_APPEND makes each write atomic (seek-to-end + write), so
@@ -374,7 +387,18 @@ export async function exec(
   let outputHandle: FileHandle | undefined
   try {
     await mkdir(getTaskOutputDir(), { recursive: true })
-    if (!usePipeMode) {
+    if (host && options?.owner) {
+      managed = await startManagedShell(host, options.owner, {
+        id: taskId, command, binary: spawnBinary, args: shellArgs, env, cwd,
+        outputPath: taskOutput.path, isBackgrounded: !!options.startInBackground,
+        timeoutMs: Math.min(commandTimeout + 10000, 604800000),
+      }, abortSignal, onStdout)
+      if (!managed && usePipeMode) {
+        taskOutput.clear()
+        taskOutput = new TaskOutput(taskId, onProgress ?? null)
+      }
+    }
+    if (!usePipeMode && !managed) {
       const O_NOFOLLOW = fsConstants.O_NOFOLLOW ?? 0
       outputHandle = await open(
         taskOutput.path,
@@ -387,6 +411,8 @@ export async function exec(
       )
     }
   } catch (error) {
+    taskOutput.clear()
+    if (host) return createFailedCommand(errorMessage(error))
     if (getErrnoCode(error) !== 'ENOSPC') throw error
     return createFailedCommand(
       'The disk is full. The command was not run. Free some space and try again.',
@@ -397,16 +423,8 @@ export async function exec(
     // Windows PowerShell passes this handle to native children. An unwritten
     // pipe would leave programs reading to EOF waiting for the whole session.
     const stdin = process.platform === 'win32' && shellType === 'powershell' ? 'ignore' : 'pipe'
-    const childProcess = spawn(spawnBinary, shellArgs, {
-      env: {
-        ...subprocessEnv(),
-        SHELL: shellType === 'bash' ? binShell : undefined,
-        GIT_EDITOR: 'true',
-        CLAUDECODE: '1',
-        ...envOverrides,
-        ...launch.env,
-        CLAUDE_CODE_CHILD_SESSION: '1',
-      },
+    const childProcess = managed ? undefined : spawn(spawnBinary, shellArgs, {
+      env,
       cwd,
       stdio: usePipeMode
         ? [stdin, 'pipe', 'pipe']
@@ -425,7 +443,11 @@ export async function exec(
       shouldAutoBackground,
       undefined,
       process.platform !== 'win32',
+      managed ?? undefined,
     )
+    if (managed && abortSignal.aborted && abortSignal.reason !== 'interrupt') {
+      await managed.stop('abort')
+    }
 
     // A short child can exit during close(). Claim its output before the
     // foreground completion path can delete it as redundant.
@@ -433,7 +455,7 @@ export async function exec(
 
     // The original handle remains bound to this task even if its path is
     // replaced. The kill request can resolve before Windows stops the writer.
-    if (outputHandle && process.platform === 'win32') {
+    if (childProcess && outputHandle && process.platform === 'win32') {
       const handle = outputHandle
       childProcess.once('close', () => {
         void (async () => {
@@ -467,7 +489,7 @@ export async function exec(
     // Both listeners receive the same data chunks (Node.js ReadableStream supports
     // multiple 'data' listeners). StreamWrapper feeds TaskOutput for persistence;
     // these callbacks give the caller real-time access.
-    if (childProcess.stdout && onStdout) {
+    if (childProcess?.stdout && onStdout) {
       childProcess.stdout.on('data', (chunk: string | Buffer) => {
         onStdout(typeof chunk === 'string' ? chunk : chunk.toString())
       })
@@ -489,6 +511,7 @@ export async function exec(
         : cwdFilePath
 
     void shellCommand.result.then(async result => {
+      if (result.unconfirmed) return
       // On Linux, bwrap creates 0-byte mount-point files on the host to deny
       // writes to non-existent paths (.bashrc, HEAD, etc.). These persist after
       // bwrap exits as ghost dotfiles in cwd. Cleanup is synchronous and a no-op

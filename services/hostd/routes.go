@@ -37,6 +37,7 @@ var applyAppInstall func(*service, http.ResponseWriter, *http.Request)
 var recoverAppInstall func(*service) error
 
 type service struct {
+	shells        *shellStore
 	market        marketStore
 	installMu     sync.Mutex
 	runningApps   sync.Map
@@ -212,6 +213,12 @@ func (s *service) routes() *http.ServeMux {
 	}
 	caps := []string{"stallRecords", "storageUsage", "appPackageChecksums", "downloadJobs", "diagnosticHeartbeat", "updateDiscovery", "updateSchedule", "updateTransfer", "updateHandoff"}
 	caps = append(caps, "appMarketNotices")
+	if s.shells != nil {
+		caps = append(caps, "managedShells")
+	}
+	for _, op := range []string{"start", "list", "get", "background", "stop"} {
+		mux.HandleFunc("POST /v1/shells/"+op, s.shellRoute)
+	}
 	if inspectProcess != nil {
 		caps = append(caps, "processInspection", "appProcessLeases", "appProcessLaunch", "appLeaseRecovery")
 		mux.HandleFunc("POST /v1/apps/leases/{operation}", s.appLease)

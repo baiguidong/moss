@@ -13,6 +13,7 @@ type SessionInfoProps = {
   messages: TranscriptRenderMessage[];
   childSessions?: SessionSummary[];
   backgroundTasks?: BackgroundTaskInfo[];
+  backgroundUnavailable?: boolean;
 };
 
 const number = (value: number | undefined) => value === undefined ? '暂无记录' : value.toLocaleString('zh-CN');
@@ -47,7 +48,7 @@ function CopyValue({ value }: { value: string }) {
   </span>;
 }
 
-export function SessionInfoContent({ session, messages, childSessions = [], backgroundTasks = [], recordedUsage = null, usageLoading = false, usageError = false }: SessionInfoProps & {
+export function SessionInfoContent({ session, messages, childSessions = [], backgroundTasks = [], backgroundUnavailable, recordedUsage = null, usageLoading = false, usageError = false }: SessionInfoProps & {
   recordedUsage?: SessionRecordedUsage | null;
   usageLoading?: boolean;
   usageError?: boolean;
@@ -56,6 +57,8 @@ export function SessionInfoContent({ session, messages, childSessions = [], back
   const usage = recordedUsage ?? info.historyUsage;
   const userTurns = new Set(messages.filter((message) => message.type === 'user_text').map((message) => message.id)).size;
   const tasks = session.tasks ?? [];
+  const shellHistory = backgroundTasks.filter(task => task.managed && task.endTime)
+    .sort((a, b) => (b.endTime || 0) - (a.endTime || 0));
   const status = session.resumeReadOnlyReason ? '只读'
     : session.pendingPlanApproval ? '等待计划确认'
     : session.busy ? '运行中'
@@ -162,7 +165,26 @@ export function SessionInfoContent({ session, messages, childSessions = [], back
         <Field label="会话来源">{session.sessionKind === 'cron' ? '定时任务' : session.sessionKind === 'agent-mail' ? 'Agent 邮件' : '聊天'}{session.originChannel ? ` · ${session.originChannel}` : ''}</Field>
         <Field label="任务进度">{tasks.filter((task) => task.status === 'completed').length} / {tasks.length} 已完成</Field>
         <Field label="子会话">{childSessions.length} 个 · {childSessions.filter((child) => child.busy).length} 个运行中</Field>
-        <Field label="后台任务">{backgroundTasks.length} 个 · {backgroundTasks.filter((task) => task.status === 'running').length} 个运行中</Field>
+        <Field label="后台任务">{backgroundUnavailable ? '待核验' : (
+          <>{backgroundTasks.filter(task => task.isBackgrounded && !task.endTime).length} 个活动 · {backgroundTasks.filter(task => task.isBackgrounded && task.status === 'running').length} 个运行中</>
+        )}</Field>
+        {shellHistory.length > 0 && <Field label="最近 7 天">
+          <div className="max-h-56 divide-y divide-border/60 overflow-y-auto">
+            {shellHistory.map(task => (
+              <div key={task.id} className="py-1 first:pt-0">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+                  <span>{task.description || task.id}</span>
+                  <span className={task.status === 'failed' ? 'text-destructive' : 'text-muted-foreground'}>
+                    {task.status === 'killed' ? '已停止' : task.status === 'failed' ? '失败' : '已完成'}
+                    {task.status === 'failed' && task.exitCode != null ? ' (' + task.exitCode + ')' : ''}
+                  </span>
+                </div>
+                <div className="text-muted-foreground">{date(task.endTime!)} · {task.agentId === 'root' ? '主会话' : task.agentId || '未归属'}</div>
+                <CopyValue value={task.id} />
+              </div>
+            ))}
+          </div>
+        </Field>}
         <Field label="上下文压缩">{info.compactionCount} 次（当前历史记录）</Field>
       </dl>
     </details>

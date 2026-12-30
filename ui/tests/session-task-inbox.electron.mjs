@@ -33,6 +33,12 @@ const steps = [
   body => {
     executionId = JSON.stringify(body.messages.at(-1)).match(/Command running in background with ID: (\w+)/)?.[1];
     assert.ok(executionId, JSON.stringify(body.messages.at(-1)));
+    return tool('BackgroundTaskList', {});
+  },
+  body => {
+    const current = JSON.stringify(body.messages.at(-1));
+    assert.ok(current.includes(executionId), current);
+    assert.match(current, /running/);
     return tool('TaskUpdate', { taskId: '1', backgroundTaskId: executionId });
   },
   () => tool('TaskUpdate', { taskId: '1', status: 'pending' }),
@@ -77,6 +83,7 @@ const workspace = path.join(root, 'workspace');
 const timer = setTimeout(() => failure.reject(new Error('Timed out at model request ' + requests)), 60000);
 await mkdir(workspace);
 await writeFile(path.join(root, 'settings.json'), JSON.stringify({
+  localModelEnabled: true,
   models: { text: { model: 'gpt-5.5', baseUrl: 'http://127.0.0.1:' + server.address().port, apiKey: 'fixture', thinking: { mode: 'disabled' } } },
   autoMemory: { enabled: false }, sessionMemory: { enabled: false }, webSearch: { mode: 'disabled' },
 }));
@@ -89,7 +96,11 @@ async function run() {
   const sessionId = summary.id;
   const result = await invoke('agent:send', { sessionId, prompt: 'Scan and evaluate.', mode: 'chat' });
   assert.ok(result.ok, JSON.stringify(result));
-  assert.equal(requests, 6);
+  assert.equal(requests, 7);
+  const { tasks } = await invoke('agent:list-background-tasks', { sessionId });
+  const scan = tasks.find(task => task.id === executionId);
+  assert.ok(scan?.managed && scan.status === 'running', JSON.stringify(tasks));
+  assert.equal(scan.agentId, 'root');
   const linkedTask = JSON.parse(await readFile(path.join(root, 'tasks', sessionId, '1.json')));
   assert.equal(linkedTask.backgroundTaskId, executionId);
   const taskPanelStatuses = async () => (await invoke('agent:list-session-tasks', { sessionId })).tasks.map(task => task.status);

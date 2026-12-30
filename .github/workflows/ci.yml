@@ -18,6 +18,61 @@ env:
   SERVER_NODE_VERSION: '22.23.1'
 
 jobs:
+  windows-terminal:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - run: bun install --frozen-lockfile
+      - name: Test terminal permissions, lifecycle and native exit reporting
+        run: node --test ui/tests/desktop-terminal-launch.test.mjs ui/tests/system-terminal.test.mjs ui/tests/terminal-runtime.test.mjs ui/tests/terminal-cli-observer.test.mjs
+      - name: Exercise all six actions in real Windows consoles
+        if: ${{ !cancelled() }}
+        run: node --test ui/tests/system-terminal.smoke.mjs
+      - name: Test Git Bash snapshots on Windows
+        if: ${{ !cancelled() }}
+        run: bun test ./src/utils/bash/ShellSnapshot.test.ts
+      - name: Exercise all six actions with portable Windows Terminal
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'terminal.zip'
+          Invoke-WebRequest -Uri 'https://github.com/microsoft/terminal/releases/download/v1.25.3551.0/Microsoft.WindowsTerminal_1.25.3551.0_x64.zip' -OutFile $zip
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne '46ec9ce3b2a5ab413bd16136302b8213fd56a2ea7d5f94a9f6a3866ff31ede52') {
+            throw 'Unexpected Windows Terminal archive digest'
+          }
+          Expand-Archive -LiteralPath $zip -DestinationPath $env:RUNNER_TEMP
+          $dir = Join-Path $env:RUNNER_TEMP 'terminal-1.25.3551.0'
+          New-Item -ItemType File -Path (Join-Path $dir '.portable') -Force
+          $env:Path = "$dir;$env:Path"
+          $env:MOSS_TEST_TERMINAL_HOST = 'wt'
+          node --test ui/tests/system-terminal.smoke.mjs
+      - name: Exercise the published Codex App against a loopback model
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'codex.zip'
+          Invoke-WebRequest -Uri 'https://github.com/baiguidong/moss-apps/releases/download/moss.codex-v0.1.1/moss.codex-0.1.1-win32-x64.zip' -OutFile $zip
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne '6a45fa8d362a0abe5ea631b34753aadbdbb967b1c901d97689a3b30cadb36dea') {
+            throw 'Unexpected Codex App archive digest'
+          }
+          $dir = Join-Path $env:RUNNER_TEMP 'codex-app'
+          Expand-Archive -LiteralPath $zip -DestinationPath $dir
+          $launcher = Get-ChildItem $dir -Recurse -Filter launcher.mjs |
+            Where-Object { Test-Path (Join-Path $_.DirectoryName 'native.json') } |
+            Select-Object -First 1
+          if (!$launcher) { throw 'Missing packaged launcher' }
+          $env:Path = (Join-Path $env:RUNNER_TEMP 'terminal-1.25.3551.0') + ';' + $env:Path
+          node ui/tests/native-codex.smoke.mjs $launcher.FullName
+
   quality:
     runs-on: ubuntu-latest
     steps:
@@ -40,14 +95,17 @@ jobs:
         with:
           bun-version: ${{ env.BUN_VERSION }}
 
-      - name: Install ripgrep for source tests
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ripgrep
+      - name: Install source and Linux terminal test dependencies
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ripgrep xterm xauth xvfb
 
       - name: Install dependencies
         run: |
           bun install --frozen-lockfile
           bun install --frozen-lockfile --cwd admin
           bun install --frozen-lockfile --cwd ui
+
+      - name: Exercise all six terminal actions on Linux
+        run: xvfb-run -a node --test ui/tests/system-terminal.smoke.mjs
 
       - name: Test cloud Worker pairing and placement
         run: |

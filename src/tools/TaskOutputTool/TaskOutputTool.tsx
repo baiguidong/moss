@@ -11,6 +11,7 @@ import type { Tool } from '../../Tool.js';
 import { buildTool, type ToolDef } from '../../Tool.js';
 import type { LocalAgentTaskState } from '../../tasks/LocalAgentTask/LocalAgentTask.js';
 import type { LocalShellTaskState } from '../../tasks/LocalShellTask/guards.js';
+import { recoveredShell, visibleToCaller } from '../../tasks/backgroundShells.js';
 import type { TaskState } from '../../tasks/types.js';
 import { AbortError } from '../../utils/errors.js';
 import { lazySchema } from '../../utils/lazySchema.js';
@@ -82,8 +83,11 @@ async function getTaskOutputData(task: TaskState): Promise<TaskOutput> {
   // Add type-specific fields
   if (task.type === 'local_bash') {
     const bashTask = task as LocalShellTaskState;
+    const row = bashTask.shellCommand?.managed?.row;
     return {
       ...baseOutput,
+      status: bashTask.stopRequested ? 'stopping' : bashTask.stopStatus || row?.status || task.status,
+      error: bashTask.stopError || row?.error,
       exitCode: bashTask.result?.code ?? null
     };
   }
@@ -158,7 +162,7 @@ export const TaskOutputTool: Tool<InputSchema, TaskOutputToolOutput> = buildTool
     return true;
   },
   async prompt() {
-    return `DEPRECATED: Prefer using the Read tool on the task's output file path instead. Background tasks return their output file path in the tool result, and you receive a <task-notification> with the same path when the task completes — Read that file directly.
+    return `Use BackgroundTaskList for live shell status. Output can remain quiet while a task is working.
 
 - Retrieves output from a running or completed task (background shell or agent)
 - Takes a task_id parameter identifying the task
@@ -171,7 +175,7 @@ export const TaskOutputTool: Tool<InputSchema, TaskOutputToolOutput> = buildTool
   async validateInput({
     task_id
   }, {
-    getAppState
+    getAppState, agentId
   }) {
     if (!task_id) {
       return {
@@ -182,7 +186,8 @@ export const TaskOutputTool: Tool<InputSchema, TaskOutputToolOutput> = buildTool
     }
     const appState = getAppState();
     const task = appState.tasks?.[task_id] as TaskState | undefined;
-    if (!task) {
+    if (!task && await recoveredShell(task_id, agentId)) return { result: true };
+    if (!task || !visibleToCaller(task, agentId)) {
       return {
         result: false,
         message: `No task found with ID: ${task_id}`,
@@ -201,8 +206,16 @@ export const TaskOutputTool: Tool<InputSchema, TaskOutputToolOutput> = buildTool
     } = input;
     const appState = toolUseContext.getAppState();
     const task = appState.tasks?.[task_id] as TaskState | undefined;
+    if (!visibleToCaller(task, toolUseContext.agentId)) throw new Error('No task found');
     if (!task) {
-      throw new Error(`No task found with ID: ${task_id}`);
+      const recovered = await recoveredShell(task_id, toolUseContext.agentId);
+      if (!recovered) throw new Error(`No task found with ID: ${task_id}`);
+      const { row } = recovered;
+      return { data: {
+        retrieval_status: row.confirmed ? 'success' as const : 'not_ready' as const,
+        task: { task_id, task_type: 'local_bash', status: row.status, description: row.description,
+          output: await getTaskOutput(task_id, undefined, row.outputPath), exitCode: row.exitCode ?? null },
+      } };
     }
     if (!block) {
       // Non-blocking: return current state

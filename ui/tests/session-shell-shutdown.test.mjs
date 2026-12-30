@@ -19,7 +19,7 @@ test('quit retries an unconfirmed shell and restores only confirmed stops in the
     } },
   };
   const tasks = { shell, finished: {
-    ...shell, id: 'finished', shellCommand: { stopForShutdown: () => false },
+    ...shell, id: 'finished', status: 'completed', shellCommand: { stopForShutdown: () => false },
   } };
   const record = { id: 'chat', runtime: { getAppState: () => ({ tasks }) } };
   await service.stopShellsForShutdown({ ...record, agentMode: 'remote-direct' });
@@ -43,4 +43,55 @@ test('quit retries an unconfirmed shell and restores only confirmed stops in the
   assert.deepEqual(restored.snapshotBackgroundTasks({ id: 'other' }), []);
   db.exec("DELETE FROM sessions WHERE id = 'chat'");
   assert.deepEqual(restored.snapshotBackgroundTasks({ id: 'chat' }), []);
+});
+
+test('a negative shutdown result retains the original command for verification', async () => {
+  let confirmed = false;
+  const notifications = [];
+  const service = createSessionTaskService({ onTaskStopped: (_, id) => notifications.push(id) });
+  const tasks = { a: { type: 'local_bash', status: 'running', id: 'a',
+    shellCommand: { stopForShutdown: () => confirmed } } };
+  const record = { id: 'chat', runtime: { getAppState: () => ({ tasks }) } };
+  await assert.rejects(service.stopShellsForShutdown(record), /未能确认/);
+  assert.deepEqual(notifications, []);
+  delete tasks.a;
+  confirmed = true;
+  await service.stopShellsForShutdown(record);
+  assert.deepEqual(notifications, ['a']);
+});
+
+test('desktop quit preserves a session shell and explicit deletion verifies the recovered unit', async () => {
+  const notifications = [];
+  const row = { id: 'download', sessionId: 'chat', agentId: 'root', isBackgrounded: true,
+    instanceId: 'host', version: 1, status: 'running', confirmed: false };
+  const tasks = { download: { type: 'local_bash', id: row.id, status: 'running', isBackgrounded: true,
+    shellCommand: { managed: { row }, stopForShutdown() { assert.fail('Session shell interrupted on desktop quit'); } } } };
+  const service = createSessionTaskService({ onTaskStopped: (_, id) => notifications.push(id) });
+  await service.stopShellsForShutdown({ id: 'chat', runtime: { getAppState: () => ({ tasks }) } });
+  const reopened = { id: 'chat' };
+  let online = false;
+  let attempts = 0;
+  const afterRestart = createSessionTaskService({
+    onTaskStopped: (_, id) => notifications.push(id),
+    shellTransport: async (session, operation, target) => {
+      assert.equal(session, row.sessionId);
+      if (!online) throw new Error('offline');
+      if (operation === 'list') return { instanceId: 'host', version: row.version, tasks: [{ ...row }] };
+      assert.equal(operation, 'stop');
+      assert.deepEqual(target, { id: 'download', agentId: 'root', instanceId: 'host' });
+      if (++attempts === 1) return { ...row, status: 'stop_failed', error: 'denied' };
+      Object.assign(row, { version: 2, status: 'stopped', confirmed: true, endTime: Date.now() });
+      return row;
+    },
+  });
+  const remove = () => afterRestart.stopShellsForShutdown(reopened, { remember: false });
+  await assert.rejects(remove(), /无法确认/);
+  online = true;
+  await assert.rejects(remove(), /denied/);
+  assert.deepEqual(notifications, []);
+  await remove();
+  await remove();
+  assert.equal(attempts, 2);
+  assert.deepEqual(notifications, ['download']);
+  assert.equal(afterRestart.snapshotBackgroundTasks(reopened)[0].status, 'killed');
 });

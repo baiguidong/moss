@@ -583,6 +583,8 @@ export interface ClaudeSessionOptions {
   environment?: Record<string, string>
   /** Explicit task-list scope for file-backed task tools. */
   taskScope?: TaskScope
+  shellTransport?: SessionRuntime['shellTransport']
+  shellSessionId?: string
 }
 
 type ResolvedClaudeSessionOptions = {
@@ -927,6 +929,8 @@ export class ClaudeSession {
           return signal && !signal.aborted ? { signal, respond: opts.onMcpForm! } : undefined
         } : undefined,
         executionEnvironment: opts.executionEnvironment ?? 'desktop',
+        shellTransport: opts.shellTransport,
+        shellSessionId: opts.shellSessionId,
         presentationEnabled: opts.presentationEnabled === true && Boolean(opts.onAppEvent),
         hookWakes: new HookWakeState(),
         mcpLifetime: { id: this.#mcpLifetime.id, signal: this.#mcpLifetime.controller.signal, revokedServers: this.#mcpLifetime.revokedServers },

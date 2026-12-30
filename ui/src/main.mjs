@@ -98,6 +98,7 @@ import { createOfflineAwareFetch } from './remote-network-fetch.mjs';
 import { registerProcessOutputErrorHandlers } from './process-output.mjs';
 import { closeWindowBeforeQuit, createMacQuitRecovery } from './desktop-quit.mjs';
 import { createScreenCaptureController } from './screen-capture.mjs';
+import { createEditorCaptureController } from './screen-capture-controller.mjs';
 import { createNativeVoiceInputController } from './native-voice-input.mjs';
 import { screenCaptureShortcuts } from './shared/screen-capture-shortcuts.mjs';
 const { app, BrowserWindow, WebContentsView, clipboard, desktopCapturer, dialog, nativeImage, nativeTheme, net, screen, session, shell, systemPreferences, Menu, protocol, webContents, powerMonitor, globalShortcut } = electron;
@@ -366,6 +367,7 @@ import { createPresentationResolver } from './presentation/resource-resolver.mjs
 import { registerPresentationIpcHandlers } from './presentation/presentation-ipc.mjs';
 import { createTurnObservationService } from './workspace-versions/turn-observation-service.mjs';
 import { buildTerminalLaunch, registerTerminalIpc } from './terminal-service.mjs';
+import { createDesktopTerminalResolver } from './desktop-terminal-launch.mjs';
 import { dependencyPathEnv, resolveAppDependencies } from '../../packages/app-runtime/src/dependency-app.mjs';
 import {
   createRemoteSessionTaskSync,
@@ -676,17 +678,24 @@ const nativeVoiceInput = createNativeVoiceInputController({
   emit: (channel, payload) => emitToRenderer(channel, payload),
   packaged: app.isPackaged,
 });
-const screenCapture = createScreenCaptureController({
+const legacyCapture = process.env.MOSS_LEGACY_SCREEN_CAPTURE === '1';
+const screenCapture = (legacyCapture ? createScreenCaptureController : createEditorCaptureController)({
   app,
   BrowserWindow,
   desktopCapturer,
+  dialog,
   clipboard,
   nativeImage,
   screen,
   systemPreferences,
   shell,
   getMainWindow: () => mainWindow,
-  preloadPath: path.join(__dirname, 'screen-capture-preload.mjs'),
+  preloadPath: path.join(__dirname, legacyCapture ? 'screen-capture-preload.mjs' : 'screen-capture-editor-preload.cjs'),
+  editorUrl: rendererDevServerUrl
+    ? new URL('screen-capture.html', rendererDevServerUrl).href
+    : pathToFileURL(path.join(uiRoot, 'dist', 'renderer', 'screen-capture.html')).href,
+  allowScroll: process.env.MOSS_DISABLE_SCROLL_CAPTURE !== '1' &&
+    !(process.platform === 'linux' && (process.env.XDG_SESSION_TYPE === 'wayland' || process.env.WAYLAND_DISPLAY)),
   isWebHost,
 });
 let previewWindow = null;
@@ -1269,6 +1278,7 @@ const sessionTaskService = createSessionTaskService({
   getAppTasks: id => appExecutionHost?.listSession(id) || [],
   getAppTaskHistory: id => appExecutionHost?.listSessionHistory(id) || [],
   onTaskStopped: (record, taskId) => sessionTaskInbox.cancelTask(record, taskId),
+  shellTransport: hostdClient.shells,
   cancelAppTask: (sessionId, taskId) => { const task = appExecutionHost?.tasks[taskId]; if (!task || task.source.sessionId !== sessionId) return false; appExecutionHost.cancelTask(task, '用户停止任务'); return true; },
 });
 const { attachBackgroundTaskWatcher, attachSessionTaskWatcher, getClaudeTempDirForLookup, snapshotBackgroundTasks, snapshotSessionTasks } = sessionTaskService;
@@ -3357,6 +3367,8 @@ async function buildClaudeSessionConfig(cwd, sessionRecord, runtimeSystemPrompt,
   return {
     cwd,
     executionEnvironment: 'desktop',
+    shellTransport: sessionRecord && sessionRecord.agentMode !== 'remote-direct' ? hostdClient.shells : undefined,
+    shellSessionId: sessionRecord?.id,
     desktopCronHostId,
     image: modelSettings.image ? { ...modelSettings.image } : undefined,
     model: modelSettings.model,
@@ -5219,6 +5231,7 @@ async function emitAppsChanged(payload = {}, installedAction) {
     // stopping. They do not change the installed resource catalog, so avoid
     // rebuilding session snapshots during that short lifecycle window.
     if (nextPayload.action !== 'runtime') {
+      terminalManager?.revalidate();
       refreshActiveSessionModelResources();
       marketNotices?.installed();
     }
@@ -9032,14 +9045,28 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     };
     updateGuardedAppIpc.handle('app-ui:open-terminal', async event => terminalManager.openWindow(await resolveInstalledTerminal(event)));
     registerTerminalChat(updateGuardedAppIpc, resolveInstalledTerminal);
+    const confirmTerminal = options => dialog.showMessageBox(mainWindow, options);
+    const resolveDesktopLaunch = createDesktopTerminalResolver({
+      resolveLaunch: resolveTerminalLaunch,
+      getSession: getSessionRecord,
+      getSettings: () => desktopSettings,
+      getHostPermissionMode,
+      isAppSession: isAppScopedSession,
+      isReadOnly: record => Boolean(getSessionSummary(record).resumeReadOnlyReason),
+      assertAllowed: assertUpdateWorkAllowed,
+      confirm: confirmTerminal,
+    });
     terminalManager = registerTerminalIpc({
-    ipcMain, app, BrowserWindow,
-    canOpen: (sender) => !appQuitting && !appQuitPending && !updateInstallPreparation.isPreparing() && sender === mainWindow?.webContents,
-    preloadPath: path.join(__dirname, 'terminal-preload.mjs'),
-    rendererHtml,
-    rendererDevServerUrl,
-    resolveLaunch: resolveTerminalLaunch,
-  });
+      ipcMain, app, BrowserWindow,
+      canOpen: sender => !appQuitting && !appQuitPending && !updateInstallPreparation.isPreparing()
+        && sender === mainWindow?.webContents && getHostRequestContext()?.transport !== 'web',
+      preloadPath: path.join(__dirname, 'terminal-preload.mjs'),
+      rendererHtml, rendererDevServerUrl,
+      resolveLaunch: resolveDesktopLaunch,
+      confirm: confirmTerminal,
+      copyDiagnostics: text => clipboard.writeText(text),
+      report: event => mossLog('info', 'terminal', event.event, event),
+    });
   }
   registerCronIpcHandlers({ ipcMain, mossHome: MOSS_HOME });
   if (!isWebHost) await initUpdateIpcHandlers({ hostdClient, prepareForInstall: updateInstallPreparation.prepare, getInstallBlockers });
@@ -9234,6 +9261,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
       for (const { accelerator, hideMoss } of screenCaptureShortcuts) {
         globalShortcut.register(accelerator, () => {
           if (!mainWindow || mainWindow.isDestroyed()) return;
+          if (screenCapture.shortcut?.(hideMoss)) return;
           mainWindow.webContents.send('screen-capture:shortcut', { hideMoss });
         });
       }
@@ -9384,6 +9412,7 @@ function shutdownDesktop() {
     await attempt('会话记录同步', () => localTranscriptSync.dispose());
     await attempt('内网穿透', () => tunnelWebHostController?.stop());
     await attempt('Web 终端', () => webTerminals?.close());
+    await attempt('桌面终端', () => terminalManager?.dispose());
     await attempt('Web 交互服务', () => webInteractions?.close());
     await attempt('Web App', () => webApps?.close());
     enterpriseAccountOAuthInFlight?.controller.abort(new Error('认证已取消。'));
@@ -9516,9 +9545,16 @@ ipcMain.handle('screen-capture:start', async (event, payload = {}) => {
   if (event.sender !== mainWindow?.webContents) throw new Error('截图请求来源无效');
   return screenCapture.capture(payload);
 });
-ipcMain.handle('screen-capture:complete', (event, payload = {}) => screenCapture.complete(payload, event.sender));
-ipcMain.handle('screen-capture:save', event => screenCapture.save(event.sender));
-ipcMain.handle('screen-capture:cancel', event => screenCapture.cancel(event.sender));
+if (legacyCapture) {
+  ipcMain.handle('screen-capture:complete', (event, payload = {}) => screenCapture.complete(payload, event.sender));
+  ipcMain.handle('screen-capture:save', event => screenCapture.save(event.sender));
+  ipcMain.handle('screen-capture:cancel', event => screenCapture.cancel(event.sender));
+} else {
+  ipcMain.handle('screen-capture:editor', (event, action, data) => screenCapture.editor(event.sender, action, data));
+}
+ipcMain.handle('screen-capture:abort', (event, requestId) => {
+  if (event.sender === mainWindow?.webContents) screenCapture.abort?.(requestId);
+});
 ipcMain.handle('agent:get-managed-runtime-status', () => ({
   ...getManagedRuntimeStatus(),
   installing: Boolean(managedRuntimeInstallPromise),

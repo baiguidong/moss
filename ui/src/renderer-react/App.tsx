@@ -625,6 +625,8 @@ export default function App() {
   const [agentTeamsBySession, setAgentTeamsBySession] = React.useState<Record<string, AgentTeamsSessionState>>({});
   const [input, setInput] = React.useState('');
   const [backgroundTasks, setBackgroundTasks] = React.useState<Record<string, BackgroundTaskInfo[]>>({});
+  const [unavailableBackgroundSession, setUnavailableBackgroundSession] = React.useState<string | null>(null);
+  const backgroundRevision = React.useRef(0);
   const [queuedMessages, setQueuedMessages] = React.useState<Record<string, QueuedMessage[]>>({});
   const [questionRequests, setQuestionRequests] = React.useState<AskUserQuestionRequest[]>([]);
   const [composerAttachments, setComposerAttachments] = React.useState<ComposerAttachment[]>([]);
@@ -1035,21 +1037,36 @@ export default function App() {
     setComposerChoices(draft?.choices ?? { skills: [], agent: null });
   }, [activeSessionId]);
 
+  const watchBackground = !!activeSessionId && (unavailableBackgroundSession === activeSessionId ||
+    backgroundTasks[activeSessionId]?.some(task => task.managed && !task.endTime && !task.orphaned));
   React.useEffect(() => {
     if (!activeSessionId) return;
     let cancelled = false;
-    void window.agentDesktop.listBackgroundTasks({ sessionId: activeSessionId })
-      .then(({ tasks }) => {
-        if (!cancelled) {
-          setBackgroundTasks((previous) => ({
-            ...previous,
-            [activeSessionId]: tasks ?? [],
-          }));
+    let timer: ReturnType<typeof setTimeout>;
+    let retryMs = 2000;
+    const refresh = async () => {
+      const revision = backgroundRevision.current;
+      try {
+        const { tasks, unavailable } = await window.agentDesktop.listBackgroundTasks({ sessionId: activeSessionId });
+        if (cancelled) return;
+        if (revision === backgroundRevision.current) {
+          setBackgroundTasks(previous => ({ ...previous, [activeSessionId]: tasks ?? [] }));
+          setUnavailableBackgroundSession(unavailable ? activeSessionId : null);
         }
-      })
-      .catch(() => {});
-    return () => { cancelled = true; };
-  }, [activeSessionId]);
+        if (!unavailable && !tasks.some(task => task.managed && !task.endTime && !task.orphaned)) return;
+        retryMs = unavailable ? Math.min(15000, retryMs * 2) : 2000;
+      } catch {
+        if (cancelled || revision !== backgroundRevision.current) return;
+        setUnavailableBackgroundSession(activeSessionId);
+        retryMs = Math.min(15000, retryMs * 2);
+        setBackgroundTasks(previous => ({ ...previous, [activeSessionId]: (previous[activeSessionId] || []).map(task =>
+          task.managed && !task.endTime ? { ...task, status: 'unknown', error: '暂时无法核验后台任务状态' } : task) }));
+      }
+      timer = setTimeout(refresh, retryMs);
+    };
+    void refresh();
+    return () => { cancelled = true; clearTimeout(timer); };
+  }, [activeSessionId, watchBackground]);
 
   const [contextCapacity, setContextCapacity] = React.useState<{
     sessionId: string;
@@ -1788,6 +1805,10 @@ export default function App() {
     const offBackgroundTasks = window.agentDesktop.onBackgroundTasks((payload) => {
       if (!payload?.sessionId) return;
       if (removedSessionIdsRef.current.has(payload.sessionId)) return;
+      if (payload.sessionId === activeSessionIdRef.current) {
+        backgroundRevision.current++;
+        setUnavailableBackgroundSession(payload.unavailable ? payload.sessionId : null);
+      }
       setBackgroundTasks((prev) => ({ ...prev, [payload.sessionId]: payload.tasks ?? [] }));
     });
 
@@ -4104,6 +4125,7 @@ export default function App() {
                 sessionInfo={activeDetail && activeDetail.id === activeSessionId ? <LiveSessionInfo key={`info:${activeSessionId}`}
                   session={activeDetail}
                   messages={chatMessages} childSessions={activeChildSessions}
+                  backgroundUnavailable={unavailableBackgroundSession === activeSessionId}
                   backgroundTasks={backgroundTasks[activeSessionId] ?? []} /> : undefined}
                 toolDisplayMode={activeToolDisplayMode}
                 sessionToolDisplayMode={activeDetail?.toolDisplayMode ?? null}
@@ -4132,6 +4154,7 @@ export default function App() {
                 onEditQueuedMessage={handleEditQueuedMessage}
                 composerChoices={composerChoices}
                 onComposerChoicesChange={setComposerChoices}
+                backgroundUnavailable={unavailableBackgroundSession === activeSessionId}
                 backgroundTasks={backgroundTasks[activeSessionId] ?? []}
                 composerAttachments={composerAttachments}
                 onComposerAttachmentsChange={setComposerAttachments}

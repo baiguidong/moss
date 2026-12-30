@@ -866,6 +866,8 @@ export type DesktopSettings = {
   };
   toolLoading: Record<string, 'always' | 'deferred'>;
   shareOpenEditors?: boolean;
+  terminalHost?: 'system' | 'builtin' | 'iterm2';
+  codexScrollback?: boolean;
   automaticSessionRecap?: boolean;
   runtimeLifecycle?: import('../runtime-lifecycle-settings.mjs').RuntimeLifecycleSettings;
   workspaceVersionLimits?: { maxFiles: number; maxTotalMB: number };
@@ -1396,6 +1398,11 @@ declare namespace JSX {
 }
 
 export type BackgroundTaskInfo = {
+  agentId?: string;
+  managed?: boolean;
+  orphaned?: boolean;
+  instanceId?: string;
+  version?: number;
   toolUseId?: string;
   stopReason?: 'client-quit';
   id: string;
@@ -1404,7 +1411,7 @@ export type BackgroundTaskInfo = {
   kind: 'shell' | 'monitor' | 'app';
   appId?: string;
   route?: string;
-  status: 'pending' | 'running' | 'paused' | 'completed' | 'failed' | 'killed' | 'cancelled' | 'interrupted';
+  status: 'pending' | 'starting' | 'running' | 'stopping' | 'stop_failed' | 'unknown' | 'paused' | 'completed' | 'failed' | 'killed' | 'cancelled' | 'interrupted';
   isBackgrounded: boolean;
   startTime: number | null;
   endTime: number | null;
@@ -1449,13 +1456,21 @@ declare global {
       managed?: boolean; generation?: number; pendingBrowserUrl?: string; authorizationWindow?: Window; identity?: { hostId: string; userId: string; generation?: number }; capabilities?: import('../shared/host-capabilities.mjs').HostCapabilities;
     };
     mossTerminal: {
-      start: (payload: { requestId: string; cols: number; rows: number; restart?: boolean }) => Promise<{ title: string; cwd: string; shell: string; status?: string; exitCode?: number; buffer?: string } | null>;
+      start: (payload: { requestId: string; cols: number; rows: number; restart?: boolean; resume?: boolean }) => Promise<{
+        title: string; cwd: string; shell: string; status?: string; exitCode?: number; signal?: number;
+        reason?: string; buffer?: string; sequence?: number; canResume?: boolean;
+        cliExit?: { signal?: string; code?: number };
+        issue?: { event: string; code?: number } | null;
+      } | null>;
       terminate?: () => Promise<void>;
       write: (payload: { requestId: string; data: string }) => Promise<void>;
       resize: (payload: { requestId: string; cols: number; rows: number }) => Promise<void>;
       stop: (payload: { requestId: string }) => Promise<void>;
-      onData: (callback: (payload: { requestId: string; data: string }) => void) => () => void;
-      onExit: (callback: (payload: { requestId: string; exitCode: number }) => void) => () => void;
+      detach?: (payload: { requestId: string }) => Promise<void>;
+      diagnostics?: () => Promise<unknown>;
+      onModel?: (callback: (payload: { requestId: string; issue: { event: string; code?: number } | null }) => void) => () => void;
+      onData: (callback: (payload: { requestId: string; data: string; sequence?: number }) => void) => () => void;
+      onExit: (callback: (payload: { requestId: string; exitCode?: number; signal?: number; reason?: string; cliExit?: { signal?: string; code?: number } }) => void) => () => void;
     };
     agentDesktop: {
       computerUse: {
@@ -1475,7 +1490,9 @@ declare global {
       getStatus: () => Promise<any>;
       getCapabilities: () => Promise<import('../shared/host-capabilities.mjs').HostCapabilities>;
       screenCapture: {
-        start: (payload?: { hideMoss?: boolean }) => Promise<{ name: string; path: string; size: number } | null>;
+        start: (payload?: { hideMoss?: boolean; requestId?: string; dark?: boolean }) =>
+          Promise<{ name: string; path: string; size: number } | { files: { name: string; path: string; size: number }[] } | null>;
+        abort: (requestId: string) => Promise<void>;
         onShortcut: (callback: (payload: { hideMoss: boolean }) => void) => () => void;
       };
       confirmations: {
@@ -1940,10 +1957,10 @@ declare global {
         saveImageToWorkspace: (sessionId: string, fileName: string, data: number[]) => Promise<{ path: string } | { error: string }>;
         getAppIcon: () => Promise<string | null>;
       };
-      listBackgroundTasks: (payload: { sessionId: string }) => Promise<{ tasks: BackgroundTaskInfo[] }>;
+      listBackgroundTasks: (payload: { sessionId: string }) => Promise<{ tasks: BackgroundTaskInfo[]; unavailable?: boolean }>;
       getTaskOutput: (payload: { sessionId: string; taskId: string; maxBytes?: number }) => Promise<{ content: string; truncated: boolean }>;
       killTask: (payload: { sessionId: string; taskId: string }) => Promise<{ ok: boolean; error?: string }>;
-      onBackgroundTasks: (callback: (payload: { sessionId: string; tasks: BackgroundTaskInfo[] }) => void) => () => void;
+      onBackgroundTasks: (callback: (payload: { sessionId: string; tasks: BackgroundTaskInfo[]; unavailable?: boolean }) => void) => () => void;
       onEvent: (callback: (payload: SessionEvent) => void) => () => void;
       onState: (callback: (payload: SessionStateEvent) => void) => () => void;
       /** Legacy channel without an active producer; current approvals use onQuestionRequest. */

@@ -25,6 +25,72 @@ function verify(route, body) {
   assert.ok(validate(body), JSON.stringify(validate.errors));
 }
 
+test('managed shells retain orphaned writers, isolate sessions and confirm a single stop', async t => {
+  const home = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-shell-'));
+  const options = { home, executable: buildHostd({ directory: path.join(home, 'bin') }), idle: '10s' };
+  const client = createHostdClient(options);
+  const health = await client.health();
+  const started = [];
+  t.after(async () => {
+    for (const [owner, task] of started) {
+      await client.shells(owner, 'stop', { id: task.id, instanceId: task.instanceId }).catch(() => {});
+    }
+    try { process.kill(health.pid); } catch {}
+    await fs.rm(home, { recursive: true, force: true, maxRetries: 10 });
+  });
+  assert.ok(health.capabilities.includes('managedShells'));
+  const writer = 'let ticks = 0; const timer = setInterval(() => { require("node:fs").appendFileSync(process.argv[1], "x"); if (++ticks > 200) clearInterval(timer) }, 40)';
+  // On Windows libuv kills non-detached children when the parent exits.
+  // A detached writer still belongs to hostd's job. On Unix it must stay
+  // in the parent's process group so hostd can stop the entire group.
+  const root = `const child = require("node:child_process").spawn(process.execPath, ["-e", ${JSON.stringify(writer)}, process.argv[1]], {
+    stdio: "ignore", windowsHide: true, detached: process.platform === "win32"
+  }); child.unref()`;
+  const size = id => fs.stat(path.join(home, id)).then(stat => stat.size, () => 0);
+  for (const id of ['first', 'second']) {
+    const spec = {
+      id, requestId: id, agentId: 'root', description: 'Slow writer', isBackgrounded: true,
+      binary: process.execPath, args: ['-e', root, path.join(home, id)], cwd: home,
+      outputPath: path.join(home, id + '.output'), env: { SystemRoot: process.env.SystemRoot },
+      fingerprint: createHash('sha256').update(root).digest('hex'), timeoutMs: 15000, maxOutputBytes: 50000,
+    };
+    const { task } = await client.shells(id, 'start', spec);
+    started.push([id, task]);
+    if (process.platform === 'win32') assert.equal(task.unit, 'windows-job');
+    else assert.ok(['process-group', 'cgroup-v2'].includes(task.unit));
+    assert.equal((await client.shells(id, 'start', spec)).disposition, 'replay');
+  }
+  const deadline = Date.now() + 6000;
+  while (await size('first') < 3 || await size('second') < 3) {
+    if (Date.now() >= deadline) {
+      const writers = [];
+      for (const [id] of started) {
+        const { tasks } = await client.shells(id, 'list', { history: true });
+        const { status, exitCode, signal } = tasks.find(task => task.id === id) || {};
+        const output = await fs.readFile(path.join(home, id + '.output'), 'utf8').catch(() => '');
+        writers.push({ id, status, exitCode, signal, bytes: await size(id), error: output.match(/\b(?:ERR_[A-Z_]+|E[A-Z]{2,}|\w+Error)\b/)?.[0] });
+      }
+      assert.fail('writers never started: ' + JSON.stringify(writers));
+    }
+    await delay(40);
+  }
+  const reopened = createHostdClient(options);
+  const view = await reopened.shells('first', 'list', { history: true });
+  const valid = validator.getSchema('urn:moss:hostd#/components/schemas/ShellSnapshot');
+  assert.ok(valid(view), JSON.stringify(valid.errors));
+  assert.deepEqual(view.tasks.map(task => [task.id, task.status]), [['first', 'running']]);
+  const target = { id: 'first', instanceId: health.instanceId };
+  await assert.rejects(reopened.shells('second', 'stop', target), { code: 'unknown_shell' });
+  const stopped = await Promise.all([client, reopened].map(c => c.shells('first', 'stop', target)));
+  assert.deepEqual(stopped[0], stopped[1]);
+  assert.ok(stopped[0].confirmed && stopped[0].status === 'stopped');
+  const a = await size('first');
+  const b = await size('second');
+  await delay(220);
+  assert.equal(await size('first'), a);
+  assert.ok(await size('second') > b);
+});
+
 test('market changes reach one desktop prompt and survive ignore, refresh and reopen', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'market-notices-'));
   const client = createHostdClient({ home: root, executable: buildHostd({ directory: path.join(root, 'bin') }), idle: '3s' });
