@@ -784,6 +784,32 @@ function validateCommandPaths(
       operationType,
     )
 
+    if (allowed && operationType === 'create') {
+      // A shell grant must not turn a file-level restriction into consent.
+      const candidates = getPathsForPermissionCheck(resolve(cwd, expandTilde(path)))
+      for (const candidate of candidates) {
+        const rule = matchingRuleForInput(candidate, toolPermissionContext, 'read', 'deny')
+          ?? matchingRuleForInput(candidate, toolPermissionContext, 'edit', 'deny')
+        if (rule) {
+          return {
+            behavior: 'deny',
+            message: 'A file permission rule blocks this creation.',
+            decisionReason: { type: 'rule', rule },
+          }
+        }
+      }
+      for (const candidate of candidates) {
+        const rule = matchingRuleForInput(candidate, toolPermissionContext, 'edit', 'ask')
+        if (rule) {
+          return {
+            behavior: 'ask',
+            message: 'A file permission rule requires approval for this creation.',
+            decisionReason: { type: 'rule', rule },
+          }
+        }
+      }
+    }
+
     if (!allowed) {
       const workingDirs = Array.from(
         allWorkingDirectories(toolPermissionContext),

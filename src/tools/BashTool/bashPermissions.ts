@@ -929,6 +929,29 @@ export const bashToolCheckExactMatchPermission = (
   }
 }
 
+// A command grant can authorize creation within the workspace. Reuse the
+// existing edit path checks without changing the session or redirect policy.
+function creationPathContext(
+  input: z.infer<typeof BashTool.inputSchema>,
+  context: ToolPermissionContext,
+  explicitlyAllowed: boolean,
+): ToolPermissionContext {
+  if (
+    !explicitlyAllowed ||
+    context.mode !== 'default' ||
+    !/^(?:mkdir|touch)[ \t]/.test(input.command) ||
+    /[\r\n`$;&|<>\\*?{}()[\]~%]/.test(input.command)
+  ) return context
+  const parsed = tryParseShellCommand(input.command)
+  if (!parsed.success || parsed.tokens.length < 2) return context
+  const [program, ...args] = parsed.tokens
+  if (program === 'mkdir' && args[0] === '-p') args.shift()
+  if (!args.length || args.some(arg =>
+    typeof arg !== 'string' || !arg || arg.startsWith('-')
+  )) return context
+  return { ...context, mode: 'acceptEdits' }
+}
+
 export const bashToolCheckPermission = (
   input: z.infer<typeof BashTool.inputSchema>,
   toolPermissionContext: ToolPermissionContext,
@@ -994,7 +1017,8 @@ export const bashToolCheckPermission = (
   const pathResult = checkPathConstraints(
     input,
     getCwd(),
-    toolPermissionContext,
+    creationPathContext(input, toolPermissionContext,
+      exactMatchResult.behavior === 'allow' || matchingAllowRules.length > 0),
     compoundCommandHasCd,
     astCommand?.redirects,
     astCommand ? [astCommand] : undefined,
@@ -1914,7 +1938,10 @@ export async function bashToolHasPermission(
   const pathResult = checkPathConstraints(
     input,
     getCwd(),
-    appState.toolPermissionContext,
+    creationPathContext(input, appState.toolPermissionContext,
+      subcommandPermissionDecisions.length === 1 &&
+      subcommandPermissionDecisions[0]?.behavior === 'allow' &&
+      subcommandPermissionDecisions[0].decisionReason?.type === 'rule'),
     compoundCommandHasCd,
     astRedirects,
     astCommands,

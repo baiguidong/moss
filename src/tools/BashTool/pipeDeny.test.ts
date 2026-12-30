@@ -58,6 +58,35 @@ const checkers = {
   isNormalizedGitCommand: (cmd: string) => cmd.startsWith('git '),
 }
 
+test('explicit mkdir and touch grants apply only to safe workspace operands', async () => {
+  const check = async (command: string, granted = true) => {
+    const toolPermissionContext = {
+      ...getEmptyToolPermissionContext(),
+      alwaysAllowRules: granted ? { session: ['Bash(mkdir *)', 'Bash(touch *)'] } : {},
+      alwaysDenyRules: { session: ['Edit(./rules/**)', 'Read(./private/**)'] },
+      alwaysAskRules: { session: ['Bash(touch ask.txt)', 'Edit(./review/**)'] },
+    }
+    const result = await bashToolHasPermission({ command }, {
+      getAppState: () => ({ toolPermissionContext }),
+      options: { isNonInteractiveSession: true },
+      abortController: new AbortController(),
+    } as ToolUseContext)
+    return result.behavior
+  }
+  expect(await check('mkdir project-dir')).toBe('allow')
+  expect(await check('touch project-dir/item.txt')).toBe('allow')
+  expect(await check('touch project-dir/item.txt', false)).not.toBe('allow')
+  expect(await check('touch rules/file.txt')).toBe('deny')
+  expect(await check('touch private/file.txt')).not.toBe('allow')
+  expect(await check('touch review/file.txt')).toBe('ask')
+  for (const command of [
+    'mkdir ../outside', 'touch ../outside', 'touch .git/config', 'touch ask.txt',
+    'touch ok > ../outside', 'touch ok ../outside', 'cd src && touch item.txt',
+  ]) {
+    expect(await check(command), command).not.toBe('allow')
+  }
+})
+
 test('granting builtin cd does not grant a following git command in the new directory', async () => {
   const context = {
     getAppState: () => ({
