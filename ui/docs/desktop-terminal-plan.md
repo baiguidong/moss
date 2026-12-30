@@ -52,6 +52,8 @@ Codex 与 OpenCode 的受管启动器通过 Node 的 `diagnostics_channel` 观�
 - Chromium 145 加载实际 React 组件，26 行可视区域内输出 100 行。默认全屏模式使用备用屏幕，滚轮由 Codex 接管，普通拖选没有选区。启用保留历史后可滚到第一行并拖选，复制回调收到正确文本。再追加 50 行时视口保持原位。重连后第 150 行只出现一次，进程只启动一次。
 - Electron 正式渲染包、真实预加载脚本和 PTY 验证了窗口重载保留终端 ID、进程只启动一次、主动停止保留最后输出、诊断不含输出。
 - 真实 CLI 在内置 PTY 完成 12 轮模拟响应，用时 137.5 秒，含两次导航重绑和 120 秒空闲。意外退出和模拟模型异常均为 0 次。测试结束后主动发送中断，启动器退出码为 130。
+- [Windows Server 2022 CI](https://github.com/baiguidong/moss/actions/runs/52707482253/job/163121338810) 在独立 PowerShell 控制台和便携版 Windows Terminal 1.25.3551.0 各验证了六个入口。两种终端都通过 TTY、目录、受管运行时、代理、跟随记录与退出清理检查。PowerShell 会改变部分目录的字符表示，测试以卷、文件 ID 和相对访问验证目录身份。
+- 模拟启动器统一返回 1 时，原生子进程的退出码 73 与 SIGTERM 仍能分别记录。Windows 专项测试覆盖退出码，信号通过 macOS 子进程验证。
 - 单元测试覆盖系统命令参数、一次性握手、无效连接、超时、交付后失联、撤权隔离、HTTP 401、流中断、主动停止和权限矩阵。手工模拟没有证明 Windows 用户原始意外停止的根因。
 - 在 `origin/main` 的 `b934b7f93` 上单独应用本次终端补丁，UI 类型与合约检查通过。完整 UI 测试通过 2,167 项，其中 Bun 1,872 项、Node 295 项。含并行截图改动的开发目录另有一项截图测试在 `frame.image.toBitmap` 处失败，独立目录未出现该错误。
 
@@ -60,12 +62,15 @@ Codex 与 OpenCode 的受管启动器通过 Node 的 `diagnostics_channel` 观�
 ```sh
 bun run --cwd ui check
 bun run --cwd ui test
+bun run --cwd ui build:direct
 bun run --cwd ui build:renderer
 ui/node_modules/.bin/electron ui/tests/terminal-window.electron.mjs
 ```
 
 在 Windows 上运行 `node --test ui/tests/windows-terminal.smoke.mjs`。该测试会为六个入口打开真实控制台，使用本地探针验证 TTY、目录、恢复路径、启动参数、模型代理授权和退出清理。始终测试独立 PowerShell 控制台，检测到 `wt.exe` 时再测试 Windows Terminal。测试使用独立工作目录，不连接外部模型。
 
+运行 `node ui/tests/native-codex.smoke.mjs <Codex App 的 dist/launcher.mjs 绝对路径>` 验证真实 Codex App。该测试只模拟模型端响应，检查真实 CLI 写入的回复、原生退出码、启动器退出码、代理关闭和脱敏。Windows 上需要 `wt.exe`，会同时验证两种终端。
+
 ### 发布前仍需验收
 
-在 Windows 实机优先比较安装和未安装 Windows Terminal 两种环境，分别执行六入口矩阵，确认窗口独立、当前目录、模型连接及关闭后的代理清理。记录 Windows 版本、默认终端、CLI 版本、终端 ID 和首次故障时间。Linux 桌面、iTerm2、真实模型长时运行及休眠唤醒仍待实测。
+在 Windows 桌面手工验证 Codex 的滚轮、选中复制、持续输出与睡眠唤醒。记录 Windows 版本、默认终端、CLI 版本、终端 ID 和首次故障时间。Windows Server 的自动化结果不能代替原反馈机器的交互验收。Linux 桌面、iTerm2 与真实模型长时运行仍待实测。
