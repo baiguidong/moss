@@ -3,26 +3,31 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createWorkspaceFileService } from '../src/workspace-files.mjs';
+import { createWorldDesignTasks } from '../src/world-design-tasks.mjs';
 import * as T from '../node_modules/three/build/three.module.js';
 import { forestOffice, skyline } from '../../worlds/studio/templates';
 import { customParts, placeItem, syncDecorations } from '../../worlds/studio/placement.js';
-import { decorations, proposalFromText, designFromText, original, parsePipe, proposeDesign, samplePipe } from '../src/renderer-react/lib/world-design';
+import { decorations, proposalFromText, designFromText, original, parsePipe, samplePipe } from '../src/renderer-react/lib/world-design';
 
 test('design session edits a private file copy and receives only a short task', async () => {
   const previous = Object.getOwnPropertyDescriptor(globalThis, 'window');
   const workspace = mkdtempSync(join(tmpdir(),'moss-room-'));
-  const summary = {id:'designer',workspace,agentMode:'local'};
+  const id = 'world-design-'+crypto.randomUUID();
+  const summary = {id,workspace,sessionDir:workspace,agentMode:'local'};
+  let created = false;
   const service = createWorkspaceFileService({assertWorkspaceVersionIdle(){},allowMediaRoot(){}});
   const load = name=>readFileSync(join(workspace,name),'utf8');
-  const agentDesktop = {
+  const worldDesign = createWorldDesignTasks({
+    getSession:()=>created ? summary : undefined,
+    allowFullAccess:()=>true,
     async createSession(request) {
+      expect(request.permissionMode).toBe('bypassPermissions');
+      created = true;
       expect(request.skillIds).toEqual(['bob']);
       return {summary};
     },
-    workspace:{writeFile:({filePath,content})=>service.writeWorkspaceFile(summary,filePath,content)},
-    readWorkspaceFile:({filePath})=>service.readWorkspaceFile(summary,filePath),
     async send({sessionId,prompt}) {
-      expect(sessionId).toBe('designer');
+      expect(sessionId).toBe(id);
       expect(prompt.length).toBeLessThan(100);
       expect(prompt).toContain('ROOM.md');
       expect(prompt).toContain('调整布局');
@@ -36,11 +41,14 @@ test('design session edits a private file copy and receives only a short task', 
       writeFileSync(join(workspace,'default.json'),'{}');
       return {ok:true,assistantText:'已完成'};
     },
-  };
+  });
+  const agentDesktop = {worldDesign,readWorkspaceFile:({filePath})=>service.readWorkspaceFile(summary,filePath)};
   try {
     Object.defineProperty(globalThis,'window',{configurable:true,value:{agentDesktop}});
     const start = {...original,pipe:samplePipe};
-    const result = await proposeDesign('调整布局',start,skyline);
+    const {startDesign,awaitDesign} = await import('../src/renderer-react/lib/world-design-workspace');
+    await startDesign(id,'调整布局',start,skyline);
+    const result = await awaitDesign(id,start,skyline);
     expect(result.layout.library.x).toBe(-1);
     expect(result.pipe).toBe(samplePipe);
     expect(start.layout).toEqual({});

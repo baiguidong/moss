@@ -156,8 +156,3 @@ export function proposalFromText(text: string, base: Design): Design {
 }
 
 export type SceneGeometry = { sourceIds: string[]; geometry: unknown[] };
-
-export async function proposeDesign(request:string, base:Design, template:WorldTemplate, selected?:string, scene?:SceneGeometry) {
-  const { designInWorkspace } = await import('./world-design-workspace');
-  return designInWorkspace(request,base,template,selected,scene);
-}

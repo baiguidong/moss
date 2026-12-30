@@ -76,7 +76,7 @@ try{
   await click('布置房间')
   assert.equal(await x.inputValue(),'-0.05')
   await template.selectOption('forest-studio')
-  assert.equal(await x.inputValue(),'0.05')
+  assert.equal(await x.inputValue(),'0') // Saving the other template doesn't publish this trial.
   await click('取消试摆')
   await loaded()
   await click('更多物件')

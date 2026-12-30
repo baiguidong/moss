@@ -58,19 +58,16 @@ async function importRoom(base:Design, template:WorldTemplate, read:(name:string
   return next;
 }
 
-export async function designInWorkspace(request:string, base:Design, template:WorldTemplate, selected?:string, scene?:SceneGeometry) {
-  const api = window.agentDesktop;
-  const {summary} = await api.createSession({
-    title:'Moss 世界 · 空间设计',mode:'chat',workModeId:'work',permissionMode:'default',skillIds:['bob'],connectorIds:[],appIds:[],
-  });
-  const {id:sessionId,workspace} = summary;
-  if (!workspace) throw Error('设计会话未提供工作目录');
-  const file = (name:string)=>({sessionId,filePath:workspace.replace(/[\\/]+$/,'')+'/'+name});
-  const read = async(name:string)=>{
-    const result = await api.readWorkspaceFile(file(name));
+function reader(sessionId:string,workspace:string) {
+  return async (name:string) => {
+    const filePath = workspace.replace(/[\\/]+$/,'')+'/'+name;
+    const result = await window.agentDesktop.readWorkspaceFile({sessionId,filePath});
     if (result.truncated || typeof result.content !== 'string') throw Error(name+' 无法完整读取');
     return result.content;
   };
+}
+
+export function startDesign(id:string, request:string, base:Design, template:WorldTemplate, selected?:string, scene?:SceneGeometry) {
   const active = scene && new Set(scene.sourceIds);
   const snapshot = roomSnapshot(base,template);
   const json = (value:unknown)=>JSON.stringify(value,null,2);
@@ -83,17 +80,43 @@ export async function designInWorkspace(request:string, base:Design, template:Wo
     'room.json':json(manifest(base)),
   };
   for (const item of decorations(base)) files[item.id+'.pipe']=item.pipe;
-  for (const [name,content] of Object.entries(files)) await api.workspace.writeFile({...file(name),content});
+  return window.agentDesktop.worldDesign({action:'start',id,request,files});
+}
 
-  let prompt = '请按当前目录的 ROOM.md 直接修改房间工作副本。'+request;
-  for (let attempt=0; ; attempt++) {
-    const result = await api.send({sessionId,prompt});
-    if (!result.ok) throw Error('error' in result ? result.error : '设计会话失败');
+export async function awaitDesign(id:string, base:Design, template:WorldTemplate, signal?:AbortSignal) {
+  const api = window.agentDesktop;
+  while (true) {
+    signal?.throwIfAborted();
+    const result = await api.worldDesign({id,action:'status'});
+    if (result.state === 'running') {
+      await new Promise(resolve => setTimeout(resolve,750));
+      continue;
+    }
+    if (result.state === 'failed' || !result.workspace) throw Error(result.error || '设计任务失败');
     try {
-      return await importRoom(base,template,read);
+      return await importRoom(base,template,reader(id,result.workspace));
     } catch(error) {
-      if (attempt) throw error;
-      prompt = '请在当前目录修正工作副本。'+(error as Error).message.slice(0,160);
+      signal?.throwIfAborted();
+      if (result.retry) throw error;
+      await api.worldDesign({id,action:'retry',request:(error as Error).message.slice(0,160)});
     }
   }
+}
+
+// Old design sessions have no task receipt. Only offer missing additions on the matching original scene.
+export async function recoverDesign(base:Design, template:WorldTemplate, sessionId:string, workspace:string) {
+  const read = reader(sessionId,workspace);
+  const scene = JSON.parse(await read('scene.json'));
+  const current = roomSnapshot(base,template);
+  if (scene.template !== template.name || !Array.isArray(scene.items) ||
+      JSON.stringify(scene.placements)!==JSON.stringify(current.placements) ||
+      scene.items.some(item=>!current.items.some(row=>row.id===item.id &&
+        JSON.stringify(row.transform)===JSON.stringify(item.transform)))) return;
+  const raw = JSON.parse(await read('room.json'));
+  const added = raw.items.filter(item=>!current.items.some(row=>row.id===item.id));
+  if (!added.length) return;
+  const copy = manifest(base);
+  const source = new Map(decorations(base).map(row=>[row.id+'.pipe',row.pipe]));
+  return importRoom(base,template,async name=>name==='room.json'
+    ? JSON.stringify({...copy,items:[...copy.items,...added]}) : source.get(name) ?? read(name));
 }

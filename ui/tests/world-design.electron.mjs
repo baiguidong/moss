@@ -14,6 +14,7 @@ process.env.MOSS_OPEN_DEVTOOLS = 'false';
 app.setAppPath(fileURLToPath(new URL('..',import.meta.url)));
 app.setPath('userData',path.join(root,'electron'));
 let turn = 0;
+const gate = Promise.withResolvers();
 const server = createServer(async (req,res)=>{
   if (req.method==='GET') { res.end(JSON.stringify({data:[{id:'gpt-5.5'}]})); return; }
   const chunks=[];
@@ -26,6 +27,7 @@ const server = createServer(async (req,res)=>{
     ['Write',{file_path:'room.json',content:JSON.stringify({layout:{},plant:0,theme:0,items:[item]})}],
   ];
   const task=tasks[turn++];
+  if(turn===1)await gate.promise;
   console.log('model test',turn,task?.[0]||'done');
   res.setHeader('Content-Type','text/event-stream');
   const emit=data=>res.write('event: '+data.type+'\ndata: '+JSON.stringify(data)+'\n\n');
@@ -91,18 +93,38 @@ async function run(){
     await wait(300);
   };
   const button=selector=>click('document.querySelector('+JSON.stringify(selector)+')');
+  const enterWorld=async()=>{
+  if(await js('!!document.querySelector(".world-stage")'))return;
   await button('[aria-label="更多功能"]');
   await click('[...document.querySelectorAll("*")].find(el=>el.childElementCount===0&&el.textContent.trim()==="Moss 世界")||[...document.querySelectorAll("button,[role=menuitem]")].find(el=>el.textContent.trim()==="Moss 世界")');
   await until('!!document.querySelector(".world-stage canvas")');
+  };
+  await enterWorld();
   await button('[title=布置房间]');
   await button('[aria-label=空间设计需求]');
   await cdp('Input.insertText',{text:'电脑桌上加上一个 蜜雪冰城的饮料'});
   await button('.world-editor fieldset .design-action');
+  for(let i=0;i<120 && !turn;i++)await wait(100);
+  assert.equal(turn,1,await js('document.body.innerText.slice(-300)'));
+  const reload = new Promise(resolve=>page.once('did-finish-load',resolve));
+  await cdp('Page.reload');
+  await reload;
+  await until('!!document.querySelector("textarea") || !!document.querySelector(".world-stage")');
+  gate.resolve();
+  for(let i=0;i<120 && turn<4;i++)await wait(100);
+  assert.equal(turn,4);
+  await enterWorld();
   const status=await until('document.querySelector(".world-editor [role=status],.world-editor [role=alert]")?.textContent');
   console.log(status);
   assert.match(status,/已新增/);
-  const design=await js('window.agentDesktop.listSessions().then(rows=>rows.find(row=>row.id!=='+JSON.stringify(session.id)+'))');
-  assert(design.workspace.startsWith(await fs.realpath(root)));
+  const visible=await js('window.agentDesktop.listSessions()');
+  assert(!await js('document.body.innerText.includes("Moss 世界 · 空间设计")'));
+  assert.deepEqual(await js('window.agentDesktop.searchSessions({query:"蜜雪冰城"})'),[]);
+  assert(!visible.some(row=>row.id.startsWith('world-design-')));
+  const ids=(await fs.readdir(path.join(root,'sessions'))).filter(id=>id.startsWith('world-design-'));
+  assert.equal(ids.length,1);
+  const design = {workspace:path.join(root,'sessions',ids[0],'workspace')};
+  console.log('PASS CDP background design survives reload without chat or approval');
   const names=await fs.readdir(design.workspace);
   for(const file of ['room.json','ROOM.md','BOB.md','scenes.md','template.pipe','default.json','scene.json','geometry.json','item-demo.pipe'])
     assert(names.includes(file),file);
@@ -111,9 +133,35 @@ async function run(){
     const {data}=await cdp('Page.captureScreenshot',{format:'png'});
     await fs.writeFile(process.env.WORLD_CDP_SCREENSHOT,Buffer.from(data,'base64'));
   }
+  const fillName=async(selector,text)=>{
+    await button(selector);
+    await js('document.activeElement.select()');
+    await cdp('Input.insertText',{text});
+    await wait(150);
+  };
+  await fillName('[aria-label=房间名称]','我的工作间');
   await button('.world-editor>div:last-child .design-action');
+  assert.equal(await js('document.querySelector(".world-template span").textContent'),'我的工作间');
   await button('[title=布置房间]');
   assert(await js('!!document.querySelector("option[value=item-demo]")'));
-  console.log('PASS CDP room design, save and reopen');
+  await js('(()=>{const el=document.querySelector("[aria-label=家具]");el.value="item-demo";el.dispatchEvent(new Event("change",{bubbles:true}))})()');
+  await button('[title=移除物件]');
+  assert(!await js('!!document.querySelector("option[value=item-demo]")'));
+  await click('[...document.querySelectorAll(".world-editor button")].find(el=>el.textContent==="放弃")');
+  assert.equal(await js('document.querySelectorAll(".world-template option").length'),3);
+  await button('[title=布置房间]');
+  assert(await js('!!document.querySelector("option[value=item-demo]")'));
+  await button('[title=取消试摆]');
+  await button('[title=管理房间]');
+  await fillName('[aria-label=重命名房间]','新的工作间');
+  await button('.world-room-manager button[type=submit]');
+  assert.equal(await js('document.querySelector(".world-template span").textContent'),'新的工作间');
+  await button('[title=管理房间]');
+  await button('[title=删除房间]');
+  await button('.world-room-manager button[type=submit]');
+  assert.equal(await js('document.querySelectorAll(".world-template option").length'),2);
+  await button('[title=布置房间]');
+  assert(!await js('!!document.querySelector("option[value=item-demo]")'));
+  console.log('PASS CDP room preview, save, reopen, rename, delete, immutable template');
 }
 run().then(()=>app.exit(0),error=>{console.error(error);app.exit(1)});

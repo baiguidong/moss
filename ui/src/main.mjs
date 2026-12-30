@@ -53,6 +53,7 @@ import { deriveSessionPreview, derivePendingPlanApproval, extractTextFromAssista
 import { loadSessionStartupRows, prepareSessionStatements } from './session-database.mjs';
 import { createWorkspaceWatcherService } from './workspace-watcher.mjs';
 import { createWorkspaceFileService } from './workspace-files.mjs';
+import { createWorldDesignTasks, isWorldDesign } from './world-design-tasks.mjs';
 import { createProjectAssetService } from './project-assets.mjs';
 import { createSessionTaskService } from './session-task-service.mjs';
 import { SessionRuntimePool } from './session-runtime-pool.mjs';
@@ -4762,6 +4763,7 @@ function getBootStatus() {
 }
 
 function emitToRenderer(channel, payload) {
+  if (isWorldDesign(payload?.sessionId) || isWorldDesign(payload?.summary?.id) || isWorldDesign(payload?.id)) return;
   ipcMain.publish(channel, payload);
   if (channel === 'agent:settings-changed' && previewWindow && !previewWindow.isDestroyed() && !previewWindow.webContents.isDestroyed()) {
     try { previewWindow.webContents.send(channel, payload); } catch {}
@@ -10406,7 +10408,8 @@ async function synchronizeRemoteSessionsBestEffort() {
 
 function listVisibleSessionSummaries() {
   const visible = [...sessions.values(), ...subAgentSessions.values()]
-    .filter(record => !record.deleted && !sessionArchives.archivedAt(record) && record.agentMode !== 'remote-direct');
+    .filter(record => !record.deleted && !isWorldDesign(record.storageRootSessionId || record.id)
+      && !sessionArchives.archivedAt(record) && record.agentMode !== 'remote-direct');
   const referenced = new Set(visible.flatMap(record => record.appIds || []));
   const storedApps = Array.from(referenced, id => getListedApp(id)).filter(Boolean);
   return visible.map(record => getSessionSummary(record, storedApps))
@@ -10622,6 +10625,13 @@ ipcMain.handle('agent:start-suggested-session', (event, { sessionId, toolUseId }
 });
 
 ipcMain.handle('agent:create-session', (_event, payload = {}) => createDesktopSession(payload));
+const worldDesign = createWorldDesignTasks({
+  createSession: createDesktopSession,
+  getSession: id => sessions.get(id),
+  allowFullAccess: () => getHostPermissionMode('bypassPermissions') === 'bypassPermissions',
+  send: payload => sendAgentPrompt(null, payload),
+});
+ipcMain.handle('agent:world-design', (_event, payload) => worldDesign(payload));
 
 ipcMain.handle('agent:set-connector-auth-status', async (_event, payload = {}) => {
   const sessionRecord = getSessionRecord(payload.sessionId);

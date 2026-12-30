@@ -197,3 +197,16 @@
   .world-dock button{min-width:40px;min-height:38px}
   .world-dock{bottom:10px}
 }
+
+.world-template span{max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.world-room-manager strong{display:block;overflow-wrap:anywhere;margin:0 0 12px}
+.world-room-manager button{display:flex;align-items:center;gap:6px;padding:8px;border-radius:6px;cursor:pointer}
+.world-room-manager button:hover{background:var(--world-edge)}
+.world-room-manager svg{width:16px;height:16px}
+.world-room-manager button[type=submit]{background:var(--primary);color:var(--primary-foreground)}
+.world-room-manager button:disabled{opacity:.45}
+.world-editor input[type=text]{background:var(--muted);color:var(--foreground);padding:8px;border-radius:6px;margin:8px 0}
+
+@container (max-width:680px){
+  .world-editor .world-room-name{position:sticky;bottom:35px;background:var(--background)}
+}

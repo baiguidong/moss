@@ -1,9 +1,9 @@
 import * as React from 'react';
 import { createPortal } from 'react-dom';
-import { CloudRain, RotateCcw, Compass, ExternalLink, Layers, PanelLeftClose, PencilRuler, Presentation } from 'lucide-react';
+import { Ellipsis, Trash2, Check, X, CloudRain, RotateCcw, Compass, ExternalLink, Layers, PanelLeftClose, PencilRuler, Presentation } from 'lucide-react';
 import { WorldEditor } from './world-editor';
 import { original, type SceneGeometry } from '../lib/world-design';
-import { readRoom, readAtmosphere, roomKey, type Atmosphere } from '../lib/world-preferences';
+import { nextRoomName, saveRoom, type Draft, type Room, readRoom, readAtmosphere, roomKey, type Atmosphere } from '../lib/world-preferences';
 import { forestOffice, worldTemplates, type WorldTemplate } from '../../../../worlds/studio/templates';
 import { Armchair, ArrowLeft, BookOpen, ChevronRight, ClipboardCheck, Cloud, Folder, House, Lamp, List, Mail, MessagesSquare, Monitor, Moon, Notebook, Plus, Printer, RotateCw, Sun, Tags } from 'lucide-react';
 import { loadWorldAssets, localDay, worldState, type WorldAsset, type WorldSource } from '../lib/world-state';
@@ -131,18 +131,30 @@ export default function MossWorld(props: Props) {
   const [focus, setFocus] = React.useState<Station | ''>('');
   const [fromDashboard, setFromDashboard] = React.useState(false);
   const [popup, setPopup] = React.useState<Window | null>(null);
-  const [editing,setEditing] = React.useState(false);
+
   const [notice,setNotice] = React.useState('');
   const templates = props.templates ?? worldTemplates;
   const storageKey = roomKey(props.account, projectId);
   const [room, setRoom] = React.useState(() => readRoom(props.account, projectId, templates));
-  const saved = React.useRef(room);
-  const template = templates.find(item => item.id === room.active) ?? forestOffice;
-  const design = room.designs[template.id] ?? original;
+  const alternatives = React.useRef(new Map<string,Draft>());
+  const [editing,setEditing] = React.useState(!!room.draft);
+  const [manage,setManage] = React.useState<'rename'|'delete'>();
+  const [name,setName] = React.useState('');
+  const selected = room.rooms.find(item=>item.id===room.selected);
+  const trial = editing ? room.draft : undefined;
+  const template = templates.find(item => item.id === (trial?.templateId ?? room.active)) ?? forestOffice;
+  const design = trial?.design ?? selected?.design ?? original;
+  const legacy = React.useMemo(()=>projectId ? [] : sessions.flatMap(session=>
+    session.title==='Moss 世界 · 空间设计' && !session.projectId && session.workspace && !session.busy
+      ? [{id:session.id,workspace:session.workspace}] : []),[projectId,sessions]);
   React.useEffect(() => {
-    saved.current = readRoom(props.account, projectId, templates);
-    setRoom(saved.current);
-    setEditing(false);
+    const stored = readRoom(props.account, projectId, templates);
+    alternatives.current.clear();
+    setRoom(stored);
+    setEditing(!!stored.draft);
+    setPreview(stored.draft?.preview || '');
+    setManage(undefined);
+    setNotice('');
   }, [props.account, projectId, templates]);
   React.useEffect(() => {
     setZone(0);
@@ -150,22 +162,48 @@ export default function MossWorld(props: Props) {
     setFromDashboard(false);
     setLabels(false);
   }, [template]);
-  function switchTemplate(active: string) {
-    const next = { ...room, active };
+  function persist(next: Room) {
     try {
       localStorage.setItem(storageKey, JSON.stringify(next));
-      saved.current = next;
       setRoom(next);
       setNotice('');
-    } catch { setNotice('无法保存模板，请检查本地存储空间'); }
+      return true;
+    } catch {
+      setNotice('无法保存房间，请检查本地存储空间');
+      return false;
+    }
+  }
+  function switchRoom(id: string) {
+    const target = room.rooms.find(item=>item.id===id);
+    persist({...room,active:target?.templateId ?? id,selected:target?.id});
+    setManage(undefined);
+  }
+  function editRoom() {
+    if (!room.draft) {
+      alternatives.current.clear();
+      setRoom({...room,draft:{templateId:template.id,design,name:nextRoomName(room,template)}});
+    }
+    setZone(0);
+    setPreview(room.draft?.preview || '');
+    setManage(undefined);
+    setEditing(true);
   }
   function finish(save:boolean){
-    if(save){
-      try { localStorage.setItem(storageKey,JSON.stringify(room)); saved.current=room; }
-      catch { setNotice('无法保存布局，请检查本地存储空间');return; }
-    } else setRoom(saved.current);
-    setEditing(false);
-    setNotice('');
+    try {
+      if (persist(save ? saveRoom(room,crypto.randomUUID()) : {...room,draft:undefined})) setEditing(false);
+    } catch (e) { setNotice((e as Error).message); }
+  }
+  function updateRoom() {
+    if (!selected) return;
+    if (manage==='delete') {
+      if (persist({...room,selected:undefined,rooms:room.rooms.filter(item=>item.id!==selected.id)})) setManage(undefined);
+      return;
+    }
+    if (room.rooms.some(item=>item.id!==selected.id && item.name===name.trim())) {
+      setNotice('已有同名房间，请换个名称');
+      return;
+    }
+    if (persist({...room,rooms:room.rooms.map(item=>item.id===selected.id ? {...item,name:name.trim()} : item)})) setManage(undefined);
   }
   function detach(){
     const child=window.open('about:blank','_blank','popup,width=1270,height=795,resizable=yes');
@@ -378,23 +416,51 @@ export default function MossWorld(props: Props) {
         {project && <button title="返回主工作室" onClick={() => goRoom(null)}><House /></button>}
         {project && <button className="world-project" onClick={() => props.onProject(project)}><span className="truncate">{project.name}</span></button>}
       </>}
-      {!focus && templates.length > 1 && <label className="world-template" title="切换房间模板">
-        <Layers /><span>{template.name}</span>
-        <select aria-label="切换房间模板" value={template.id} onChange={e=>switchTemplate(e.target.value)}>
-          {templates.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}
+      {!focus && (templates.length > 1 || room.rooms.length > 0) && <label className="world-template" title="切换房间模板">
+        <Layers /><span>{selected?.name ?? template.name}</span>
+        <select aria-label="切换房间模板" value={selected?.id ?? template.id} onChange={e=>switchRoom(e.target.value)}>
+          <optgroup label="内置模板">
+            {templates.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}
+          </optgroup>
+          {room.rooms.length>0 && <optgroup label="我的房间">
+            {room.rooms.filter(row=>templates.some(t=>t.id===row.templateId)).map(row=>
+              <option key={row.id} value={row.id}>{row.name}</option>)}
+          </optgroup>}
         </select>
       </label>}
-      {!focus && <button title="布置房间" onClick={()=>{setZone(0);setPreview('');setEditing(true);}}><PencilRuler /><span>布置</span></button>}
+      {!focus && selected && <button title="管理房间" aria-expanded={!!manage} onClick={()=>{
+        setName(selected.name); setManage(manage ? undefined : 'rename'); setNotice('');
+      }}><Ellipsis/></button>}
+      {!focus && <button title={room.draft?'继续试摆':'布置房间'} onClick={editRoom}><PencilRuler /><span>{room.draft?'继续试摆':'布置'}</span></button>}
       <button title={popup?'回到主窗口':'独立窗口'} onClick={()=>popup?popup.close():detach()}>
         {popup?<PanelLeftClose/>:<ExternalLink/>}
       </button>
     </div>
     </div>}
+    {!focus && !editing && selected && manage && <form className="world-detail world-room-manager" aria-label="管理房间"
+      onSubmit={e=>{e.preventDefault();updateRoom();}} onKeyDown={e=>{if(e.key==='Escape')setManage(undefined);}}>
+      {manage==='delete' ? <strong>确认删除「{selected.name}」？</strong> :
+        <input type="text" aria-label="重命名房间" maxLength={32} value={name} autoFocus onChange={e=>setName(e.target.value)}/>}
+      <div className="flex gap-2">
+        {manage==='rename' && <button type="button" title="删除房间" onClick={()=>setManage('delete')}><Trash2/></button>}
+        <button className="ml-auto" type="button" onClick={()=>{setManage(undefined);setNotice('');}}><X/>取消</button>
+        <button type="submit" disabled={manage==='rename' && !name.trim()}><Check/>{manage==='delete'?'确认删除':'重命名'}</button>
+      </div>
+    </form>}
     {notice && <div role="alert" className="world-retry">{notice}</div>}
-    {editing && <WorldEditor onPreview={setPreview} describe={()=>studio.current?.describe()} key={template.id} initial={design} template={template} templates={templates}
-      onTemplateChange={active => { setPreview(''); setRoom({ ...room, active }); }}
-      onChange={next => setRoom({ ...room, designs: { ...room.designs, [template.id]: next } })}
-      onFinish={finish}/>}
+    {trial && <WorldEditor onPreview={setPreview} describe={()=>studio.current?.describe()} key={storageKey+template.id}
+      trial={trial} template={template} templates={templates} legacy={legacy}
+      onTemplateChange={active => {
+        const target = templates.find(t=>t.id===active)!;
+        alternatives.current.set(template.id,trial);
+        const next = alternatives.current.get(active) ?? {templateId:active,design:original,name:nextRoomName(room,target)};
+        setPreview(next.preview || '');
+        persist({...room,draft:next});
+      }}
+      onChange={patch=>{
+        if (!persist({...room,draft:{...trial,...patch}}) && patch.task) throw Error('无法保留设计任务，请检查本地存储空间');
+      }}
+      onHide={()=>setEditing(false)} onFinish={finish}/>}
     {editing && <div className="world-orbit">
       <button title="回到全景" onClick={()=>{setPreview('');studio.current?.reset?.();}}><Compass/></button>
     </div>}

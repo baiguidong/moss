@@ -189,6 +189,7 @@ export function createMossClient(transport, platform = {}) {
   searchSessions: (payload) => transport.invoke('agent:search-sessions', payload),
   syncRemoteSessions: () => transport.invoke('agent:sync-remote-sessions'),
   createSession: (payload) => transport.invoke('agent:create-session', payload),
+  worldDesign: (payload) => transport.invoke('agent:world-design', payload),
   startSuggestedSession: (payload) => transport.invoke('agent:start-suggested-session', payload),
   forkSession: (payload) => transport.invoke('agent:fork-session', payload),
   createSessionShare: (payload) => transport.invoke('agent:create-session-share', payload),

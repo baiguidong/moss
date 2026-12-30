@@ -44,11 +44,15 @@ function updateRoom(sessionId:string, {pipe,...entry}:any) {
 }
 Object.assign(window,{files,updateRoom});
 window.agentDesktop = {
-  createSession: async()=>{
-    const id = crypto.randomUUID();
-    return {summary:{id,workspace:'/sessions/'+id}};
+  worldDesign: async({action,id,request,files:inputs})=>{
+    const workspace='/sessions/'+id;
+    if(action!=='status'){
+      for(const [name,value] of Object.entries(inputs ?? {})) files.set(workspace+'/'+name,value as string);
+      const result = await window.agentDesktop.send({sessionId:id,prompt:request});
+      if (!result.ok) throw Error('设计失败');
+    }
+    return {state:'done',workspace};
   },
-  workspace:{writeFile:async({filePath,content})=>files.set(filePath,content)},
   readWorkspaceFile:async({filePath})=>({content:files.get(filePath)}),
   send: async({sessionId})=>{
     updateRoom(sessionId,{id:'custom',name:'雕塑',pipe:samplePipe,transform:{support:'floor',x:-4.4,z:2.6}});

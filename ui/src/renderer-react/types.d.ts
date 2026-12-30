@@ -1584,6 +1584,8 @@ declare global {
       listSessions: () => Promise<SessionSummary[]>;
       searchSessions: (payload: { query: string; limit?: number }) => Promise<SessionSearchResult[]>;
       syncRemoteSessions: () => Promise<{ ok: boolean }>;
+      worldDesign: (payload: { id: string; action: 'start' | 'status' | 'retry'; request?: string; files?: Record<string,string> }) =>
+        Promise<{ state: 'running' | 'done' | 'failed'; workspace?: string; error?: string; retry?: boolean }>;
       createSession: (payload?: { workModeId?: string; projectId?: string; mode?: 'chat' | 'boss'; skillIds?: string[]; agentTeamsEnabled?: boolean; projectCreationMode?: boolean; workspace?: string; title?: string; assistant_name?: string; connectorIds?: string[]; appIds?: string[]; appServiceIds?: string[]; permissionMode?: PermissionMode; agentMode?: 'local' | 'remote-direct'; model?: string }) => Promise<{ summary: SessionSummary; detail: SessionDetail }>;
       startSuggestedSession: (payload: {sessionId: string; toolUseId: string}) => Promise<{sessionId: string}>;
       forkSession: (payload: { sessionId: string }) => Promise<{ summary: SessionSummary; detail: SessionDetail }>;
