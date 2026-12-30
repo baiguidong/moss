@@ -16,7 +16,7 @@ import {
   getCommandSubcommandPrefix,
   splitCommand_DEPRECATED,
 } from '../../utils/bash/commands.js'
-import { type Node as BashNode, parseCommandRaw } from '../../utils/bash/parser.js'
+import { MAX_COMMAND_LENGTH, type Node as BashNode, parseCommandRaw } from '../../utils/bash/parser.js'
 import { tryParseShellCommand } from '../../utils/bash/shellQuote.js'
 import { getCwd } from '../../utils/cwd.js'
 import { logForDebugging } from '../../utils/debug.js'
@@ -1398,6 +1398,27 @@ export async function bashToolHasPermission(
   getCommandSubcommandPrefixFn = getCommandSubcommandPrefix,
 ): Promise<PermissionResult> {
   let appState = context.getAppState()
+
+  // An over-length parse must not fall back to the permissive legacy parser.
+  if (input.command.length > MAX_COMMAND_LENGTH) {
+    const denied = matchingRulesForInput(
+      input, appState.toolPermissionContext, 'prefix',
+    ).matchingDenyRules[0]
+    if (denied) {
+      return {
+        behavior: 'deny',
+        message: 'Permission to use Bash for this command has been denied.',
+        decisionReason: { type: 'rule', rule: denied },
+      }
+    }
+    const reason = `Command exceeds the Bash parser limit of ${MAX_COMMAND_LENGTH} characters.`
+    return {
+      behavior: 'ask',
+      message: reason,
+      decisionReason: { type: 'safetyCheck', reason },
+      suggestions: [],
+    }
+  }
 
   // 0. AST-based security parse. This replaces both tryParseShellCommand
   // (the shell-quote pre-check) and the bashCommandIsSafe misparsing gate.
