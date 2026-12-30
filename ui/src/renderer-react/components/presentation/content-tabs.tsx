@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronDown, FileText, Maximize2, Minimize2, Plus, X } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, FileText, Maximize2, Minimize2, Plus, X } from 'lucide-react';
 import { WindowToolbarContext } from '@/components/window-chrome';
 import { toolLabels, toolIcons } from '@/components/session-tools';
 import type { PresentationSnapshot } from '@/types';
@@ -48,6 +48,8 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
   const ids = [...new Set([...(state?.openedIds || []), ...(active ? [active] : [])])];
   const list = React.useRef<HTMLDivElement>(null);
   const [overflow, setOverflow] = React.useState(false);
+  const [canScrollLeft, setCanScrollLeft] = React.useState(false);
+  const [canScrollRight, setCanScrollRight] = React.useState(false);
   const order = ids.join('|');
   const labels = React.useMemo(() => distinctTabLabels(
     (snapshot?.resources || []).filter(item => item.kind === 'file' && ids.includes(item.id))
@@ -59,18 +61,41 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
     const resource = snapshot?.resources.find(item => item.id === id);
     return resource?.kind === 'collection' ? '结果' : resource?.title || toolLabels[id as Tool];
   };
+  const updateScrollState = React.useCallback(() => {
+    const node = list.current;
+    if (!node) return;
+    const hasOverflow = node.scrollWidth > node.clientWidth + 1;
+    setOverflow(hasOverflow);
+    setCanScrollLeft(node.scrollLeft > 1);
+    setCanScrollRight(node.scrollLeft + node.clientWidth < node.scrollWidth - 1);
+  }, []);
+  const revealSelectedTab = React.useCallback(() => {
+    const node = list.current;
+    const selected = node?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+    if (!node || !selected) return;
+    const container = node.getBoundingClientRect();
+    const tab = selected.getBoundingClientRect();
+    const inset = 8;
+    if (tab.left < container.left) node.scrollLeft -= container.left - tab.left + inset;
+    else if (tab.right > container.right) node.scrollLeft += tab.right - container.right + inset;
+    updateScrollState();
+  }, [updateScrollState]);
   React.useLayoutEffect(() => {
-    const node = list.current!;
+    const node = list.current;
+    if (!node) return;
     const update = () => {
-      const hasOverflow = node.scrollWidth > node.clientWidth + (overflow ? 31 : 1);
-      setOverflow(hasOverflow);
-      node.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      updateScrollState();
+      revealSelectedTab();
     };
     const observer = new ResizeObserver(update);
     observer.observe(node);
+    node.addEventListener('scroll', update, { passive: true });
     update();
-    return () => observer.disconnect();
-  }, [order, active, overflow, presentation]);
+    return () => {
+      observer.disconnect();
+      node.removeEventListener('scroll', update);
+    };
+  }, [order, active, presentation, revealSelectedTab, updateScrollState]);
   const [menu, setMenu] = React.useState<{ id: string; x: number; y: number }>();
   const target = snapshot?.resources.find(item => item.id === menu?.id);
   const [pending, setPending] = React.useState<string[]>([]);
@@ -124,6 +149,11 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
   }, [expanded, toggleSize]);
   const Size = expanded ? Minimize2 : Maximize2;
   const sizeLabel = expanded ? '恢复分栏' : '最大化内容';
+  const scrollTabs = (direction: -1 | 1) => {
+    const node = list.current;
+    if (!node) return;
+    node.scrollBy({ left: direction * Math.max(node.clientWidth * 0.75, 120), behavior: 'smooth' });
+  };
   const bar = <div data-content-tabs className="moss-no-drag office-preview-header flex h-9 min-w-0 shrink-0 items-center border-b border-border/70 bg-background text-xs">
     {pending.length > 0 && createPortal(<dialog aria-label="关闭前保存修改" ref={element => {
       if (element && !element.open) element.showModal();
@@ -151,8 +181,13 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
         <DropdownMenuItem onSelect={() => dismiss(ids)}>关闭全部标签页</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>}
+    {overflow && <button type="button" className="shrink-0 rounded p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-30" aria-label="向左滚动标签" title="向左滚动标签" disabled={!canScrollLeft} onClick={() => scrollTabs(-1)}><ChevronLeft size={15}/></button>}
     <div ref={list} onWheel={event => {
-      if (event.deltaY) event.currentTarget.scrollLeft += event.deltaY;
+      const node = event.currentTarget;
+      const delta = event.deltaX || event.deltaY;
+      if (!delta || node.scrollWidth <= node.clientWidth) return;
+      event.preventDefault();
+      node.scrollLeft += delta;
     }} onKeyDown={event => {
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
       const tabs = [...event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
@@ -163,9 +198,9 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
         (i + tabs.length + (event.key === 'ArrowLeft' ? -1 : 1)) % tabs.length;
       tabs[next].focus();
       tabs[next].click();
-    }} role="tablist" aria-label="已打开的内容" className="flex h-full min-w-0 overflow-x-auto [scrollbar-width:none]">
+    }} role="tablist" aria-label="已打开的内容" className="flex h-full min-w-0 overflow-x-auto overscroll-x-contain [scrollbar-width:none]">
       {conversation && <button role="tab" aria-selected={conversation.active} onClick={conversation.show}
-        className="sticky left-0 z-10 shrink-0 border-r bg-background px-3 aria-selected:bg-emerald-500/10 aria-selected:text-emerald-700 aria-selected:shadow-[inset_0_2px_var(--color-success)] dark:aria-selected:bg-emerald-500/15 dark:aria-selected:text-emerald-300">主会话</button>}
+        className="sticky left-0 z-10 shrink-0 border-r bg-background px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-selected:bg-primary/10 aria-selected:text-primary aria-selected:shadow-[inset_0_2px_var(--primary)]">主会话</button>}
       {ids.map(id => {
         const resource = snapshot?.resources.find(item => item.id === id);
         const label = labelFor(id);
@@ -187,16 +222,17 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
           setMenu({ id, x: event.clientX || box.left, y: event.clientY || box.bottom });
         }} className={cn('group flex h-full items-center border-r border-border/70 px-1 text-muted-foreground',
           fileActive ? active === id ? 'min-w-0 max-w-64 flex-1' : 'hidden' : 'min-w-24 max-w-48',
-          active === id && 'bg-muted/50 text-foreground shadow-[inset_0_2px_var(--primary)]')}>
-          <button role="tab" aria-selected={id === active} className="flex h-full min-w-0 flex-1 items-center gap-1.5 px-1.5"
+          active === id && 'bg-primary/10 text-primary shadow-[inset_0_2px_var(--primary)]')}>
+          <button role="tab" aria-selected={id === active} className="flex h-full min-w-0 flex-1 items-center gap-1.5 px-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             title={resource?.source.path || label} onClick={() => select(id)}>
             <Icon size={14} className="shrink-0" /><span className="truncate">{label}</span>
           </button>
           {resource?.dirty ? <span aria-label="未保存" title="未保存" className="size-1.5 shrink-0 rounded-full bg-amber-600" /> : state?.unreadIds?.includes(id) && <span aria-label="有更新" className="size-1.5 shrink-0 rounded-full bg-primary" />}
-          <button type="button" className={cn('rounded p-1 hover:bg-muted', active !== id && 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100')} aria-label={'关闭 ' + label} onClick={() => dismiss([id])}><X size={13}/></button>
+          <button type="button" className={cn('rounded p-1 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', active !== id && 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100')} aria-label={'关闭 ' + label} onClick={() => dismiss([id])}><X size={13}/></button>
         </div>;
       })}
     </div>
+    {overflow && <button type="button" className="shrink-0 rounded p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-30" aria-label="向右滚动标签" title="向右滚动标签" disabled={!canScrollRight} onClick={() => scrollTabs(1)}><ChevronRight size={15}/></button>}
     {!fileActive && <button type="button" className="shrink-0 rounded p-2 hover:bg-muted" title="新建网页" aria-label="新建网页" onClick={() => void newPage()}><Plus size={15}/></button>}
     {(fileActive || overflow) && <DropdownMenu>
       <DropdownMenuTrigger asChild><button type="button" className="shrink-0 rounded p-2 hover:bg-muted" aria-label="所有标签页" title="所有标签页"><ChevronDown size={15}/></button></DropdownMenuTrigger>

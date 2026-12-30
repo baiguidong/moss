@@ -295,13 +295,9 @@
     border-bottom: 1px solid color-mix(in oklab, var(--border) 85%, transparent);
   }
 
-  /* Match the native Windows/Linux caption buttons, including their solid background. */
+  /* Keep the native title bar aligned with the active Moss theme. */
   .moss-window-chrome-native {
-    background: #ffffff;
-  }
-
-  [data-theme='dark'] .moss-window-chrome-native {
-    background: #09111c;
+    background: var(--background);
   }
 
   .moss-window-drag {

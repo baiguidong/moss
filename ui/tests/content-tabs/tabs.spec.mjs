@@ -224,8 +224,8 @@ test('06 maximize and restore the same content and split width', async ({ page, 
   await expect.poll(width).toBe(before);
   await expect(page.getByRole('tab', { name: '工作区', selected: true })).toBeVisible();
   const selectedTabClass = await page.getByRole('tab', { name: '工作区', selected: true }).evaluate(element => element.parentElement?.className || '');
-  expect(selectedTabClass).toContain('bg-emerald-500/10');
-  expect(selectedTabClass).toContain('text-emerald-700');
+  expect(selectedTabClass).toContain('bg-primary/10');
+  expect(selectedTabClass).toContain('text-primary');
 });
 
 test('25 keep conversation available on a single narrow strip', async ({ page, host }, info) => {

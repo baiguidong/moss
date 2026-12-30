@@ -37,6 +37,8 @@ import { cleanAppStorage } from './storage-apps.mjs';
 import { createStorageService } from './storage-service.mjs';
 import { createSessionArchives } from './session-archives.mjs';
 import { createDockAppearance } from './dock-appearance.mjs';
+import { normalizeAppearance } from './appearance-settings.mjs';
+import { THEME_CATALOG } from './theme-catalog.mjs';
 import { appendSessionRuntimeEvent } from './shared/assistant-usage-reconcile.mjs';
 import { resolveAppTaskSession, appTaskHistoryEvent, appTasksPromptContext } from './apps/app-task-session.mjs';
 import { createProjectId, normalizeOptionalProjectId, normalizeProjectId, normalizeProjectMemoryIndex, PROJECT_TASK_STATUSES } from './shared/project-normalization.mjs';
@@ -7575,11 +7577,20 @@ function closePreviewWindow() {
   if (previewWindow && !previewWindow.isDestroyed()) previewWindow.close();
 }
 
+function getMainWindowBackground(dark) {
+  const appearance = normalizeAppearance(desktopSettings?.appearance);
+  const mode = dark ? 'dark' : 'light';
+  const profile = appearance[mode === 'dark' ? 'darkProfile' : 'lightProfile'];
+  const themeId = appearance.separateLightDark ? profile.themeId : appearance.cssThemeId;
+  const selected = THEME_CATALOG.find(theme => theme.id === themeId);
+  const theme = selected?.[mode] ? selected : THEME_CATALOG[0];
+  return profile.background || theme[mode].background || (dark ? '#09111c' : '#ffffff');
+}
+
 function getMainWindowAppearance() {
   const themeMode = desktopSettings.appearance?.themeMode || 'light';
   const dark = themeMode === 'dark' || (themeMode === 'system' && nativeTheme.shouldUseDarkColors);
-  // Keep these colors in sync with .moss-window-chrome-native in globals.css.
-  const color = dark ? '#09111c' : '#ffffff';
+  const color = getMainWindowBackground(dark);
   return {
     backgroundColor: color,
     titleBarOverlay: process.platform === 'darwin'
