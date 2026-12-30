@@ -424,6 +424,16 @@ function createDefaultGlobalConfig(): GlobalConfig {
 
 export const DEFAULT_GLOBAL_CONFIG: GlobalConfig = createDefaultGlobalConfig()
 
+export function normalizeApiKeyResponses(value: unknown) {
+  const responses = value as GlobalConfig['customApiKeyResponses']
+  const entries = (items: unknown): string[] =>
+    Array.isArray(items) ? items.filter(item => typeof item === 'string') : []
+  return {
+    approved: entries(responses?.approved),
+    rejected: entries(responses?.rejected),
+  }
+}
+
 export function normalizeBooleanPreferences(config: GlobalConfig): GlobalConfig {
   let normalized = config
   for (const key of [
@@ -763,6 +773,9 @@ function startGlobalConfigFreshnessWatcher(): void {
             config: normalizeBooleanPreferences({
               ...createDefaultGlobalConfig(),
               ...(parsed as Partial<GlobalConfig>),
+              customApiKeyResponses: normalizeApiKeyResponses(
+                (parsed as Partial<GlobalConfig>).customApiKeyResponses,
+              ),
             }),
             mtime: curr.mtimeMs,
           }
@@ -1244,6 +1257,9 @@ function getConfig<A>(
     try {
       // Strip BOM before parsing - PowerShell 5.x adds BOM to UTF-8 files
       const parsedConfig = jsonParse(stripBOM(fileContent))
+      if (file === getGlobalMossFile() && parsedConfig?.customApiKeyResponses !== undefined) {
+        parsedConfig.customApiKeyResponses = normalizeApiKeyResponses(parsedConfig.customApiKeyResponses)
+      }
       return {
         ...createDefault(),
         ...parsedConfig,

@@ -1,5 +1,16 @@
 import { expect, test } from 'bun:test'
-import { DEFAULT_GLOBAL_CONFIG, normalizeBooleanPreferences } from './config.js'
+import { DEFAULT_GLOBAL_CONFIG, normalizeBooleanPreferences, normalizeApiKeyResponses } from './config.js'
+
+test('malformed API key decisions never grant consent or discard valid entries', () => {
+  for (const approved of [42, 'test-local', {}, null]) {
+    expect(normalizeApiKeyResponses({ approved, rejected: ['other'] })).toEqual({
+      approved: [], rejected: ['other'],
+    })
+  }
+  expect(normalizeApiKeyResponses({ approved: ['a', null], rejected: {} }))
+    .toEqual({ approved: ['a'], rejected: [] })
+  expect(normalizeApiKeyResponses(null)).toEqual({ approved: [], rejected: [] })
+})
 
 test('legacy toggle preferences fall back only for non-boolean input', () => {
   for (const key of [
