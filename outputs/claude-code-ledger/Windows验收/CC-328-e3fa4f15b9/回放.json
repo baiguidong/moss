@@ -1,0 +1,9 @@
+{
+  "id": "CC-328-e3fa4f15b9",
+  "official": "2.1.346",
+  "rea": {
+    "color477": "ev_4f250dadb68e46bac3fb9fef43a855781d540f3d761bbc7ac6b1c5df3d8cd3be"
+  },
+  "result": "官方和新版均成功发出一次请求并退出 0，旧版未发请求即退出 1。CLI 启动 7 项 26 断言通过。",
+  "commit": "d670125e"
+}
