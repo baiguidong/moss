@@ -1,0 +1,42 @@
+{
+  "id": "CC-323-eda9df5a5e",
+  "official": "2.1.346 win32",
+  "rea": {
+    "git448default": "ev_8c31c70b53aa5d8d68909e003d82f1057f6f31278ec4b2f2b8cdfa728ebb1c6f",
+    "git448custom": "ev_4d00973f1a34338523d1055686f2c53b40802c61d0f0e6db8c5f2b39d8424810",
+    "git448nested": "ev_e7b04a9915b99e54b2a308df031a46d665e492960586735965f5c359150ef287",
+    "git448customnested": "ev_531cd20c9f43a91293a08449aab3996da6a48d06859dc20b0d5de6dea2b7dd78"
+  },
+  "order": [
+    "git448default",
+    "git448custom",
+    "git448nested",
+    "git448customnested"
+  ],
+  "both": {
+    "program": [
+      "exe",
+      "cmd",
+      "exe",
+      "cmd"
+    ],
+    "worktrees": [
+      2,
+      1,
+      2,
+      1
+    ],
+    "modelRequests": [
+      2,
+      0,
+      2,
+      0
+    ],
+    "exit": [
+      0,
+      1,
+      0,
+      1
+    ]
+  }
+}

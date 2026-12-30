@@ -1,0 +1,29 @@
+{
+  "id": "CC-228-a930f1d4eb",
+  "official": "2.1.346 win32",
+  "rea": {
+    "git448default": "ev_8c31c70b53aa5d8d68909e003d82f1057f6f31278ec4b2f2b8cdfa728ebb1c6f",
+    "git448custom": "ev_4d00973f1a34338523d1055686f2c53b40802c61d0f0e6db8c5f2b39d8424810",
+    "git448nested": "ev_e7b04a9915b99e54b2a308df031a46d665e492960586735965f5c359150ef287",
+    "git448customnested": "ev_531cd20c9f43a91293a08449aab3996da6a48d06859dc20b0d5de6dea2b7dd78",
+    "installed449": "ev_598c1b4096fdd6f0d79e950b1aabdb3c3fb6d08d8a731b6e29aea85328d4721d"
+  },
+  "commit": "0809109f",
+  "fallback": {
+    "maskedSystemInstall": "Moss only",
+    "beforeExit": 1,
+    "afterExit": 0,
+    "relativePathRejected": true,
+    "currentDirectoryRejected": true
+  },
+  "cli": {
+    "git": "2.54.0.windows.1",
+    "marker": "READY449",
+    "exit": 0
+  },
+  "electron": {
+    "cwd": "workspace",
+    "marker": "READY449",
+    "exit": 0
+  }
+}
