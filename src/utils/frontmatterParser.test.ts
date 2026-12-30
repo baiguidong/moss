@@ -1,6 +1,27 @@
 import { expect, test } from 'bun:test'
 import { parseFrontmatter, splitPathInFrontmatter } from './frontmatterParser.js'
 
+test('path expansion bounds nested scans and large intermediate strings', () => {
+  for (const pattern of [
+    '{a,b}'.repeat(64),
+    '{'.repeat(10000) + 'x' + '}'.repeat(10000),
+    'p'.repeat(10000) + '{a,b}'.repeat(9),
+  ]) {
+    expect(splitPathInFrontmatter(pattern)).toEqual([pattern])
+  }
+})
+
+test('path expansion falls back to the literal pattern beyond 1000 alternatives', () => {
+  const names = Array.from({ length: 1000 }, (_, i) => 'file' + i)
+  expect(splitPathInFrontmatter('{' + names.join(',') + '}')).toEqual(names)
+  const overflow = '{' + names.join(',') + ',extra}'
+  expect(splitPathInFrontmatter(overflow)).toHaveLength(1)
+  expect(splitPathInFrontmatter([overflow, 'x.{ts,js}'])).toEqual([overflow, 'x.ts', 'x.js'])
+  expect(splitPathInFrontmatter('{a,b}'.repeat(9))).toHaveLength(512)
+  const product = '{a,b}'.repeat(10)
+  expect(splitPathInFrontmatter(product + ',docs')).toEqual([product, 'docs'])
+})
+
 test('path expansion respects nested alternatives and independent suffixes', () => {
   expect(splitPathInFrontmatter('src/{a,b/{c,d}}/*.ts')).toEqual([
     'src/a/*.ts', 'src/b/c/*.ts', 'src/b/d/*.ts',
