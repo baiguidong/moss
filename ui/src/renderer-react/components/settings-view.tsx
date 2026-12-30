@@ -193,7 +193,7 @@ const SETTINGS_NAVIGATION_GROUPS: SettingsNavigationGroup[] = [
     id: 'basic', title: '通用', icon: Monitor,
     keywords: ['通用', '自动下载增量更新', 'general', '基础', '基本', '常规', '自动回顾会话', '会话回顾', 'recap'],
     sections: [
-      { id: 'basic-info', title: '基本信息', keywords: ['更新', '自动下载', '用户', '头像', 'avatar', '回复语言', '中文', 'language', '连接', 'connection', 'remote', 'server', 'workspace', '认证', '运行环境', 'runtime', 'node', 'python', 'git', 'bash', '新会话默认权限', '权限模式', 'permission', 'bypass', '上下文压缩策略', '主动压缩', '响应式压缩', '超限后压缩', 'compact'] },
+      { id: 'basic-info', title: '基本信息', keywords: ['更新', '自动下载', '用户', '头像', 'avatar', '回复语言', '中文', 'language', '连接', 'connection', 'remote', 'server', 'workspace', '认证', '运行环境', 'runtime', 'node', 'python', 'git', 'bash', '终端', 'terminal', 'codex', '滚动历史', '新会话默认权限', '权限模式', 'permission', 'bypass', '上下文压缩策略', '主动压缩', '响应式压缩', '超限后压缩', 'compact'] },
     ],
   },
   {
@@ -1534,6 +1534,22 @@ export function SettingsView({
                         <SettingsToggle checked={settingsDraft.shareOpenEditors !== false} label="共享打开的文件"
                           onCheckedChange={enabled => updateSetting('shareOpenEditors', enabled)} />
                       </SettingsRow>}
+                      {!isWebUI() && <>
+                        <SettingsRow title="默认终端" description="系统终端不向 Moss 分享命令记录。"
+                          controlClassName="sm:w-[220px]">
+                          <select className={SELECT_CLASS_NAME} aria-label="默认终端"
+                            value={settingsDraft.terminalHost === 'iterm2' && !/Mac/.test(navigator.platform) ? 'system' : settingsDraft.terminalHost || 'system'}
+                            onChange={event => updateSetting('terminalHost', event.target.value as DesktopSettings['terminalHost'])}>
+                            <option value="system">系统终端（默认）</option>
+                            {/Mac/.test(navigator.platform) && <option value="iterm2">iTerm2</option>}
+                            <option value="builtin">Moss 内置终端</option>
+                          </select>
+                        </SettingsRow>
+                        <SettingsRow title="保留 Codex 滚动历史" description="关闭后，新启动的 Codex 使用全屏模式。" inline>
+                          <SettingsToggle checked={settingsDraft.codexScrollback !== false} label="保留 Codex 滚动历史"
+                            onCheckedChange={enabled => updateSetting('codexScrollback', enabled)} />
+                        </SettingsRow>
+                      </>}
                       <SettingsRow
                         title="上下文压缩策略"
                         description="主动压缩更稳定；响应式压缩会尽量使用完整上下文，仅在接口返回超限后恢复。"

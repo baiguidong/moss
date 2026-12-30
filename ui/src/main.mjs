@@ -368,6 +368,7 @@ import { createPresentationResolver } from './presentation/resource-resolver.mjs
 import { registerPresentationIpcHandlers } from './presentation/presentation-ipc.mjs';
 import { createTurnObservationService } from './workspace-versions/turn-observation-service.mjs';
 import { buildTerminalLaunch, registerTerminalIpc } from './terminal-service.mjs';
+import { createDesktopTerminalResolver } from './desktop-terminal-launch.mjs';
 import { dependencyPathEnv, resolveAppDependencies } from '../../packages/app-runtime/src/dependency-app.mjs';
 import {
   createRemoteSessionTaskSync,
@@ -5265,6 +5266,7 @@ async function emitAppsChanged(payload = {}, installedAction) {
     // stopping. They do not change the installed resource catalog, so avoid
     // rebuilding session snapshots during that short lifecycle window.
     if (nextPayload.action !== 'runtime') {
+      terminalManager?.revalidate();
       refreshActiveSessionModelResources();
       marketNotices?.installed();
     }
@@ -9078,14 +9080,28 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     };
     updateGuardedAppIpc.handle('app-ui:open-terminal', async event => terminalManager.openWindow(await resolveInstalledTerminal(event)));
     registerTerminalChat(updateGuardedAppIpc, resolveInstalledTerminal);
+    const confirmTerminal = options => dialog.showMessageBox(mainWindow, options);
+    const resolveDesktopLaunch = createDesktopTerminalResolver({
+      resolveLaunch: resolveTerminalLaunch,
+      getSession: getSessionRecord,
+      getSettings: () => desktopSettings,
+      getHostPermissionMode,
+      isAppSession: isAppScopedSession,
+      isReadOnly: record => Boolean(getSessionSummary(record).resumeReadOnlyReason),
+      assertAllowed: assertUpdateWorkAllowed,
+      confirm: confirmTerminal,
+    });
     terminalManager = registerTerminalIpc({
-    ipcMain, app, BrowserWindow,
-    canOpen: (sender) => !appQuitting && !appQuitPending && !updateInstallPreparation.isPreparing() && sender === mainWindow?.webContents,
-    preloadPath: path.join(__dirname, 'terminal-preload.mjs'),
-    rendererHtml,
-    rendererDevServerUrl,
-    resolveLaunch: resolveTerminalLaunch,
-  });
+      ipcMain, app, BrowserWindow,
+      canOpen: sender => !appQuitting && !appQuitPending && !updateInstallPreparation.isPreparing()
+        && sender === mainWindow?.webContents && getHostRequestContext()?.transport !== 'web',
+      preloadPath: path.join(__dirname, 'terminal-preload.mjs'),
+      rendererHtml, rendererDevServerUrl,
+      resolveLaunch: resolveDesktopLaunch,
+      confirm: confirmTerminal,
+      copyDiagnostics: text => clipboard.writeText(text),
+      report: event => mossLog('info', 'terminal', event.event, event),
+    });
   }
   registerCronIpcHandlers({ ipcMain, mossHome: MOSS_HOME });
   if (!isWebHost) await initUpdateIpcHandlers({ hostdClient, prepareForInstall: updateInstallPreparation.prepare, getInstallBlockers });
@@ -9431,6 +9447,7 @@ function shutdownDesktop() {
     await attempt('会话记录同步', () => localTranscriptSync.dispose());
     await attempt('内网穿透', () => tunnelWebHostController?.stop());
     await attempt('Web 终端', () => webTerminals?.close());
+    await attempt('桌面终端', () => terminalManager?.dispose());
     await attempt('Web 交互服务', () => webInteractions?.close());
     await attempt('Web App', () => webApps?.close());
     enterpriseAccountOAuthInFlight?.controller.abort(new Error('认证已取消。'));
