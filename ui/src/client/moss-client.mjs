@@ -80,6 +80,7 @@ export function createMossClient(transport, platform = {}) {
   getStatus: () => transport.invoke('agent:get-status'),
   getCapabilities: () => transport.invoke('host:capabilities'),
   screenCapture: {
+    prepare: () => transport.invoke('screen-capture:prepare'),
     start: (payload = {}) => transport.invoke('screen-capture:start', payload),
     abort: requestId => transport.invoke('screen-capture:abort', requestId),
     onShortcut: (callback) => {

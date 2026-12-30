@@ -39,11 +39,27 @@ function App({ initial, allowScroll }: { initial: CaptureSource; allowScroll: bo
   </main>;
 }
 
+// Electron's native bitmap is already a top-down 32-bit BGRA image. A BMP
+// header lets Chromium display it without a synchronous PNG encode in main.
+function frameUrl(bitmap: Uint8Array<ArrayBuffer>, width: number, height: number) {
+  if (bitmap.byteLength !== width * height * 4) throw new Error('截图像素尺寸无效');
+  const header = new DataView(new ArrayBuffer(54));
+  header.setUint16(0, 0x4d42, true);
+  header.setUint32(2, 54 + bitmap.byteLength, true);
+  header.setUint32(10, 54, true);
+  header.setUint32(14, 40, true);
+  header.setInt32(18, width, true);
+  header.setInt32(22, -height, true);
+  header.setUint16(26, 1, true);
+  header.setUint16(28, 32, true);
+  return URL.createObjectURL(new Blob([header, bitmap], { type: 'image/bmp' }));
+}
+
 async function openEditor() {
   const init = await bridge.init();
   if (!init) return;
   document.documentElement.dataset.theme = init.dark ? 'dark' : 'light';
-  const url = URL.createObjectURL(new Blob([new Uint8Array(init.png)], { type: 'image/png' }));
+  const url = frameUrl(init.bitmap, init.width, init.height);
   createRoot(document.getElementById('capture')).render(
     <App initial={{ url, width: init.width, height: init.height }} allowScroll={init.allowScroll}/>,
   );

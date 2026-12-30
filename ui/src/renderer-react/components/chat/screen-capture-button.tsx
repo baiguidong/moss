@@ -58,6 +58,7 @@ export function ScreenCaptureButton({ busy, disabled, onCapture, onPickImage }: 
   return <span className="inline-flex shrink-0"
     onPointerEnter={event => {
       if (event.pointerType !== 'mouse' || disabled || busy) return;
+      void window.agentDesktop.screenCapture?.prepare?.().catch(() => {});
       cancelClose();
       setOpen(true);
     }}

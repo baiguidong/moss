@@ -100,6 +100,7 @@ import { registerProcessOutputErrorHandlers } from './process-output.mjs';
 import { closeWindowBeforeQuit, createMacQuitRecovery } from './desktop-quit.mjs';
 import { createScreenCaptureController } from './screen-capture.mjs';
 import { createEditorCaptureController } from './screen-capture-controller.mjs';
+import { loadMacScreenCapture } from './mac-screen-capture.mjs';
 import { createNativeVoiceInputController } from './native-voice-input.mjs';
 import { screenCaptureShortcuts } from './shared/screen-capture-shortcuts.mjs';
 const { app, BrowserWindow, WebContentsView, clipboard, desktopCapturer, dialog, nativeImage, nativeTheme, net, screen, session, shell, systemPreferences, Menu, protocol, webContents, powerMonitor, globalShortcut } = electron;
@@ -719,6 +720,8 @@ const screenCapture = (legacyCapture ? createScreenCaptureController : createEdi
   editorUrl: rendererDevServerUrl
     ? new URL('screen-capture.html', rendererDevServerUrl).href
     : pathToFileURL(path.join(uiRoot, 'dist', 'renderer', 'screen-capture.html')).href,
+  captureNative: !isWebHost && !legacyCapture && (!selfTestTarget || process.argv.includes('--capture-test-displays'))
+    ? loadMacScreenCapture(app) : null,
   allowScroll: process.env.MOSS_DISABLE_SCROLL_CAPTURE !== '1' &&
     !(process.platform === 'linux' && (process.env.XDG_SESSION_TYPE === 'wayland' || process.env.WAYLAND_DISPLAY)),
   isWebHost,
@@ -9575,6 +9578,9 @@ ipcMain.handle('voice-native:stop', (event, { sessionId } = {}) => {
 ipcMain.handle('voice-native:cancel', (event, { sessionId } = {}) => {
   if (event.sender !== mainWindow?.webContents) return;
   nativeVoiceInput.cancel(sessionId);
+});
+ipcMain.handle('screen-capture:prepare', event => {
+  if (event.sender === mainWindow?.webContents) screenCapture.prepare?.();
 });
 ipcMain.handle('screen-capture:start', async (event, payload = {}) => {
   if (event.sender !== mainWindow?.webContents) throw new Error('截图请求来源无效');

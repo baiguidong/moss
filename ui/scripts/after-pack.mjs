@@ -1,4 +1,5 @@
 import { buildHostd } from './build-hostd.mjs';
+import { buildScreenCapture } from './build-screen-capture.mjs';
 import { buildWindowsLauncher } from './build-windows-launcher.mjs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -49,6 +50,7 @@ export default async function afterPack(context) {
   buildHostd({ directory: path.join(resourcesDir, 'hostd'), platform, arch, version: context.packager.appInfo.version });
   await requireFile(path.join(resourcesDir, 'cli', 'cli.js'), 'Moss terminal CLI');
   if (platform === 'darwin') {
+    buildScreenCapture(path.join(resourcesDir, 'native'), arch);
     const voiceRoot = path.join(resourcesDir, 'native-voice', 'macos');
     const voiceSource = path.join(voiceRoot, 'moss-speech.swift');
     const voiceHelper = path.join(voiceRoot, 'moss-speech');

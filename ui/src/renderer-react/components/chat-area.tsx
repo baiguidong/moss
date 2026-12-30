@@ -1253,7 +1253,8 @@ export function ComposerPanel({
       const canceled = error instanceof DOMException && ['AbortError', 'NotAllowedError'].includes(error.name)
         || error instanceof Error && error.message === '截图已取消';
       if (!canceled && captureRequest.current === requestId) {
-        setAttachmentError(error instanceof Error ? error.message : String(error));
+        const message = error instanceof Error ? error.message : String(error);
+        setAttachmentError(message.replace(/^Error invoking remote method 'screen-capture:start': (?:Error: )?/, ''));
       }
     } finally {
       if (captureRequest.current === requestId) {

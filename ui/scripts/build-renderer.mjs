@@ -1,6 +1,7 @@
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildScreenCapture } from './build-screen-capture.mjs';
 
 const uiRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const viteBin = path.join(uiRoot, 'node_modules', 'vite', 'bin', 'vite.js');
@@ -22,3 +23,4 @@ await new Promise((resolve, reject) => {
 });
 
 await import('./copy-build-resources.mjs');
+buildScreenCapture();

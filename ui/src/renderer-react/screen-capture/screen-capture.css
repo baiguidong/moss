@@ -17,15 +17,23 @@
   --muted-foreground: oklch(0.72 0.01 145);
   color-scheme: dark;
 }
-body, #capture {
+html, body, #capture {
   margin: 0;
   height: 100%;
   color: var(--foreground);
-  background: var(--background);
+  background: transparent;
   user-select: none;
   overflow: hidden;
   font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
+html:not([data-theme]) { cursor: crosshair; }
+#capture-preview {
+  position: fixed;
+  pointer-events: none;
+  box-shadow: 0 0 0 110vmax rgb(6 14 10 / 39%);
+}
+#capture-preview.dragging { outline: 1px solid var(--primary); }
+.long-capture { background: var(--background); }
 .screenshots-canvas-size { display: none; }
 .screenshots-background-mask { cursor: crosshair; background: rgb(6 14 10 / 39%); }
 .screenshots-canvas [class^="screenshots-canvas-border-"],
@@ -52,6 +60,7 @@ body, #capture {
   flex-wrap: wrap;
   width: max-content;
 }
+.capture-tools[aria-hidden="true"], .capture-size[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
 .capture-tools[aria-busy="true"] { pointer-events: none; opacity: .75; }
 .capture-tools i { background: var(--border); width: 1px; height: 20px; margin: 0 3px; }
 button {

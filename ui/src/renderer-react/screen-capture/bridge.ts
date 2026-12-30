@@ -8,7 +8,8 @@ export type CaptureSource = {
 };
 
 type EditorBridge = {
-  init(): Promise<{ png: Uint8Array; width: number; height: number; dark: boolean; allowScroll: boolean }>;
+  init(): Promise<{ bitmap: Uint8Array<ArrayBuffer>; width: number; height: number; dark: boolean; allowScroll: boolean } | null>;
+  onSelection(callback: (bounds: Bounds | null, confirm?: boolean) => void): () => void;
   ready(): Promise<boolean>;
   select(): Promise<boolean>;
   scroll(bounds: Bounds): Promise<boolean>;

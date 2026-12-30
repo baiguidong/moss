@@ -3,6 +3,7 @@
 import electron from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
 const { app, BrowserWindow, desktopCapturer, clipboard, systemPreferences, dialog, screen } = electron;
@@ -13,6 +14,22 @@ if (!process.env.MOSS_SELF_TEST_RUN_ID || !home || !fs.existsSync(path.join(home
 app.setPath('temp', home);
 const fixturePath = fileURLToPath(new URL('./fixtures/scroll-capture.html', import.meta.url));
 const native = process.argv.includes('--capture-test-displays');
+app.on('browser-window-created', (_event, win) => {
+  const log = name => {
+    const { x, y } = win.getBounds();
+    fs.appendFileSync(path.join(home, 'capture-events.jsonl'),
+      JSON.stringify({ name, x, y, at: Date.now(), visible: win.isVisible(), id: win.getMediaSourceId() }) + '\n');
+  };
+  win.once('show', () => {
+    if (win.getTitle() === 'Moss 截图') log('show');
+  });
+  const down = (_event, input) => {
+    if (input.type !== 'mouseDown') return;
+    win.webContents.off('before-mouse-event', down);
+    if (win.getTitle() === 'Moss 截图') log('down');
+  };
+  win.webContents.on('before-mouse-event', down);
+});
 if (!native) {
   app.commandLine.appendSwitch('disable-backgrounding-occluded-windows');
   app.on('browser-window-created', (_event, window) => window.setFocusable(false));
@@ -30,6 +47,7 @@ app.once('ready', () => {
       throw new Error('Native display test requires prior screen recording permission.');
     }
     const displays = screen.getAllDisplays();
+    fs.writeFileSync(path.join(home, 'test-pid'), String(process.pid));
     fs.writeFileSync(path.join(home, 'test-displays.json'), JSON.stringify(displays.map(({ bounds, scaleFactor }) => ({ bounds, scaleFactor }))));
     for (const [index, { bounds }] of displays.entries()) {
       const sample = new BrowserWindow({
@@ -54,6 +72,8 @@ app.once('ready', () => {
   });
   void source.loadFile(fixturePath);
   desktopCapturer.getSources = async () => {
+    const wait = path.join(home, 'delay-capture');
+    if (fs.existsSync(wait)) await delay(Number(fs.readFileSync(wait, 'utf8')));
     const thumbnail = await source.webContents.capturePage();
     return [{ id: 'screen:fixture:0', display_id: String(primary.id), thumbnail }];
   };

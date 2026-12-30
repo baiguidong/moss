@@ -206,6 +206,8 @@ async function shutdown(viteProcess) {
 
 async function main() {
   await import('./build-native-voice.mjs');
+  const { buildScreenCapture } = await import('./build-screen-capture.mjs');
+  buildScreenCapture();
   buildHostd();
   await buildElectronDirect();
 

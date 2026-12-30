@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
+import { once } from 'node:events';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -17,6 +18,8 @@ const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-capture-cdp-'));
 const home = path.join(directory, 'profile');
 const run = { id: randomUUID(), directory, home };
 const native = process.argv.includes('--native');
+const nativeDrag = native && process.platform === 'darwin' && process.argv.includes('--native-input');
+const dragHelper = path.join(directory, 'test-drag');
 const output = path.join(ui, 'output', native ? 'screen-capture-native-cdp' : 'screen-capture-cdp');
 const report = { platform: process.platform, started: new Date().toISOString(), checks: [], screenshots: [], errors: [] };
 const primary = process.platform === 'darwin' ? 'Meta' : 'Control';
@@ -85,8 +88,63 @@ async function closed() {
   await until(() => screenshotButton().isEnabled(), 'editor settled');
 }
 
+async function eventsSince(start) {
+  const events = await fs.readFile(path.join(home, 'capture-events.jsonl'), 'utf8');
+  return events.trim().split('\n').map(row => JSON.parse(row)).filter(event => event.at >= start);
+}
+
+async function verifyStartup() {
+  const wait = path.join(home, 'delay-capture');
+  async function immediate(ms) {
+    await fs.writeFile(wait, String(ms));
+    await screenshotButton().evaluate(btn => {
+      btn.addEventListener('click', () => { window.captureClick = Date.now(); }, { once: true, capture: true });
+    });
+    await screenshotButton().click();
+    const click = await page.evaluate(() => window.captureClick);
+    editor = await until(() => capturePages()[0], 'input window');
+    editor.setDefaultTimeout(5000);
+    editor.on('pageerror', error => report.errors.push(error.message));
+    await editor.mouse.move(780, 520);
+    await editor.mouse.down();
+    await editor.mouse.move(620, 390);
+    assert.equal(await editor.locator('.screenshots-background-image').count(), 0);
+    const events = await eventsSince(click);
+    const show = events.find(e => e.name === 'show');
+    const down = events.find(e => e.name === 'down');
+    assert.ok(show?.visible && down?.visible, JSON.stringify(events));
+    assert.ok(down.at - click < ms, 'the overlay must catch input before the delayed image');
+    return { click, showMs: show.at - click, downMs: down.at - click };
+  }
+  const first = await immediate(3000);
+  await editor.mouse.up();
+  await editor.locator('.capture-size').waitFor();
+  const ratio = await editor.evaluate(() => devicePixelRatio);
+  assert.equal(await editor.locator('.capture-size').innerText(), 160 * ratio + ' × ' + 130 * ratio);
+  mark('completed drag during a three second capture delay', {
+    showMs: first.showMs, downMs: first.downMs, selectionMs: Date.now() - first.click,
+  });
+  await editor.keyboard.down('Escape').catch(error => { if (!editor.isClosed()) throw error; });
+  await closed();
+  await immediate(850);
+  await editor.locator('.capture-size').waitFor();
+  await editor.mouse.move(100, 180);
+  await editor.mouse.up();
+  await editor.getByText(680 * ratio + ' × ' + 340 * ratio, { exact: true }).first().waitFor();
+  await editor.keyboard.down('Escape').catch(error => { if (!editor.isClosed()) throw error; });
+  await closed();
+  const last = await immediate(1500);
+  await editor.keyboard.down('Escape').catch(error => { if (!editor.isClosed()) throw error; });
+  await closed();
+  assert.ok(Date.now() - last.click < 1500, 'Escape must not wait for the desktop capturer');
+  await fs.rm(wait);
+  assert.equal(await draftFiles().count(), 0);
+  mark('drag across image handoff and cancel before image without an attachment');
+}
+
 async function launch() {
   await fs.mkdir(output, { recursive: true });
+  if (nativeDrag) execFileSync('xcrun', ['swiftc', path.join(ui, 'tests/fixtures/screen-capture-drag.swift'), '-o', dragHelper]);
   for (const name of ['failed-main.png', 'failed-editor.png']) await fs.rm(path.join(output, name), { force: true });
   target = await launchTestInstance({
     run, executable: electron, args: [path.join(ui, 'tests/screen-capture.electron.mjs'), ...(native ? ['--capture-test-displays'] : [])], cwd: ui,
@@ -115,11 +173,19 @@ async function launch() {
 }
 
 async function verify() {
+  await verifyStartup();
   await open();
+  const toolbar = editor.getByRole('toolbar', { name: '截图工具' });
+  assert.equal(await toolbar.count(), 0, 'preloaded controls must stay out of the accessibility tree');
+  await editor.keyboard.press('Tab');
+  assert.ok(await editor.evaluate(() => !document.activeElement?.closest('.capture-tools')));
+  assert.equal(await editor.locator('.capture-size').isVisible(), false);
   const metrics = await editor.evaluate(() => ({ width: innerWidth, height: innerHeight, scale: devicePixelRatio,
     pixels: document.querySelector('.screenshots-background-image').naturalWidth }));
   console.log('display', metrics);
   await drag(920, 480, 120, 120);
+  await toolbar.waitFor();
+  mark('preloaded toolbar stays hidden and unfocusable until selection');
   await editor.getByRole('button', { name: '矩形' }).click();
   await drag(268, 188, 470, 227);
   await editor.keyboard.press('a');
@@ -309,14 +375,109 @@ async function verify() {
   assert.deepEqual(await files(), beforeSave);
   assert.equal(await draftFiles().count(), 0);
   mark('switching conversations aborts an active capture without leaking attachments');
+
+  await page.getByText('截图验收会话', { exact: true }).first().click();
+  await draft().waitFor();
+  const count = await draftFiles().count();
+  await fs.writeFile(path.join(home, 'delay-capture'), '900');
+  await screenshotButton().click();
+  editor = await until(() => capturePages()[0], 'early confirmation editor');
+  await drag(80, 90, 400, 320);
+  assert.equal(await editor.locator('.screenshots-background-image').count(), 0);
+  await editor.keyboard.press('Enter');
+  await closed();
+  const quick = await fs.readFile(path.join(home, 'clipboard.png'));
+  assert.deepEqual([quick.readUInt32BE(16), quick.readUInt32BE(20)], [320 * ratio, 230 * ratio]);
+  assert.equal(await draftFiles().count(), count + 1);
+  mark('Enter before the image arrives confirms the original selection once');
 }
 
 async function verifyNative() {
   const displays = JSON.parse(await fs.readFile(path.join(home, 'test-displays.json'), 'utf8'));
   await until(() => pages().filter(p => p.url().includes('scroll-capture.html')).length === displays.length, 'test displays ready');
   await delay(400);
+  if (process.platform === 'darwin' && parseInt(os.release(), 10) >= 23) {
+    const pid = await fs.readFile(path.join(home, 'test-pid'), 'utf8');
+    const sample = pages().find(p => p.url().endsWith('scroll-capture.html?sample=0'));
+    await sample.evaluate(() => {
+      window.presses = 0;
+      document.addEventListener('pointerdown', () => window.presses++, true);
+    });
+    await screenshotButton().hover();
+    await until(() => capturePages().length === displays.length, 'preloaded editors');
+    for (const p of capturePages()) {
+      await p.waitForLoadState('load');
+      const origin = await p.evaluate(() => [screenX, screenY]);
+      if (origin[0] === displays[0].bounds.x && origin[1] === displays[0].bounds.y) editor = p;
+    }
+    assert.ok(editor, 'the primary display has a waiting editor');
+    await editor.evaluate(() => {
+      const preview = document.getElementById('capture-preview');
+      window.opening = {};
+      const observer = new MutationObserver(() => {
+        if (!preview.hidden) window.opening.mask ??= Date.now();
+        if (!preview.hidden && preview.classList.contains('dragging')) {
+          window.opening.drag ??= Date.now();
+          const { x, y, width, height } = preview.getBoundingClientRect();
+          window.opening.bounds = [x, y, width, height];
+        }
+        if (document.querySelector('.screenshots-background-image')) {
+          window.opening.image = Date.now();
+          observer.disconnect();
+        }
+      });
+      observer.observe(document.body, { childList: true, attributes: true, subtree: true });
+    });
+    await screenshotButton().evaluate(btn => {
+      btn.addEventListener('click', () => { window.captureClick = Date.now(); }, { once: true, capture: true });
+    });
+    const helper = nativeDrag && spawn(dragHelper, [pid], { timeout: 6000 });
+    if (helper) {
+      const [ready] = await once(helper.stdout, 'data', { signal: AbortSignal.timeout(3000) });
+      assert.equal(String(ready).trim(), 'ready');
+    }
+    await screenshotButton().click();
+    let initialHit, hit;
+    if (helper) {
+      const response = once(helper.stdout, 'data', { signal: AbortSignal.timeout(2000) });
+      helper.stdin.end('drag\n');
+      [initialHit, hit] = String((await response)[0]).trim().split(' ');
+    } else {
+      await editor.mouse.move(620, 390);
+      await editor.mouse.down();
+      await editor.mouse.move(100, 64);
+      await editor.mouse.up();
+    }
+    const start = await page.evaluate(() => window.captureClick);
+    await editor.locator('.capture-size').waitFor({ timeout: 4000 });
+    const opening = await editor.evaluate(() => window.opening);
+    const events = await eventsSince(start);
+    const visible = events.find(e => e.name === 'show' && e.visible);
+    const down = events.find(e => e.name === 'down' && e.visible);
+    assert.ok(visible && down && opening.drag < opening.image, JSON.stringify({ opening, events }));
+    const underlyingPresses = await sample.evaluate(() => window.presses);
+    assert.equal(underlyingPresses, 0);
+    if (nativeDrag) assert.equal(hit, down.id.split(':')[1], JSON.stringify({ initialHit, hit, opening, events }));
+    assert.deepEqual(opening.bounds, [100, 64, 520, 326]);
+    const dpr = displays[0].scaleFactor;
+    assert.equal(await editor.locator('.capture-size').innerText(), 520 * dpr + ' × ' + 326 * dpr);
+    const clean = await editor.evaluate(() => {
+      const img = document.querySelector('.screenshots-background-image');
+      const ctx = document.createElement('canvas').getContext('2d');
+      ctx.drawImage(img, 720 * devicePixelRatio, 88 * devicePixelRatio, 1, 1, 0, 0, 1, 1);
+      return [...ctx.getImageData(0,0,1,1).data];
+    });
+    assert.ok(clean.slice(0, 3).every(c => Math.abs(c - 35) < 4), 'the live mask must be absent from the image');
+    await editor.keyboard.down('Escape').catch(error => { if (!editor.isClosed()) throw error; });
+    await closed();
+    mark('scissors click to visible editor, live selection and clean native frame', {
+      showMs: visible.at - start, downMs: down.at - start, maskMs: opening.mask - start,
+      dragMs: opening.drag - start, imageMs: opening.image - start, clean, nativeDrag, underlyingPresses,
+      sameHit: initialHit === hit,
+    });
+  }
   for (const [index, display] of displays.entries()) {
-    const startTime = performance.now();
+    const startTime = Date.now();
     await page.keyboard.press(primary + '+Alt+a');
     await until(() => capturePages().length === displays.length, 'one overlay per physical display', 5500);
     for (const candidate of capturePages()) {
@@ -341,7 +502,9 @@ async function verifyNative() {
       assert.ok(metrics.marker.slice(0, 3).every(c => Math.abs(c - (35 + 90 * displayIndex)) < 12), 'test window must match the physical display');
       if (displayIndex === index) editor = candidate;
     }
-    const latency = Math.round(performance.now() - startTime);
+    const latency = Date.now() - startTime;
+    const showMs = (await eventsSince(startTime)).filter(e => e.name === 'show' && e.visible).map(e => e.at - startTime);
+    assert.equal(showMs.length, displays.length);
     await editor.bringToFront();
     await drag(100, 64, 980, 624);
     await editor.getByRole('button', { name: '复制并添加' }).click({ timeout: 3000 });
@@ -349,7 +512,7 @@ async function verifyNative() {
     const clip = await fs.readFile(path.join(home, 'clipboard.png'));
     const size = [clip.readUInt32BE(16), clip.readUInt32BE(20)];
     assert.deepEqual(size, [880 * display.scaleFactor, 560 * display.scaleFactor]);
-    mark('physical screen ' + index, { display, size, latency });
+    mark('physical screen ' + index, { display, size, showMs, latency });
   }
 
   const display = displays[0];

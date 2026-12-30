@@ -60,7 +60,7 @@ export function EditorControls({ source, allowScroll, fit, toggleFit, beginScrol
   const [oversize, setOversize] = React.useState(false);
   const [reselect, setReselect] = React.useState(false);
   const toolbar = React.useRef<HTMLDivElement>(null);
-  const ready = React.useRef(false);
+  const confirmOnLoad = React.useRef(false);
   const selected = React.useRef(false);
   const view = { width, height };
   const area = bounds && mapSelection(bounds, view, source);
@@ -70,11 +70,14 @@ export function EditorControls({ source, allowScroll, fit, toggleFit, beginScrol
   const canSplit = (source.long || oversize) && count > 1;
 
   React.useLayoutEffect(() => {
-    if (image && !source.long && !ready.current) {
-      ready.current = true;
-      requestAnimationFrame(() => requestAnimationFrame(() => bridge.ready()));
-    }
-  }, [image, source.long]);
+    if (!image || source.long) return;
+    const unsubscribe = bridge.onSelection((rect, confirm) => {
+      confirmOnLoad.current = Boolean(confirm);
+      dispatcher.setBounds(rect);
+    });
+    void bridge.ready();
+    return unsubscribe;
+  }, [image, source.long, dispatcher.setBounds]);
   React.useEffect(() => {
     if (source.long && image) dispatcher.setBounds({ x: 0, y: 0, width, height });
   }, [image, source.long, width, height, dispatcher.setBounds]);
@@ -146,6 +149,10 @@ export function EditorControls({ source, allowScroll, fit, toggleFit, beginScrol
   }
 
   React.useEffect(() => {
+    if (confirmOnLoad.current && bounds && image) {
+      confirmOnLoad.current = false;
+      void run('complete');
+    }
     const keydown = (event: KeyboardEvent) => {
       if (event.isComposing || event.keyCode === 229 || event.defaultPrevented) return;
       const field = document.querySelector<HTMLTextAreaElement>('.screenshots-textarea');
@@ -205,9 +212,10 @@ export function EditorControls({ source, allowScroll, fit, toggleFit, beginScrol
     };
   });
 
-  if (!area) return null;
+  // Lay out the real toolbar and size label while hidden. Loading the system
+  // fonts on the first pointer move can otherwise cost most of a frame.
   return createPortal(<>
-    <div className="capture-tools" role="toolbar" aria-label="截图工具" ref={toolbar} aria-busy={busy}>
+    <div className="capture-tools" role="toolbar" aria-label="截图工具" ref={toolbar} aria-busy={busy} aria-hidden={!area}>
       {source.long && <button title={fit ? '实际大小' : '适应窗口'} disabled={dirty} onClick={toggleFit}>
         {fit ? <Maximize2/> : <Minimize2/>}
       </button>}
@@ -217,7 +225,7 @@ export function EditorControls({ source, allowScroll, fit, toggleFit, beginScrol
       <button title="重做" disabled={history.index + 1 >= history.stack.length} onClick={edits.redo}><Redo2/></button>
       <button title="重新选区" onClick={reset}><RotateCcw/></button>
       <i/>
-      {canScroll && <button className="labeled" aria-label="长截图" title="滚动长截图 (L)" onClick={() => run('scroll')}><Mouse/>长截图</button>}
+      {(canScroll || (!area && allowScroll && !source.long)) && <button className="labeled" aria-label="长截图" title="滚动长截图 (L)" onClick={() => run('scroll')}><Mouse/>长截图</button>}
       {canSplit && <button className="labeled" aria-label="分段添加" title="分段加入对话" aria-pressed={split}
         onClick={() => { setSplit(!split); setError(''); }}><Scissors/>分 {count} 段</button>}
       <button title={'另存为 (' + nativeModifier + 'S)'} onClick={() => run('save')}><Download/></button>
@@ -229,10 +237,10 @@ export function EditorControls({ source, allowScroll, fit, toggleFit, beginScrol
         <button className="primary labeled" onClick={reset}>重选</button>
       </div>}
     </div>
-    {!source.long && !operation && <output className="capture-size" style={{
+    {!source.long && !operation && <output className="capture-size" aria-hidden={!area} style={bounds && {
       left: Math.min(innerWidth - 130, Math.max(4, bounds.x)),
       top: bounds.y >= 32 ? bounds.y - 30 : bounds.y + 7,
-    }}>{area.width} × {area.height}</output>}
+    }}>{area?.width ?? source.width} × {area?.height ?? source.height}</output>}
     {error && <div role="alert" className="capture-error">{error}</div>}
   </>, document.body);
 }

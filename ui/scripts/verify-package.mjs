@@ -507,6 +507,7 @@ async function main() {
   requireFile(path.join(paths.resourcesDir, 'hostd', platform === 'win32' ? 'moss-hostd.exe' : 'moss-hostd'), 'Moss host service');
   requireFile(
     path.join(paths.resourcesDir, 'native-voice', platform === 'win32' ? 'windows/voice-input.ps1' : 'macos/moss-speech'),
+    ...(platform === 'darwin' ? [path.join(paths.resourcesDir, 'native', 'screen-capture.node')] : []),
     'Native voice helper',
   );
 
