@@ -2491,6 +2491,10 @@ function formatTaskElapsed(ms: number) {
 }
 
 const TASK_STATUS_LABELS: Record<string, string> = {
+  starting: "启动中",
+  stopping: "正在停止",
+  stop_failed: "停止失败",
+  unknown: "待核验",
   pending: "等待中",
   running: "运行中",
   paused: "已暂停",
@@ -2618,7 +2622,26 @@ function BackgroundTaskRow({
   const [output, setOutput] = React.useState("");
   const [truncated, setTruncated] = React.useState(false);
   const outputRef = React.useRef<HTMLPreElement | null>(null);
-  const isRunning = task.status === "running";
+  const [stopping, setStopping] = React.useState(false);
+  const [stopError, setStopError] = React.useState("");
+  const pending = stopping || task.status === "stopping";
+  const isRunning = task.status === "running" && !pending && !stopError;
+  const canStop = ["starting", "running", "stopping", "stop_failed", "unknown"].includes(task.status);
+  const retry = task.status === "stop_failed" || task.status === "unknown" || !!stopError;
+  const statusError = task.error || stopError;
+  const requestStop = async () => {
+    if (!sessionId || pending) return;
+    setStopping(true);
+    setStopError("");
+    try {
+      const result = await window.agentDesktop.killTask({ sessionId, taskId: task.id });
+      if (!result.ok) setStopError(result.error || "未确认任务已停止");
+    } catch (error) {
+      setStopError(error instanceof Error ? error.message : "未确认任务已停止");
+    } finally {
+      setStopping(false);
+    }
+  };
 
   React.useEffect(() => {
     if (!expanded || !sessionId || task.kind === "app") return;
@@ -2652,12 +2675,14 @@ function BackgroundTaskRow({
     : null;
 
   return (
-    <div className="rounded-xl border border-border/60 bg-muted/40 text-xs">
-      <div className="flex items-center gap-2 px-3 py-1.5 text-muted-foreground">
+    <div className="text-xs"
+      data-background-task-id={task.id} data-background-task-status={pending ? 'stopping' : task.status}>
+      <div className="flex items-center gap-2 pl-3 pr-1 text-muted-foreground">
         <button
           type="button"
-          className="flex min-w-0 flex-1 items-center gap-2 text-left transition-colors hover:text-foreground"
+          className="flex min-h-10 min-w-0 flex-1 items-center gap-2 text-left text-foreground transition-colors hover:text-primary mobile:min-h-11"
           onClick={() => setExpanded((prev) => !prev)}
+          aria-expanded={expanded}
           title={task.command}
         >
           {expanded ? <ChevronDown className="h-3 w-3 shrink-0" /> : <ChevronRight className="h-3 w-3 shrink-0" />}
@@ -2667,42 +2692,47 @@ function BackgroundTaskRow({
             <Terminal className="h-3 w-3 shrink-0 text-sky-500" />
           )}
           <span className="min-w-0 flex-1 truncate">
-          {task.description || task.command || task.id}
+            {task.description || task.command || task.id}
           </span>
         </button>
         {isRunning && (
           <span className="relative flex h-2 w-2 shrink-0">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500/60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+            <span className="absolute inline-flex h-full w-full rounded-full bg-primary/50 motion-safe:animate-ping" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
           </span>
         )}
         <span className="shrink-0">
-          {TASK_STATUS_LABELS[task.status] ?? task.status}
+          {pending ? "正在停止" : stopError && task.status === "running" ? "停止失败" : TASK_STATUS_LABELS[task.status] ?? task.status}
           {task.status === "failed" && task.exitCode != null ? ` (${task.exitCode})` : ""}
         </span>
         {elapsed && <span className="shrink-0 tabular-nums">{elapsed}</span>}
-        {isRunning && sessionId && (
+        {canStop && sessionId && (
           <button
             type="button"
-            className="shrink-0 rounded p-0.5 transition-colors hover:text-destructive"
-            title="停止该后台任务"
-            onClick={() => {
-              void window.agentDesktop.killTask({ sessionId, taskId: task.id });
-            }}
+            className="inline-flex h-8 min-w-8 shrink-0 items-center justify-center gap-1 rounded px-1 transition-colors hover:bg-muted hover:text-destructive disabled:opacity-50 mobile:h-11 mobile:min-w-11"
+            title={retry ? "重试停止" : "停止该后台任务"}
+            aria-label={retry ? "重试停止" : "停止该后台任务"}
+            disabled={pending}
+            onClick={() => void requestStop()}
           >
             <Square className="h-3 w-3" />
+            {retry && !pending && "重试"}
           </button>
         )}
       </div>
+      {!pending && task.kind !== "app" && statusError && (
+        <div role="status" className="break-words px-3 pb-2 text-destructive">{statusError}</div>
+      )}
       {expanded && (
         <div className="border-t border-border/50 px-3 py-2">
           {task.kind === "app" ? (
             <div className="space-y-2">
-              <div className="flex items-center justify-between gap-3"><span>{task.error || task.command || task.description}</span><button className="underline" onClick={() => { void window.agentDesktop.launchApp({ name: task.appId!, route: task.route } as never); }}>查看运行详情</button></div>
+              <div className="flex items-center justify-between gap-3"><span className="min-w-0 break-words">{task.error || task.command || task.description}</span><button className="shrink-0 underline" onClick={() => { void window.agentDesktop.launchApp({ name: task.appId!, route: task.route } as never); }}>查看运行详情</button></div>
               {task.result !== undefined && <pre className="max-h-48 overflow-auto whitespace-pre-wrap break-all">{typeof task.result === 'string' ? task.result : JSON.stringify(task.result, null, 2)}</pre>}
             </div>
           ) : (
             <>
+              <div className="mb-1 break-all text-muted-foreground">{task.id} · {task.agentId === "root" ? "主会话" : task.agentId || "未归属"}</div>
               {truncated && (
                 <div className="pb-1 text-[10px] text-muted-foreground/70">（仅显示最近输出）</div>
               )}
@@ -2739,12 +2769,61 @@ function BackgroundTaskPanel({
   if (tasks.length === 0) return null;
 
   return (
-    <div className="mb-2 space-y-1">
+    <div className="min-h-0 divide-y divide-border/60 overflow-y-auto overscroll-contain">
       {tasks.map((task) => (
-        <BackgroundTaskRow key={task.id} sessionId={sessionId} task={task} now={now} />
+        <BackgroundTaskRow key={sessionId + ":" + task.id} sessionId={sessionId} task={task} now={now} />
       ))}
     </div>
   );
+}
+
+function BackgroundTasksButton({ sessionId, tasks, unavailable, inNavigation }: {
+  sessionId?: string;
+  tasks: BackgroundTaskInfo[];
+  unavailable?: boolean;
+  inNavigation: boolean;
+}) {
+  const [open, setOpen] = React.useState(false);
+  const running = tasks.filter(task => task.status === "running").length;
+  const inProgress = !unavailable && tasks.some(task =>
+    task.status === "starting" || task.status === "running" || task.status === "stopping");
+  const needsAttention = unavailable || tasks.some(task => task.status === "unknown" || task.status === "stop_failed");
+  const status = unavailable ? "正在重新连接" : needsAttention ? "有任务待处理"
+    : running ? `${running} 个运行中` : TASK_STATUS_LABELS[tasks[0]?.status] || "待核验";
+  const label = `后台任务 · ${status}`;
+
+  return <Popover open={open} onOpenChange={setOpen}>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <PopoverTrigger asChild>
+          <Button type="button" variant="ghost" size="icon-sm" aria-label={label}
+            className={cn("relative chat-transcript-control text-muted-foreground", open && "bg-accent text-foreground")}>
+            {inProgress
+              ? <LoaderCircle className="relative right-0.5 top-0.5 size-4 text-primary motion-safe:animate-spin" />
+              : <Activity className="relative right-0.5 top-0.5 size-4" />}
+            <span aria-hidden="true" className={cn(
+              "absolute right-0 top-0 min-w-3 rounded-full px-0.5 text-[10px] font-medium leading-3 tabular-nums mobile:right-1 mobile:top-1",
+              needsAttention ? "bg-destructive text-destructive-foreground" : inProgress ? "bg-primary text-primary-foreground" : "bg-muted text-foreground",
+            )}>
+              {tasks.length > 99 ? "99+" : tasks.length || "!"}
+            </span>
+          </Button>
+        </PopoverTrigger>
+      </TooltipTrigger>
+      {!open && <TooltipContent side={inNavigation ? "right" : "bottom"}>{label}</TooltipContent>}
+    </Tooltip>
+    <PopoverContent side={inNavigation ? "right" : "bottom"} align={inNavigation ? "center" : "end"} sideOffset={8} collisionPadding={8}
+      aria-label="后台任务" className="flex max-h-[min(24rem,var(--radix-popover-content-available-height))] w-96 max-w-[var(--radix-popover-content-available-width)] flex-col overflow-hidden rounded-lg p-0">
+      <div className="flex shrink-0 items-center justify-between border-b border-border/60 pl-3 pr-1 py-1">
+        <span className="text-xs font-medium">后台任务{tasks.length > 0 && ` · ${tasks.length}`}</span>
+        <Button type="button" variant="ghost" size="icon-sm" className="mobile:size-11" aria-label="关闭后台任务列表" onClick={() => setOpen(false)}>
+          <X className="size-4" />
+        </Button>
+      </div>
+      {unavailable && <div role="status" className="px-3 py-2 text-xs text-muted-foreground">后台任务状态待核验，正在重新连接</div>}
+      <BackgroundTaskPanel sessionId={sessionId} tasks={tasks} />
+    </PopoverContent>
+  </Popover>;
 }
 
 export function ChatArea({
@@ -2824,6 +2903,7 @@ export function ChatArea({
   composerChoices,
   onComposerChoicesChange,
   backgroundTasks,
+  backgroundUnavailable,
   composerAttachments,
   onComposerAttachmentsChange,
   onHomeWorkspaceChange,
@@ -2929,6 +3009,7 @@ export function ChatArea({
   composerChoices?: ComposerChoices;
   onComposerChoicesChange?: (choices: ComposerChoices) => void;
   backgroundTasks?: BackgroundTaskInfo[];
+  backgroundUnavailable?: boolean;
   composerAttachments?: Array<{ name: string; path: string }>;
   onComposerAttachmentsChange?: (attachments: Array<{ name: string; path: string }>) => void;
   onHomeWorkspaceChange?: (workspace: string | undefined) => void;
@@ -3013,7 +3094,8 @@ export function ChatArea({
   });
   const openRecap = recap.open;
   const visibleBackgroundTasks = (backgroundTasks || []).filter(task =>
-    (task.kind === 'app' || task.status === 'running') && task.appId !== "moss.workflow" && !appWorkbench.appIds.has(task.appId || ""));
+    task.isBackgrounded !== false && ["pending", "starting", "running", "stopping", "stop_failed", "unknown", "paused"].includes(task.status) &&
+    task.appId !== "moss.workflow" && !appWorkbench.appIds.has(task.appId || ""));
   const [agentTeamsOpen, setAgentTeamsOpen] = React.useState(false);
   const [coordinatorWorkersOpen, setCoordinatorWorkersOpen] = React.useState(false);
   const [selectedCoordinatorWorkerId, setSelectedCoordinatorWorkerId] = React.useState<string | null>(null);
@@ -3243,6 +3325,10 @@ export function ChatArea({
     && messages.some(message => message.type === 'user_text');
   const bookmarkSessionId = sessionAgentMode === "local" && !onReturnToParentSession ? sessionId : undefined;
   const navigationActionsInHeader = Boolean(mobileBack || appWorkbench.open || showAgentTeamsWorkbench || showCoordinatorWorkers);
+  const backgroundAction = visibleBackgroundTasks.length > 0 || backgroundUnavailable
+    ? <BackgroundTasksButton key={`background:${sessionId}`} sessionId={sessionId} tasks={visibleBackgroundTasks}
+        unavailable={backgroundUnavailable} inNavigation={!navigationActionsInHeader} />
+    : undefined;
   const bookmarkAction = bookmarkSessionId ? <AnswerBookmarksButton key={`bookmarks:${sessionId}`} inNavigation={!navigationActionsInHeader} onJump={id => {
     appWorkbench.close();
     setAgentTeamsOpen(false);
@@ -3294,7 +3380,7 @@ export function ChatArea({
         onTogglePin={onTogglePin}
         childSessions={childSessions}
         onReturnToParentSession={onReturnToParentSession}
-        sessionActions={<><div ref={setTranscriptToolbar} className="chat-transcript-toolbar moss-no-drag flex shrink-0 items-center gap-1 empty:hidden" />{navigationActionsInHeader && <>{changesAction}{bookmarkAction}</>}</>}
+        sessionActions={<><div ref={setTranscriptToolbar} className="chat-transcript-toolbar moss-no-drag flex shrink-0 items-center gap-1 empty:hidden" />{navigationActionsInHeader && <>{changesAction}{bookmarkAction}{backgroundAction}</>}</>}
         appWorkbenchAction={<AppWorkbenchButton entries={appWorkbench.entries} entry={appWorkbench.entry} open={appWorkbench.open} onClick={() => {
           if (appWorkbench.open) appWorkbench.close();
           else { setAgentTeamsOpen(false); setCoordinatorWorkersOpen(false); appWorkbench.show(); }
@@ -3348,6 +3434,7 @@ export function ChatArea({
             searchable={Boolean(sessionId && sessionAgentMode === 'local' && !appWorkbench.open)}
             bookmarkAction={!navigationActionsInHeader ? bookmarkAction : undefined}
             changesAction={!navigationActionsInHeader ? changesAction : undefined}
+            backgroundAction={!navigationActionsInHeader ? backgroundAction : undefined}
             toolbarTarget={transcriptToolbar}
             toolbarHidden={appWorkbench.open}
             canStepPrompt={canStepPrompt}
@@ -3394,9 +3481,6 @@ export function ChatArea({
             "mx-auto w-full min-w-0",
             MAIN_CHAT_CONTENT_CLASS_NAME,
           )}>
-          {visibleBackgroundTasks.length > 0 && (
-            <BackgroundTaskPanel sessionId={sessionId} tasks={visibleBackgroundTasks} />
-          )}
           <QueuedMessages messages={queuedMessages ?? []} onEdit={onEditQueuedMessage} onRemove={onRemoveQueuedMessage}
             onSendNow={onSendQueuedNow} sendNowDisabled={queueBusy || Boolean(toolPermissionRequest || questionRequest || pendingPlanApproval)} />
           {sessionId && <SessionInteractions key={sessionId} sessionId={sessionId} items={interactions} busy={loading} onRestore={item => onRestoreInteraction ? onRestoreInteraction(item) : onChange(value ? `${value}\n\n${item.prompt}` : item.prompt)} />}

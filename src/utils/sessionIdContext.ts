@@ -17,6 +17,8 @@ export type SessionTaskInbox = {
 
 /** Host-owned capabilities, inherited by workers; never taken from model input. */
 export type SessionRuntime = {
+  shellTransport?: import('./shell/managedShell.js').ShellTransport
+  shellSessionId?: string
   getMcpFormContext?: () => { signal: AbortSignal; respond: import('../services/mcp/desktopForm.js').DesktopMcpFormHandler } | undefined
   onTranscriptSave?: import('./desktopTranscriptWrites.js').TranscriptSaveListener
   taskInbox?: SessionTaskInbox

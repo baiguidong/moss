@@ -2,6 +2,7 @@ import type { ChildProcess } from 'child_process'
 import { stat } from 'fs/promises'
 import type { Readable } from 'stream'
 import treeKill from 'tree-kill'
+import type { ManagedShell } from './shell/managedShell.js'
 import { generateTaskId } from '../Task.js'
 import { registerCleanup } from './cleanupRegistry.js'
 import { formatDuration } from './format.js'
@@ -27,9 +28,12 @@ export type ExecResult = {
   outputTaskId?: string
   /** Error message when the command failed before spawning (e.g., deleted cwd). */
   preSpawnError?: string
+  /** The supervisor lost its process handle. No exit was observed. */
+  unconfirmed?: boolean
 }
 
 export type ShellCommand = {
+  managed?: ManagedShell
   background: (backgroundTaskId: string, options?: { preservePipeOutput?: boolean }) => boolean
   result: Promise<ExecResult>
   stopForShutdown?: () => Promise<boolean>
@@ -117,7 +121,7 @@ class ShellCommandImpl implements ShellCommand {
   #backgroundTaskId: string | undefined
   #stdoutWrapper: StreamWrapper | null
   #stderrWrapper: StreamWrapper | null
-  #childProcess: ChildProcess
+  #childProcess?: ChildProcess
   #timeoutId: NodeJS.Timeout | null = null
   #shutdownTarget?: ChildProcess
   #forcedShutdown = false
@@ -152,13 +156,14 @@ class ShellCommandImpl implements ShellCommand {
   ) => void
 
   constructor(
-    childProcess: ChildProcess,
+    childProcess: ChildProcess | undefined,
     abortSignal: AbortSignal,
     timeout: number,
     taskOutput: TaskOutput,
     shouldAutoBackground = false,
     maxOutputBytes = MAX_TASK_OUTPUT_BYTES,
     private readonly ownsProcessGroup = false,
+    readonly managed?: ManagedShell,
   ) {
     this.#childProcess = childProcess
     this.#abortSignal = abortSignal
@@ -170,10 +175,10 @@ class ShellCommandImpl implements ShellCommand {
     // In file mode (bash commands), both stdout and stderr go to the
     // output file fd — childProcess.stdout/.stderr are both null.
     // In pipe mode (hooks), wrap streams to funnel data into TaskOutput.
-    this.#stderrWrapper = childProcess.stderr
+    this.#stderrWrapper = childProcess?.stderr
       ? new StreamWrapper(childProcess.stderr, taskOutput, true)
       : null
-    this.#stdoutWrapper = childProcess.stdout
+    this.#stdoutWrapper = childProcess?.stdout
       ? new StreamWrapper(childProcess.stdout, taskOutput, false)
       : null
 
@@ -278,8 +283,25 @@ class ShellCommandImpl implements ShellCommand {
     // Use 'exit' not 'close': 'close' waits for stdio to close, which includes
     // grandchild processes that inherit file descriptors (e.g. `sleep 30 &`).
     // 'exit' fires when the shell itself exits, returning control immediately.
-    this.#childProcess.once('exit', this.#exitHandler.bind(this))
-    this.#childProcess.once('error', this.#errorHandler.bind(this))
+    this.#childProcess?.once('exit', this.#exitHandler.bind(this))
+    this.#childProcess?.once('error', this.#errorHandler.bind(this))
+    if (this.managed) {
+      void this.managed.wait().then(row => {
+        if (!row.confirmed) {
+          this.#cleanupListeners()
+          this.#resultResolver?.({
+            unconfirmed: true, interrupted: false, stdout: '', code: 1,
+            stderr: `Exit of task ${row.id} is unknown. Check BackgroundTaskList before retrying.`,
+          })
+          this.#resultResolver = null
+          return
+        }
+        this.#timedOut ||= row.stopReason === 'timeout'
+        this.#killedForSize ||= row.stopReason === 'output_limit'
+        if (row.status === 'stopped') this.#status = 'killed'
+        this.#resolveExitCode(row.status === 'stopped' ? (this.#timedOut ? SIGTERM : SIGKILL) : row.exitCode ?? 1)
+      })
+    }
 
     this.#timeoutId = setTimeout(
       ShellCommandImpl.#handleTimeout,
@@ -313,7 +335,12 @@ class ShellCommandImpl implements ShellCommand {
       backgroundTaskId: this.#backgroundTaskId,
     }
 
-    if (this.taskOutput.stdoutToFile && !this.#backgroundTaskId) {
+    if (this.managed?.row.monitor) {
+      const { tailFile } = await import('./fsOperations.js')
+      const errorFile = this.taskOutput.path + '.stderr'
+      result.stderr = (await tailFile(errorFile, 4096).catch(() => null))?.content || ''
+    }
+    if (this.taskOutput.stdoutToFile && !this.#backgroundTaskId && !this.managed?.row.monitor) {
       if (this.taskOutput.outputFileRedundant) {
         // Small file — full content is in result.stdout, delete the file
         void this.taskOutput.deleteOutputFile()
@@ -346,8 +373,12 @@ class ShellCommandImpl implements ShellCommand {
   }
 
   #doKill(code?: number): void {
+    if (this.managed) {
+      void this.managed.stop(this.#timedOut ? 'timeout' : this.#killedForSize ? 'output_limit' : 'abort')
+      return
+    }
     this.#status = 'killed'
-    const pid = this.#childProcess.pid
+    const pid = this.#childProcess?.pid
     if (pid) {
       // The tool result settles immediately, but tree-kill must finish
       // enumerating and signalling descendants before the CLI exits.
@@ -366,14 +397,11 @@ class ShellCommandImpl implements ShellCommand {
 
   // Unlike kill(), report completion only after the OS has released the process tree.
   async stopForShutdown(): Promise<boolean> {
+    if (this.managed) return this.managed.stop()
     // Keep the target across a timeout: result handlers release #childProcess
     // as soon as the shell exits, even if its descendants still exist.
     const child = this.#shutdownTarget ?? this.#childProcess
     if (!child?.pid) return false
-    // The child may have exited between the task-state snapshot and this
-    // call. That is already a confirmed stop, so let the caller finalize the
-    // task instead of leaving a stale running record behind.
-    if (!this.#shutdownTarget && (child.exitCode !== null || child.signalCode !== null)) return true
     const pid = child.pid
     if (this.ownsProcessGroup) {
       const signalGroup = (signal: NodeJS.Signals | 0) => {
@@ -383,7 +411,7 @@ class ShellCommandImpl implements ShellCommand {
           throw error
         }
       }
-      if (!this.#shutdownTarget && !signalGroup('SIGTERM')) return false
+      if (!this.#shutdownTarget && !signalGroup('SIGTERM')) return true
       this.#shutdownTarget = child
       for (let attempt = 0; attempt < 100; attempt++) {
         if (!signalGroup(0)) return true
@@ -394,7 +422,9 @@ class ShellCommandImpl implements ShellCommand {
         await new Promise(resolve => setTimeout(resolve, 50))
       }
     } else {
-      // On Windows tree-kill waits for taskkill /T /F.
+      // Legacy commands have no job accounting handle. A root exit alone
+      // cannot establish that all descendants have exited.
+      if (child.exitCode !== null || child.signalCode !== null) return false
       if (!this.#shutdownTarget) {
         try {
           await new Promise<void>((resolve, reject) =>
@@ -407,7 +437,7 @@ class ShellCommandImpl implements ShellCommand {
         this.#shutdownTarget = child
       }
       for (let attempt = 0; attempt < 100; attempt++) {
-        if (child.exitCode !== null || child.signalCode !== null) return true
+        if (child.exitCode !== null || child.signalCode !== null) return false
         await new Promise(resolve => setTimeout(resolve, 50))
       }
     }
@@ -418,13 +448,14 @@ class ShellCommandImpl implements ShellCommand {
     if (this.#status === 'running') {
       this.#backgroundTaskId = taskId
       this.#status = 'backgrounded'
+      void this.managed?.background()
       this.#cleanupListeners()
-      if (this.taskOutput.stdoutToFile) {
+      if (this.taskOutput.stdoutToFile && !this.managed) {
         // File mode: child writes directly to the fd with no JS involvement.
         // The foreground timeout is gone, so watch file size to prevent
         // a stuck append loop from filling the disk (768GB incident).
         this.#startSizeWatchdog()
-      } else if (!preservePipeOutput) {
+      } else if (!this.taskOutput.stdoutToFile && !preservePipeOutput) {
         // A hook needs the full bounded stdout, not the recent lines from disk.
         this.taskOutput.spillToDisk()
       }
@@ -443,7 +474,7 @@ class ShellCommandImpl implements ShellCommand {
     // #abortSignal, then #handleExit runs #cleanupListeners() on the null ref.
     this.#cleanupListeners()
     // Release references to allow GC of ChildProcess internals and AbortController chain
-    this.#childProcess = null!
+    this.#childProcess = undefined
     this.#abortSignal = null!
     this.#onTimeoutCallback = undefined
   }
@@ -453,13 +484,14 @@ class ShellCommandImpl implements ShellCommand {
  * Wraps a child process to enable flexible handling of shell command execution.
  */
 export function wrapSpawn(
-  childProcess: ChildProcess,
+  childProcess: ChildProcess | undefined,
   abortSignal: AbortSignal,
   timeout: number,
   taskOutput: TaskOutput,
   shouldAutoBackground = false,
   maxOutputBytes = MAX_TASK_OUTPUT_BYTES,
   ownsProcessGroup = false,
+  managed?: ManagedShell,
 ): ShellCommand {
   return new ShellCommandImpl(
     childProcess,
@@ -469,6 +501,7 @@ export function wrapSpawn(
     shouldAutoBackground,
     maxOutputBytes,
     ownsProcessGroup,
+    managed,
   )
 }
 

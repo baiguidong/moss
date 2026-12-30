@@ -1396,6 +1396,11 @@ declare namespace JSX {
 }
 
 export type BackgroundTaskInfo = {
+  agentId?: string;
+  managed?: boolean;
+  orphaned?: boolean;
+  instanceId?: string;
+  version?: number;
   toolUseId?: string;
   stopReason?: 'client-quit';
   id: string;
@@ -1404,7 +1409,7 @@ export type BackgroundTaskInfo = {
   kind: 'shell' | 'monitor' | 'app';
   appId?: string;
   route?: string;
-  status: 'pending' | 'running' | 'paused' | 'completed' | 'failed' | 'killed' | 'cancelled' | 'interrupted';
+  status: 'pending' | 'starting' | 'running' | 'stopping' | 'stop_failed' | 'unknown' | 'paused' | 'completed' | 'failed' | 'killed' | 'cancelled' | 'interrupted';
   isBackgrounded: boolean;
   startTime: number | null;
   endTime: number | null;
@@ -1942,10 +1947,10 @@ declare global {
         saveImageToWorkspace: (sessionId: string, fileName: string, data: number[]) => Promise<{ path: string } | { error: string }>;
         getAppIcon: () => Promise<string | null>;
       };
-      listBackgroundTasks: (payload: { sessionId: string }) => Promise<{ tasks: BackgroundTaskInfo[] }>;
+      listBackgroundTasks: (payload: { sessionId: string }) => Promise<{ tasks: BackgroundTaskInfo[]; unavailable?: boolean }>;
       getTaskOutput: (payload: { sessionId: string; taskId: string; maxBytes?: number }) => Promise<{ content: string; truncated: boolean }>;
       killTask: (payload: { sessionId: string; taskId: string }) => Promise<{ ok: boolean; error?: string }>;
-      onBackgroundTasks: (callback: (payload: { sessionId: string; tasks: BackgroundTaskInfo[] }) => void) => () => void;
+      onBackgroundTasks: (callback: (payload: { sessionId: string; tasks: BackgroundTaskInfo[]; unavailable?: boolean }) => void) => () => void;
       onEvent: (callback: (payload: SessionEvent) => void) => () => void;
       onState: (callback: (payload: SessionStateEvent) => void) => () => void;
       /** Legacy channel without an active producer; current approvals use onQuestionRequest. */

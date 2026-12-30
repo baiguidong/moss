@@ -7,7 +7,7 @@ import {
   symlink,
   unlink,
 } from 'fs/promises'
-import { join } from 'path'
+import { basename, isAbsolute, join } from 'path'
 import { getSessionId } from '../../bootstrap/state.js'
 import { getErrnoCode } from '../errors.js'
 import { readFileRange, tailFile } from '../fsOperations.js'
@@ -383,10 +383,13 @@ export async function getTaskOutputDelta(
 export async function getTaskOutput(
   taskId: string,
   maxBytes: number = DEFAULT_MAX_READ_BYTES,
+  receiptPath?: string,
 ): Promise<string> {
+  // A resumed engine session can have a different temporary directory.
+  if (receiptPath && (!isAbsolute(receiptPath) || basename(receiptPath) !== taskId + '.output')) return ''
   try {
     const { content, bytesTotal, bytesRead } = await tailFile(
-      getTaskOutputPath(taskId),
+      receiptPath || getTaskOutputPath(taskId),
       maxBytes,
     )
     if (bytesTotal > bytesRead) {

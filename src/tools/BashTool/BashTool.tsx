@@ -655,6 +655,7 @@ export const BashTool = buildTool({
 
       // Get the final result from the generator's return value
       result = generatorResult.value;
+      if (result.unconfirmed) throw new Error(result.stderr);
       if (toolUseContext.nestedMemoryAttachmentTriggers && result.code === 0 && !result.interrupted && !result.backgroundTaskId && result.stdout?.trim()) {
         const file = singleFileView(input.command);
         if (file) toolUseContext.nestedMemoryAttachmentTriggers.add(expandPath(file, commandCwd));
@@ -844,6 +845,7 @@ async function* runShellCommand({
   const startInBackground = run_in_background === true && !isBackgroundTasksDisabled;
   const timeoutMs = getBashCommandTimeoutMs(timeout, startInBackground);
   const shellCommand = await exec(command, abortController.signal, 'bash', {
+    owner: { agentId, toolUseId },
     startInBackground,
     timeout: timeoutMs,
     onProgress(lastLines, allLines, totalLines, totalBytes, isIncomplete) {
@@ -942,7 +944,7 @@ async function* runShellCommand({
   // When explicitly requested via run_in_background, always honor the request
   // regardless of the command type (isAutobackgroundingAllowed only applies to automatic backgrounding)
   // Skip if background tasks are disabled - run in foreground instead
-  if (startInBackground) {
+  if (startInBackground && shellCommand.status !== 'completed' && shellCommand.status !== 'killed') {
     const shellId = await spawnBackgroundTask();
     logEvent('tengu_bash_command_explicitly_backgrounded', {
       command_type: getCommandTypeForLogging(command)

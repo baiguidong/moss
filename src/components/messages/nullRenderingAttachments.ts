@@ -34,6 +34,7 @@ const NULL_RENDERING_TYPES = [
   'token_usage',
   'max_turns_reached',
   'task_reminder',
+  'background_shell_summary',
   'output_token_usage',
   'pen_mode_enter',
   'pen_mode_exit',

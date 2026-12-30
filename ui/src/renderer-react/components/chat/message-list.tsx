@@ -1011,6 +1011,7 @@ export const MessageListPane = React.forwardRef<
     searchable?: boolean;
     bookmarkAction?: React.ReactNode;
     changesAction?: React.ReactNode;
+    backgroundAction?: React.ReactNode;
     toolbarTarget?: HTMLElement | null;
     toolbarHidden?: boolean;
     toolsRef?: React.Ref<HTMLDivElement>;
@@ -1031,7 +1032,7 @@ export const MessageListPane = React.forwardRef<
     latestMessageActions?: React.ReactNode;
     sessionShareAction?: React.ReactNode;
   }
->(function MessageListPane({ className, searchable, bookmarkAction, changesAction, toolbarTarget, toolbarHidden, toolsRef, canStepPrompt, ...listProps }, ref) {
+>(function MessageListPane({ className, searchable, bookmarkAction, changesAction, backgroundAction, toolbarTarget, toolbarHidden, toolsRef, canStepPrompt, ...listProps }, ref) {
   const pane = React.useRef<HTMLDivElement>(null);
   const [localToolbar, setLocalToolbar] = React.useState<HTMLDivElement | null>(null);
   const actionsTarget = toolbarTarget ?? localToolbar;
@@ -1078,8 +1079,8 @@ export const MessageListPane = React.forwardRef<
   ) : undefined;
   const compactionControl = !toolbarHidden && compactions.length > 0 ? <CompactionNavigator key={listProps.sessionId} items={compactions}
     inNavigation={!mobile} onNavigate={messageId => innerRef.current?.scrollToMessage(messageId)} /> : undefined;
-  const navigationActions = !mobile && (bookmarkAction || changesAction || searchControl || compactionControl)
-    ? <>{searchControl}{changesAction}{compactionControl}{bookmarkAction}</> : undefined;
+  const navigationActions = !mobile && (bookmarkAction || changesAction || backgroundAction || searchControl || compactionControl)
+    ? <>{searchControl}{changesAction}{compactionControl}{bookmarkAction}{backgroundAction}</> : undefined;
   const longConversation = React.useMemo(
     () => listProps.messages.filter((message) => (
       message.type === "user_text"

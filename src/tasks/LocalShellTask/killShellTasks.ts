@@ -10,100 +10,92 @@ import { logError } from '../../utils/log.js'
 import { dequeueAllMatching } from '../../utils/messageQueueManager.js'
 import { evictTaskOutput } from '../../utils/task/diskOutput.js'
 import { updateTaskState } from '../../utils/task/framework.js'
+import { emitTaskTerminatedSdk } from '../../utils/sdkEventQueue.js'
 import { isLocalShellTask } from './guards.js'
 import type { ShellCommand } from '../../utils/ShellCommand.js'
 
 type SetAppStateFn = (updater: (prev: AppState) => AppState) => void
 
-const pendingKills = new Set<string>()
+const pendingKills = new WeakMap<ShellCommand, Promise<boolean>>()
 
-export async function killTask(
+export function killTask(
   taskId: string,
   setAppState: SetAppStateFn,
   getAppState?: () => AppState,
 ): Promise<boolean> {
-  if (pendingKills.has(taskId)) return false
-  pendingKills.add(taskId)
-
-  if (getAppState && getAppState().tasks?.[taskId]?.status !== 'running') {
-    pendingKills.delete(taskId)
-    return false
+  let current = getAppState?.().tasks?.[taskId]
+  if (!getAppState) {
+    setAppState(state => {
+      current = state.tasks?.[taskId]
+      return state
+    })
   }
-
-  let shellCommand: ShellCommand | null = null
-  let canKill = false
-  updateTaskState(taskId, setAppState, task => {
-    if (task.status !== 'running' || !isLocalShellTask(task)) {
-      return task
-    }
-    shellCommand = task.shellCommand
-    canKill = true
-    return { ...task, stopRequested: true }
-  })
-
-  if (!canKill) {
-    pendingKills.delete(taskId)
-    return false
+  if (!isLocalShellTask(current) || current.status !== 'running') {
+    return Promise.resolve(current?.status === 'killed')
   }
+  const command = current.shellCommand
+  if (!command) return Promise.resolve(false)
+  const pending = pendingKills.get(command)
+  if (pending) return pending
 
-  try {
-    logForDebugging(`LocalShellTask ${taskId} kill requested`)
-    if (shellCommand?.stopForShutdown) {
-      const stopped = await shellCommand.stopForShutdown()
-      if (!stopped) {
-        logForDebugging(`LocalShellTask ${taskId} could not confirm process termination`)
-        updateTaskState(taskId, setAppState, task =>
-          isLocalShellTask(task) && task.status === 'running'
-            ? { ...task, stopRequested: undefined }
-            : task,
-        )
-        return false
-      }
-    } else {
-      shellCommand?.kill()
+  const result = Promise.resolve().then(async () => {
+    let stopped = false
+    let detail = 'Unable to verify that the process group stopped'
+    try {
+      stopped = !!(await command.stopForShutdown?.())
+    } catch (error) {
+      logError(error)
+      if (error instanceof Error) detail = error.message
     }
-
+    const row = command.managed?.row
+    const failed = row?.status === 'stop_failed'
+    let committed = false
     updateTaskState(taskId, setAppState, task => {
-      if (task.status !== 'running' || !isLocalShellTask(task)) return task
-      task.unregisterCleanup?.()
-      if (task.cleanupTimeoutId) clearTimeout(task.cleanupTimeoutId)
-      try {
-        task.shellCommand?.cleanup()
-      } catch (error) {
-        logError(error)
+      if (!isLocalShellTask(task) || task.shellCommand !== command || task.status !== 'running') return task
+      if (!stopped) {
+        return {
+          ...task, stopRequested: undefined, stopStatus: failed ? 'stop_failed' : 'unknown',
+          stopError: row?.error || detail,
+        }
       }
+      committed = true
+      const status = row?.status === 'completed' || row?.status === 'failed' ? row.status : 'killed'
       return {
-        ...task,
-        status: 'killed',
-        notified: true,
-        shellCommand: null,
-        stopRequested: undefined,
-        unregisterCleanup: undefined,
-        cleanupTimeoutId: undefined,
-        endTime: Date.now(),
+        ...task, status, notified: true, shellCommand: null, stopRequested: undefined,
+        stopError: undefined, stopStatus: undefined,
+        unregisterCleanup: undefined, cleanupTimeoutId: undefined, endTime: row?.endTime ?? Date.now(),
+        ...(row?.exitCode != null && { result: { code: row.exitCode, interrupted: status === 'killed' } }),
       }
     })
-    void evictTaskOutput(taskId)
-    return true
-  } catch (error) {
-    logError(error)
-    updateTaskState(taskId, setAppState, task =>
-      isLocalShellTask(task) && task.status === 'running'
-        ? { ...task, stopRequested: undefined }
-        : task,
-    )
-    return false
-  } finally {
-    pendingKills.delete(taskId)
-  }
+    if (committed) {
+      emitTaskTerminatedSdk(taskId, row?.status === 'completed' || row?.status === 'failed' ? row.status : 'stopped', {
+        toolUseId: current.toolUseId,
+        summary: row?.description || current.description,
+      })
+      current?.unregisterCleanup?.()
+      if (current?.cleanupTimeoutId) clearTimeout(current.cleanupTimeoutId)
+      try { command.cleanup() } catch (error) { logError(error) }
+      void evictTaskOutput(taskId)
+    }
+    return stopped && committed
+  }).finally(() => { pendingKills.delete(command) })
+  pendingKills.set(command, result)
+  updateTaskState(taskId, setAppState, task =>
+    isLocalShellTask(task) && task.shellCommand === command && task.status === 'running'
+      ? { ...task, stopRequested: true, stopStatus: undefined, stopError: undefined }
+      : task,
+  )
+  return result
 }
 
-export function killHandedOffShells(state: AppState, setAppState: SetAppStateFn): void {
+export async function killHandedOffShells(state: AppState, setAppState: SetAppStateFn): Promise<void> {
+  const stops: Promise<boolean>[] = []
   for (const task of Object.values(state.tasks)) {
     if (isLocalShellTask(task) && task.queuedHandoff && task.status === 'running') {
-      void killTask(task.id, setAppState, () => state)
+      stops.push(killTask(task.id, setAppState, () => state))
     }
   }
+  await Promise.all(stops)
 }
 
 /**

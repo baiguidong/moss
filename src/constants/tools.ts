@@ -53,6 +53,8 @@ export const CUSTOM_AGENT_DISALLOWED_TOOLS = new Set([
  * Async Agent Tool Availability Status (Source of Truth)
  */
 export const ASYNC_AGENT_ALLOWED_TOOLS = new Set([
+  'BackgroundTaskList',
+  'BackgroundTaskStop',
   FILE_READ_TOOL_NAME,
   WEB_SEARCH_TOOL_NAME,
   TASK_CREATE_TOOL_NAME,
@@ -108,6 +110,7 @@ export const IN_PROCESS_TEAMMATE_ALLOWED_TOOLS = new Set([
  * Tools allowed in coordinator mode - output, user decisions and agent management.
  */
 export const COORDINATOR_MODE_ALLOWED_TOOLS = new Set([
+  'BackgroundTaskList',
   ASK_USER_QUESTION_TOOL_NAME,
   AGENT_TOOL_NAME,
   TASK_STOP_TOOL_NAME,

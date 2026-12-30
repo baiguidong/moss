@@ -445,6 +445,7 @@ export const PowerShellTool = buildTool({
         }
       } while (!generatorResult.done);
       const result = generatorResult.value;
+      if (result.unconfirmed) throw new Error(result.stderr);
 
       // Feed git/PR usage metrics (same counters as BashTool). PS invokes
       // git/gh/glab/curl as external binaries with identical syntax, so the
@@ -662,6 +663,8 @@ async function* runPowerShellCommand({
   let shellCommand: Awaited<ReturnType<typeof exec>>;
   try {
     shellCommand = await exec(command, abortController.signal, 'powershell', {
+      owner: { agentId, toolUseId },
+      startInBackground: run_in_background === true && !isBackgroundTasksDisabled,
       timeout: timeoutMs,
       onProgress(lastLines, allLines, totalLines, totalBytes, isIncomplete) {
         lastProgressOutput = lastLines;
@@ -764,7 +767,7 @@ async function* runPowerShellCommand({
   // Handle Claude asking to run it in the background explicitly
   // When explicitly requested via run_in_background, always honor the request
   // regardless of the command type (isAutobackgroundingAllowed only applies to automatic backgrounding)
-  if (run_in_background === true && !isBackgroundTasksDisabled) {
+  if (run_in_background === true && !isBackgroundTasksDisabled && shellCommand.status !== 'completed' && shellCommand.status !== 'killed') {
     const shellId = await spawnBackgroundTask();
     logEvent('tengu_powershell_command_explicitly_backgrounded', {
       command_type: getCommandTypeForLogging(command)

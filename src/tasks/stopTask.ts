@@ -4,7 +4,6 @@
 import type { AppState } from '../state/AppState.js'
 import type { TaskStateBase } from '../Task.js'
 import { getTaskByType } from '../tasks.js'
-import { emitTaskTerminatedSdk } from '../utils/sdkEventQueue.js'
 import { isLocalShellTask } from './LocalShellTask/guards.js'
 
 export class StopTaskError extends Error {
@@ -26,6 +25,7 @@ type StopTaskResult = {
   taskId: string
   taskType: string
   command: string | undefined
+  status?: 'completed' | 'failed' | 'stopped'
 }
 
 /**
@@ -47,6 +47,9 @@ export async function stopTask(
     throw new StopTaskError(`No task found with ID: ${taskId}`, 'not_found')
   }
 
+  if (isLocalShellTask(task) && task.status === 'killed') {
+    return { taskId, taskType: task.type, command: task.description, status: 'stopped' }
+  }
   if (task.status !== 'running') {
     throw new StopTaskError(
       `Task ${taskId} is not running (status: ${task.status})`,
@@ -64,37 +67,12 @@ export async function stopTask(
 
   await taskImpl.kill(taskId, setAppState, getAppState)
 
-  // Bash: suppress the "exit code 137" notification (noise). Agent tasks: don't
-  // suppress — the AbortError catch sends a notification carrying
-  // extractPartialResult(agentMessages), which is the payload not noise.
+  // The single owner of the shell stop commits and notifies once, including
+  // when the normal exit wins a race with the stop request.
   if (isLocalShellTask(task)) {
-    let suppressed = false
-    setAppState(prev => {
-      const prevTask = prev.tasks[taskId]
-      if (!prevTask || prevTask.notified) {
-        return prev
-      }
-      suppressed = true
-      return {
-        ...prev,
-        tasks: {
-          ...prev.tasks,
-          [taskId]: { ...prevTask, notified: true },
-        },
-      }
-    })
-    // Suppressing the XML notification also suppresses print.ts's parsed
-    // task_notification SDK event — emit it directly so SDK consumers see
-    // the task close.
-    if (suppressed) {
-      emitTaskTerminatedSdk(taskId, 'stopped', {
-        toolUseId: task.toolUseId,
-        summary: task.description,
-      })
-    }
+    const status = task.shellCommand?.managed?.row.status
+    return { taskId, taskType: task.type, command: task.description,
+      status: status === 'completed' || status === 'failed' ? status : 'stopped' }
   }
-
-  const command = isLocalShellTask(task) ? task.command : task.description
-
-  return { taskId, taskType: task.type, command }
+  return { taskId, taskType: task.type, command: task.description }
 }

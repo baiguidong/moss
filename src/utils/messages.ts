@@ -3477,6 +3477,8 @@ You have exited plan mode. You can now make edits, run tools, and take actions.$
         }),
       ])
     }
+    case 'background_shell_summary':
+      return [createUserMessage({ content: wrapInSystemReminder(attachment.content), isMeta: true })]
     case 'task_status': {
       const displayStatus =
         attachment.status === 'killed' ? 'stopped' : attachment.status
