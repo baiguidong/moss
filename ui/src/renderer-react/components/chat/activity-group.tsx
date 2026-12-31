@@ -278,7 +278,7 @@ export function ActivityGroup({
 }: Props) {
   const { toolDisplayMode, disclosureOverrides } = useToolDisplaySettings();
   const groupId = 'group:' + (toolCalls[0]?.toolUseId || (steps[0]?.kind === 'thinking' ? steps[0].message.id : '') || '');
-  const [pinnedExpanded, setPinnedExpanded] = React.useState<boolean | null>(() => disclosureOverrides?.has(groupId) ? disclosureOverrides.get(groupId) : null);
+  const [pinnedExpanded, setPinnedExpanded] = React.useState(() => disclosureOverrides?.get(groupId) ?? false);
   const containsFocusedTool = Boolean(
     focusedToolUseId
     && toolCalls.some((toolCall) => (
@@ -317,8 +317,7 @@ export function ActivityGroup({
     );
   }
 
-  const failure = toolCalls.find(call => resultMap.get(call.toolUseId)?.isError);
-  const expanded = containsFocusedTool || (pinnedExpanded ?? Boolean(failure));
+  const expanded = containsFocusedTool || pinnedExpanded;
   const summary = buildActivitySummary(steps, resultMap);
   const duration = isLive ? "" : getActivityDuration(steps, resultMap);
 
@@ -373,7 +372,7 @@ export function ActivityGroup({
                 toolCall={step.toolCall}
                 resultMap={resultMap}
                 childToolCallsByParent={childToolCallsByParent}
-                focusedToolUseId={focusedToolUseId || failure?.toolUseId}
+                focusedToolUseId={focusedToolUseId}
               />
             ))}
           </ToolActivityViewport>

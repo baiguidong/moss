@@ -60,7 +60,7 @@ export function shouldAutoCollapseToolCall({
   hasResult: boolean;
 }) {
   return mode === "collapsed"
-    && getToolExecutionState({ status, failed, hasResult }) === "completed";
+    && getToolExecutionState({ status, failed, hasResult }) !== "running";
 }
 
 export function shouldExpandThinking(

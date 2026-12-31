@@ -93,7 +93,7 @@ describe('merged activity group', () => {
     }
   });
 
-  it('counts interleaved streamed calls once and exposes failed results without highlighting', () => {
+  it('keeps streamed failures and retries merged until a tool is explicitly focused', () => {
     const completed = (id: string) => ({ type: 'assistant', message: { content: [{ type: 'tool_use', id, name: 'Read', input: { file_path: `/repo/${id}.md` } }] } });
     const receipt = (id: string, isError: boolean) => ({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: id, content: isError ? 'Invalid pages' : 'contents', is_error: isError }] } });
     const messages = buildMainChatRenderMessagesFromHistory([
@@ -110,7 +110,7 @@ describe('merged activity group', () => {
     const groups = model.renderItems.filter(item => item.kind === 'tool_group');
     expect(groups).toHaveLength(1);
     expect(groups[0]!.toolCalls).toHaveLength(4);
-    const renderGroup = (toolDisplayMode: 'merged' | 'expanded', focusedToolUseId?: string) => renderToStaticMarkup(
+    const renderGroup = (toolDisplayMode: 'merged' | 'expanded' | 'collapsed', focusedToolUseId?: string) => renderToStaticMarkup(
       <ToolDisplaySettingsProvider toolDisplayMode={toolDisplayMode}>
         <ActivityGroup {...groups[0]!} resultMap={model.resultMap} childToolCallsByParent={model.childToolCallsByParent} focusedToolUseId={focusedToolUseId} />
       </ToolDisplaySettingsProvider>,
@@ -118,12 +118,17 @@ describe('merged activity group', () => {
     const markup = renderGroup('merged');
     expect(markup).toContain('读取了 4 个文件');
     expect(markup).not.toContain('项失败');
-    expect(markup).toContain('data-expanded="true"');
-    expect(markup).toContain('data-tool-call-chrome="row"');
-    expect(markup).toContain('Invalid pages');
+    expect(markup).toContain('data-expanded="false"');
+    expect(markup).not.toContain('data-tool-call-chrome="row"');
+    expect(markup).not.toContain('Invalid pages');
     expect(markup).not.toContain('读取了 5 个文件');
 
-    for (const mode of ['merged', 'expanded'] as const) {
+    const retry = renderGroup('merged', 'retry-1');
+    expect(retry).toContain('data-expanded="true"');
+    expect(retry).toContain('contents');
+    expect(retry).not.toContain('Invalid pages');
+
+    for (const mode of ['merged', 'expanded', 'collapsed'] as const) {
       const expanded = renderGroup(mode, 'read-1');
       expect(expanded).toContain('Invalid pages');
       expect(expanded).not.toContain('项失败');

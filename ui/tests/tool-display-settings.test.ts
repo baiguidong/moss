@@ -47,7 +47,7 @@ describe('tool display settings', () => {
     })).toBe(false);
   });
 
-  it('keeps running and failed tools visible', () => {
+  it('keeps pending and running tools visible and collapses both successful and failed calls', () => {
     expect(shouldAutoCollapseToolCall({
       mode: 'collapsed',
       status: 'running',
@@ -71,16 +71,18 @@ describe('tool display settings', () => {
       status: 'error',
       failed: true,
       hasResult: true,
-    })).toBe(false);
+    })).toBe(true);
   });
 
   it('collapses as soon as a pending tool receives a terminal result', () => {
-    expect(shouldAutoCollapseToolCall({
-      mode: 'collapsed',
-      status: 'pending',
-      failed: false,
-      hasResult: true,
-    })).toBe(true);
+    for (const failed of [false, true]) {
+      expect(shouldAutoCollapseToolCall({
+        mode: 'collapsed',
+        status: 'pending',
+        failed,
+        hasResult: true,
+      })).toBe(true);
+    }
   });
 
   it('derives a single visual and folding state from status and result data', () => {
@@ -123,7 +125,8 @@ it('moss_present follows collapsed/expanded/merged preferences including its sta
   expect(render('expanded')).toContain('已收录到结果');
   expect(isMergeableActivityTool(tool)).toBe(true);
   result.content = JSON.stringify({ ok: false, schema: 'moss.presentation-result/v1', request_id: 'present', presentation: { state: 'unavailable' } });
-  expect(render('collapsed')).toContain('内容不可用');
+  expect(render('collapsed')).not.toContain('内容不可用');
+  expect(render('expanded')).toContain('内容不可用');
 });
 
 it('applies shared display grouping to plan transitions and other ordinary tools', () => {
