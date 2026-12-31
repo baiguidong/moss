@@ -178,10 +178,11 @@ export function createTerminalManager({ loadPty = () => import('node-pty'), repo
         boundTerminalHistory([...windows.values()].filter(item => item.launch.terminalSessionId === launch.terminalSessionId));
       }) : null;
     const prepared = await prepareTerminalRuntime(history
-      ? { ...launch, startup: launch.startup + '\n' + history.startup } : launch, (event, details) => {
+      ? { ...launch, startup: launch.startup + '\n' + history.startup } : launch, (event, details, handledByMossCli) => {
       const active = entry.pty && entry.trace === trace;
       trace.record(event, details, Boolean(active && event !== 'model-completed'));
-      if (!active) return;
+      // Moss CLI handles retries and reports the result of the turn in the terminal.
+      if (!active || handledByMossCli) return;
       entry.issue = event === 'model-completed' ? null : { event, code: details?.code };
       send(entry, 'terminal:model', { issue: entry.issue });
     }, trace);

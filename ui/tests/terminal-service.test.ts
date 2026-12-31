@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'bun:test';
 import { EventEmitter } from 'node:events';
 import { existsSync, mkdtempSync, mkdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import http from 'node:http';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { buildTerminalLaunch, createTerminalManager } from '../src/terminal-service.mjs';
 import { prepareTerminalShell } from '../src/terminal-shell.mjs';
+import { createModelProxyExtension } from '../src/apps/app-terminal.mjs';
 
 const session = { workspace: '/workspace', title: 'Test', underlyingSessionId: 'engine-session', agentMode: 'local' };
 const options = {
@@ -323,6 +325,51 @@ describe('terminal lifecycle', () => {
     expect(events.filter(event => event === 'window-closed')).toHaveLength(1);
     pty.emitData('ignored');
     expect(window.sent).toHaveLength(1);
+  });
+
+  it('leaves Moss model request failures to the CLI while retaining terminal diagnostics', async () => {
+    const statuses = [503, 200, 503];
+    const upstream = http.createServer((request, response) => {
+      request.resume();
+      const status = statuses.shift() ?? 500;
+      response.writeHead(status, status === 503 ? { 'retry-after': '2', 'x-should-retry': 'true' } : {});
+      response.end(status === 503 ? 'model unavailable' : 'reply');
+    });
+    const listening = new Promise<void>(resolve => upstream.listen(0, '127.0.0.1', resolve));
+    await listening;
+    const address = upstream.address();
+    if (!address || typeof address === 'string') throw new Error('Missing upstream port');
+    const extension = createModelProxyExtension(() => ({ ...options.modelSettings, url: `http://127.0.0.1:${address.port}` }), '/runtime');
+    let env: Record<string, string> = {};
+    const pty = fakePty();
+    const manager = createTerminalManager({ loadPty: async () => ({ spawn: (_shell, _args, processOptions) => {
+      env = processOptions.env;
+      return pty;
+    } }) });
+    const window = owner();
+    const launch = buildTerminalLaunch({ ...options, action: 'new' });
+    manager.attach(window, { ...launch, extensions: [extension] });
+    try {
+      await manager.start(window, { requestId: 'first' });
+      const ask = () => fetch(env.MOSS_MODEL_BASE_URL + '/v1/messages', {
+        method: 'POST', headers: { authorization: 'Bearer ' + env.MOSS_MODEL_AUTH_TOKEN }, body: '{}',
+      });
+      const failure = await ask();
+      expect(failure.status).toBe(503);
+      expect(await failure.text()).toBe('model unavailable');
+      expect(await (await ask()).text()).toBe('reply');
+      expect(await (await ask()).text()).toBe('model unavailable');
+      manager.detach(window, { requestId: 'first' });
+      expect(await manager.start(window, { requestId: 'second' })).toMatchObject({ status: 'running', issue: null });
+      expect(window.sent).toEqual([]);
+      expect(manager.diagnostics(window).firstFailure).toMatchObject({ event: 'model-http-error', code: 503 });
+      expect(failure.headers.get('retry-after')).toBe('2');
+      expect(failure.headers.get('x-should-retry')).toBe('true');
+    } finally {
+      manager.dispose();
+      upstream.close();
+      upstream.closeAllConnections();
+    }
   });
 
   it('cancels an in-flight startup and ignores stale cleanup after a restart', async () => {

@@ -10,7 +10,10 @@ import { truncate } from '../../utils/format.js';
 import { formatModelAndBilling, getLogoDisplayData, truncatePath } from '../../utils/logoV2Utils.js';
 import { renderModelSetting } from '../../utils/model/model.js';
 import { OffscreenFreeze } from '../OffscreenFreeze.js';
-import { MossMark } from './MossMark.js';
+import { MOSS_MARK_WIDTH, MossMark } from './MossMark.js';
+
+const LOGO_GAP = 2;
+
 export function CondensedLogo() {
   const $ = _c(29);
   const {
@@ -27,8 +30,8 @@ export function CondensedLogo() {
     agentName: agentNameFromSettings
   } = getLogoDisplayData();
   const agentName = agent ?? agentNameFromSettings;
-  const textWidth = Math.max(columns - 15, 20);
-  const truncatedVersion = truncate(version, Math.max(textWidth - 13, 6));
+  const textWidth = Math.max(columns - MOSS_MARK_WIDTH - LOGO_GAP, 1);
+  const truncatedVersion = truncate(version, Math.max(textWidth - 'Moss v'.length, 1));
   const effortSuffix = getEffortSuffix(model, effortValue);
   const {
     shouldSplit,
@@ -36,7 +39,7 @@ export function CondensedLogo() {
     truncatedBilling
   } = formatModelAndBilling(modelDisplayName + effortSuffix, billingType, textWidth);
   const cwdAvailableWidth = agentName ? textWidth - 1 - stringWidth(agentName) - 3 : textWidth;
-  const truncatedCwd = truncatePath(cwd, Math.max(cwdAvailableWidth, 10));
+  const truncatedCwd = truncatePath(cwd, Math.max(cwdAvailableWidth, 1));
   let t4;
   if ($[7] === Symbol.for("react.memo_cache_sentinel")) {
     t4 = <MossMark />;
@@ -82,7 +85,7 @@ export function CondensedLogo() {
   const t11 = null;
   let t12;
   if ($[23] !== t10 || $[24] !== t11 || $[25] !== t6 || $[26] !== t7 || $[27] !== t9) {
-    t12 = <OffscreenFreeze><Box flexDirection="row" gap={2} alignItems="center">{t4}<Box flexDirection="column">{t6}{t7}{t9}{t10}{t11}</Box></Box></OffscreenFreeze>;
+    t12 = <OffscreenFreeze><Box flexDirection="row" gap={LOGO_GAP} alignItems="flex-start">{t4}<Box flexDirection="column">{t6}{t7}{t9}{t10}{t11}</Box></Box></OffscreenFreeze>;
     $[23] = t10;
     $[24] = t11;
     $[25] = t6;

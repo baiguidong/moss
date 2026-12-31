@@ -73,7 +73,8 @@ export async function prepareTerminalRuntime(launch, onModelEvent, trace) {
             event === 'cli-spawn-failed' || (event === 'cli-exit' && details.code !== 0));
         } catch { trace.record('observer-unavailable'); }
       }
-      connections.set(extension, await startTerminalConnection(extension, onModelEvent, onCliEvent));
+      connections.set(extension, await startTerminalConnection(extension,
+        (event, details) => onModelEvent?.(event, details, extension.modelProxy === true), onCliEvent));
     }
     const env = Object.assign({}, launch.env, ...Array.from(connections.values(), item => item.env));
     prepared = prepareTerminalShell({ ...launch, env, args });

@@ -133,7 +133,11 @@ export async function startTerminalConnection(extension, onEvent = () => {}, onC
       if (closed || res.destroyed) return;
       const upstream = (secure ? https : http).request(target, { method: 'POST', headers, ...tlsOptions }, reply => {
         if (reply.statusCode >= 400) onEvent('model-http-error', { code: reply.statusCode });
-        res.writeHead(reply.statusCode, { 'content-type': reply.headers['content-type'] || 'application/json' });
+        const responseHeaders = { 'content-type': reply.headers['content-type'] || 'application/json' };
+        for (const key of ['retry-after', 'x-should-retry']) {
+          if (reply.headers[key]) responseHeaders[key] = reply.headers[key];
+        }
+        res.writeHead(reply.statusCode, responseHeaders);
         let interrupted = false;
         const interrupt = () => {
           if (!closed && !interrupted) onEvent('model-interrupted');
