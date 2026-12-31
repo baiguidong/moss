@@ -28,7 +28,7 @@ describe('Moss config paths', () => {
     process.env.MOSS_CONFIG_DIR = '/tmp/moss-e\u0301'
 
     expect(getMossConfigHomeDir()).toBe('/tmp/moss-\u00e9')
-    expect(getGlobalMossFile()).toBe('/tmp/moss-\u00e9/moss.json')
+    expect(getGlobalMossFile()).toBe(join('/tmp/moss-\u00e9', 'moss.json'))
   })
 
   test('prefers the embedded session config directory', () => {

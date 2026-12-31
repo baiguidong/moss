@@ -1,0 +1,32 @@
+{
+  "id": "CC-332-b04151f8f4",
+  "rea": {
+    "hook462small": "ev_9b1e157157595c17db6c15c59cc4c4a1ffcf740c0d0bdcab36633caf76c5031e",
+    "hook462long": "ev_cb1cb2ce0249061165ee79f11156617db1aabecf585105aafe0f6f5a1170bb94",
+    "hook462error": "ev_0b21dfd358a5f544104ddd00c24dc9e4d2f11fa3e4244f76d7309d3c8df0afc3"
+  },
+  "cases": [
+    "64KiB stdout",
+    "6MiB stdout",
+    "6MiB stderr exit 2"
+  ],
+  "requests": [
+    1,
+    1,
+    0
+  ],
+  "fixedStarts": [
+    true,
+    true
+  ],
+  "fixedEnds": [
+    false,
+    false
+  ],
+  "desktop": {
+    "sizeMiB": 6,
+    "requests": 1,
+    "head": true,
+    "tail": false
+  }
+}

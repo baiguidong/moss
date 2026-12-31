@@ -84,14 +84,14 @@ export const getGitStatus = memoize(async (): Promise<string | null> => {
         }
         return 'main'
       })(),
-      execFileNoThrow(gitExe(), ['--no-optional-locks', 'status', '--short'], {
+      execFileNoThrow(gitExe(), ['--no-optional-locks', '-c', 'color.status=false', 'status', '--short'], {
         timeout: GIT_STATUS_TIMEOUT_MS,
         preserveOutputOnError: false,
         useCwd: true,
       }),
       execFileNoThrow(
         gitExe(),
-        ['--no-optional-locks', 'log', '--oneline', '-n', '5'],
+        ['--no-optional-locks', 'log', '--no-color', '--oneline', '-n', '5'],
         {
           preserveOutputOnError: false,
           useCwd: true,
@@ -108,9 +108,11 @@ export const getGitStatus = memoize(async (): Promise<string | null> => {
       logForDiagnosticsNoPII('info', 'git_status_failed', {
         duration_ms: Date.now() - startTime,
       })
-      return null
     }
-    const status = statusResult.stdout.trim()
+    // The leading space in " M" is the clean index column of git status --short.
+    const status = statusResult.code === 0
+      ? statusResult.stdout.replace(/\r?\n$/, '')
+      : '(unavailable)'
     logForDiagnosticsNoPII('info', 'git_commands_completed', {
       duration_ms: Date.now() - gitCmdsStart,
       status_length: status.length,

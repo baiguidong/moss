@@ -21,6 +21,7 @@ import type { SessionId } from '../../types/ids.js'
 
 type WatcherState = {
   watcher: FSWatcher | null
+  unregisterCleanup?: () => void
   currentCwd: string
   dynamicWatchPaths: string[]
   dynamicWatchPathsSorted: string[]
@@ -93,7 +94,7 @@ export function initializeFileChangedWatcher(cwd: string): void {
     (config?.FileChanged?.length ?? 0) > 0
 
   if (state.hasEnvHooks) {
-    registerCleanup(async () => dispose(state))
+    state.unregisterCleanup = registerCleanup(async () => dispose(state))
   }
 
   const paths = resolveWatchPaths(state, config)
@@ -243,6 +244,8 @@ export async function onCwdChangedForHooks(
 }
 
 function dispose(state: WatcherState): void {
+  state.unregisterCleanup?.()
+  state.unregisterCleanup = undefined
   if (state.watcher) {
     void state.watcher.close()
     state.watcher = null

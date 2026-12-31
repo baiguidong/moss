@@ -7,6 +7,8 @@ import { isFullscreenEnvEnabled } from '../utils/fullscreen.js';
 import sliceAnsi from '../utils/sliceAnsi.js';
 import { countCharInString } from '../utils/stringUtils.js';
 import { HighlightedCodeFallback } from './HighlightedCode/Fallback.js';
+import { narrowPreview } from './HighlightedCode/narrowPreview.js';
+import { useTerminalSize } from '../hooks/useTerminalSize.js';
 import { expectColorFile } from './StructuredDiff/colorDiff.js';
 type Props = {
   code: string;
@@ -18,20 +20,23 @@ const DEFAULT_WIDTH = 80;
 export const HighlightedCode = memo(function HighlightedCode(t0) {
   const $ = _c(21);
   const {
-    code,
+    code: source,
     filePath,
     width,
     dim: t1
   } = t0;
   const dim = t1 === undefined ? false : t1;
   const ref = useRef(null);
-  const [measuredWidth, setMeasuredWidth] = useState(width || DEFAULT_WIDTH);
+  const { columns } = useTerminalSize();
+  const [elementWidth, setMeasuredWidth] = useState(DEFAULT_WIDTH);
+  const measuredWidth = Math.max(1, Math.min(columns, width ?? elementWidth));
+  const code = narrowPreview(source, measuredWidth);
   const [theme] = useTheme();
   const settings = useSettings();
   const syntaxHighlightingDisabled = settings.syntaxHighlightingDisabled ?? false;
   let t2;
   bb0: {
-    if (syntaxHighlightingDisabled) {
+    if (syntaxHighlightingDisabled || code !== source) {
       t2 = null;
       break bb0;
     }
@@ -59,28 +64,12 @@ export const HighlightedCode = memo(function HighlightedCode(t0) {
     t2 = t4;
   }
   const colorFile = t2;
-  let t3;
-  let t4;
-  if ($[4] !== width) {
-    t3 = () => {
-      if (!width && ref.current) {
-        const {
-          width: elementWidth
-        } = measureElement(ref.current);
-        if (elementWidth > 0) {
-          setMeasuredWidth(elementWidth - 2);
-        }
-      }
-    };
-    t4 = [width];
-    $[4] = width;
-    $[5] = t3;
-    $[6] = t4;
-  } else {
-    t3 = $[5];
-    t4 = $[6];
-  }
-  useEffect(t3, t4);
+  useEffect(() => {
+    if (width === undefined && ref.current) {
+      const measured = measureElement(ref.current).width;
+      if (measured > 0) setMeasuredWidth(Math.max(1, measured - 2));
+    }
+  }, [width, columns]);
   let t5;
   bb1: {
     if (colorFile === null) {
@@ -119,6 +108,9 @@ export const HighlightedCode = memo(function HighlightedCode(t0) {
     t6 = t7.length + 2;
   }
   const gutterWidth = t6;
+  if (code !== source) {
+    return <Box ref={ref}><Text dimColor={dim}>{code.replace(/(?![\n\t])\p{Cc}/gu, ' ')}</Text></Box>;
+  }
   let t7;
   if ($[14] !== code || $[15] !== dim || $[16] !== filePath || $[17] !== gutterWidth || $[18] !== lines || $[19] !== syntaxHighlightingDisabled) {
     t7 = <Box ref={ref}>{lines ? <Box flexDirection="column">{lines.map((line, i) => gutterWidth > 0 ? <CodeLine key={i} line={line} gutterWidth={gutterWidth} /> : <Text key={i}><Ansi>{line}</Ansi></Text>)}</Box> : <HighlightedCodeFallback code={code} filePath={filePath} dim={dim} skipColoring={syntaxHighlightingDisabled} />}</Box>;

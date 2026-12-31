@@ -1,0 +1,26 @@
+{
+  "id": "CC-211-b113c33ca2",
+  "rea": {
+    "pipe386text": "ev_5935e2bb290d8f9c703d98eba18611e9eba9d1e48289f93114a82f00f175013b",
+    "pipe386json": "ev_5efde3a523f058f78c3ab74fa83f01628b872ab419a87868dc66fc52090b5b7f"
+  },
+  "fixture": "Windows unconnected named pipe",
+  "before": {
+    "text": "idle warning",
+    "stream": "silent exit 0"
+  },
+  "officialAndMoss": {
+    "text": {
+      "warning": true,
+      "exit": 0,
+      "requests": 1
+    },
+    "stream": {
+      "error": true,
+      "exit": 1,
+      "requests": 0
+    }
+  },
+  "commit": "1aca3e45",
+  "rechecked": "59378e18"
+}

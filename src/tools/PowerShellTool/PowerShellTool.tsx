@@ -34,7 +34,9 @@ import { BackgroundHint } from '../BashTool/UI.js';
 import { buildImageToolResult, isImageOutput, resetCwdIfOutsideProject, resizeShellImageOutput, stdErrAppendShellResetMessage, stripEmptyLines } from '../BashTool/utils.js';
 import { trackGitOperations } from '../shared/gitOperationTracking.js';
 import { interpretCommandResult } from './commandSemantics.js';
+import { parsePowerShellCommand } from '../../utils/powershell/parser.js';
 import { powershellToolHasPermission } from './powershellPermissions.js';
+import { matchWildcardPattern, permissionRuleExtractPrefix } from '../../utils/permissions/shellRuleMatching.js';
 import { getDefaultTimeoutMs, getMaxTimeoutMs, getPrompt } from './prompt.js';
 import { hasSyncSecurityConcerns, isReadOnlyCommand, resolveToCanonical } from './readOnlyValidation.js';
 import { POWERSHELL_TOOL_NAME } from './toolName.js';
@@ -329,6 +331,15 @@ export const PowerShellTool = buildTool({
       result: true
     };
   },
+  async preparePermissionMatcher({ command }) {
+    const text = command.trim();
+    const lower = text.toLowerCase();
+    return (pattern: string) => {
+      const prefix = permissionRuleExtractPrefix(pattern)?.toLowerCase();
+      if (prefix === undefined) return matchWildcardPattern(pattern, text, true);
+      return lower === prefix || lower.startsWith(prefix + ' ');
+    };
+  },
   async checkPermissions(input: PowerShellToolInput, context: Parameters<Tool['checkPermissions']>[1]): Promise<PermissionResult> {
     return await powershellToolHasPermission(input, context);
   },
@@ -505,7 +516,10 @@ export const PowerShellTool = buildTool({
       // Compare-Object, Test-Path) exit 0 on no-match so they always hit the default
       // here. This primarily handles external .exe's (grep, rg, findstr, fc, robocopy)
       // where non-zero can mean "no match" / "files copied" rather than failure.
-      const interpretation = interpretCommandResult(input.command, result.code, processedStdout, result.stderr || '');
+      // Reuse the permission check's AST without launching another parser.
+      const parsed = result.code === 1 ? await parsePowerShellCommand.cache.get(input.command.trim()) : undefined;
+      const pipeline = parsed?.valid ? parsed.statements.at(-1)?.commands : undefined;
+      const interpretation = interpretCommandResult(input.command, result.code, processedStdout, result.stderr || '', pipeline);
 
       // getErrorParts() in toolErrors.ts already prepends 'Exit code N'
       // from error.code when building the ShellError message. Do not

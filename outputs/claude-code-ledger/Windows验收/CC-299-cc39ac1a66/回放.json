@@ -1,0 +1,17 @@
+{
+  "id": "CC-299-cc39ac1a66",
+  "official": "2.1.346 win32",
+  "moss": "3960055d",
+  "rea": {
+    "paste427": "ev_5c092c36255f5d6df5f92bdd3ec9e401b4effe1b9c9a08baf2a0becac4b91578"
+  },
+  "mode": "ConPTY",
+  "bracketed": false,
+  "padding": 1600,
+  "removed": "U+0092",
+  "headAndTailComplete": true,
+  "exit": [
+    0,
+    0
+  ]
+}

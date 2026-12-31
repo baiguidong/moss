@@ -27,10 +27,13 @@ import {
   validatePath,
 } from '../../utils/permissions/pathValidation.js'
 import { getEnabledSettingSources } from '../../utils/settings/constants.js'
+import { hasUncOrDevicePrefix } from '../../utils/uncPath.js'
 import { getSettingsForSource } from '../../utils/settings/settings.js'
 import type { BashTool } from './BashTool.js'
+import { findGitBashLink } from './gitBashLinks.js'
 import { stripSafeWrappers } from './bashPermissions.js'
 import { sedCommandIsAllowedByAllowlist } from './sedValidation.js'
+import { containsVulnerableUncPath } from '../../utils/shell/readOnlyCommandValidation.js'
 
 export type PathCommand =
   | 'cd'
@@ -99,7 +102,7 @@ function checkDangerousRemovalPaths(
         behavior: 'ask',
         message: `Dangerous ${command} operation detected: '${absolutePath}'\n\nThis command would remove a critical system directory. This requires explicit approval and cannot be auto-allowed by permission rules.`,
         decisionReason: {
-          type: 'other',
+          type: 'safetyCheck',
           reason: `Dangerous ${command} operation on critical path: ${absolutePath}`,
         },
         // Don't provide suggestions - we don't want to encourage saving dangerous commands
@@ -131,14 +134,18 @@ function checkDangerousRemovalPaths(
  * deleted without a prompt. With `--` handling, the path IS extracted and
  * validated (blocked by isMossConfigFilePath / pathInAllowedWorkingPath).
  */
-function filterOutFlags(args: string[]): string[] {
+function filterOutFlags(args: string[], valueFlags?: readonly string[]): string[] {
   const result: string[] = []
   let afterDoubleDash = false
-  for (const arg of args) {
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i]!
     if (afterDoubleDash) {
       result.push(arg)
     } else if (arg === '--') {
       afterDoubleDash = true
+    } else if (valueFlags?.includes(arg)) {
+      // These options take a literal separator or column list, not a path.
+      i++
     } else if (!arg?.startsWith('-')) {
       result.push(arg)
     }
@@ -152,6 +159,7 @@ function parsePatternCommand(
   flagsWithArgs: Set<string>,
   defaults: string[] = [],
 ): string[] {
+  const patternFiles: string[] = []
   const paths: string[] = []
   let patternFound = false
   // SECURITY: Track `--` end-of-options delimiter. After `--`, all args are
@@ -167,15 +175,30 @@ function parsePatternCommand(
       continue
     }
 
-    if (!afterDoubleDash && arg.startsWith('-')) {
-      const flag = arg.split('=')[0]
-      // Pattern flags mark that we've found the pattern
-      if (flag && ['-e', '--regexp', '-f', '--file'].includes(flag)) {
-        patternFound = true
+    if (!afterDoubleDash && arg.startsWith('-') && arg !== '-') {
+      let flag: string | undefined
+      let value: string | undefined
+      if (arg.startsWith('--')) {
+        const equals = arg.indexOf('=')
+        flag = equals < 0 ? arg : arg.slice(0, equals)
+        if (equals >= 0) value = arg.slice(equals + 1)
+      } else {
+        // The first option taking a value owns the rest of a short cluster.
+        for (let j = 1; j < arg.length; j++) {
+          const option = '-' + arg[j]
+          if (!flagsWithArgs.has(option)) continue
+          flag = option
+          value = arg.slice(j + 1) || undefined
+          break
+        }
       }
-      // Skip next arg if flag needs it
-      if (flag && flagsWithArgs.has(flag) && !arg.includes('=')) {
-        i++
+      if (!flag || !flagsWithArgs.has(flag)) continue
+      value ??= args[++i]
+      if (flag === '-f' || flag === '--file') {
+        patternFound = true
+        if (value && value !== '-') patternFiles.push(value)
+      } else if (flag === '-e' || flag === '--regexp') {
+        patternFound = true
       }
       continue
     }
@@ -188,7 +211,7 @@ function parsePatternCommand(
     paths.push(arg)
   }
 
-  return paths.length > 0 ? paths : defaults
+  return patternFiles.concat(paths.length > 0 ? paths : defaults)
 }
 
 /**
@@ -289,9 +312,9 @@ export const PATH_EXTRACTORS: Record<
   sort: filterOutFlags,
   uniq: filterOutFlags,
   wc: filterOutFlags,
-  cut: filterOutFlags,
-  paste: filterOutFlags,
-  column: filterOutFlags,
+  cut: args => filterOutFlags(args, ['-d', '--delimiter', '-f', '--fields']),
+  paste: args => filterOutFlags(args, ['-d', '--delimiters']),
+  column: args => filterOutFlags(args, ['-s', '--separator']),
   file: filterOutFlags,
   stat: filterOutFlags,
   diff: filterOutFlags,
@@ -337,15 +360,8 @@ export const PATH_EXTRACTORS: Record<
       '-C',
       '--context',
     ])
-    const paths = parsePatternCommand(args, flags)
-    // Special: if -r/-R flag present and no paths, use current dir
-    if (
-      paths.length === 0 &&
-      args.some(a => ['-r', '-R', '--recursive'].includes(a))
-    ) {
-      return ['.']
-    }
-    return paths
+    const recursive = args.some(a => ['-r', '-R', '--recursive'].includes(a))
+    return parsePatternCommand(args, flags, recursive ? ['.'] : [])
   },
 
   // rg: pattern then paths, defaults to current dir
@@ -608,6 +624,45 @@ const COMMAND_VALIDATOR: Partial<
   cp: (args: string[]) => !args.some(arg => arg?.startsWith('-')),
 }
 
+export function blocksOutsideReads(): boolean {
+  return getEnabledSettingSources().some(
+    source =>
+      getSettingsForSource(source)?.permissions?.blockReadsOutsideWorkingDirectories === true,
+  )
+}
+
+export function checkBashReadPaths(
+  commands: SimpleCommand[],
+  cwd: string,
+  context: ToolPermissionContext,
+): PermissionResult | undefined {
+  let changedDirectory = false
+  for (const { argv } of commands) {
+    const [name, ...args] = stripWrappersFromArgv(argv)
+    if (!name) continue
+    if (!SUPPORTED_PATH_COMMANDS.includes(name as PathCommand)) continue
+    const command = name as PathCommand
+    if (COMMAND_OPERATION_TYPE[command] !== 'read') continue
+    if (changedDirectory) {
+      return askForReadBlock('The working directory changes before this command.')
+    }
+    if (name === 'cd') changedDirectory = true
+    for (const path of PATH_EXTRACTORS[command](args)) {
+      if (hasUncOrDevicePrefix(path)) return askForReadBlock('This path may access network resources.')
+      const resolved = resolve(cwd, expandTilde(path))
+      if (!pathInAllowedWorkingPath(resolved, context)) {
+        const reason = 'Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories).'
+        return { behavior: 'deny', message: reason, decisionReason: { type: 'other', reason } }
+      }
+    }
+  }
+}
+
+export function askForReadBlock(detail: string): PermissionResult {
+  const reason = detail + ' Confirm this command because permissions.blockReadsOutsideWorkingDirectories is enabled.'
+  return { behavior: 'ask', message: reason, decisionReason: { type: 'safetyCheck', reason }, suggestions: [] }
+}
+
 // The shell expands patterns even where the command expects an option value.
 // Check hard read boundaries only. This never grants permission to run a glob.
 export function checkReadGlobRestrictions(
@@ -627,10 +682,7 @@ export function checkReadGlobRestrictions(
     }
   }
   if (!bases.size) return
-  const blockOutside = getEnabledSettingSources().some(
-    source =>
-      getSettingsForSource(source)?.permissions?.blockReadsOutsideWorkingDirectories === true,
-  )
+  const blockOutside = blocksOutsideReads()
   for (const base of bases) {
     const paths = getPathsForPermissionCheck(base)
     for (const path of paths) {
@@ -652,6 +704,21 @@ export function checkReadGlobRestrictions(
         decisionReason: { type: 'other', reason },
       }
     }
+  }
+}
+
+function validateBashPath(...args: Parameters<typeof validatePath>): ReturnType<typeof validatePath> {
+  const result = validatePath(...args)
+  if (!result.allowed || args[3] === 'read') return result
+  const link = findGitBashLink(result.resolvedPath)
+  if (!link) return result
+  return {
+    allowed: false,
+    resolvedPath: link,
+    decisionReason: {
+      type: 'safetyCheck',
+      reason: `Git Bash may follow a link at ${link}. Check its destination before approving this write.`,
+    },
   }
 }
 
@@ -710,12 +777,38 @@ function validateCommandPaths(
   }
 
   for (const path of paths) {
-    const { allowed, resolvedPath, decisionReason } = validatePath(
+    const { allowed, resolvedPath, decisionReason } = validateBashPath(
       path,
       cwd,
       toolPermissionContext,
       operationType,
     )
+
+    if (allowed && operationType === 'create') {
+      // A shell grant must not turn a file-level restriction into consent.
+      const candidates = getPathsForPermissionCheck(resolve(cwd, expandTilde(path)))
+      for (const candidate of candidates) {
+        const rule = matchingRuleForInput(candidate, toolPermissionContext, 'read', 'deny')
+          ?? matchingRuleForInput(candidate, toolPermissionContext, 'edit', 'deny')
+        if (rule) {
+          return {
+            behavior: 'deny',
+            message: 'A file permission rule blocks this creation.',
+            decisionReason: { type: 'rule', rule },
+          }
+        }
+      }
+      for (const candidate of candidates) {
+        const rule = matchingRuleForInput(candidate, toolPermissionContext, 'edit', 'ask')
+        if (rule) {
+          return {
+            behavior: 'ask',
+            message: 'A file permission rule requires approval for this creation.',
+            decisionReason: { type: 'rule', rule },
+          }
+        }
+      }
+    }
 
     if (!allowed) {
       const workingDirs = Array.from(
@@ -765,6 +858,16 @@ export function createPathChecker(
     context: ToolPermissionContext,
     compoundCommandHasCd?: boolean,
   ): PermissionResult => {
+    if (args.some(arg => containsVulnerableUncPath(arg))) {
+      return {
+        behavior: 'ask',
+        message: 'UNC network paths require manual approval',
+        decisionReason: {
+          type: 'safetyCheck',
+          reason: 'UNC path detected in Bash command',
+        },
+      }
+    }
     // First check normal path validation (which includes explicit deny rules)
     const result = validateCommandPaths(
       command,
@@ -1003,7 +1106,7 @@ function validateOutputRedirections(
     if (target === '/dev/null') {
       continue
     }
-    const { allowed, resolvedPath, decisionReason } = validatePath(
+    const { allowed, resolvedPath, decisionReason } = validateBashPath(
       target,
       cwd,
       toolPermissionContext,

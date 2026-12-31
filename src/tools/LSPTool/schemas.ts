@@ -88,6 +88,7 @@ export const lspToolInputSchema = lazySchema(() => {
    */
   const workspaceSymbolSchema = z.strictObject({
     operation: z.literal('workspaceSymbol'),
+    query: z.string().optional(),
     filePath: z.string().describe('The absolute or relative path to the file'),
     line: z
       .number()

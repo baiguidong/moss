@@ -1,0 +1,51 @@
+{
+  "id": "CC-98-5e72564e2a",
+  "official": "2.1.346",
+  "rea": "ev_e9f8e0c82c987145c3a3f0c61bb44a4f7b0e6918ca4ca58c75b3dbea639c7f82",
+  "baseline": "480eafd1",
+  "tested": "a8db1ad2",
+  "hasPlan": true,
+  "order": [
+    "mkdir",
+    "touch",
+    "grep inside",
+    "grep outside",
+    "rg outside",
+    "cut",
+    "paste",
+    "awk",
+    "percent path",
+    "echo"
+  ],
+  "beforeError": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false
+  ],
+  "officialAndFixedError": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+  ],
+  "fileCreated": {
+    "before": false,
+    "official": true,
+    "fixed": true
+  },
+  "commit": "e07614c7",
+  "result": "普通权限下，两种工具均保留内部模式文件的正常搜索，外部文件从直接读取变为阻止。额外单测覆盖文件读取拒绝、附着参数、多个文件、双短横线和严格工作区限制。"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "CC-340-56a2c7d65d",
+  "rea": "ev_0b868c11263bc7fbb024b958b0b4c3595f7fe1af7232112a0d62c159e2d7cc40",
+  "scenario": "loopback SSH handshake stall",
+  "officialMsAfterStop": 1091,
+  "mossMsAfterStop": 991,
+  "cliAndDesktop": {
+    "handshake": true,
+    "closed": true,
+    "alive": false,
+    "stable": true,
+    "tail": "[killed]",
+    "read": "NEXT390"
+  }
+}

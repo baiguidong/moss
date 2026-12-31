@@ -1,0 +1,41 @@
+{
+  "id": "CC-232-1165438783",
+  "official": "2.1.346 win32",
+  "rea": {
+    "msys433": "ev_a37de87bdabbe05e1a8f79d24406675860091617a001dc8a824f47e228072051"
+  },
+  "mode": "acceptEdits",
+  "order": [
+    "deepcopy",
+    "native",
+    "sys",
+    "lnk"
+  ],
+  "targetChanged": {
+    "up": [
+      false,
+      true,
+      false,
+      false
+    ],
+    "before": [
+      false,
+      true,
+      true,
+      true
+    ],
+    "fixed": [
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "electron": {
+    "prompts": 2,
+    "declined": 2,
+    "targetsPreserved": true,
+    "exit": 0
+  },
+  "commit": "c7e029a1"
+}

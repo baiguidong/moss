@@ -1,0 +1,28 @@
+{
+  "id": "CC-214-aa6d84a724",
+  "rea": "ev_caec89c2e046a3ddcfafed529beda82b7ba967abc159a5530f5536b80023a785",
+  "fixture": "sem392",
+  "cdp": true,
+  "commit": "80918583",
+  "programs": [
+    "where.exe missing",
+    "fc.exe different",
+    "diff.exe different",
+    "fc.exe missing input",
+    "diff.exe missing input"
+  ],
+  "beforeErrors": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "officialAndFixedErrors": [
+    false,
+    false,
+    false,
+    true,
+    true
+  ]
+}

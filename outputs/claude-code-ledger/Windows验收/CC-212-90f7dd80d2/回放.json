@@ -1,0 +1,21 @@
+{
+  "id": "CC-212-90f7dd80d2",
+  "rea": {
+    "paste427diff3w32": "ev_07b13870819d053fc0025575598dc2b6696b087e979528ca93c5b9e1cd47e878",
+    "paste427diff3w18": "ev_f6d683dc86ed5cd15e03d7648224dbfe1221171042b2e432fc2af004116030f8"
+  },
+  "widths": [
+    32,
+    18
+  ],
+  "lineNumbers": [
+    1,
+    2,
+    3
+  ],
+  "bothWritten": true,
+  "wrapped": [
+    "1 -A4 -61",
+    "1 +B4 +61"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "CC-334-a2c028a01a",
+  "rea": "ev_c243306ef3aa93cb6941fa111b78e3b78093f584513b5fcf97a6f6306aa4a9aa",
+  "fixture": "invalid pwsh.exe on temporary PATH",
+  "mode": "default",
+  "before": "pwsh exited with code 1: undefined",
+  "fixed": "Failed to spawn PowerShell: UNKNOWN",
+  "cdp": "declined short prompt",
+  "nextRead": "NEXT387",
+  "cliExit": 0,
+  "commit": "e35b96fc"
+}

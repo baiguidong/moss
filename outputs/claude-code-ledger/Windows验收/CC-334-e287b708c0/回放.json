@@ -1,0 +1,45 @@
+{
+  "id": "CC-334-e287b708c0",
+  "official": "2.1.346",
+  "rea": {
+    "pty421fail453branch": "ev_5d4c5d60172917b7eae6ea824274aa812cb46e5ed6c831aa75e400e33b6ca722",
+    "pty421fail453busy": "ev_c78fa50f8ccb9d0e0582b3def0460da92dfcb629c7d76ada680ea9530643245e",
+    "pty421fail453clean": "ev_29da665df07aed3cf754e25cbe372ca0012913f8fae8a71544f4570eafbe17d8"
+  },
+  "order": [
+    "branch lock",
+    "open handle",
+    "control"
+  ],
+  "allExit": 0,
+  "branchRetained": [
+    true,
+    true,
+    false
+  ],
+  "officialDrafts": [
+    0,
+    1,
+    0
+  ],
+  "mossDrafts": [
+    0,
+    3,
+    0
+  ],
+  "oldMessages": [
+    false,
+    false,
+    false
+  ],
+  "fixedMessages": [
+    true,
+    true,
+    true
+  ],
+  "fixedMs": [
+    3410,
+    5171,
+    3119
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "CC-346-b6e3a10898",
+  "platform": "win32-x64",
+  "order": [
+    "@anthropic-ai/claude-code-win32-x64@2.1.346",
+    "Moss c2a1533d",
+    "Moss patched"
+  ],
+  "rea": "7.2.0 inspect-web-network-capture <gateway.har> har (normalized responses, native process exits collected separately)",
+  "cases": {
+    "first": {
+      "command": "@('node ''首行.js''','echo SECOND344') | bash.exe -s",
+      "up": "FIRST344 SECOND344",
+      "old": "Cannot find module <workspace>/??.js",
+      "new": "FIRST344 SECOND344",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "modelRequests": [
+        2,
+        2,
+        2
+      ],
+      "evidence_id": "ev_aea1d24f2edb1ecc6df9b5d87873bf0f4daf997293d04de2d698a122a33761da"
+    },
+    "ps": {
+      "stdin": "echo 中文",
+      "hexWithCRLF": [
+        "6563686f20e4b8ade696870d0a",
+        "6563686f203f3f0d0a",
+        "6563686f20e4b8ade696870d0a"
+      ],
+      "asciiFirstPassed": [
+        true,
+        true,
+        true
+      ],
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "evidence_id": "ev_2b677000e69e5d829f729ded0a794e48a47704c805359dd2509c49b6b57bba16"
+    },
+    "encoding": {
+      "consoleInput": [
+        "utf-8",
+        "gb2312",
+        "utf-8"
+      ],
+      "consoleOutput": [
+        "utf-8",
+        "gb2312",
+        "gb2312"
+      ],
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "evidence_id": "ev_22440159b81d30bc56b44032e3aa1395a9787d1174e98524a8318658293c2478"
+    }
+  },
+  "electron": {
+    "model": "test-model",
+    "disabled": "No such tool available: PowerShell",
+    "enabled": {
+      "prompt": "验证管道 344",
+      "ui": "本地验收回答。",
+      "toolResult": "FIRST344\nSECOND344",
+      "is_error": false,
+      "rendererErrors": 0,
+      "runnerExit": 0
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "CC-340-02bdda65c4",
+  "rea": {
+    "paste427difflong465w18": "ev_3001e077bb962ea207387c6373d19269adf0ca6f154ee9db2e49a535430edf3c",
+    "paste427difflong465bookw18": "ev_6f6b0bb3de53cb526cbe9881b6388bc195c32f745558009e0b2aa053de7f8df1",
+    "paste427difflong465render466w18": "ev_80e78393c6f6f25cd816c3b0bc4f97ea3db11e7254e6d81ccf0015f901d241a9",
+    "paste427difflong465render466bookw18": "ev_f3d8ddde669ca3dc6ee1a6cf5b9830f8b7cb7cf4c37df1bc9d7b6fe9c7a623fc"
+  },
+  "width": 18,
+  "order": [
+    "Write",
+    "NotebookEdit"
+  ],
+  "verboseMs": [
+    502,
+    516
+  ],
+  "terminalExit": [
+    0,
+    0
+  ],
+  "writeMarkers": [
+    true,
+    true
+  ],
+  "fileOmitted": 6014
+}

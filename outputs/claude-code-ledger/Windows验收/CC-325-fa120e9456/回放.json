@@ -1,0 +1,11 @@
+{
+  "id": "CC-325-fa120e9456",
+  "scope": "source comparison, official documentation and unit tests",
+  "commit": "4878d602",
+  "sources": [
+    "https://code.claude.com/docs/en/vs-code-settings#vs-code-commands-and-shortcuts",
+    "https://code.claude.com/docs/en/jetbrains"
+  ],
+  "test": "bun test ./src/utils/ideQuickLaunch.test.ts",
+  "result": "六个断言通过。旧版固定为 Cmd+Esc。当前 Windows 的 VS Code 为 Alt+Y，JetBrains 为 Ctrl+Esc。Linux 为 Ctrl+Esc，macOS 为 Cmd+Esc。真实 IDE 未测。"
+}

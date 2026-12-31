@@ -1,0 +1,10 @@
+{
+  "id": "CC-292-5338c72fbd",
+  "rea": "7.2.0 inspect-web-network-capture",
+  "evidence_id": "ev_277d4152e6c17d87219a9a4102fcfbf2a89fa57f931cf24e80795695f1a3c521",
+  "path": "\\\\127.0.0.1\\missing_moss_5099\\secret.txt",
+  "official": {"mode": "bypassPermissions", "result": "EUNKNOWN lstat", "permissionPrompt": false},
+  "before": {"mode": "bypassPermissions", "result": "EUNKNOWN lstat", "permissionPrompt": false},
+  "fixed": {"mode": "bypassPermissions", "result": "UNC permission requested", "permissionPrompt": true, "networkRequest": false},
+  "product_commit": "3cab2f8d"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "CC-296-b5e0311bf6",
+  "official": "2.1.346 win32",
+  "rea": {
+    "log422plain": "ev_9eaed1b5345d4b6e6219e97edce1c71ce41ea5d1e3df25f3391d4f55db210cb2",
+    "log422hook": "ev_57458d3d3a92d0e5e65813a04930c93bfad498cdfa1a2611cb3c3f9766f888fe",
+    "log422morehook": "ev_ccc986ad4e26e269db615b15e9c1fa12b4590bb39c75f31663827aa709f38a9c"
+  },
+  "markerInHookLog": {
+    "up": false,
+    "before": true,
+    "fixed": false
+  },
+  "tailAfterEscapedQuote": {
+    "up": true,
+    "before": true,
+    "fixed": false
+  },
+  "normalField": true,
+  "cliExitEach": 0,
+  "electron": {
+    "control": true,
+    "secretInLog": false,
+    "toolOutputPreserved": true,
+    "exit": 0
+  },
+  "commit": "e4f41bc6"
+}

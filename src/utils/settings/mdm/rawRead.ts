@@ -10,7 +10,9 @@
  */
 
 import { execFile } from 'child_process'
+import { isUtf8 } from 'node:buffer'
 import { existsSync } from 'fs'
+import { join } from 'node:path'
 import {
   getMacOSPlistPaths,
   MDM_SUBPROCESS_TIMEOUT_MS,
@@ -28,6 +30,40 @@ export type RawReadResult = {
 }
 
 let rawReadPromise: Promise<RawReadResult> | null = null
+
+const registryEncodings: Record<string, string> = {
+  '932': 'shift_jis',
+  '936': 'gbk',
+  '949': 'euc-kr',
+  '950': 'big5',
+}
+
+function registryExecutable(): string {
+  return join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'reg.exe')
+}
+
+export async function decodeRegistryOutput(
+  data: Buffer,
+  getCodePage: () => Promise<string>,
+): Promise<string> {
+  if (isUtf8(data)) return data.toString('utf8')
+  const page = await getCodePage()
+  try {
+    return new TextDecoder(registryEncodings[page] ?? 'windows-' + page, {
+      fatal: true,
+    }).decode(data)
+  } catch {
+    // Retain the previous decoding for unsupported OEM code pages.
+    return data.toString('utf8')
+  }
+}
+
+async function readWindowsCodePage(): Promise<string> {
+  const { stdout } = await execFilePromise(registryExecutable(), [
+    'query', 'HKLM\\SYSTEM\\CurrentControlSet\\Control\\Nls\\CodePage', '/v', 'OEMCP',
+  ])
+  return /^\s*OEMCP\s+REG_SZ\s+(\d+)\s*$/im.exec(stdout)?.[1] ?? ''
+}
 
 function execFilePromise(
   cmd: string,
@@ -88,24 +124,24 @@ export function fireRawRead(): Promise<RawReadResult> {
     }
 
     if (process.platform === 'win32') {
+      let page: Promise<string> | undefined
+      const getCodePage = () => (page ??= readWindowsCodePage())
+      const read = (key: string) => new Promise<string | null>(resolve => {
+        execFile(
+          registryExecutable(),
+          ['query', key, '/v', WINDOWS_REGISTRY_VALUE_NAME],
+          { encoding: 'buffer', timeout: MDM_SUBPROCESS_TIMEOUT_MS, windowsHide: true },
+          (error, stdout) => resolve(error ? null : decodeRegistryOutput(stdout, getCodePage)),
+        )
+      })
       const [hklm, hkcu] = await Promise.all([
-        execFilePromise('reg', [
-          'query',
-          WINDOWS_REGISTRY_KEY_PATH_HKLM,
-          '/v',
-          WINDOWS_REGISTRY_VALUE_NAME,
-        ]),
-        execFilePromise('reg', [
-          'query',
-          WINDOWS_REGISTRY_KEY_PATH_HKCU,
-          '/v',
-          WINDOWS_REGISTRY_VALUE_NAME,
-        ]),
+        read(WINDOWS_REGISTRY_KEY_PATH_HKLM),
+        read(WINDOWS_REGISTRY_KEY_PATH_HKCU),
       ])
       return {
         plistStdouts: null,
-        hklmStdout: hklm.code === 0 ? hklm.stdout : null,
-        hkcuStdout: hkcu.code === 0 ? hkcu.stdout : null,
+        hklmStdout: hklm,
+        hkcuStdout: hkcu,
       }
     }
 

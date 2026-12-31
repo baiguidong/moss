@@ -1,3 +1,4 @@
+import { hasUncOrDevicePrefix } from '../uncPath.js'
 import { feature } from 'bun:bundle'
 import { randomBytes } from 'crypto'
 import ignore from 'ignore'
@@ -528,7 +529,7 @@ function isDangerousFilePathToAutoEdit(path: string): boolean {
 
   // Check for UNC paths (defense-in-depth to catch any patterns that might not be caught by containsVulnerableUncPath)
   // Block anything starting with \\ or // as these are potentially UNC paths that could access network resources
-  if (path.startsWith('\\\\') || path.startsWith('//')) {
+  if (hasUncOrDevicePrefix(path)) {
     return true
   }
 
@@ -768,7 +769,7 @@ export function allWorkingDirectories(
   return new Set([
     getOriginalCwd(),
     ...getCurrentSessionWorkspaceDirectories(),
-    ...context.additionalWorkingDirectories.keys(),
+    ...(context.additionalWorkingDirectories?.keys() ?? []),
   ])
 }
 
@@ -1091,7 +1092,12 @@ function getFilePatternGroups(
   for (const rule of rules) {
     const pattern = rule.ruleValue.ruleContent
     if (rule.ruleValue.toolName !== toolName || pattern === undefined) continue
-    const { relativePattern, root } = patternWithRoot(pattern, rule.source)
+    const { relativePattern: relative, root } = patternWithRoot(pattern, rule.source)
+    // Removing /** below must not turn a directory grant into a basename match.
+    const relativePattern =
+      behavior === 'allow' && root === null && /^[^!/][^/]*\/\*\*$/.test(relative)
+        ? '/' + relative
+        : relative
     if (behavior !== 'allow' && /^!\s*$/.test(relativePattern)) continue
     const source = behavior === 'allow' ? null : rule.source
     let patternsByRoot = sources.get(source)
@@ -1116,7 +1122,20 @@ function getFilePatternGroups(
     }
     if (!absoluteRules.has(physical)) absoluteRules.set(physical, rule)
   }
-  return Array.from(sources.values()).flatMap(byRoot => Array.from(byRoot.entries()))
+  const groups: Array<[string | null, Map<string, PermissionRule>]> = []
+  for (const byRoot of sources.values()) {
+    for (const [root, patterns] of byRoot) {
+      if (root !== null || behavior === 'allow') {
+        groups.push([root, patterns])
+        continue
+      }
+      // A cd must not drop restrictions on the original or added workspaces.
+      for (const dir of new Set([getCwd(), ...allWorkingDirectories(toolPermissionContext)])) {
+        groups.push([dir, patterns])
+      }
+    }
+  }
+  return groups
 }
 
 export function matchingRuleForInput(
@@ -1239,13 +1258,13 @@ export function checkReadPermissionForTool(
   // This catches paths starting with \\ or // that could access network resources
   // This may catch some UNC patterns not detected by containsVulnerableUncPath
   for (const pathToCheck of pathsToCheck) {
-    if (pathToCheck.startsWith('\\\\') || pathToCheck.startsWith('//')) {
+    if (hasUncOrDevicePrefix(pathToCheck)) {
       return {
         behavior: 'ask',
         message: `Claude requested permissions to read from ${pathForPermissionMessage(path, pathsToCheck)}, which appears to be a UNC path that could access network resources.`,
         pathDetails: permissionPathDetails(path, pathsToCheck, pathToCheck),
         decisionReason: {
-          type: 'other',
+          type: 'safetyCheck',
           reason: 'UNC path detected (defense-in-depth check)',
         },
       }
@@ -1356,7 +1375,14 @@ export function checkReadPermissionForTool(
     'read',
     'allow',
   )
-  if (allowRule) {
+  // A grant for the requested path does not authorize an unrelated link target.
+  if (
+    allowRule &&
+    pathsToCheck.slice(1).every(target =>
+      pathInAllowedWorkingPath(target, toolPermissionContext, [target]) ||
+      matchingRuleForInput(target, toolPermissionContext, 'read', 'allow') !== null,
+    )
+  ) {
     return {
       behavior: 'allow',
       updatedInput: input,

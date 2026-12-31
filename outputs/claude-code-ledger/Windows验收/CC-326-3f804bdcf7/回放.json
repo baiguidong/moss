@@ -1,0 +1,58 @@
+{
+  "id": "CC-326-3f804bdcf7",
+  "rea": "ev_e3265eb3e3280a285cb380bf0bdd48ddf4444a08f7dfc3e2cbe3b3b4cacf97b9",
+  "reply": "**PATH400**\n\nA C:\\notes\\.claude\\settings.json\n\nB D:\\work\\_build\\log.txt\n\nC C:\\notes\\plain\\file\n\n`E:\\repo\\.moss\\_build\\demo`\n\nEscape \\_literal\\_",
+  "pathOrder": [
+    "dot folder",
+    "underscore folder",
+    "ordinary",
+    "inline code"
+  ],
+  "before": {
+    "terminal": [
+      false,
+      false,
+      true,
+      true
+    ],
+    "cdp": [
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "official": {
+    "terminal": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "fixed": {
+    "terminal": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "cdp": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "markdownEscape": "_literal_"
+  },
+  "targeted": {
+    "pass": 33,
+    "fail": 0
+  },
+  "uiCheckLF": {
+    "before": 0,
+    "after": 0
+  },
+  "fullUI": "interrupted at app-host-v3",
+  "commit": "c3fc4186"
+}

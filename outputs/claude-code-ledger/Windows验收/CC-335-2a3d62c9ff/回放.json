@@ -1,0 +1,10 @@
+{
+  "id": "CC-335-2a3d62c9ff",
+  "hasPlan": true,
+  "official": "2.1.346",
+  "rea": {
+    "git489color": "ev_6b508274a82faf1aca958e5a6e8c4fdd81cf12378d2801d84d9fa39895d93d55"
+  },
+  "commit": "c34fdbab",
+  "result": "临时仓库 color.ui=always 下，Git 自身仍输出颜色。旧版把 ANSI 控制码交给模型，修复后首列空格仍在，状态及最近提交没有控制码。原生 Git 回归 3 项、CLI 对照和运行时构建通过。"
+}

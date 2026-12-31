@@ -1,0 +1,22 @@
+{
+  "id": "CC-265-e7985e6480",
+  "rea": {
+    "lookup388files": "ev_a350c118b4fe8888e4e35a095c333891f0cf3e70297201465ce66643a71b2c1b"
+  },
+  "official": "2.1.346 win32",
+  "moss": "67f5e675",
+  "syncFailuresMoss": {
+    "ordinary": 0,
+    "workingDirectory": 8,
+    "wholeTree": 33
+  },
+  "results": [
+    "READ429",
+    "WRITE429",
+    "EDIT429",
+    "SOURCE388"
+  ],
+  "shellMarker": true,
+  "exitEach": 0,
+  "nativeRestrictedVolume": false
+}

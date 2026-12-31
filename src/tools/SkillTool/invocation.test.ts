@@ -10,6 +10,31 @@ test('skill arguments preserve both forms of unmatched positional placeholders',
   expect(substituteArguments('$2.', 'hello')).toBe('$2.\n\nARGUMENTS: hello')
 })
 
+test('named arguments stop at 64 eligible names without shifting positional values', () => {
+  const names = Array.from({ length: 66 }, (_, i) => 'name' + (i + 1))
+  const args = names.map((_, i) => 'v' + (i + 1)).join(' ')
+  const tail = '$name64|$name65|$name66|$64'
+  expect(substituteArguments(tail, args, true, names)).toBe('v64|$name65|$name66|v65')
+  names[0] = 'x'.repeat(64)
+  names[1] = 'y'.repeat(65)
+  expect(substituteArguments('$' + names[0] + '|$' + names[1] + '|$name3|' + tail, args, true, names))
+    .toBe('v1|$' + names[1] + '|v3|v64|v65|$name66|v65')
+})
+
+test('skill argument values remain literal even when they contain template markers', () => {
+  const args = "'$second' '$0' '$ARGUMENTS[2]' '$&' 'plain'"
+  const template = '$first|$second|$third|$fourth|$fifth|$ARGUMENTS[0]|$1|$ARGUMENTS[2]'
+  expect(substituteArguments(template, args, true, ['first', 'second', 'third', 'fourth', 'fifth']))
+    .toBe('$second|$0|$ARGUMENTS[2]|$&|plain|$second|$0|$ARGUMENTS[2]')
+  expect(substituteArguments('$ARGUMENTS[0] $0', "'$ARGUMENTS' x")).toBe('$ARGUMENTS $ARGUMENTS')
+  expect(substituteArguments('$first', "'$first'", true, ['first'])).toBe('$first')
+})
+
+test('named arguments match literal punctuation', () => {
+  expect(substituteArguments('$a.b|$axb|$plus+|$[', 'one two three', true, ['a.b', 'plus+', '[']))
+    .toBe('one|$axb|two|three')
+})
+
 test('forked skill reports a missing named agent and preserves its replacement result', () => {
   const fallback = formatForkedSkillResult('report', 'missing', 'general-purpose')
   expect(fallback).toContain("'missing'")

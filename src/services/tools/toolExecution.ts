@@ -1,5 +1,6 @@
 import { feature } from 'bun:bundle'
 import { reviewAppToolCall } from './appToolReview.js'
+import { captureFilePermissionTarget } from './filePermissionTarget.js'
 import type {
   ContentBlockParam,
   ToolResultBlockParam,
@@ -947,7 +948,16 @@ async function checkPermissionsAndCallTool(
   const permissionMode = toolUseContext.getAppState().toolPermissionContext.mode
 
   let resolved: Awaited<ReturnType<typeof resolveHookPermissionDecision>>
+  let verifyFileTarget: ReturnType<typeof captureFilePermissionTarget> | undefined
   try {
+    if (
+      (tool.name === FILE_READ_TOOL_NAME || tool.name === FILE_WRITE_TOOL_NAME ||
+        tool.name === FILE_EDIT_TOOL_NAME) &&
+      processedInput && typeof processedInput === 'object' &&
+      'file_path' in processedInput && typeof processedInput.file_path === 'string'
+    ) {
+      verifyFileTarget = captureFilePermissionTarget(processedInput.file_path)
+    }
     resolved = await resolveHookPermissionDecision(
       hookPermissionResult, tool, processedInput, toolUseContext,
       canUseTool, assistantMessage, toolUseID,
@@ -1267,23 +1277,26 @@ async function checkPermissionsAndCallTool(
     callInput = processedInput
   }
   try {
-    const result = await reviewAppToolCall(tool, callInput, { ...toolUseContext, toolUseId: toolUseID }, canUseTool, assistantMessage, (reviewedInput, reviewed) => tool.call(
-      reviewedInput,
-      {
-        ...toolUseContext,
-        toolUseId: toolUseID,
-        userModified: permissionDecision.userModified ?? false,
-        toolDraftConfirmed: reviewed,
-      },
-      canUseTool,
-      assistantMessage,
-      progress => {
-        onToolProgress({
-          toolUseID: progress.toolUseID,
-          data: progress.data,
-        })
-      },
-    ))
+    const result = await reviewAppToolCall(tool, callInput, { ...toolUseContext, toolUseId: toolUseID }, canUseTool, assistantMessage, (reviewedInput, reviewed) => {
+      verifyFileTarget?.((reviewedInput as { file_path: string }).file_path)
+      return tool.call(
+        reviewedInput,
+        {
+          ...toolUseContext,
+          toolUseId: toolUseID,
+          userModified: permissionDecision.userModified ?? false,
+          toolDraftConfirmed: reviewed,
+        },
+        canUseTool,
+        assistantMessage,
+        progress => {
+          onToolProgress({
+            toolUseID: progress.toolUseID,
+            data: progress.data,
+          })
+        },
+      )
+    })
     const durationMs = Date.now() - startTime
     addToToolDuration(durationMs)
 

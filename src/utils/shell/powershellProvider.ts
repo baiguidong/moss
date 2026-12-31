@@ -2,6 +2,7 @@ import { tmpdir } from 'os'
 import { join } from 'path'
 import { join as posixJoin } from 'path/posix'
 import { getSessionEnvVars } from '../sessionEnvVars.js'
+import { getSessionEnvironmentScript } from '../sessionEnvironment.js'
 import type { ShellProvider } from './shellProvider.js'
 
 /**
@@ -10,6 +11,21 @@ import type { ShellProvider } from './shellProvider.js'
  */
 export function buildPowerShellArgs(cmd: string): string[] {
   return ['-NoProfile', '-NonInteractive', '-Command', cmd]
+}
+
+// Hook files are Bash scripts. Import only literal assignments, never a
+// partial environment that might depend on skipped commands or expansions.
+function literalHookEnvironment(script: string | null): Record<string, string> {
+  const env: Record<string, string> = Object.create(null)
+  if (!script) return env
+  for (const raw of script.split(/\r?\n/)) {
+    const line = raw.trim()
+    if (!line || line.startsWith('#')) continue
+    const assignment = /^(?:export[ \t]+)?([A-Za-z_][A-Za-z0-9_]*)=(?:'([^']*)'|"([^"$`\\]*)"|([A-Za-z0-9_./:@%+=,-]*))$/.exec(line)
+    if (!assignment || line.includes('\0')) return {}
+    env[assignment[1]!] = assignment[2] ?? assignment[3] ?? assignment[4]!
+  }
+  return env
 }
 
 /**
@@ -62,8 +78,22 @@ export function createPowerShellProvider(shellPath: string): ShellProvider {
       // is also true: `native-fail; cmdlet-ok` now returns the native
       // exit code (was 0 — old logic only looked at $? which the trailing
       // cmdlet set true). Both rarer than the git/npm/curl stderr case.
-      const cwdTracking = `\n; $_ec = if ($null -ne $LASTEXITCODE) { $LASTEXITCODE } elseif ($?) { 0 } else { 1 }\n; (Get-Location).Path | Out-File -FilePath '${escapedCwdFilePath}' -Encoding utf8 -NoNewline\n; exit $_ec`
-      const psCommand = command + cwdTracking
+      const isWindowsPowerShell = /(?:^|[/\\])powershell(?:\.exe)?$/i.test(shellPath)
+      // An immediate exit in 5.1 discards tables buffered by Out-Default.
+      const finish = isWindowsPowerShell ? '$Host.SetShouldExit($_ec)' : 'exit $_ec'
+      const cwdTracking = `\n; $_ec = if ($null -ne $LASTEXITCODE) { $LASTEXITCODE } elseif ($?) { 0 } else { 1 }\n; (Get-Location).Path | Out-File -FilePath '${escapedCwdFilePath}' -Encoding utf8 -NoNewline\n; ${finish}`
+      // Windows PowerShell 5.1 uses ASCII for native pipes and can prepend
+      // the console input BOM to the first command of a piped script.
+      // Rendering progress for each chunk slows non-interactive downloads on 5.1.
+      const windowsSetup = isWindowsPowerShell
+        ? "$ProgressPreference = 'SilentlyContinue'\n" +
+          // In 5.1 both > and >> use Out-File's encoding, independently of native pipes.
+          "$PSDefaultParameterValues['Out-File:Encoding'] = 'utf8'\n" +
+          '$OutputEncoding = [System.Text.UTF8Encoding]::new($false)\n' +
+          'try { [Console]::InputEncoding = $OutputEncoding } catch {}\n' +
+          'try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch {}\n'
+        : ''
+      const psCommand = windowsSetup + command + cwdTracking
 
       // Sandbox wraps the returned commandString as `<binShell> -c '<cmd>'` —
       // hardcoded `-c`, no way to inject -NoProfile -NonInteractive. So for
@@ -101,7 +131,7 @@ export function createPowerShellProvider(shellPath: string): ShellProvider {
     },
 
     async getEnvironmentOverrides(): Promise<Record<string, string>> {
-      const env: Record<string, string> = {}
+      const env = literalHookEnvironment(await getSessionEnvironmentScript())
       // Apply session env vars set via /env (child processes only, not
       // the REPL). Without this, `/env PATH=...` affects Bash tool
       // commands but not PowerShell — so PyCharm users with a stripped
@@ -111,6 +141,14 @@ export function createPowerShellProvider(shellPath: string): ShellProvider {
       // opposite order (pre-existing), but sandbox isolation should win.
       for (const [key, value] of getSessionEnvVars()) {
         env[key] = value
+      }
+      // Python otherwise uses the Windows ANSI code page for redirected output.
+      if (
+        process.platform === 'win32' &&
+        process.env.PYTHONIOENCODING === undefined &&
+        !Object.keys(env).some(key => key.toUpperCase() === 'PYTHONIOENCODING')
+      ) {
+        env.PYTHONIOENCODING = 'utf-8:surrogateescape'
       }
       if (currentSandboxTmpDir) {
         // PowerShell on Linux/macOS honors TMPDIR for [System.IO.Path]::GetTempPath()

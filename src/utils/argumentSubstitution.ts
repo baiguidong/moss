@@ -11,6 +11,10 @@
  */
 
 import { tryParseShellCommand } from './bash/shellQuote.js'
+import { escapeRegExp } from './stringUtils.js'
+
+const MAX_NAMED_ARGUMENTS = 64
+const MAX_ARGUMENT_NAME_LENGTH = 64
 
 /**
  * Parse an arguments string into an array of individual arguments.
@@ -104,40 +108,36 @@ export function substituteArguments(
   }
 
   const parsedArgs = parseArguments(args)
-  const originalContent = content
-
-  // Replace named arguments (e.g., $foo, $bar) with their values
-  // Named arguments map to positions: argumentNames[0] -> parsedArgs[0], etc.
-  for (let i = 0; i < argumentNames.length; i++) {
+  const named = new Map<string, string>()
+  let remaining = MAX_NAMED_ARGUMENTS
+  for (let i = 0; i < argumentNames.length && remaining > 0; i++) {
     const name = argumentNames[i]
-    if (!name) continue
-
-    // Match $name but not $name[...] or $nameXxx (word chars)
-    // Also ensure we match word boundaries to avoid partial matches
-    content = content.replace(
-      new RegExp(`\\$${name}(?![\\[\\w])`, 'g'),
-      parsedArgs[i] ?? '',
-    )
+    if (!name || name.length > MAX_ARGUMENT_NAME_LENGTH) continue
+    remaining--
+    if (!named.has(name)) named.set(name, parsedArgs[i] ?? '')
   }
 
-  // Replace indexed arguments ($ARGUMENTS[0], $ARGUMENTS[1], etc.)
-  content = content.replace(/\$ARGUMENTS\[(\d+)\]/g, (match, indexStr: string) => {
-    const index = parseInt(indexStr, 10)
-    return parsedArgs[index] ?? match
+  // Match only the original template. Values may contain other placeholders
+  // or replacement syntax such as $&, both of which must stay literal.
+  const names = Array.from(named.keys(), escapeRegExp).join('|')
+  const placeholders = new RegExp(
+    String.raw`\$(?:(${names || '(?!)'})(?![\[\w])|ARGUMENTS\[(\d+)\]|(\d+)(?!\w)|ARGUMENTS)`,
+    'g',
+  )
+  let substituted = false
+  content = content.replace(placeholders, (match, name, indexed, shorthand) => {
+    const index = indexed ?? shorthand
+    const value = name !== undefined
+      ? named.get(name)
+      : index !== undefined ? parsedArgs[Number(index)] : args
+    if (value === undefined) return match
+    substituted = true
+    return value
   })
-
-  // Replace shorthand indexed arguments ($0, $1, etc.)
-  content = content.replace(/\$(\d+)(?!\w)/g, (match, indexStr: string) => {
-    const index = parseInt(indexStr, 10)
-    return parsedArgs[index] ?? match
-  })
-
-  // Replace $ARGUMENTS with the full arguments string
-  content = content.replace(/\$ARGUMENTS(?!\[\d+\])/g, () => args)
 
   // If no placeholders were found and appendIfNoPlaceholder is true, append
   // But only if args is non-empty (empty string means command invoked with no args)
-  if (content === originalContent && appendIfNoPlaceholder && args) {
+  if (!substituted && appendIfNoPlaceholder && args) {
     content = content + `\n\nARGUMENTS: ${args}`
   }
 

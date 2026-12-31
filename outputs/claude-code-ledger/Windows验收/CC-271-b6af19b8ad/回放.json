@@ -1,0 +1,33 @@
+{
+  "id": "CC-271-b6af19b8ad",
+  "rea": {
+    "doctor467menu468normal": "ev_db9127899aae85b62b905c9f57acf048d24c4c039e688f70025b688d61f8bb2c",
+    "doctor467menu468ctor": "ev_4f714b3839496c421bf7eb7b977168edf42614a45d0780109e9c7fae1ff9cfc2",
+    "doctor467menu468proto": "ev_84adfef604c6ea803ca45ae8c1a17a3e967360c50aa1a04533ca9687f73be1b7"
+  },
+  "matchers": [
+    "Read",
+    "constructor",
+    "__proto__"
+  ],
+  "officialOpen": [
+    true,
+    true,
+    true
+  ],
+  "beforeOpen": [
+    true,
+    false,
+    false
+  ],
+  "fixedOpen": [
+    true,
+    true,
+    true
+  ],
+  "fixedError": [
+    false,
+    false,
+    false
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "CC-287-b1d829ae7c",
+  "reaPrintControl": "ev_e1a37542bbf6d69ff5e1935c1760fdca6e614c8d236179be349169fd9903e42c",
+  "terminal": "Windows ConPTY cmd.exe",
+  "inputs": [
+    "echo VERIFY344 | <cli>",
+    "<cli> < input.txt"
+  ],
+  "official": {
+    "exit": [
+      1,
+      1
+    ],
+    "requests": 0
+  },
+  "before": {
+    "timeoutSeconds": [
+      20,
+      20
+    ],
+    "requests": 0
+  },
+  "fixed": {
+    "exit": [
+      1,
+      1
+    ],
+    "requests": 0,
+    "message": [
+      "stdin",
+      "moss -p"
+    ]
+  },
+  "allPrintControls": {
+    "stdin": "VERIFY344",
+    "exit": 0,
+    "requests": 1,
+    "response": "DONE344"
+  }
+}

@@ -42,7 +42,7 @@ function indexed(message: TranscriptRenderMessage) {
   if (blocks) return blocks;
   if (message.type === 'user_text' && !message.visualizationAnnotation) blocks = [fold(message.content)];
   else if (message.type === 'assistant_text') {
-    const tree = parser.runSync(parser.parse(message.content));
+    const tree = parser.runSync(parser.parse(message.content), message.content);
     blocks = textBlocks(tree).map(parts => fold(parts.map(p => p.node.value).join('')));
   } else return [];
   cache.set(message, blocks);

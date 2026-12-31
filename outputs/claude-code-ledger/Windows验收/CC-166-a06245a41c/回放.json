@@ -1,0 +1,51 @@
+{
+  "id": "CC-166-a06245a41c",
+  "rea": {
+    "hold399base": "ev_3c1edd431e040319ddc583b95b0ccc7a1380433b5c83744e5de5eaece949cc25",
+    "hold399child": "ev_d642ae9076d00fc12913a27d2edca6bb5e4cbe7256f010c8eafda009e15596ac"
+  },
+  "budgetMs": 700,
+  "childHoldMs": 4500,
+  "order": [
+    "base",
+    "inherited pipes"
+  ],
+  "official": {
+    "retryMs": [
+      819,
+      816
+    ],
+    "roundTripMs": [
+      3005,
+      2948
+    ]
+  },
+  "before": {
+    "retryMs": [
+      757,
+      4691
+    ],
+    "roundTripMs": [
+      2267,
+      10089
+    ]
+  },
+  "fixed": {
+    "retryMs": [
+      756,
+      860
+    ],
+    "roundTripMs": [
+      2200,
+      2396
+    ],
+    "followup": "NEXT399"
+  },
+  "cdp": {
+    "retryMs": 827,
+    "decision": "deny",
+    "followup": "NEXT399",
+    "exit": 0
+  },
+  "commit": "88975697"
+}

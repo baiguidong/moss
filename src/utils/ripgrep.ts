@@ -179,8 +179,9 @@ function ripGrepRaw(
   // WSL has severe performance penalty for file reads (3-5x slower on WSL2)
   const timeout = getRipgrepTimeoutMs()
 
-  // For embedded ripgrep, use spawn with argv0 (execFile doesn't support argv0 properly)
-  if (argv0) {
+  // Windows execFile can wait indefinitely for close after its timeout.
+  // Own the streams there as well as for embedded ripgrep (which needs argv0).
+  if (argv0 || process.platform === 'win32') {
     const child = spawn(rgPath, fullArgs, {
       argv0,
       cwd,
@@ -191,26 +192,26 @@ function ripGrepRaw(
 
     let stdout = ''
     let stderr = ''
-    let stdoutTruncated = false
-    let stderrTruncated = false
+    let stdoutBytes = 0
+    let stderrBytes = 0
 
-    child.stdout?.on('data', (data: Buffer) => {
-      if (!stdoutTruncated) {
-        stdout += data.toString()
-        if (stdout.length > MAX_BUFFER_SIZE) {
-          stdout = stdout.slice(0, MAX_BUFFER_SIZE)
-          stdoutTruncated = true
-        }
+    child.stdout?.setEncoding('utf8').on('data', (data: string) => {
+      if (stdoutBytes <= MAX_BUFFER_SIZE) {
+        const remaining = MAX_BUFFER_SIZE - stdoutBytes
+        stdoutBytes += Buffer.byteLength(data)
+        stdout += stdoutBytes > MAX_BUFFER_SIZE
+          ? Buffer.from(data).subarray(0, remaining).toString()
+          : data
       }
     })
 
-    child.stderr?.on('data', (data: Buffer) => {
-      if (!stderrTruncated) {
-        stderr += data.toString()
-        if (stderr.length > MAX_BUFFER_SIZE) {
-          stderr = stderr.slice(0, MAX_BUFFER_SIZE)
-          stderrTruncated = true
-        }
+    child.stderr?.setEncoding('utf8').on('data', (data: string) => {
+      if (stderrBytes <= MAX_BUFFER_SIZE) {
+        const remaining = MAX_BUFFER_SIZE - stderrBytes
+        stderrBytes += Buffer.byteLength(data)
+        stderr += stderrBytes > MAX_BUFFER_SIZE
+          ? Buffer.from(data).subarray(0, remaining).toString()
+          : data
       }
     })
 
@@ -218,11 +219,26 @@ function ripGrepRaw(
     // SIGTERM alone may not kill ripgrep if it's blocked in uninterruptible I/O
     // (e.g., deep filesystem traversal). If SIGTERM doesn't work within 5 seconds,
     // escalate to SIGKILL which cannot be caught or ignored.
-    // On Windows, child.kill('SIGTERM') throws; use default signal.
+    let settled = false
     let killTimeoutId: ReturnType<typeof setTimeout> | undefined
     const timeoutId = setTimeout(() => {
+      if (settled) return
       if (process.platform === 'win32') {
-        child.kill()
+        settled = true
+        try {
+          child.kill()
+        } catch {
+          // The timeout must still reach the caller if termination fails.
+        }
+        child.stdin?.destroy()
+        child.stdout?.destroy()
+        child.stderr?.destroy()
+        child.unref()
+        const error: ExecFileException = new Error('Ripgrep search timed out')
+        error.code = stdoutBytes > MAX_BUFFER_SIZE || stderrBytes > MAX_BUFFER_SIZE
+          ? 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER'
+          : 'ETIMEDOUT'
+        callback(error, stdout, stderr)
       } else {
         child.kill('SIGTERM')
         killTimeoutId = setTimeout(c => c.kill('SIGKILL'), 5_000, child)
@@ -231,13 +247,12 @@ function ripGrepRaw(
 
     // On Windows, both 'close' and 'error' can fire for the same process
     // (e.g. when AbortSignal kills the child). Guard against double-callback.
-    let settled = false
     child.on('close', (code, signal) => {
       if (settled) return
       settled = true
       clearTimeout(timeoutId)
       clearTimeout(killTimeoutId)
-      if (stdoutTruncated || stderrTruncated) {
+      if (stdoutBytes > MAX_BUFFER_SIZE || stderrBytes > MAX_BUFFER_SIZE) {
         const error: ExecFileException = new Error('Ripgrep output exceeded its buffer limit')
         error.code = 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER'
         callback(error, stdout, stderr)
@@ -269,7 +284,6 @@ function ripGrepRaw(
   // For non-embedded ripgrep, use execFile
   // Use SIGKILL as killSignal because SIGTERM may not terminate ripgrep
   // when it's blocked in uninterruptible filesystem I/O.
-  // On Windows, SIGKILL throws; use default (undefined) which sends SIGTERM.
   return execFile(
     rgPath,
     fullArgs,
@@ -278,7 +292,7 @@ function ripGrepRaw(
       maxBuffer: MAX_BUFFER_SIZE,
       signal: abortSignal,
       timeout,
-      killSignal: process.platform === 'win32' ? undefined : 'SIGKILL',
+      killSignal: 'SIGKILL',
     },
     callback,
   )
@@ -491,7 +505,7 @@ export async function ripGrep(
       // Note: We only use -j 1 for this specific retry, not for future calls.
       // Persisting single-threaded mode globally caused timeouts on large repos
       // where EAGAIN was just a transient startup error.
-      if (!isRetry && isEagainError(stderr)) {
+      if (!isRetry && error.code !== 'ETIMEDOUT' && isEagainError(stderr)) {
         logForDebugging(
           `rg EAGAIN error detected, retrying with single-threaded mode (-j 1)`,
         )
@@ -511,7 +525,7 @@ export async function ripGrep(
 
       // Preserve available rows on the error without reporting a complete search.
       const hasOutput = stdout && stdout.trim().length > 0
-      const isTimeout = error.signal === 'SIGTERM' || error.signal === 'SIGKILL'
+      const isTimeout = error.code === 'ETIMEDOUT' || error.signal === 'SIGTERM' || error.signal === 'SIGKILL'
       const isBufferOverflow =
         error.code === 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER'
 

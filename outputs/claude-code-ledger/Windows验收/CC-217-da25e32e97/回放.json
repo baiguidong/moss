@@ -1,0 +1,55 @@
+{
+  "id": "CC-217-da25e32e97",
+  "rea": {
+    "brace4589": "ev_0de0533ebb256be30dec6f5f76ae90187fc8fcc3a227d9840272376daf4fbaad",
+    "brace45810": "ev_4316f56cf09de89a8dbd7eebb1a6b451bc1a8eb64c71c1c8b2bc2d3ce8f99fd0",
+    "budget459": "ev_0d980fc2882c5f369d396ef454685150504e973513b155d8992dc0e2b9c70514"
+  },
+  "cli": {
+    "officialAndFixed": {
+      "nine": [
+        "first",
+        "last",
+        "normal",
+        "plain"
+      ],
+      "ten": [
+        "normal",
+        "plain"
+      ],
+      "matched": [
+        512,
+        513,
+        600,
+        999,
+        1000
+      ],
+      "excluded": [
+        1001,
+        1023,
+        1024,
+        1025
+      ],
+      "literal": true
+    },
+    "before": {
+      "ten": [
+        "first",
+        "last",
+        "normal",
+        "plain"
+      ],
+      "maxMatched": 1025,
+      "literal": false
+    }
+  },
+  "desktop": {
+    "matched": [
+      "first",
+      "normal"
+    ],
+    "excluded": [
+      "over"
+    ]
+  }
+}

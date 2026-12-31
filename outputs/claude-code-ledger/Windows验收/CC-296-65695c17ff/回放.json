@@ -1,0 +1,18 @@
+{
+  "id": "CC-296-65695c17ff",
+  "commit": "2b67d570",
+  "rea": {
+    "special425": "ev_9a3f7aa09dae890014d59c0aa2e5c40bdbd87439438064d3a2a1c42831fb46b0"
+  },
+  "scenario": "BASH_ARGV0 赋值后读取",
+  "settings": {
+    "moss_bash_ast_permissions": true
+  },
+  "before": "demo",
+  "after": "ask",
+  "electron": {
+    "denied": true,
+    "exit": 0
+  },
+  "cliExit": 0
+}

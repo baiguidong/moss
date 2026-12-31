@@ -25,6 +25,20 @@ export function configureMarked(): void {
   // Disable strikethrough parsing - the model often uses ~ for "approximate"
   // (e.g., ~100) and rarely intends actual strikethrough formatting
   marked.use({
+    extensions: [{
+      name: 'windowsPath',
+      level: 'inline',
+      start(src) {
+        return src.search(/[A-Za-z]:\\/)
+      },
+      tokenizer(src) {
+        // Let marked handle code spans and links. In prose a separator
+        // before .claude or _build is part of the path, not an escape.
+        const raw = /^[A-Za-z]:\\(?!\\)[^\s<>:"|?*\x60\[\]{}]+/.exec(src)?.[0]
+        if (!raw || !/\\[._]/.test(raw)) return
+        return { type: 'text', raw, text: raw }
+      },
+    }],
     tokenizer: {
       del() {
         return undefined

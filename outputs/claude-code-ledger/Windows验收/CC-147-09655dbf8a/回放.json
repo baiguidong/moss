@@ -1,0 +1,49 @@
+{
+  "id": "CC-147-09655dbf8a",
+  "evidence_id": "ev_46a5d4672d3cdef8c31a8f41a3c15bd6601ec4328787318e815c09f2fe01ab46",
+  "cliExit": [
+    0,
+    0,
+    0
+  ],
+  "cases": [
+    "Get-Location",
+    "PSCustomObject",
+    "Write-Output",
+    "PSCustomObject + cmd exit 7",
+    "Get-Item missing350.txt"
+  ],
+  "status": [
+    0,
+    0,
+    0,
+    7,
+    1
+  ],
+  "official": [
+    "Path",
+    "OBJ350 7",
+    "PLAIN350",
+    "FAIL350",
+    "PathNotFound"
+  ],
+  "before": [
+    "",
+    "",
+    "PLAIN350",
+    "",
+    "PathNotFound"
+  ],
+  "fixed": [
+    "Path",
+    "OBJ350 7",
+    "PLAIN350",
+    "FAIL350",
+    "PathNotFound"
+  ],
+  "cdp": {
+    "exit": 0,
+    "is_error": false,
+    "result": "Label  Count\r\n-----  -----\r\nOBJ350     7"
+  }
+}

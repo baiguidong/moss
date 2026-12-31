@@ -230,6 +230,9 @@ export function splitPathInFrontmatter(input: string | string[]): string[] {
     .flatMap(pattern => expandBraces(pattern))
 }
 
+const MAX_BRACE_PATHS = 1000
+const MAX_BRACE_WORK_CHARS = 4 * 1024 * 1024
+
 /**
  * Expands brace patterns in a glob string.
  * @example
@@ -237,8 +240,35 @@ export function splitPathInFrontmatter(input: string | string[]): string[] {
  * expandBraces("{a,b}/{c,d}") // returns ["a/c", "a/d", "b/c", "b/d"]
  */
 function expandBraces(pattern: string): string[] {
+  const pending = [pattern]
+  const paths: string[] = []
+  // Bound both the Cartesian product and repeated scans of nested singletons.
+  // Preserve the whole pattern on overflow so a conditional rule stays scoped.
+  let budget = MAX_BRACE_WORK_CHARS - pattern.length
+  while (pending.length) {
+    const current = pending.pop()!
+    const group = firstBraceGroup(current)
+    if (group === null) return [pattern]
+    if (!group) {
+      paths.push(current)
+      continue
+    }
+    const { prefix, parts, suffix } = group
+    if (paths.length + pending.length + parts.length > MAX_BRACE_PATHS) {
+      return [pattern]
+    }
+    for (let i = parts.length - 1; i >= 0; i--) {
+      budget -= prefix.length + parts[i].length + suffix.length
+      if (budget < 0) return [pattern]
+      pending.push(prefix + parts[i] + suffix)
+    }
+  }
+  return paths
+}
+
+function firstBraceGroup(pattern: string) {
   const open = pattern.indexOf('{')
-  if (open === -1) return [pattern]
+  if (open === -1) return
 
   // Split only at the outer group's commas. A nested group belongs to
   // one alternative and is expanded on the next pass.
@@ -251,17 +281,17 @@ function expandBraces(pattern: string): string[] {
     if (char === '}') depth--
     if (char === ',' && depth === 1) {
       parts.push(pattern.slice(start, i).trim())
+      if (parts.length >= MAX_BRACE_PATHS) return null
       start = i + 1
     }
     if (depth === 0) {
-      if (i === open + 1) return [pattern]
+      if (i === open + 1) return
       parts.push(pattern.slice(start, i).trim())
       const prefix = pattern.slice(0, open)
       const suffix = pattern.slice(i + 1)
-      return parts.flatMap(part => expandBraces(prefix + part + suffix))
+      return { prefix, parts, suffix }
     }
   }
-  return [pattern]
 }
 
 /**

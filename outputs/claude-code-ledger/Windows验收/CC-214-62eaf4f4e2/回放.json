@@ -1,0 +1,74 @@
+{
+  "id": "CC-214-62eaf4f4e2",
+  "rea": "7.2.0 inspect-web-network-capture",
+  "scenarios": [
+    {
+      "evidence_id": "ev_5143d9118ad47bc7c55d03b9f12a0e091b45757c2cb6be52cfdc14cca528d409",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "paths": [
+        "src/created360.txt",
+        "sub/src/created360.txt",
+        "created360.txt"
+      ],
+      "up": [
+        true,
+        false,
+        false
+      ],
+      "before": [
+        true,
+        true,
+        false
+      ],
+      "fixed": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "evidence_id": "ev_60e617caeffb0aace3da4015d6f9c27fd805ceaf344c00f314f466a493e27d8a",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "paths": [
+        "src",
+        "sub/src"
+      ],
+      "up": [
+        true,
+        false
+      ],
+      "before": [
+        true,
+        true
+      ],
+      "fixed": [
+        true,
+        false
+      ]
+    }
+  ],
+  "cdp": {
+    "mode": "default",
+    "managedWorkspace": true,
+    "initialExpectedPrompt": false,
+    "withoutDeny": [
+      true,
+      true,
+      true
+    ],
+    "withExplicitDeny": [
+      true,
+      true,
+      false
+    ],
+    "exit": 0
+  }
+}

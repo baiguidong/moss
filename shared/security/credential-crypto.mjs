@@ -164,29 +164,34 @@ function clearPrivatePathVerification(targetPath) {
   privatePathEnforcementCache.delete(`file:${targetPath}`);
 }
 
+function runWindowsAcl(args) {
+  const options = { encoding: 'utf8', timeout: 5000, windowsHide: true };
+  const started = performance.now();
+  try {
+    return execFileSync('icacls', args, options);
+  } catch (error) {
+    // Bun on Windows can report ETIMEDOUT before the requested timeout.
+    // Repeat only the same idempotent operation within its original deadline.
+    const remaining = Math.floor(options.timeout - (performance.now() - started));
+    if (!process.versions.bun || error?.code !== 'ETIMEDOUT' || remaining <= 0) throw error;
+    return execFileSync('icacls', args, { ...options, timeout: remaining });
+  }
+}
+
 function enforcePrivateWindowsPath(targetPath, directory) {
   if (isPrivatePathCached(privatePathEnforcementCache, targetPath, directory)) return;
   const principal = getWindowsPrincipal();
   const permission = directory ? '(OI)(CI)F' : 'F';
-  const commandOptions = {
-    encoding: 'utf8',
-    timeout: 5000,
-    windowsHide: true,
-  };
 
-  execFileSync('icacls', [targetPath, '/inheritance:r'], commandOptions);
+  runWindowsAcl([targetPath, '/inheritance:r']);
   for (const { sid } of FORBIDDEN_WINDOWS_PRINCIPALS) {
     try {
-      execFileSync('icacls', [targetPath, '/remove:g', `*${sid}`], commandOptions);
+      runWindowsAcl([targetPath, '/remove:g', `*${sid}`]);
     } catch {}
   }
-  execFileSync(
-    'icacls',
-    [targetPath, '/grant:r', `${principal}:${permission}`, `*S-1-5-18:${permission}`],
-    commandOptions,
-  );
+  runWindowsAcl([targetPath, '/grant:r', `${principal}:${permission}`, `*S-1-5-18:${permission}`]);
 
-  const acl = execFileSync('icacls', [targetPath], commandOptions);
+  const acl = runWindowsAcl([targetPath]);
   if (hasUnsafeWindowsAcl(acl)) {
     throw new Error(`Credential path has an unsafe Windows ACL: ${targetPath}`);
   }
@@ -196,11 +201,7 @@ function enforcePrivateWindowsPath(targetPath, directory) {
 
 function verifyPrivateWindowsPath(targetPath, directory) {
   if (isPrivatePathCached(privatePathVerificationCache, targetPath, directory)) return;
-  const acl = execFileSync('icacls', [targetPath], {
-    encoding: 'utf8',
-    timeout: 5000,
-    windowsHide: true,
-  });
+  const acl = runWindowsAcl([targetPath]);
   if (hasUnsafeWindowsAcl(acl)) {
     enforcePrivateWindowsPath(targetPath, directory);
     return;

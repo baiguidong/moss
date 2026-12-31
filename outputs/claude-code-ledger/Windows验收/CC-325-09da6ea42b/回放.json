@@ -1,0 +1,28 @@
+{
+  "id": "CC-325-09da6ea42b",
+  "official": "2.1.346 win32",
+  "rea": {
+    "plan420blocked": "ev_f4d76831f97501e0fda2b431f0df14f60f53e7fbbbc6da243b3bfeefbbf08d34",
+    "plan420normal": "ev_1589b6be0d5c5077df2d58f029c1d1fa17e1ded38487e586bea9b19e5c86ebca"
+  },
+  "marker": "EDITED420",
+  "order": [
+    "custom",
+    "default"
+  ],
+  "beforeBlocked": [
+    0,
+    0
+  ],
+  "officialAndFixedBlocked": [
+    0,
+    1
+  ],
+  "normal": [
+    1,
+    0
+  ],
+  "preservedConflict": true,
+  "warning": "ENOENT",
+  "commit": "24e09b82"
+}

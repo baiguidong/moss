@@ -1,0 +1,13 @@
+{
+  "id": "CC-147-abaf9c02d4",
+  "evidence_id": "ev_4d16a194f67ec094ffebb7167368a41ca71089b36a1d621dd275eb69c2fbe654",
+  "cliExit": [
+    0,
+    0
+  ],
+  "toolResultBoth": "_helper: command not found\nDOUBLE347",
+  "modelRequests": [
+    2,
+    2
+  ]
+}

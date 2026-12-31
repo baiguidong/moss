@@ -1,0 +1,45 @@
+{
+  "id": "CC-281-1613d6e9f9",
+  "rea": "7.2.0 inspect-web-network-capture",
+  "order": [
+    "official 2.1.346",
+    "3f544742",
+    "073222e8"
+  ],
+  "cases": [
+    {
+      "evidence_id": "ev_c6315ab7a5bb9c2c174eed325f2246d48d773d62e098a7d05ebd63ee87d0c822",
+      "explicitTMPDIR": false,
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "marker": [
+        "LIVE369",
+        "EMPTY369",
+        "LIVE369"
+      ]
+    },
+    {
+      "evidence_id": "ev_f9a8b0fc9c080d727a03744492436c1daf1ade85a5d3938d1326e00dc78432f3",
+      "explicitTMPDIR": true,
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "marker": [
+        "LIVE369",
+        "LIVE369",
+        "LIVE369"
+      ]
+    }
+  ],
+  "cdp": {
+    "exit": 0,
+    "explicitTMPDIR": false,
+    "files": 1,
+    "contents": "LIVE369"
+  }
+}

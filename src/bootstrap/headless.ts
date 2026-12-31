@@ -1,4 +1,5 @@
-import { getSessionRuntimeContext } from '../utils/sessionIdContext.js'
+import { getSessionIdContext, getSessionRuntimeContext } from '../utils/sessionIdContext.js'
+import { initializeFileChangedWatcher } from '../utils/hooks/fileChangedWatcher.js'
 import { init } from '../entrypoints/init.js'
 import {
   setAdditionalDirectoriesForMossMd,
@@ -165,6 +166,10 @@ export async function bootstrapHeadless(
   // This must run after context is set and MCP is initialized.
   const hookSnapshotStart = Date.now()
   captureHooksConfigSnapshot()
+  // SessionStart can register watchPaths before the first desktop turn.
+  if (!isolated && getSessionIdContext()) {
+    initializeFileChangedWatcher(cwd)
+  }
   logForDiagnosticsNoPII('info', 'bootstrap_headless_hooks_snapshot_completed', {
     duration_ms: Date.now() - hookSnapshotStart,
   })

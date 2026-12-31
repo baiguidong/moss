@@ -1,0 +1,36 @@
+{
+  "id": "CC-299-4b69115db7",
+  "official": "2.1.346 win32",
+  "rea": {
+    "guard441normal": "ev_6d086383804dc0aeb7d40041f8b26505297f6c47d1b6e6ed23c5ed3045d4977c",
+    "guard441lost": "ev_13166a50a23394e6cb2e6f4e65371316b5f929c6eeea84581d2e61a7d6fe5634",
+    "guard441quotedlost": "ev_15364b6ee66fab09877083a91d580c38b09b6ba258c43699ba37731dd9e4cfc6",
+    "guard441requestlost": "ev_7f8777b502f192296bcf1e0a25e1e8bac3b4ec3b7d7f1bbc4eea59a5a474cb4e",
+    "guard441requestquotedlost": "ev_eff77f1c95e1a2d6e5885e5bfeef5f0f5f275466769c7ccb3a59fb4f1ff5c2fc"
+  },
+  "order": [
+    "guard441normal",
+    "guard441lost",
+    "guard441quotedlost",
+    "guard441requestlost",
+    "guard441requestquotedlost"
+  ],
+  "both": {
+    "hookRan": [
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "fileWritten": [
+      false,
+      true,
+      true,
+      false,
+      false
+    ],
+    "exitEach": 0
+  },
+  "absentAtLaunch": false
+}

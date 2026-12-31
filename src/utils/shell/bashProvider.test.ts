@@ -7,12 +7,30 @@ import { join } from 'node:path'
 import { asSessionId } from '../../types/ids.js'
 import { discardSessionEnvCache, getHookEnvFilePath } from '../sessionEnvironment.js'
 import { runWithSessionIdContext } from '../sessionIdContext.js'
+import { windowsPathToPosixPath } from '../windowsPaths.js'
 import { createBashShellProvider } from './bashProvider.js'
 
 const zsh = Bun.which('zsh')
 
 const bash = Bun.which('bash') ?? process.env.CLAUDE_CODE_GIT_BASH_PATH
 const printCwd = process.platform === 'win32' ? 'pwd -W' : 'pwd'
+
+test.skipIf(process.platform !== 'win32')('Git Bash defaults TMPDIR to the Windows temp directory only when unset', async () => {
+  const previous = process.env.TMPDIR
+  const provider = await createBashShellProvider('bash.exe', { skipSnapshot: true })
+  try {
+    delete process.env.TMPDIR
+    const defaults = await provider.getEnvironmentOverrides('echo ok')
+    expect(defaults.TMPDIR).toBe(windowsPathToPosixPath(tmpdir()))
+    expect(defaults.CLAUDE_CODE_TMPDIR).toBeUndefined()
+    expect(process.env.TMPDIR).toBeUndefined()
+    process.env.TMPDIR = '/c/custom temporary directory'
+    expect((await provider.getEnvironmentOverrides('echo ok')).TMPDIR).toBeUndefined()
+  } finally {
+    if (previous === undefined) delete process.env.TMPDIR
+    else process.env.TMPDIR = previous
+  }
+})
 
 test.skipIf(!bash)('a fast background command retains output during delayed descriptor close', async () => {
   const { exec } = await import('../Shell.js')
@@ -45,6 +63,26 @@ test.skipIf(!bash)('a fast background command retains output during delayed desc
   }
 })
 
+test.skipIf(!bash || process.platform !== 'win32')('stopped Windows background output keeps the last line and one closing marker', async () => {
+  const { exec } = await import('../Shell.js')
+  const shell = await exec('echo CHECK390; sleep 15', new AbortController().signal, 'bash', {
+    startInBackground: true,
+  })
+  const read = () => readFile(shell.taskOutput.path, 'utf8')
+  try {
+    for (let i = 0; i < 50 && !(await read()).includes('CHECK390'); i++) await Bun.sleep(100)
+    expect(await read()).toContain('CHECK390')
+    shell.kill()
+    await shell.result
+    for (let i = 0; i < 65 && !(await read()).includes('[killed]'); i++) await Bun.sleep(100)
+    expect((await read()).trim()).toMatch(/^CHECK390\s+\[killed\]$/)
+  } finally {
+    if (shell.status === 'backgrounded') shell.kill()
+    shell.cleanup()
+    await rm(shell.taskOutput.path, { force: true })
+  }
+}, 25000)
+
 for (const method of ['mkdir', 'open'] as const) {
   test.skipIf(!bash)(`Bash reports a full disk before running the command on ${method}`, async () => {
     const { exec } = await import('../Shell.js')
@@ -72,6 +110,31 @@ for (const method of ['mkdir', 'open'] as const) {
     }
   })
 }
+
+test.skipIf(!bash || process.platform !== 'win32')('a usable Windows cwd does not require realpath support', async () => {
+  const { exec } = await import('../Shell.js')
+  const { runWithCwdOverride, setCurrentCwdOverride } = await import('../cwd.js')
+  const dir = await realpath(await mkdtemp(join(tmpdir(), 'moss-lookup-')))
+  const original = files.realpath
+  const stub = spyOn(files, 'realpath').mockImplementation((async (path, options) => {
+    if (path === dir) throw Object.assign(new Error('lookup unavailable'), { code: 'ENOSYS' })
+    return original(path, options)
+  }) as typeof files.realpath)
+  try {
+    await runWithCwdOverride(dir, async () => {
+      const result = await (await exec('echo ran > marker', new AbortController().signal, 'bash')).result
+      expect(result.code).toBe(0)
+      expect((await readFile(join(dir, 'marker'), 'utf8')).trim()).toBe('ran')
+      setCurrentCwdOverride(join(dir, 'marker'))
+      const failed = await (await exec('echo unexpected > extra', new AbortController().signal, 'bash')).result
+      expect(failed.preSpawnError).toContain('not run')
+      await expect(readFile(join(dir, 'extra'))).rejects.toThrow()
+    })
+  } finally {
+    stub.mockRestore()
+    await rm(dir, { recursive: true, force: true })
+  }
+})
 
 test.skipIf(!bash)('Bash refuses to replay a command in the launch directory after losing its cwd', async () => {
   const { exec } = await import('../Shell.js')

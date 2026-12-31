@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto'
+import { redactDebugJson } from '../../utils/debugRedaction.js'
 const TRACE_PREVIEW_CHARS = 240_000
 export const TRACE_STREAM_CAPTURE_BYTES = 1024 * 1024
 // `token(?!s)` keeps secret-bearing keys (token, access_token, api_token) redacted while
@@ -297,6 +298,7 @@ function redactSensitiveValue(value: unknown, key = ''): unknown {
 }
 
 function redactSecretsInText(value: string): string {
+  value = redactDebugJson(value)
   // Metadata can repeat a request URL under url/requestUrl or inside nested
   // arrays. Apply the same structured URL sanitizer to those string values;
   // do not rely on credential-shaped substrings (many keys are opaque).

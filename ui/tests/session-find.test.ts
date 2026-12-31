@@ -7,6 +7,15 @@ test('literal search crosses inline Markdown boundaries, folds case and preserve
   expect(findSessionText([msg('中文.* 中文')], '.*')).toHaveLength(1);
   expect(findSessionText([msg('中文.* 中文')], '中')).toHaveLength(2);
 });
+test('search indexes the same repeated Windows paths as the rendered reply', () => {
+  const path = 'C:\\docs\\.moss\\_build\\settings.json';
+  const row = msg('**Files** ' + path + ' and ' + path + ' \\_literal\\_');
+  const hits = findSessionText([row], path);
+  expect(hits.map(h => h.start)).toEqual([6, 11 + path.length]);
+  expect(findSessionText([row], 'docs.moss_build')).toHaveLength(0);
+  expect(findSessionText([row], '_literal_')).toHaveLength(1);
+});
+
 test('matches searchable bodies, code and GFM text with the release limit', () => {
   expect(findSessionText([msg('| a | b |\n|---|---|\n|~~old~~|new|')], 'old')).toHaveLength(1);
   expect(findSessionText([msg('```js\nabc\n```')], 'abc')).toHaveLength(1);

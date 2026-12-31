@@ -18,6 +18,7 @@ import {
   processMemoryFile,
 } from './mossmd.js'
 import { resetCurrentSessionSettingsCache } from './settings/settingsCache.js'
+import { getAutoMemPath, isAutoMemoryEnabled, isAutoMemPath, isExtractModeActive } from '../memdir/paths.js'
 
 const originalCwd = getOriginalCwd()
 const originalDirs = getAdditionalDirectoriesForMossMd()
@@ -98,6 +99,19 @@ async function link(name: string, dir = workspace) {
 }
 
 const block = { blockReadsOutsideWorkingDirectories: true }
+
+test('blocked project-local memory does not get automatic read or write access', async () => {
+  await writeFile(join(workspace, '.moss', 'settings.local.json'), JSON.stringify({
+    autoMemoryDirectory: outside,
+  }))
+  await configure(block, true)
+  expect(isAutoMemoryEnabled()).toBe(false)
+  expect(isExtractModeActive()).toBe(false)
+  expect(isAutoMemPath(join(outside, 'MEMORY.md'))).toBe(false)
+  await configure({ blockReadsOutsideWorkingDirectories: false }, true)
+  expect(getAutoMemPath()).toContain(outside)
+  expect(isAutoMemPath(join(outside, 'MEMORY.md'))).toBe(true)
+})
 const project = (file: string) => processMemoryFile(file, 'Project', new Set(), false)
 const loadRules = (includeExternal: boolean) => processMdRules({
   rulesDir: rules,
@@ -105,6 +119,42 @@ const loadRules = (includeExternal: boolean) => processMdRules({
   processedPaths: new Set(),
   conditionalRule: false,
   includeExternal,
+})
+
+test.skipIf(process.platform !== 'win32')('instruction exclusions ignore drive case but retain directory case', async () => {
+  const file = join(workspace, 'AGENTS.md')
+  await writeFile(file, 'fixture')
+  const opposite = file.replace(/^[a-z]/i, drive =>
+    drive === drive.toLowerCase() ? drive.toUpperCase() : drive.toLowerCase(),
+  )
+  const excluded = async (pattern: string) => {
+    await writeFile(join(root, 'config', 'settings.json'), JSON.stringify({ mossMdExcludes: [pattern] }))
+    resetCurrentSessionSettingsCache()
+    return project(file)
+  }
+  expect(await excluded(opposite)).toEqual([])
+  expect(await excluded(opposite.replaceAll('\\', '/').replace('AGENTS.md', '*.md'))).toEqual([])
+  expect(await excluded(file.replace('workspace', 'WORKSPACE'))).toHaveLength(1)
+  expect(await processMemoryFile(file, 'Managed', new Set(), true)).toHaveLength(1)
+})
+
+test('rule exclusions check both the link name and the resolved file', async () => {
+  const target = join(workspace, 'target.md')
+  const alias = join(rules, 'alias.md')
+  await writeFile(target, 'linked')
+  await symlink(target, alias, 'file')
+  await writeFile(join(rules, 'keep.md'), 'kept')
+  const contents = async (pattern: string) => {
+    const mossMdExcludes = [pattern.replaceAll('\\', '/')]
+    await writeFile(join(root, 'config', 'settings.json'), JSON.stringify({ mossMdExcludes }))
+    resetCurrentSessionSettingsCache()
+    return (await loadRules(false)).map(f => f.content).sort()
+  }
+  expect(await contents(alias)).toEqual(['kept'])
+  expect(await contents(join(rules, 'ali*.md'))).toEqual(['kept'])
+  expect(await contents(target)).toEqual(['kept'])
+  expect(await contents(join(rules, '**'))).toEqual([])
+  expect(await contents(join(rules, 'other.md'))).toEqual(['kept', 'linked'])
 })
 
 test('only strips sentence punctuation after Markdown include names', async () => {

@@ -9,6 +9,15 @@ import { hasPermissionsToUseTool } from '../../utils/permissions/permissions.js'
 import { FileEditTool } from './FileEditTool.js'
 import { getSnippetForTwoFileDiff } from './utils.js'
 
+test('diff truncation counts the omitted lines without counting the boundary twice', () => {
+  const rows = Array.from({ length: 300 }, (_, i) => 'row-' + i + '-' + 'x'.repeat(44))
+  const snippet = getSnippetForTwoFileDiff('', rows.join('\n'))
+  const [visible, notice] = snippet.split('\n\n... ')
+  expect(notice).toBe('[' + (rows.length - visible!.split('\n').length) + ' lines truncated] ...')
+  expect(getSnippetForTwoFileDiff('', 'x'.repeat(9000))).toEndWith('[1 lines truncated] ...')
+  expect(getSnippetForTwoFileDiff('', 'x'.repeat(9000) + '\nlast')).toEndWith('[2 lines truncated] ...')
+})
+
 test('external changes number later hunks using the current file', () => {
   const original = Array.from({ length: 64 }, (_, i) => 'row-' + (i + 1))
   for (const [removed, added, expected] of [[0, 2, 52], [2, 0, 48], [1, 1, 50]] as const) {

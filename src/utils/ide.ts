@@ -265,6 +265,12 @@ export function isJetBrainsIde(ide: IdeType | null): boolean {
   return config && config.ideKind === 'jetbrains'
 }
 
+export function getQuickLaunchShortcut(ide: IdeType | null, platform = env.platform): string {
+  if (platform === 'darwin') return 'Cmd+Esc'
+  if (platform === 'win32' && isVSCodeIde(ide)) return 'Alt+Y'
+  return 'Ctrl+Esc'
+}
+
 export const isSupportedVSCodeTerminal = memoize(() => {
   return isVSCodeIde(env.terminal as IdeType)
 })

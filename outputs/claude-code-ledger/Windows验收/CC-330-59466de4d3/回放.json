@@ -1,0 +1,28 @@
+{
+  "id": "CC-330-59466de4d3",
+  "reference": {
+    "source": "第二百六十七批验收/回放.json",
+    "key": "concurrentUp267",
+    "evidence_id": "ev_b593a310c2ab4f70294a234b651adf2a939fa573c0cf2316cfcaf23e51bf589f"
+  },
+  "commit": "a2a07736",
+  "windows": {
+    "rounds": 5,
+    "workersPerRound": 5,
+    "permissionsRetainedPerRound": 5,
+    "passed": 40,
+    "skipped": 5,
+    "assertions": 210
+  },
+  "lockAttempts": {
+    "temporary": 2,
+    "persistent": 4,
+    "other": 1
+  },
+  "electron": {
+    "allowed": "Bash(touch saved436.txt)",
+    "preserved": "Read(./existing436.txt)",
+    "userScopeChanged": false,
+    "exit": 0
+  }
+}

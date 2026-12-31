@@ -23,6 +23,7 @@ export { toTraceMessages } from './services/api/traceMessages.js'
 import type { ImageSettings } from './services/imageGeneration.js'
 import { randomUUID, type UUID } from 'crypto'
 import { enableConfigs } from './utils/config.js'
+import { ensureMdmSettingsLoaded } from './utils/settings/mdm/settings.js'
 import { normalizeMossBaseUrl } from './utils/model/modelBaseUrl.js'
 import { resolveDesktopModelContext } from './utils/model/desktopModelContext.js'
 export { resolveDesktopModelContext } from './utils/model/desktopModelContext.js'
@@ -246,6 +247,7 @@ function initLocalAgentRuntimeOnce(): void {
 }
 
 export async function prewarmHeadlessGlobalInit(): Promise<void> {
+  if (process.platform === 'win32') await ensureMdmSettingsLoaded()
   initLocalAgentRuntimeOnce()
   await prewarmHeadlessGlobalInitBase()
 }
@@ -303,6 +305,7 @@ export async function listDesktopAgents(
   cwd: string,
   disabledAgentTypes: string[] = [],
 ): Promise<DesktopAgentCatalogEntry[]> {
+  if (process.platform === 'win32') await ensureMdmSettingsLoaded()
   initLocalAgentRuntimeOnce()
   const loaded = await getAgentDefinitionsWithOverrides(cwd)
   const allAgents = [
@@ -1459,6 +1462,7 @@ export class ClaudeSession {
     }
     combinedSignal.addEventListener('abort', interruptEngine, { once: true })
     try {
+      if (process.platform === 'win32') await ensureMdmSettingsLoaded()
       if (this.#disposed) throw new Error('Session has been disposed')
       if (abortEpoch !== this.#abortEpoch || combinedSignal.aborted) return
       initLocalAgentRuntimeOnce()
@@ -1842,6 +1846,7 @@ export class ClaudeSession {
   }
 
   async #initializeForControl(): Promise<QueryEngine> {
+    if (process.platform === 'win32') await ensureMdmSettingsLoaded()
     if (this.#disposed) throw new Error('Session has been disposed')
     initLocalAgentRuntimeOnce()
     if (this.#projectRoot === undefined) {

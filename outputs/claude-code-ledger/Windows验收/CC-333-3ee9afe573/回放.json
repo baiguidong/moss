@@ -1,0 +1,23 @@
+{
+  "id": "CC-333-3ee9afe573",
+  "rea": {
+    "lsp472shortexit": "ev_6134fc82386d3ab4d6c3b09a577da00debd94f613863091525de8137303341f1",
+    "lsp472shortsilent": "ev_6acf6978b32a1740ac8db7dcb00328d4fc09c5f4001009cef27b984c936d5198"
+  },
+  "official": {
+    "exit0Ms": 698,
+    "silentMs": 1843,
+    "timeout": 1500
+  },
+  "oldModule": {
+    "exit0TimedOutMs": 3000
+  },
+  "fixedModule": {
+    "exit0Ms": 547,
+    "exit1Ms": 453,
+    "silentMs": 1578,
+    "stopped": true,
+    "healthy": true
+  },
+  "mossPluginDiscovery": false
+}

@@ -4,6 +4,13 @@ import os from 'node:os'
 import { createHash } from 'node:crypto'
 import fingerprints from './retired-app-authoring-resources.json' with { type: 'json' }
 
+const retiredNames = new Set(Object.keys(fingerprints).map(key => path.posix.basename(key).toLowerCase()))
+
+/** Directory listings give the actual name, except for links to another resource. */
+export function mayBeRetiredResource(entry) {
+  return entry.isSymbolicLink() || retiredNames.has(entry.name.toLowerCase())
+}
+
 /** Recognize only unchanged former system copies. Never delete user files. */
 export function isRetiredAppAuthoringResource(directory, mossHome = process.env.MOSS_HOME || process.env.MOSS_CONFIG_DIR || path.join(os.homedir(), '.moss')) {
   try {

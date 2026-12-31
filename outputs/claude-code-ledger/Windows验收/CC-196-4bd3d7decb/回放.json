@@ -1,0 +1,32 @@
+{
+  "id": "CC-196-4bd3d7decb",
+  "rea": "ev_a8ff279133d47b9e5463fe84936fe28c56f5eb6df7a8a01f1959de6962e45992",
+  "commands": [
+    "git diff --no-index -- a.txt b.txt",
+    "git grep MISSING393",
+    "egrep MISSING393 a.txt",
+    "fgrep MISSING393 a.txt",
+    "rg 'NONE393|OTHER393' a.txt",
+    "rg \"NONE393;OTHER393\" a.txt",
+    "rg 'NONE|ZZ' absent.txt"
+  ],
+  "beforeErrors": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "officialFixedAndCdpErrors": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+  ],
+  "commit": "2e851c23"
+}

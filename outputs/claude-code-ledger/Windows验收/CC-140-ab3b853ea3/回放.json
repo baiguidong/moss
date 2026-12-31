@@ -1,0 +1,149 @@
+{
+  "id": "CC-140-ab3b853ea3",
+  "rea": "7.2.0 inspect-web-network-capture",
+  "order": [
+    "official 2.1.346",
+    "f3608326",
+    "9e38ef63"
+  ],
+  "delayMs": 5500,
+  "cases": [
+    {
+      "name": "settings373plain",
+      "evidence_id": "ev_36af0a9a34908f4404e34dd2bfd0da868c102d5d206ce7e9de1e3dbeffb7cfb4",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "initialRead": [
+        true,
+        true,
+        true
+      ],
+      "secondReadDenied": [
+        true,
+        true,
+        true
+      ],
+      "configChangeCount": [
+        1,
+        1,
+        1
+      ],
+      "eventIfPresent": {
+        "source": "user_settings",
+        "file": "settings.json"
+      },
+      "linkRetained": null
+    },
+    {
+      "name": "settings373link",
+      "evidence_id": "ev_df0f75e531505d4712f1b11eb64ac06caf899ef452117cd3a5f776fea4e4c421",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "initialRead": [
+        true,
+        true,
+        true
+      ],
+      "secondReadDenied": [
+        true,
+        false,
+        true
+      ],
+      "configChangeCount": [
+        1,
+        0,
+        1
+      ],
+      "eventIfPresent": {
+        "source": "user_settings",
+        "file": "settings.json"
+      },
+      "linkRetained": true
+    },
+    {
+      "name": "settings373atomic",
+      "evidence_id": "ev_e6f87083cfa5011550d38970804febc4abd52e0f1d518649fdd1b9b84ce230db",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "initialRead": [
+        true,
+        true,
+        true
+      ],
+      "secondReadDenied": [
+        true,
+        false,
+        true
+      ],
+      "configChangeCount": [
+        1,
+        0,
+        1
+      ],
+      "eventIfPresent": {
+        "source": "user_settings",
+        "file": "settings.json"
+      },
+      "linkRetained": true
+    },
+    {
+      "name": "settings373sibling",
+      "evidence_id": "ev_8f72e6c4a867da11c2386e85ae251e1fdb4f22f84b7871e3e1658e8920e166e5",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "initialRead": [
+        true,
+        true,
+        true
+      ],
+      "secondReadDenied": [
+        false,
+        false,
+        false
+      ],
+      "configChangeCount": [
+        0,
+        0,
+        0
+      ],
+      "eventIfPresent": {
+        "source": "user_settings",
+        "file": "settings.json"
+      },
+      "linkRetained": true
+    }
+  ],
+  "cdp": {
+    "firstRun": "permission applied, expected hook count 1 but saw 0",
+    "reruns": [
+      {
+        "type": "ordinary",
+        "firstRead": true,
+        "secondReadDenied": true,
+        "secondBodySent": false,
+        "events": [],
+        "exit": 0
+      },
+      {
+        "type": "linked",
+        "firstRead": true,
+        "secondReadDenied": true,
+        "secondBodySent": false,
+        "events": [],
+        "exit": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "CC-326-c1d971497e",
+  "official": "2.1.346 win32",
+  "setupREA": {
+    "pty421files": "ev_c599888b961938beadc4f81a365e6c8fd5ff11d59d3d1dee9c8083c8727096da"
+  },
+  "moss": "bd98a1d1",
+  "files": 3,
+  "officialDialog": "1 new folder of uncommitted files",
+  "mossDialog": "3 uncommitted files",
+  "keepBoth": true,
+  "terminalExit": [
+    0,
+    0
+  ],
+  "remaining": [
+    3,
+    3
+  ]
+}

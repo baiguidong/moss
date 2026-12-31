@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { mkdir, open, readdir, readFile, realpath, rename, stat, unlink, writeFile } from 'fs/promises'
 import { join } from 'path'
+import { setTimeout as delay } from 'node:timers/promises'
 import { z } from 'zod/v4'
 import { getSessionId } from '../bootstrap/state.js'
 import { uniq } from './array.js'
@@ -381,6 +382,8 @@ export async function getTask(
 type TaskPatch = Partial<Omit<Task, 'id'>>
 type TaskUpdate = TaskPatch | ((current: Task) => TaskPatch)
 
+const taskRenameDelays = [20, 40, 80, 160]
+
 // Internal: no lock. Callers already holding a lock on taskPath must use this
 // to avoid deadlock (claimTask, deleteTask cascade, etc.).
 async function updateTaskUnsafe(
@@ -409,10 +412,24 @@ async function updateTaskUnsafe(
       } finally {
         await handle.close()
       }
-      // A delete that outwaited this lock may have removed the destination.
-      const current = await stat(path, { bigint: true })
-      if (current.dev !== original.dev || current.ino !== original.ino) return null
-      await rename(staging, destination)
+      // A Windows reader can briefly prevent replacement. Recheck the task
+      // after each wait since a deletion may have outlasted our lock.
+      for (let attempt = 0; ; attempt++) {
+        const current = await stat(path, { bigint: true })
+        if (current.dev !== original.dev || current.ino !== original.ino) return null
+        try {
+          await rename(staging, destination)
+          break
+        } catch (error) {
+          const code = getErrnoCode(error)
+          const wait = taskRenameDelays[attempt]
+          if (
+            process.platform !== 'win32' || wait === undefined ||
+            (code !== 'EPERM' && code !== 'EBUSY' && code !== 'EACCES')
+          ) throw error
+          await delay(wait)
+        }
+      }
     } finally {
       await unlink(staging).catch(error => {
         if (getErrnoCode(error) !== 'ENOENT') throw error

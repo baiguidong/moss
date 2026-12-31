@@ -1,0 +1,51 @@
+{
+  "id": "CC-321-015c1a3112",
+  "rea": {
+    "gate419": "ev_a397442b973e5e62f8e7210d884b9a861045fb9e756a2e21a8dfbf744eeafa39",
+    "gate419reverse": "ev_0d5c885a9deae4c05a89480615bca4654689620ad05674c13604ee06d42e5452",
+    "gate419control": "ev_0be8b9d8c63203f7d2ffa3e4e600cf4b345bb66c34927af6bdb5edca7323ff6c",
+    "gate419sdk": "ev_c11bff8d8e92aedfa932aec258da25ff138c6672b78c45bb1f70a658c666fcc7",
+    "gate419sdkreverse": "ev_44a5765862c9599aeca6689d89f81a8dea06a7dd4ba6fc65a4f7b9043568b3b6"
+  },
+  "order": [
+    [
+      "defer",
+      "ask"
+    ],
+    [
+      "ask",
+      "defer"
+    ],
+    [
+      "allow"
+    ]
+  ],
+  "writtenBoth": [
+    false,
+    false,
+    true
+  ],
+  "requests": {
+    "official": [
+      1,
+      1,
+      2
+    ],
+    "moss": [
+      2,
+      2,
+      2
+    ]
+  },
+  "sdkWritePrompt": {
+    "official": [
+      false,
+      false
+    ],
+    "moss": [
+      true,
+      true
+    ]
+  },
+  "cliExitEach": 0
+}

@@ -1,0 +1,6 @@
+{
+  "id": "CC-147-dc5c815578",
+  "commit": "fcffcb2b",
+  "tests": "src/cli/print.test.ts",
+  "result": "Windows 临时 Git 仓库中分别执行普通会话和代理清理，工作树内联接指向另一个临时目录。两次均清除工作树且目标文件内容仍是 KEEP-JUNCTION，2 项 12 断言通过。未启动真实后台作业调度。"
+}

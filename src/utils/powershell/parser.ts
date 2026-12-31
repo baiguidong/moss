@@ -1,4 +1,4 @@
-import { execa } from 'execa'
+import { runParserProcess } from './runParserProcess.js'
 import { logForDebugging } from '../debug.js'
 import { memoizeWithLRU } from '../memoize.js'
 import { getCachedPowerShellPath } from '../shell/powershellDetection.js'
@@ -213,8 +213,6 @@ function getParseTimeoutMs(): number {
   }
   return DEFAULT_PARSE_TIMEOUT_MS
 }
-// MAX_COMMAND_LENGTH is derived from PARSE_SCRIPT_BODY.length below (after the
-// script body is defined) so it cannot go stale as the script grows.
 
 /**
  * The PowerShell parse script inlined as a string constant.
@@ -294,8 +292,7 @@ type RawParsedOutput = {
  * param($x) declarations. (Kept compact in-script to preserve argv budget.)
  */
 /**
- * PS1 parse script. Comments live here (not inline) — every char inside the
- * backticks eats into WINDOWS_MAX_COMMAND_LENGTH (argv budget).
+ * Keep the static parser small enough for Windows -EncodedCommand.
  *
  * Structure:
  * - Get-RawCommandElements: extract CommandAst element data (type, text, value,
@@ -313,6 +310,9 @@ type RawParsedOutput = {
  */
 // exported for testing
 export const PARSE_SCRIPT_BODY = `
+if ($PSVersionTable.PSVersion.Major -lt 6) {
+    [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+}
 if (-not $EncodedCommand) {
     Write-Output '{"valid":false,"errors":[{"message":"No command provided","errorId":"NoInput"}],"statements":[],"variables":[],"hasStopParsing":false,"originalCommand":""}'
     exit 0
@@ -567,72 +567,9 @@ $output = @{
 $output | ConvertTo-Json -Depth 10 -Compress
 `
 
-// ---------------------------------------------------------------------------
-// Windows CreateProcess has a 32,767 char command-line limit. The encoding
-// chain is:
-//   command (N UTF-8 bytes) → Base64 (~4N/3 chars) → $EncodedCommand = '...'\n
-//   → full script (wrapper + PARSE_SCRIPT_BODY) → UTF-16LE (2× bytes)
-//   → Base64 (4/3× chars) → -EncodedCommand argv
-// Final cmdline ≈ argv_overhead + (wrapper + 4N/3 + body) × 8/3
-//
-// Solving for N (UTF-8 bytes) with a 32,767 cap:
-//   script_budget   = (32767 - argv_overhead) × 3/8
-//   cmd_b64_budget  = script_budget - PARSE_SCRIPT_BODY.length - wrapper
-//   N               = cmd_b64_budget × 3/4 - safety_margin
-//
-// SECURITY: N is a UTF-8 BYTE budget, not a UTF-16 code-unit budget. The
-// length gate MUST measure Buffer.byteLength(command, 'utf8'), not
-// command.length. A BMP character in U+0800–U+FFFF (CJK ideographs, most
-// non-Latin scripts) is 1 UTF-16 code unit but 3 UTF-8 bytes. With
-// PARSE_SCRIPT_BODY ≈ 10.6K, N ≈ 1,092 bytes. Comparing against .length
-// permits a 1,092-code-unit pure-CJK command (≈3,276 UTF-8 bytes) → inner
-// base64 ≈ 4,368 chars → final argv ≈ 40K chars, overflowing 32,767 by
-// ~7.4K. CreateProcess fails → valid:false → parse-fail degradation (deny
-// rules silently downgrade to ask). Finding #36.
-//
-// COMPUTED from PARSE_SCRIPT_BODY.length so it cannot drift. The prior
-// hardcoded value (4,500) was derived from a ~6K body estimate; the body is
-// actually ~11K chars, so the real ceiling was ~1,850. Commands in the
-// 1,850–4,500 range passed this gate but then failed CreateProcess on
-// Windows, returning valid=false and skipping all AST-based security checks.
-//
-// Unix argv limits are typically 2MB+ (ARG_MAX) with ~128KB per-argument
-// limit (MAX_ARG_STRLEN on Linux; macOS has no per-arg limit below ARG_MAX).
-// At MAX=4,500 the -EncodedCommand argument is ~45KB — well under either.
-// Applying the Windows-derived limit on Unix would REGRESS: commands in the
-// ~1K–4.5K range previously parsed successfully and reached the sub-command
-// deny loop at powershellPermissions.ts; rejecting them pre-spawn degrades
-// user-configured deny rules from deny→ask for compound commands with a
-// denied cmdlet buried mid-script. So the Windows limit is platform-gated.
-//
-// If the Windows limit becomes too restrictive, switch to -File with a temp
-// file for large inputs.
-// ---------------------------------------------------------------------------
-const WINDOWS_ARGV_CAP = 32_767
-// pwsh path + " -NoProfile -NonInteractive -NoLogo -EncodedCommand " +
-// argv quoting. A long Windows pwsh path (C:\Program Files\PowerShell\7\
-// pwsh.exe) + flags is ~95 chars; 200 leaves headroom for unusual installs.
-const FIXED_ARGV_OVERHEAD = 200
-// "$EncodedCommand = '" + "'\n" wrapper around the user command's base64
-const ENCODED_CMD_WRAPPER = `$EncodedCommand = ''\n`.length
-// Margin for base64 padding rounding (≤4 chars at each of 2 levels) and minor
-// estimation drift. Multibyte expansion is NOT absorbed here — the gate
-// measures actual UTF-8 bytes (Buffer.byteLength), not code units.
-const SAFETY_MARGIN = 100
-const SCRIPT_CHARS_BUDGET = ((WINDOWS_ARGV_CAP - FIXED_ARGV_OVERHEAD) * 3) / 8
-const CMD_B64_BUDGET =
-  SCRIPT_CHARS_BUDGET - PARSE_SCRIPT_BODY.length - ENCODED_CMD_WRAPPER
-// Exported for drift-guard tests (the drift-prone value is the Windows one).
-// Unit: UTF-8 BYTES. Compare against Buffer.byteLength, not .length.
-export const WINDOWS_MAX_COMMAND_LENGTH = Math.max(
-  0,
-  Math.floor((CMD_B64_BUDGET * 3) / 4) - SAFETY_MARGIN,
-)
-// Pre-existing value, known to work on Unix. See comment above re: why the
-// Windows derivation must NOT be applied here. Unit: UTF-8 BYTES — for ASCII
-// commands (the common case) bytes==chars so no regression; for multibyte
-// commands this is slightly tighter but still far below Unix ARG_MAX (~128KB
-// per-arg), so the argv spawn cannot overflow.
+// Windows sends the command as base64 on stdin. Only the fixed parser
+// goes through CreateProcess. Both limits count UTF-8 bytes.
+export const WINDOWS_MAX_COMMAND_LENGTH = 32_767
 const UNIX_MAX_COMMAND_LENGTH = 4_500
 // Unit: UTF-8 BYTES (see SECURITY note above).
 export const MAX_COMMAND_LENGTH =
@@ -1125,6 +1062,16 @@ function transformRawOutput(raw: RawParsedOutput): ParsedPowerShellCommand {
   return result
 }
 
+function parserSpawnFailure(command: string, error: unknown): ParsedPowerShellCommand {
+  // Process errors can include the entire encoded parser script and user input.
+  const code = (error as NodeJS.ErrnoException | null)?.code
+  const label = typeof code === 'string' && /^[A-Z0-9_]{1,32}$/.test(code)
+    ? code
+    : 'UNKNOWN'
+  logForDebugging(`PowerShell parser: failed to spawn pwsh: ${label}`)
+  return makeInvalidResult(command, `Failed to spawn PowerShell: ${label}`, 'PwshSpawnError')
+}
+
 /**
  * Parse a PowerShell command using the native AST parser.
  * Spawns pwsh to parse the command and returns structured results.
@@ -1136,11 +1083,7 @@ function transformRawOutput(raw: RawParsedOutput): ParsedPowerShellCommand {
 async function parsePowerShellCommandImpl(
   command: string,
 ): Promise<ParsedPowerShellCommand> {
-  // SECURITY: MAX_COMMAND_LENGTH is a UTF-8 BYTE budget (see derivation at the
-  // constant definition). command.length counts UTF-16 code units; a CJK
-  // character is 1 code unit but 3 UTF-8 bytes, so .length under-reports by
-  // up to 3× and allows argv overflow on Windows → CreateProcess fails →
-  // valid:false → deny rules degrade to ask. Finding #36.
+  // Count bytes before encoding or spawning the parser.
   const commandBytes = Buffer.byteLength(command, 'utf8')
   if (commandBytes > MAX_COMMAND_LENGTH) {
     logForDebugging(
@@ -1162,14 +1105,13 @@ async function parsePowerShellCommandImpl(
     )
   }
 
-  const script = buildParseScript(command)
-
-  // Pass the script to PowerShell via -EncodedCommand.
-  // -EncodedCommand takes a Base64-encoded UTF-16LE string and executes it,
-  // which avoids: (1) stdin interactive-mode issues where -File - produces
-  // PS prompts and ANSI escapes in stdout, (2) command-line escaping issues,
-  // (3) temp files. The script itself is large but well within OS arg limits
-  // (Windows: 32K chars, Unix: typically 2MB+).
+  // Read data from stdin on Windows without enabling interactive script input.
+  const input = process.platform === 'win32'
+    ? Buffer.from(command, 'utf8').toString('base64')
+    : undefined
+  const script = input === undefined
+    ? buildParseScript(command)
+    : `$EncodedCommand = [Console]::In.ReadToEnd()\n${PARSE_SCRIPT_BODY}`
   const encodedScript = toUtf16LeBase64(script)
   const args = [
     '-NoProfile',
@@ -1192,23 +1134,16 @@ async function parsePowerShellCommandImpl(
   let timedOut = false
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const result = await execa(pwshPath, args, {
-        timeout: parseTimeoutMs,
-        reject: false,
-      })
-      stdout = result.stdout
-      stderr = result.stderr
+      const result = await runParserProcess(pwshPath, args, input, parseTimeoutMs)
+      if (result.failed && !result.timedOut && !result.signal && result.exitCode == null) {
+        return parserSpawnFailure(command, result)
+      }
+      stdout = result.stdout ?? ''
+      stderr = result.stderr ?? ''
       timedOut = result.timedOut
       code = result.failed ? (result.exitCode ?? 1) : 0
     } catch (e: unknown) {
-      logForDebugging(
-        `PowerShell parser: failed to spawn pwsh: ${e instanceof Error ? e.message : e}`,
-      )
-      return makeInvalidResult(
-        command,
-        `Failed to spawn PowerShell: ${e instanceof Error ? e.message : e}`,
-        'PwshSpawnError',
-      )
+      return parserSpawnFailure(command, e)
     }
     if (!timedOut) break
     logForDebugging(

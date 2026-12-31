@@ -1,0 +1,49 @@
+{
+  "id": "CC-214-b9f63ae40a",
+  "rea": "7.2.0 HAR",
+  "order": [
+    "official 2.1.346",
+    "c015346a",
+    "32468e1b"
+  ],
+  "cases": [
+    {
+      "evidence_id": "ev_602bb40eda0ede3bb6541b3adb86dccf9f1881f3c348b0fb3cb999080e24ca17",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "pythonExit": [
+        0,
+        1,
+        0
+      ],
+      "ioEncoding": [
+        "utf-8:surrogateescape",
+        null,
+        "utf-8:surrogateescape"
+      ],
+      "outputs": [
+        "中文 ● 𝛃",
+        "UnicodeEncodeError: gbk",
+        "中文 ● 𝛃"
+      ]
+    },
+    {
+      "evidence_id": "ev_c61e65680ba8cbb9db6ee93d09fb522dc94cff031b5a2ea1180ca3ee239ba741",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "preserved": "utf-8:replace",
+      "allOutput": "中文 ● 𝛃"
+    }
+  ],
+  "cdp": {
+    "exit": 0,
+    "is_error": false,
+    "result": "utf-8 utf-8:surrogateescape\r\n中文 ● 𝛃"
+  }
+}

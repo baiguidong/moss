@@ -1,0 +1,46 @@
+{
+  "id": "CC-299-4b69115db7",
+  "commit": "b6bce30b",
+  "base": "77f4be22",
+  "official": "2.1.346 见原回放",
+  "order": [
+    "guard441normal",
+    "guard441lost",
+    "guard441quotedlost",
+    "guard441requestlost",
+    "guard441requestquotedlost"
+  ],
+  "before": {
+    "executed": [
+      true,
+      true,
+      false,
+      true,
+      false
+    ],
+    "written": [
+      false,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "fixed": {
+    "executed": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "written": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "result": "在主分支已采用 Windows 默认 PowerShell 的基础上复跑原五组。全引号 PreToolUse 此前跳过脚本且写入，修复后五组都留下调用标记、目标文件均未生成。仅默认 Windows 审批钩子中的受支持字面命令适用，显式 PowerShell 不改。钩子联合回归 44 项通过。临时进程的 Bash 副本在会话中移走，未实测系统从未安装 Git Bash。"
+}

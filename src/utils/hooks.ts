@@ -21,6 +21,8 @@ import {
 import { subprocessEnv } from './subprocessEnv.js'
 import { getPlatform } from './platform.js'
 import { findGitBashPath, windowsPathToPosixPath } from './windowsPaths.js'
+import { windowsBashHook } from './hooks/windowsBashHook.js'
+import { windowsPowerShellHook } from './hooks/windowsPowerShellHook.js'
 import { getCachedPowerShellPath } from './shell/powershellDetection.js'
 import { getDefaultHookShell } from './shell/shellProvider.js'
 import { buildPowerShellArgs } from './shell/powershellProvider.js'
@@ -172,6 +174,7 @@ import {
   incompleteHookError,
   observeHookStreams,
 } from './hooks/hookOutputDrain.js'
+import { HookOutputBuffer } from './hooks/hookOutputBuffer.js'
 
 const TOOL_HOOK_EXECUTION_TIMEOUT_MS = 10 * 60 * 1000
 const PRE_COMPACT_HOOK_OUTPUT_LIMIT = 10_000
@@ -910,14 +913,11 @@ async function execCommandHook(
   const projectDir = getProjectRoot()
 
   let command = hook.command
-
-  // On Windows (bash only), auto-prepend `bash` for .sh scripts so they
-  // execute instead of opening in the default file handler. PowerShell
-  // runs .ps1 files natively — no prepend needed.
-  if (isWindows && !isPowerShell && command.trim().match(/\.sh(\s|$|")/)) {
-    if (!command.trim().startsWith('bash ')) {
-      command = `bash ${command}`
-    }
+  if (isWindows && !isPowerShell) {
+    command = windowsBashHook(command)
+  } else if (isWindows && !hook.shell &&
+    (hookEvent === 'PreToolUse' || hookEvent === 'PermissionRequest')) {
+    command = windowsPowerShellHook(command)
   }
 
   // CLAUDE_CODE_SHELL_PREFIX wraps the command via POSIX quoting
@@ -1003,7 +1003,11 @@ async function execCommandHook(
           `PowerShell, or remove "shell": "powershell" to use bash.`,
       )
     }
-    child = spawn(pwshPath, buildPowerShellArgs(finalCommand), {
+    // -Command maps a native failure to 1, losing the hook's blocking status.
+    // Append after declarations and comments. A later success clears the failure.
+    const hookCommand = finalCommand +
+      '\nif (-not $?) { if ($LASTEXITCODE -eq 2) { exit 2 }; exit 1 }'
+    child = spawn(pwshPath, buildPowerShellArgs(hookCommand), {
       env: envVars,
       cwd: safeCwd,
       // Prevent visible console window on Windows (no-op on other platforms)
@@ -1072,9 +1076,14 @@ async function execCommandHook(
     }
   }
 
-  let stdout = ''
-  let stderr = ''
-  let output = ''
+  const stdoutBuffer = new HookOutputBuffer()
+  const stderrBuffer = new HookOutputBuffer()
+  const combinedBuffer = new HookOutputBuffer()
+  const captured = () => ({
+    stdout: stdoutBuffer.value,
+    stderr: stderrBuffer.value,
+    output: combinedBuffer.value,
+  })
 
   // Set up output data collection with explicit UTF-8 encoding
   child.stdout.setEncoding('utf8')
@@ -1111,8 +1120,9 @@ async function execCommandHook(
   const streams = observeHookStreams(child.stdout, child.stderr)
   function onStdout(data: string) {
     streams.recordData()
-    stdout += data
-    output += data
+    combinedBuffer.append(data)
+    data = stdoutBuffer.append(data)
+    if (!data) return
 
     // When requestPrompt is provided, parse stdout line-by-line for prompt requests
     if (requestPrompt) {
@@ -1159,8 +1169,8 @@ async function execCommandHook(
     // We must parse ONLY the first line — if the process is fast and writes more
     // before this 'data' event fires, parsing the full accumulated stdout fails
     // and an async hook blocks for its full duration instead of backgrounding.
-    if (!initialResponseChecked) {
-      const firstLine = firstLineOf(stdout).trim()
+    if (!initialResponseChecked && data.includes('}')) {
+      const firstLine = firstLineOf(stdoutBuffer.value).trim()
       if (!firstLine.includes('}')) return
       initialResponseChecked = true
       logForDebugging(`Hooks: Checking first line for async: ${firstLine}`)
@@ -1189,9 +1199,7 @@ async function execCommandHook(
             child.stdout.off('data', onStdout)
             child.stderr.off('data', onStderr)
             asyncResolve?.({
-              stdout,
-              stderr,
-              output,
+              ...captured(),
               status: 0,
             })
           }
@@ -1212,8 +1220,8 @@ async function execCommandHook(
 
   function onStderr(data: string) {
     streams.recordData()
-    stderr += data
-    output += data
+    stderrBuffer.append(data)
+    combinedBuffer.append(data)
   }
   child.stdout.on('data', onStdout)
   child.stderr.on('data', onStderr)
@@ -1222,7 +1230,7 @@ async function execCommandHook(
     hookId,
     hookName,
     hookEvent,
-    getOutput: async () => ({ stdout, stderr, output }),
+    getOutput: async () => captured(),
   })
 
   // Write to stdin, making sure to handle EPIPE errors that can happen when
@@ -1265,6 +1273,7 @@ async function execCommandHook(
       void streams.drain().then(completion => {
         child.stdout.off('data', onStdout)
         child.stderr.off('data', onStderr)
+        const { stdout, stderr, output } = captured()
         const finalStdout = processedPromptLines.size === 0 ? stdout : stdout
           .split('\n')
           .filter(line => !processedPromptLines.has(line.trim()))

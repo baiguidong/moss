@@ -5,13 +5,106 @@ import { join } from 'path'
 import { getEmptyToolPermissionContext, type ToolUseContext } from '../../Tool.js'
 import { resetCurrentSessionSettingsCache } from '../../utils/settings/settingsCache.js'
 import { checkCommandOperatorPermissions } from './bashCommandHelpers.js'
-import { bashToolHasPermission } from './bashPermissions.js'
-import { checkReadGlobRestrictions } from './pathValidation.js'
+import { bashToolHasPermission, isNormalizedCdCommand } from './bashPermissions.js'
+import { checkReadGlobRestrictions, PATH_EXTRACTORS } from './pathValidation.js'
+import { BashTool } from './BashTool.js'
+import { hasPermissionsToUseTool } from '../../utils/permissions/permissions.js'
+
+test('working directory read restrictions precede Bash bypass permission', async () => {
+  const original = process.env.MOSS_CONFIG_DIR
+  const dir = await mkdtemp(join(tmpdir(), 'moss-read-block-'))
+  const outside = join(dir, 'outside.txt').replaceAll('\\', '/')
+  const check = async (command: string, roots?: string[]) => {
+    const toolPermissionContext = {
+      ...getEmptyToolPermissionContext(),
+      mode: 'bypassPermissions',
+      workingDirectoriesOverride: roots,
+      alwaysAllowRules: { session: ['Bash'] },
+    }
+    const result = await hasPermissionsToUseTool(BashTool, { command }, {
+      abortController: new AbortController(),
+      getAppState: () => ({ toolPermissionContext }),
+    } as never)
+    return result.behavior
+  }
+  try {
+    process.env.MOSS_CONFIG_DIR = dir
+    for (const enabled of [true, false]) {
+      await writeFile(join(dir, 'settings.json'), JSON.stringify({
+        permissions: { blockReadsOutsideWorkingDirectories: enabled },
+      }))
+      resetCurrentSessionSettingsCache()
+      expect(await check('cat package.json')).toBe('allow')
+      expect(await check('cat "' + outside + '"')).toBe(enabled ? 'deny' : 'allow')
+      expect(await check('cat "' + outside + '"', [dir])).toBe('allow')
+      for (const tool of ['grep', 'rg']) {
+        expect(await check(tool + ' -f "' + outside + '" package.json'))
+          .toBe(enabled ? 'deny' : 'allow')
+      }
+      for (const cmd of ['(cat package.json)', 'cd src && cd .. && pwd', 'cd src && git --version', 'cd src && cat ../package.json', 'cat "$(printf package.json)"']) {
+        expect(await check(cmd)).toBe(enabled ? 'ask' : 'allow')
+      }
+    }
+  } finally {
+    if (original === undefined) delete process.env.MOSS_CONFIG_DIR
+    else process.env.MOSS_CONFIG_DIR = original
+    resetCurrentSessionSettingsCache()
+    await rm(dir, { recursive: true, force: true })
+  }
+})
 
 const checkers = {
   isNormalizedCdCommand: (cmd: string) => cmd.startsWith('cd '),
   isNormalizedGitCommand: (cmd: string) => cmd.startsWith('git '),
 }
+
+test('explicit mkdir and touch grants apply only to safe workspace operands', async () => {
+  const check = async (command: string, granted = true) => {
+    const toolPermissionContext = {
+      ...getEmptyToolPermissionContext(),
+      alwaysAllowRules: granted ? { session: ['Bash(mkdir *)', 'Bash(touch *)'] } : {},
+      alwaysDenyRules: { session: ['Edit(./rules/**)', 'Read(./private/**)'] },
+      alwaysAskRules: { session: ['Bash(touch ask.txt)', 'Edit(./review/**)'] },
+    }
+    const result = await bashToolHasPermission({ command }, {
+      getAppState: () => ({ toolPermissionContext }),
+      options: { isNonInteractiveSession: true },
+      abortController: new AbortController(),
+    } as ToolUseContext)
+    return result.behavior
+  }
+  expect(await check('mkdir project-dir')).toBe('allow')
+  expect(await check('touch project-dir/item.txt')).toBe('allow')
+  expect(await check('touch project-dir/item.txt', false)).not.toBe('allow')
+  expect(await check('touch rules/file.txt')).toBe('deny')
+  expect(await check('touch private/file.txt')).not.toBe('allow')
+  expect(await check('touch review/file.txt')).toBe('ask')
+  for (const command of [
+    'mkdir ../outside', 'touch ../outside', 'touch .git/config', 'touch ask.txt',
+    'touch ok > ../outside', 'touch ok ../outside', 'cd src && touch item.txt',
+  ]) {
+    expect(await check(command), command).not.toBe('allow')
+  }
+})
+
+test('granting builtin cd does not grant a following git command in the new directory', async () => {
+  const context = {
+    getAppState: () => ({
+      toolPermissionContext: {
+        ...getEmptyToolPermissionContext(),
+        alwaysAllowRules: { session: ['Bash(builtin cd *)'] },
+      },
+    }),
+    options: { isNonInteractiveSession: true },
+    abortController: new AbortController(),
+  } as ToolUseContext
+  const result = await bashToolHasPermission(
+    { command: 'builtin cd src && git status --short' }, context,
+  )
+  expect(result.behavior).toBe('ask')
+  expect(isNormalizedCdCommand('builtin cd src')).toBe(true)
+  expect(isNormalizedCdCommand('echo builtin cd src')).toBe(false)
+})
 
 for (const command of ['cd sub | cd sub | echo ok', 'cd sub | git --version']) {
   test('pipeline deny precedes the directory change prompt for ' + command, async () => {
@@ -42,6 +135,29 @@ async function checkGlobPermission(command: string, rule = 'Read(./rules/**)') {
     } as ToolUseContext,
   )
 }
+
+test('separator options are not paths, while file operands still require approval', async () => {
+  for (const [tool, flag] of [['cut', '-d'], ['paste', '-d'], ['column', '-s']] as const) {
+    expect(PATH_EXTRACTORS[tool]([flag, '/', 'data'])).toEqual(['data'])
+    expect(PATH_EXTRACTORS[tool](['--', flag, '/'])).toEqual([flag, '/'])
+    expect((await checkGlobPermission(tool + ' ' + flag + ' / rules/file')).behavior).toBe('deny')
+  }
+  expect(PATH_EXTRACTORS.cut(['-d', '/', '-f', '1', 'in.txt'])).toEqual(['in.txt'])
+  expect(PATH_EXTRACTORS.paste(['--delimiters', '/', 'first', 'second'])).toEqual(['first', 'second'])
+})
+
+test('grep pattern files and search paths both participate in read checks', async () => {
+  for (const tool of ['grep', 'rg'] as const) {
+    for (const args of ['-f rules/a', '-frules/a', '--file=rules/a', '--file rules/a', '-if rules/a']) {
+      expect((await checkGlobPermission(tool + ' ' + args + ' example.txt')).behavior).toBe('deny')
+    }
+    expect(PATH_EXTRACTORS[tool](['-f', 'a', '--file=b', 'data'])).toEqual(['a', 'b', 'data'])
+    expect(PATH_EXTRACTORS[tool](['--', '-f', 'data'])).toEqual(['data'])
+    expect(PATH_EXTRACTORS[tool](['-e', '-f', 'data'])).toEqual(['data'])
+  }
+  expect(PATH_EXTRACTORS.grep(['-r', '-f', 'a'])).toEqual(['a', '.'])
+  expect(PATH_EXTRACTORS.rg(['-f', 'a'])).toEqual(['a', '.'])
+})
 
 for (const command of [
   'find . -name rules/*.txt',

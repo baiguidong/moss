@@ -1,0 +1,10 @@
+{
+  "id": "CC-277-373007a1c4",
+  "official": "2.1.346",
+  "rea": {
+    "key477bad": "ev_f0dc4e1fd7e8cfe5720ccd38b6cad43e4e688101749d0b7c6b938032ffa2d27b",
+    "doctor467menu468bad478": "ev_7f09804c56dabcec05c868700df6db1bf27251485fde541a7ad13ba3aea9cbc1"
+  },
+  "result": "非交互三版均完成。交互终端旧版退出 1，官方与新版都重新询问且默认选择否。测试标记只用于隔离环境。清理时 node-pty 辅助进程提示 AttachConsole failed，不据此判定后续退出。配置与备份 16 项 79 断言通过。",
+  "commit": "e3e53567"
+}

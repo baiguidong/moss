@@ -1,0 +1,13 @@
+{
+  "id": "CC-145-9e3cd79bd8",
+  "entry": "--resume",
+  "keys": [
+    "Ctrl+A",
+    "Enter"
+  ],
+  "rea": "ev_4e044924252e708115b4c9c9085aa43936276fd86dfe56d3f7d3207c9760fe4d",
+  "official": "cd ; claude",
+  "before": "cd && claude",
+  "fixed": "Set-Location -LiteralPath ; if ($?)",
+  "missingDirectoryInvoked": false
+}

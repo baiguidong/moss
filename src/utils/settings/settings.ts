@@ -466,13 +466,25 @@ function acquireSettingsLock(path: string): () => void {
   // Several cold Windows processes can each spend ~250ms validating their
   // first settings update. Keep the wait bounded even if a writer stalls.
   const deadline = performance.now() + (process.platform === 'win32' ? 2000 : 250)
+  let pendingDeleteRetries = 0
   let wait: Int32Array | undefined
   for (;;) {
     try {
       return lockSync(resolvedPath, { realpath: false })
     } catch (error) {
       const remaining = deadline - performance.now()
-      if (getErrnoCode(error) !== 'ELOCKED' || remaining <= 0) throw error
+      if (remaining <= 0) throw error
+      const code = getErrnoCode(error)
+      if (code !== 'ELOCKED') {
+        // Windows may briefly report EPERM while the previous writer's
+        // lock directory is pending deletion. Bound retries for real ACL errors.
+        if (
+          process.platform !== 'win32' || code !== 'EPERM' ||
+          (error as NodeJS.ErrnoException).syscall !== 'mkdir' ||
+          pendingDeleteRetries >= 3
+        ) throw error
+        pendingDeleteRetries++
+      }
       // This API is synchronous. Wait briefly for a competing process to finish.
       wait ??= new Int32Array(new SharedArrayBuffer(4))
       Atomics.wait(wait, 0, 0, Math.min(10, remaining))

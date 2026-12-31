@@ -1,4 +1,5 @@
-import { expect, test } from 'bun:test'
+import { expect, spyOn, test } from 'bun:test'
+import * as files from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -59,6 +60,54 @@ test('deletion rechecks the high water mark under the allocator lock', () => wit
   }
   expect(await deletion).toBe(true)
   expect(await createTask(id, pending)).toBe('20')
+}))
+
+test.skipIf(process.platform !== 'win32')('dependency cleanup retries transient Windows rename contention', () => withTaskList(async id => {
+  const removed = await createTask(id, pending)
+  const survivor = await createTask(id, { ...pending, blockedBy: [removed] })
+  using publish = spyOn(files, 'rename')
+    .mockRejectedValueOnce(Object.assign(new Error('busy'), { code: 'EPERM' }))
+    .mockRejectedValueOnce(Object.assign(new Error('busy'), { code: 'EBUSY' }))
+  expect(await deleteTask(id, removed)).toBe(true)
+  expect(publish).toHaveBeenCalledTimes(3)
+  expect((await getTask(id, survivor))?.blockedBy).toEqual([])
+}))
+
+test.skipIf(process.platform !== 'win32')('a retry preserves a replacement task record', () => withTaskList(async id => {
+  const task = await createTask(id, pending)
+  const path = getTaskPath(id, task)
+  const rename = files.rename
+  using publish = spyOn(files, 'rename').mockImplementationOnce(async () => {
+    await writeFile(path + '.new', JSON.stringify({ ...pending, id: task, subject: 'replacement' }))
+    await rename(path + '.new', path)
+    throw Object.assign(new Error('busy'), { code: 'EPERM' })
+  })
+  expect(await updateTask(id, task, { subject: 'stale' })).toBeNull()
+  expect(publish).toHaveBeenCalledTimes(1)
+  expect((await getTask(id, task))?.subject).toBe('replacement')
+}))
+
+test.skipIf(process.platform !== 'win32')('a retry cannot recreate a deleted task', () => withTaskList(async id => {
+  const task = await createTask(id, pending)
+  using publish = spyOn(files, 'rename').mockImplementationOnce(async () => {
+    await files.unlink(getTaskPath(id, task))
+    throw Object.assign(new Error('busy'), { code: 'EPERM' })
+  })
+  expect(await updateTask(id, task, { subject: 'stale' })).toBeNull()
+  expect(publish).toHaveBeenCalledTimes(1)
+  expect(await getTask(id, task)).toBeNull()
+}))
+
+test.skipIf(process.platform !== 'win32')('task rename retries are bounded and clean up staging files', () => withTaskList(async id => {
+  const task = await createTask(id, pending)
+  for (const [code, attempts] of [['EACCES', 5], ['ENOSPC', 1]] as const) {
+    const error = Object.assign(new Error(code), { code })
+    using publish = spyOn(files, 'rename').mockRejectedValue(error)
+    await expect(updateTask(id, task, { subject: 'not saved' })).rejects.toBe(error)
+    expect(publish).toHaveBeenCalledTimes(attempts)
+    expect((await getTask(id, task))?.subject).toBe(pending.subject)
+    expect((await files.readdir(getTasksDir(id))).filter(name => name.endsWith('.tmp'))).toEqual([])
+  }
 }))
 
 test('overlapping deletions retain the largest ID and remove dependencies from a shared survivor', () => withTaskList(async id => {

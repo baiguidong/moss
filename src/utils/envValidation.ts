@@ -15,8 +15,12 @@ export function validateBoundedIntEnvVar(
   if (!value) {
     return { effective: defaultValue, status: 'valid' }
   }
-  const parsed = parseInt(value, 10)
-  if (isNaN(parsed) || parsed <= 0) {
+  // Validate the entire token so "1e4" is not read as 1 and "60s" is rejected.
+  const token = value.trim()
+  const parsed = /^\+?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+|[kK])?$/.test(token)
+    ? Number(token.replace(/[kK]$/, 'e3'))
+    : NaN
+  if (!Number.isInteger(parsed) || parsed <= 0) {
     const result: EnvVarValidationResult = {
       effective: defaultValue,
       status: 'invalid',

@@ -1500,6 +1500,11 @@ export function isAllowlistedCommand(
       // allowlisted. Only for cmdlets — native exes don't have common params.
       const paramLower = paramName.toLowerCase()
       if (isCmdlet && COMMON_PARAMETERS.has(paramLower)) {
+        // Break can enter the debugger even on a read-only command.
+        if (paramLower === '-erroraction') {
+          const action = colonIndex > 0 ? arg.slice(colonIndex + 1) : cmd.args[i + 1]
+          if (action && /^['"]?break['"]?$/i.test(action)) return false
+        }
         continue
       }
       const isSafe = config.safeFlags.some(

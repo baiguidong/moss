@@ -1,5 +1,5 @@
 import chokidar, { type FSWatcher } from 'chokidar'
-import { stat } from 'fs/promises'
+import { lstat, stat } from 'fs/promises'
 import * as platformPath from 'path'
 import { getIsRemoteMode } from '../../bootstrap/state.js'
 import { registerCleanup } from '../cleanupRegistry.js'
@@ -61,7 +61,7 @@ const MDM_POLL_INTERVAL_MS = 30 * 60 * 1000 // 30 minutes
 const DELETION_GRACE_MS =
   FILE_STABILITY_THRESHOLD_MS + FILE_STABILITY_POLL_INTERVAL_MS + 200
 
-let watcher: FSWatcher | null = null
+let watchers: FSWatcher[] = []
 let mdmPollTimer: ReturnType<typeof setInterval> | null = null
 let lastMdmSnapshot: string | null = null
 let initialized = false
@@ -91,7 +91,7 @@ export async function initialize(): Promise<void> {
   // Register cleanup to properly dispose during graceful shutdown
   registerCleanup(dispose)
 
-  const { dirs, settingsFiles, dropInDir } = await getWatchTargets()
+  const { dirs, settingsFiles, linkedFiles, dropInDir } = await getWatchTargets()
   if (disposed) return // dispose() ran during the await
   if (dirs.length === 0) return
 
@@ -99,7 +99,7 @@ export async function initialize(): Promise<void> {
     `Watching for changes in setting files ${[...settingsFiles].join(', ')}...${dropInDir ? ` and drop-in directory ${dropInDir}` : ''}`,
   )
 
-  watcher = chokidar.watch(dirs, {
+  const options = {
     persistent: true,
     ignoreInitial: true,
     depth: 0, // Only watch immediate children, not subdirectories
@@ -109,7 +109,15 @@ export async function initialize(): Promise<void> {
       pollInterval:
         testOverrides?.pollInterval ?? FILE_STABILITY_POLL_INTERVAL_MS,
     },
+    ignorePermissionErrors: true,
+    atomic: true,
+  }
+  const directoryWatcher = chokidar.watch(dirs, {
+    ...options,
+    usePolling: false,
     ignored: (path, stats) => {
+      const normalized = platformPath.normalize(path)
+      if (linkedFiles.has(normalized)) return true
       // Ignore special file types (sockets, FIFOs, devices) - they cannot be watched
       // and will error with EOPNOTSUPP on macOS.
       if (stats && !stats.isFile() && !stats.isDirectory()) return true
@@ -121,7 +129,6 @@ export async function initialize(): Promise<void> {
       // Only watch known settings files, ignore everything else in the directory
       // Note: chokidar normalizes paths to forward slashes on Windows, so we
       // normalize back to native format for comparison
-      const normalized = platformPath.normalize(path)
       if (settingsFiles.has(normalized)) return false
       // Also accept .json files inside the managed-settings.d/ drop-in directory
       if (
@@ -133,15 +140,29 @@ export async function initialize(): Promise<void> {
       }
       return true
     },
-    // Additional options for stability
-    ignorePermissionErrors: true,
-    usePolling: false, // Use native file system events
-    atomic: true, // Handle atomic writes better
   })
 
-  watcher.on('change', handleChange)
-  watcher.on('unlink', handleDelete)
-  watcher.on('add', handleAdd)
+  watchers = [directoryWatcher]
+  if (linkedFiles.size) {
+    // A directory watch misses writes to targets in other directories.
+    // Poll only the configured names so replacements keep the original source.
+    watchers.push(chokidar.watch([...linkedFiles], {
+      ...options,
+      usePolling: true,
+      interval: options.awaitWriteFinish.pollInterval,
+    }))
+  }
+  for (const watcher of watchers) {
+    watcher.on('change', handleChange)
+    watcher.on('unlink', handleDelete)
+    watcher.on('add', handleAdd)
+  }
+}
+
+async function closeWatchers(): Promise<void> {
+  const active = watchers
+  watchers = []
+  await Promise.all(active.map(watcher => watcher.close()))
 }
 
 /**
@@ -161,9 +182,7 @@ export function dispose(): Promise<void> {
   lastMdmSnapshot = null
   clearInternalWrites()
   settingsChanged.clear()
-  const w = watcher
-  watcher = null
-  return w ? w.close() : Promise.resolve()
+  return closeWatchers()
 }
 
 /**
@@ -179,11 +198,13 @@ export const subscribe = settingsChanged.subscribe
 async function getWatchTargets(): Promise<{
   dirs: string[]
   settingsFiles: Set<string>
+  linkedFiles: Set<string>
   dropInDir: string | null
 }> {
   // Map from directory to all potential settings files in that directory
   const dirToSettingsFiles = new Map<string, Set<string>>()
   const dirsWithExistingFiles = new Set<string>()
+  const linkedFiles = new Set<string>()
 
   for (const source of SETTING_SOURCES) {
     // Skip flagSettings - they're provided via CLI and won't change during the session.
@@ -208,10 +229,12 @@ async function getWatchTargets(): Promise<{
 
     // Check if file exists - only watch directories that have at least one existing file
     try {
-      const stats = await stat(path)
-      if (stats.isFile()) {
-        dirsWithExistingFiles.add(dir)
-      }
+      const entry = await lstat(path)
+      if (entry.isSymbolicLink()) {
+        if (!(await stat(path)).isFile()) continue
+        linkedFiles.add(platformPath.normalize(path))
+      } else if (!entry.isFile()) continue
+      dirsWithExistingFiles.add(dir)
     } catch {
       // File doesn't exist, that's fine
     }
@@ -245,7 +268,7 @@ async function getWatchTargets(): Promise<{
     // Drop-in directory doesn't exist, that's fine
   }
 
-  return { dirs: [...dirsWithExistingFiles], settingsFiles, dropInDir }
+  return { dirs: [...dirsWithExistingFiles], settingsFiles, linkedFiles, dropInDir }
 }
 
 function settingSourceToConfigChangeSource(
@@ -284,9 +307,9 @@ function handleChange(path: string): void {
     applyExternalChange(path, source)
     return
   }
-  const activeWatcher = watcher
+  const activeWatchers = watchers
   void readInternalWriteStatus(path, hash).then(status => {
-    if (disposed || activeWatcher !== watcher || status === 'echo') return
+    if (disposed || activeWatchers !== watchers || status === 'echo') return
     if (status === 'absent') handleDelete(path)
     else applyExternalChange(path, source)
   })
@@ -493,9 +516,7 @@ export function resetForTesting(overrides?: {
   initialized = false
   disposed = false
   testOverrides = overrides ?? null
-  const w = watcher
-  watcher = null
-  return w ? w.close() : Promise.resolve()
+  return closeWatchers()
 }
 
 export const settingsChangeDetector = {

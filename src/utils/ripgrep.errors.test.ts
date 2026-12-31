@@ -1,11 +1,32 @@
 import { expect, spyOn, test } from 'bun:test'
 import * as childProcess from 'node:child_process'
+import { EventEmitter } from 'node:events'
+import { PassThrough } from 'node:stream'
 import { ripGrep, RipgrepSearchError, RipgrepTimeoutError, searchForTool } from './ripgrep.js'
 
 // Control process termination without creating a huge output file or waiting
 // for the production timeout. Successful/no-match paths use real rg elsewhere.
 async function withProcessResult(error: Partial<childProcess.ExecFileException>, stdout: string, run: () => Promise<void>, stderr = '') {
   const executionError = Object.assign(new Error('controlled process termination'), error)
+  if (process.platform === 'win32') {
+    const spawn = childProcess.spawn
+    const spy = spyOn(childProcess, 'spawn').mockImplementation(((file: string, args: string[], options: childProcess.SpawnOptions) => {
+      if (args?.at(-1) !== '/test') return spawn(file, args, options)
+      const child = Object.assign(new EventEmitter(), {
+        stdout: new PassThrough(),
+        stderr: new PassThrough(),
+      })
+      queueMicrotask(() => {
+        child.stdout.write(stdout)
+        child.stderr.write(stderr)
+        if (typeof error.code === 'string') child.emit('error', executionError)
+        else child.emit('close', error.code ?? null, error.signal ?? null)
+      })
+      return child as unknown as childProcess.ChildProcess
+    }) as typeof childProcess.spawn)
+    try { await run() } finally { spy.mockRestore() }
+    return
+  }
   const spy = spyOn(childProcess, 'execFile').mockImplementation(((...args: any[]) => {
     const callback = args.at(-1)
     queueMicrotask(() => {

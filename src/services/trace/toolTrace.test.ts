@@ -25,7 +25,12 @@ test('records actual execution interval and result failure without recording too
   const f = await fixture()
   const result = { message: { type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 'tool', is_error: true, content: 'private result' }] } } }
   await withTraceScope(f.directory, async () => {
-    const updates = async function* () { await new Promise(resolve => setTimeout(resolve, 15)); yield result }
+    const updates = async function* () {
+      // Windows timers can fire before the corresponding wall-clock tick.
+      const deadline = Date.now() + 15
+      while (Date.now() < deadline) await Bun.sleep(5)
+      yield result
+    }
     const received = []
     for await (const update of traceToolExecution({ id: 'tool', name: 'Read' }, 'session', updates())) received.push(update)
     expect(received).toEqual([result])

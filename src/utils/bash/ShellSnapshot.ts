@@ -1,5 +1,4 @@
 import { execFile } from 'child_process'
-import { execa } from 'execa'
 import { mkdir, stat } from 'fs/promises'
 import * as os from 'os'
 import { join } from 'path'
@@ -214,6 +213,20 @@ export function getUserSnapshotContent(configFile: string): string {
         typeset -f "$func" >> "$SNAPSHOT_FILE"
       done
     `
+  } else if (getPlatform() === 'windows') {
+    // Forking base64 per function can exhaust the snapshot deadline in Git Bash.
+    content += `
+      echo "# Functions" >> "$SNAPSHOT_FILE"
+      encoded_func=$(
+        while IFS= read -r func; do
+          [[ "$func" == _[!_]* ]] && continue
+          builtin declare -f -- "$func"
+        done < <(compgen -A function) | base64
+      )
+      if [[ -n "$encoded_func" ]]; then
+        echo "eval -- ${LITERAL_BACKSLASH}"${LITERAL_BACKSLASH}$(echo '$encoded_func' | base64 -d)${LITERAL_BACKSLASH}" > /dev/null 2>&1" >> "$SNAPSHOT_FILE"
+      fi
+    `
   } else {
     content += `
       echo "# Functions" >> "$SNAPSHOT_FILE"
@@ -242,7 +255,8 @@ export function getUserSnapshotContent(configFile: string): string {
     content += `
       echo "# Shell Options" >> "$SNAPSHOT_FILE"
       shopt -p | head -n 1000 >> "$SNAPSHOT_FILE"
-      set -o | grep "on" | awk '{print "set -o " $1}' | head -n 1000 >> "$SNAPSHOT_FILE"
+      # Match the state column only: both onecmd and monitor contain "on".
+      set -o | awk '$2 == "on" {print "set -o " $1}' | head -n 1000 >> "$SNAPSHOT_FILE"
       echo "shopt -s expand_aliases" >> "$SNAPSHOT_FILE"
     `
   }
@@ -254,7 +268,8 @@ export function getUserSnapshotContent(configFile: string): string {
       # Git Bash automatically creates aliases like "alias node='winpty node.exe'" for
       # programs that need Win32 Console in mintty, but winpty fails when there's no TTY
       if [[ "$OSTYPE" == "msys" ]] || [[ "$OSTYPE" == "cygwin" ]]; then
-        alias | grep -v "='winpty " | sed 's/^alias //g' | sed 's/^/alias -- /' | head -n 1000 >> "$SNAPSHOT_FILE"
+        # An empty result is normal. grep -v would fail under set -eo pipefail.
+        alias | sed -e "/='winpty /d" -e 's/^alias //' -e 's/^/alias -- /' | head -n 1000 >> "$SNAPSHOT_FILE"
       elif [[ -n "\${BASH_VERSION:-}" ]]; then
         # A single alias definition may span several lines. Limit names, not lines.
         while IFS= read -r name; do
@@ -273,21 +288,7 @@ export function getUserSnapshotContent(configFile: string): string {
  * Generates Claude Code specific snapshot content
  * This content is always included regardless of user configuration
  */
-async function getClaudeCodeSnapshotContent(): Promise<string> {
-  // Get the appropriate PATH based on platform
-  let pathValue = process.env.PATH
-  if (getPlatform() === 'windows') {
-    // On Windows with git-bash, read the Cygwin PATH
-    const cygwinResult = await execa('echo $PATH', {
-      shell: true,
-      reject: false,
-    })
-    if (cygwinResult.exitCode === 0 && cygwinResult.stdout) {
-      pathValue = cygwinResult.stdout.trim()
-    }
-    // Fall back to process.env.PATH if we can't get Cygwin PATH
-  }
-
+function getClaudeCodeSnapshotContent(): string {
   const rgIntegration = createRipgrepShellIntegration()
 
   let content = ''
@@ -336,12 +337,13 @@ FIND_GREP_FUNC_END
     `
   }
 
-  // Add PATH to the file
-  content += `
-
-      # Add PATH to the file
-      echo "export PATH=${quote([pathValue || ''])}" >> "$SNAPSHOT_FILE"
-  `
+  // Git Bash converts the inherited Windows PATH on each launch. Replaying
+  // a native semicolon-separated PATH here breaks command lookup.
+  if (getPlatform() !== 'windows') {
+    content += `
+      echo "export PATH=${quote([process.env.PATH || ''])}" >> "$SNAPSHOT_FILE"
+    `
+  }
 
   return content
 }
@@ -349,11 +351,11 @@ FIND_GREP_FUNC_END
 /**
  * Creates the appropriate shell script for capturing environment
  */
-async function getSnapshotScript(
+function getSnapshotScript(
   shellPath: string,
   snapshotFilePath: string,
   configFileExists: boolean,
-): Promise<string> {
+): string {
   const configFile = getConfigFile(shellPath)
   const isZsh = configFile.endsWith('.zshrc')
 
@@ -364,7 +366,7 @@ async function getSnapshotScript(
       ? // we need to manually force alias expansion in bash - normally `getUserSnapshotContent` takes care of this
         'echo "shopt -s expand_aliases" >> "$SNAPSHOT_FILE"'
       : ''
-  const claudeCodeContent = await getClaudeCodeSnapshotContent()
+  const claudeCodeContent = getClaudeCodeSnapshotContent()
 
   const script = `SNAPSHOT_FILE=${quote([snapshotFilePath])}
       ${configFileExists ? `source "${configFile}" < /dev/null` : '# No user config file to source'}
@@ -456,7 +458,7 @@ export const createAndSaveSnapshot = async (
       // Ensure snapshots directory exists
       await mkdir(snapshotsDir, { recursive: true })
 
-      const snapshotScript = await getSnapshotScript(
+      const snapshotScript = getSnapshotScript(
         binShell,
         shellSnapshotPath,
         configFileExists,

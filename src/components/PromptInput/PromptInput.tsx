@@ -733,7 +733,7 @@ function PromptInput({
 
     // Push current state to buffer before making changes
     if (input !== processedValue) {
-      pushToBuffer(input, cursorOffset, pastedContents);
+      pushToBuffer(input, cursorOffset, pastedContents, processedValue.length < input.length);
     }
 
     // Deselect footer items when user types

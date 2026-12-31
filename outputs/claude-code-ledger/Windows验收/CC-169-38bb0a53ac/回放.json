@@ -1,0 +1,42 @@
+{
+  "id": "CC-169-38bb0a53ac",
+  "official": "2.1.346 win32",
+  "rea": {
+    "scan4020": "ev_57ed2dc34b3fd043c9c309fd744939da22d5227ff25388e0b14ddcfc776ccb3d",
+    "scan402200": "ev_28c2a2957cfe7fa30809185f1386b85b197079d4c1fd6d53f5250005ecd10473",
+    "scan4021000": "ev_cb4beb534166332c34d4db78e33a11f7c281a4e562b7280289f8fda0cc8a795e"
+  },
+  "distinctNames": [
+    0,
+    200,
+    1000
+  ],
+  "requestMs": {
+    "up": [
+      1419,
+      1695,
+      3139
+    ],
+    "before": [
+      5955,
+      7246,
+      10329
+    ],
+    "fixed": [
+      6211,
+      6723,
+      8259
+    ]
+  },
+  "debugScan1000Ms": {
+    "before": 4231,
+    "discardedNative": 5310,
+    "fixed": 2087
+  },
+  "electron": {
+    "names": 1000,
+    "text": "PATH400",
+    "exit": 0
+  },
+  "commit": "097d0949"
+}

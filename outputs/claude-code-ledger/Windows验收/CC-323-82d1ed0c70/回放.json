@@ -1,0 +1,42 @@
+{
+  "id": "CC-323-82d1ed0c70",
+  "official": "2.1.346 win32",
+  "rea": {
+    "list442open": "ev_796e325650a6477f86ce89188fa59a40c1f74490eacb9f7c2830b81e1dc48baf",
+    "list442deny": "ev_8b43accc2fbbc50ce94dc92d4f81db24b9a2879d91c2992c52a37615151b6b50"
+  },
+  "moss": "ad3fe98d",
+  "order": [
+    "cat public",
+    "cat private",
+    "cat both",
+    "cat glob",
+    "head glob",
+    "wc both",
+    "tail both",
+    "cat public twice"
+  ],
+  "denyPrivate": {
+    "official": [
+      "read",
+      "deny",
+      "deny",
+      "read",
+      "read",
+      "deny",
+      "deny",
+      "read"
+    ],
+    "mossBothModes": [
+      "read",
+      "deny",
+      "deny",
+      "ask",
+      "ask",
+      "deny",
+      "deny",
+      "read"
+    ]
+  },
+  "requestsEach": 9
+}

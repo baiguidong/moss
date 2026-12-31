@@ -1,0 +1,22 @@
+{
+  "id": "CC-326-3218abeefc",
+  "rea": {
+    "invalid473": "ev_f9a9408bc87601c20e4e9d5f1c089ae731089f6353c5867f65c38252c8f96764",
+    "invalid474": "ev_0bfb190e11f0828e898da2e81aaf021eba0b38f4c7b7aa43356332942323bc41"
+  },
+  "grep": [
+    "match",
+    "invalid group",
+    "invalid class",
+    "match"
+  ],
+  "settings": {
+    "included": [
+      "KEEP474"
+    ],
+    "excluded": [
+      "SKIP474"
+    ]
+  },
+  "marketplaceTested": false
+}

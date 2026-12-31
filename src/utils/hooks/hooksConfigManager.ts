@@ -271,37 +271,10 @@ export function groupHooksByEventAndMatcher(
   appState: AppState,
   toolNames: string[],
 ): Record<HookEvent, Record<string, IndividualHookConfig[]>> {
-  const grouped: Record<HookEvent, Record<string, IndividualHookConfig[]>> = {
-    PreToolUse: {},
-    PostToolUse: {},
-    PostToolUseFailure: {},
-    PermissionDenied: {},
-    Notification: {},
-    UserPromptSubmit: {},
-    SessionStart: {},
-    SessionEnd: {},
-    Stop: {},
-    StopFailure: {},
-    SubagentStart: {},
-    SubagentStop: {},
-    PreCompact: {},
-    PostCompact: {},
-    PermissionRequest: {},
-    Setup: {},
-    TeammateIdle: {},
-    TaskCreated: {},
-    TaskCompleted: {},
-    Elicitation: {},
-    ElicitationResult: {},
-    ConfigChange: {},
-    WorktreeCreate: {},
-    WorktreeRemove: {},
-    InstructionsLoaded: {},
-    CwdChanged: {},
-    FileChanged: {},
-  }
-
   const metadata = getHookEventMetadata(toolNames)
+  // Matcher names are arbitrary strings, including "__proto__" and "constructor".
+  const grouped: Record<HookEvent, Record<string, IndividualHookConfig[]>> =
+    Object.fromEntries(Object.keys(metadata).map(event => [event, Object.create(null)]))
 
   // Include hooks from settings files
   getAllHooks(appState).forEach(hook => {

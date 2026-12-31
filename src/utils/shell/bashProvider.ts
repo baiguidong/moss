@@ -239,6 +239,9 @@ export async function createBashShellProvider(
         // heredocs work in sandboxed zsh commands.
         // Safe to set unconditionally — non-zsh shells ignore TMPPREFIX.
         env.TMPPREFIX = posixJoin(posixTmpDir, 'zsh')
+      } else if (getPlatform() === 'windows' && !process.env.TMPDIR) {
+        // Git Bash can inherit TEMP and TMP without defining TMPDIR.
+        env.TMPDIR = windowsPathToPosixPath(osTmpdir())
       }
       // Apply session env vars set via /env (child processes only, not the REPL)
       for (const [key, value] of getSessionEnvVars()) {

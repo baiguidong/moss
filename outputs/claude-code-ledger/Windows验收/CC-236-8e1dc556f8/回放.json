@@ -1,0 +1,12 @@
+{
+  "id": "CC-236-8e1dc556f8",
+  "rea": "ev_efee2b1455d9aba4c1d8e0ce857f66409ce1410448ece5630cb7d52472b0f860",
+  "fixture": "invalid pwsh.exe on temporary PATH",
+  "mode": "bypassPermissions",
+  "before": "Exit code 126 + user interruption + spawn UNKNOWN",
+  "fixed": "spawn UNKNOWN",
+  "cdp": "error then successful read",
+  "nextRead": "NEXT387",
+  "cliExit": 0,
+  "commit": "c7ffd375"
+}

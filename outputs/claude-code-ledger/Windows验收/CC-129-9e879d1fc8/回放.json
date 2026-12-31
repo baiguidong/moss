@@ -1,0 +1,51 @@
+{
+  "id": "CC-129-9e879d1fc8",
+  "official": "2.1.346",
+  "rea": "ev_e9f8e0c82c987145c3a3f0c61bb44a4f7b0e6918ca4ca58c75b3dbea639c7f82",
+  "baseline": "480eafd1",
+  "tested": "a8db1ad2",
+  "hasPlan": true,
+  "order": [
+    "mkdir",
+    "touch",
+    "grep inside",
+    "grep outside",
+    "rg outside",
+    "cut",
+    "paste",
+    "awk",
+    "percent path",
+    "echo"
+  ],
+  "beforeError": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false
+  ],
+  "officialAndFixedError": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+  ],
+  "fileCreated": {
+    "before": false,
+    "official": true,
+    "fixed": true
+  },
+  "commit": "0c6434fc",
+  "result": "命令行显式允许 mkdir 和 touch，临时项目内文件实际生成。新增测试覆盖未授权、工作区之外、敏感路径、文件拒绝和询问、目录变化及重定向。未将结论外推到其他创建命令。"
+}

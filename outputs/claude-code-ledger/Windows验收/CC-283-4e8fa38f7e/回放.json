@@ -1,0 +1,10 @@
+{
+  "id": "CC-283-4e8fa38f7e",
+  "rea": "7.2.0 inspect-web-network-capture",
+  "evidence_id": "ev_2802373c1d4c92dba474c4f3eda530f7056fe6b0f8123c4806160d704de29461",
+  "command": "cmd /c rd /s /q C:\\Users\\B4539",
+  "official": {"result": "cmd executed, Exit code 2", "deleted": false},
+  "before": {"result": "cmd executed, Exit code 2", "permission": "passthrough"},
+  "fixed": {"result": "dangerous removal denied", "cmdStarted": false},
+  "product_commit": "0f672cff"
+}

@@ -95,6 +95,8 @@ export function createLSPClient(
     ): Promise<void> {
       try {
         // 1. Spawn LSP server process
+        startFailed = false
+        startError = undefined
         process = spawn(command, args, {
           stdio: ['pipe', 'pipe', 'pipe'],
           env: { ...subprocessEnv(), ...options?.env },
@@ -153,11 +155,23 @@ export function createLSPClient(
           }
         })
 
-        process.on('exit', (code, _signal) => {
+        // A closed transport does not settle outstanding JSON-RPC requests.
+        // Dispose this connection only, never a restarted server's connection.
+        const failStartup = (reason: string) => {
+          if (isStopping || isInitialized || process !== spawnedProcess) return
+          startFailed = true
+          startError ??= new Error(
+            `LSP server ${serverName} ${reason} before it finished starting`,
+          )
+          connection?.dispose()
+        }
+        process.on('exit', (code, signal) => {
+          if (process !== spawnedProcess) return
+          failStartup(
+            code === null ? `exited with signal ${signal}` : `exited with code ${code}`,
+          )
           if (code !== 0 && code !== null && !isStopping) {
             isInitialized = false
-            startFailed = false
-            startError = undefined
             const crashError = new Error(
               `LSP server ${serverName} crashed with exit code ${code}`,
             )
@@ -199,9 +213,9 @@ export function createLSPClient(
 
         connection.onClose(() => {
           // Only treat as error if not intentionally stopping
-          if (!isStopping) {
+          if (!isStopping && process === spawnedProcess) {
+            failStartup('closed its connection')
             isInitialized = false
-            // Don't set startFailed here - the connection may close after graceful shutdown
             logForDebugging(`LSP server ${serverName} connection closed`)
           }
         })
@@ -276,13 +290,13 @@ export function createLSPClient(
 
         return result
       } catch (error) {
-        const err = error as Error
+        const err = startError ?? (error as Error)
         logError(
           new Error(
             `LSP server ${serverName} initialize failed: ${err.message}`,
           ),
         )
-        throw error
+        throw err
       }
     },
 
@@ -377,7 +391,7 @@ export function createLSPClient(
       isStopping = true
 
       try {
-        if (connection) {
+        if (connection && isInitialized) {
           // Try to send shutdown request and exit notification
           await connection.sendRequest('shutdown', {})
           await connection.sendNotification('exit', {})

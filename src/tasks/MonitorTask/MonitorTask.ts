@@ -138,6 +138,8 @@ export async function startMonitorTask(
     });
     if (input.maxEvents !== undefined && eventCount >= input.maxEvents) {
       eventLimitReached = true;
+      // A partial line left by this chunk must not be sent on process exit.
+      lineBuffer = "";
       commandRef?.kill();
     }
   };
@@ -154,6 +156,7 @@ export async function startMonitorTask(
         input.sandboxConfig !== undefined ||
         shouldUseSandbox({ command: input.command }),
       onStdout(data) {
+        if (eventLimitReached || finalized) return;
         lineBuffer += data;
         const consumed = consumeMonitorLines(lineBuffer);
         lineBuffer = consumed.remainder;

@@ -13,7 +13,7 @@ import * as config from './hooks/hooksConfigSnapshot.js'
 async function preTool(stdout: string, status: number, extra: string[] = [], tool = 'Read', matcher = tool) {
   const commands = [`echo '${stdout}'; echo blocked-marker >&2; exit ${status}`, ...extra]
   using snapshot = spyOn(config, 'getHooksConfigFromSnapshot').mockReturnValue({
-    PreToolUse: [{ matcher, hooks: commands.map(command => ({ type: 'command' as const, command })) }],
+    PreToolUse: [{ matcher, hooks: commands.map(command => ({ type: 'command' as const, shell: 'bash' as const, command })) }],
   })
   using enabled = spyOn(config, 'shouldDisableAllHooksIncludingManaged').mockReturnValue(false)
   using headless = spyOn(state, 'getIsNonInteractiveSession').mockReturnValue(true)
@@ -27,6 +27,55 @@ async function preTool(stdout: string, status: number, extra: string[] = [], too
   for await (const result of executePreToolHooks(tool, 'call', input, context)) results.push(result)
   return results
 }
+
+test.skipIf(process.platform !== 'win32')('PowerShell hooks preserve a final native exit 2 after script declarations', async () => {
+  using enabled = spyOn(config, 'shouldDisableAllHooksIncludingManaged').mockReturnValue(false)
+  using headless = spyOn(state, 'getIsNonInteractiveSession').mockReturnValue(true)
+  const context = {
+    getAppState: () => ({ sessionHooks: new Map() }),
+    options: {},
+    abortController: new AbortController(),
+  } as unknown as ToolUseContext
+  const blocked = async (command: string) => {
+    using snapshot = spyOn(config, 'getHooksConfigFromSnapshot').mockReturnValue({
+      PreToolUse: [{ matcher: 'Write', hooks: [{ type: 'command', shell: 'powershell', command }] }],
+    })
+    for await (const result of executePreToolHooks('Write', 'call', {}, context)) {
+      if (result.blockingError) return true
+    }
+    return false
+  }
+  const program = 'cmd.exe /c exit 2'
+  expect(await blocked('param()\n' + program + ' # end')).toBe(true)
+  expect(await blocked('using namespace System\n' + program)).toBe(true)
+  expect(await blocked(program + '; Write-Output ok')).toBe(false)
+  expect(await blocked('cmd.exe /c exit 1')).toBe(false)
+}, 60000)
+
+test.skipIf(process.platform !== 'win32')('default Windows approval hooks invoke a quoted executable and arguments', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'moss hook '))
+  try {
+    const script = join(root, 'block.cjs')
+    await writeFile(script, "console.error('quoted-hook-block'); process.exit(2)")
+    using snapshot = spyOn(config, 'getHooksConfigFromSnapshot').mockReturnValue({
+      PreToolUse: [{ matcher: 'Write', hooks: [{ type: 'command', command: `"node" "${script}"` }] }],
+    })
+    using enabled = spyOn(config, 'shouldDisableAllHooksIncludingManaged').mockReturnValue(false)
+    using headless = spyOn(state, 'getIsNonInteractiveSession').mockReturnValue(true)
+    const context = {
+      getAppState: () => ({ sessionHooks: new Map() }),
+      options: {},
+      abortController: new AbortController(),
+    } as unknown as ToolUseContext
+    const results = []
+    for await (const result of executePreToolHooks('Write', 'quoted-test', {}, context)) {
+      if (result.blockingError) results.push(result.blockingError.blockingError)
+    }
+    expect(results.join(' ')).toContain('quoted-hook-block')
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+}, 30000)
 
 test('Monitor honors Bash-only blocks and prompts but not permission grants or rewrites', async () => {
   for (const decision of ['deny', 'ask', 'allow']) {
@@ -59,8 +108,8 @@ test('a late Bash allow cannot erase a Monitor rewrite', async () => {
   } })
   using snapshot = spyOn(config, 'getHooksConfigFromSnapshot').mockReturnValue({
     PreToolUse: [
-      { matcher: 'Monitor', hooks: [{ type: 'command', command: `echo '${reply('echo monitor')}'` }] },
-      { matcher: 'Bash', hooks: [{ type: 'command', command: `sleep 0.1 && echo '${reply('echo bash')}'` }] },
+      { matcher: 'Monitor', hooks: [{ type: 'command', shell: 'bash', command: `echo '${reply('echo monitor')}'` }] },
+      { matcher: 'Bash', hooks: [{ type: 'command', shell: 'bash', command: `sleep 0.1 && echo '${reply('echo bash')}'` }] },
     ],
   })
   using enabled = spyOn(config, 'shouldDisableAllHooksIncludingManaged').mockReturnValue(false)
@@ -155,7 +204,7 @@ test('async hooks deliver single and multiline responses once, including after a
     '{"async":true}\n' + JSON.stringify(response, null, 2),
   ]) {
     using snapshot = spyOn(config, 'getHooksConfigFromSnapshot').mockReturnValue({
-      PreToolUse: [{ matcher: 'Read', hooks: [{ type: 'command', async: true, command: `echo '${output}'` }] }],
+      PreToolUse: [{ matcher: 'Read', hooks: [{ type: 'command', shell: 'bash', async: true, command: `echo '${output}'` }] }],
     })
     for await (const _ of executePreToolHooks('Read', 'call', {}, context)) { /* drain */ }
     for (let attempt = 0; attempt < 100; attempt++) {
@@ -182,7 +231,7 @@ test('async exit 2 reports stderr without blocking or replacing hook context', a
   for (const [code, json] of [[2, false], [2, true], [1, false]] as const) {
     const command = (json ? `echo '{"systemMessage":"prior"}'; ` : '') + `echo late-error >&2; exit ${code}`
     using snapshot = spyOn(config, 'getHooksConfigFromSnapshot').mockReturnValue({
-      PreToolUse: [{ matcher: 'Read', hooks: [{ type: 'command', async: true, command }] }],
+      PreToolUse: [{ matcher: 'Read', hooks: [{ type: 'command', shell: 'bash', async: true, command }] }],
     })
     for await (const result of executePreToolHooks('Read', 'call', {}, context)) {
       expect(result.blockingError).toBeUndefined()

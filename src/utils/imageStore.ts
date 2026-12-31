@@ -162,7 +162,7 @@ export async function cleanupOldImageCaches(): Promise<void> {
 
     try {
       const remaining = await fsImpl.readdir(baseDir)
-      if (remaining.length === 0) {
+      if (remaining.length === 0 && fsImpl.lstatSync(baseDir).isDirectory()) {
         await fsImpl.rmdir(baseDir)
       }
     } catch {

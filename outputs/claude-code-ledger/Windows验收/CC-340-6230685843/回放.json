@@ -1,0 +1,69 @@
+{
+  "id": "CC-340-6230685843",
+  "platform": "win32-x64",
+  "order": [
+    "@anthropic-ai/claude-code-win32-x64@2.1.346",
+    "Moss c2a1533d"
+  ],
+  "rea": "7.2.0 inspect-web-network-capture <gateway.har> har (normalized responses, native process exits collected separately)",
+  "cases": {
+    "children408": {
+      "rea": {
+        "child408pipe": "ev_473e350e4508fd8a32fd060375a9943502f625e069b2cf1ace41901bb1b2630d",
+        "child408big": "ev_8a48151c9675ded375bd4767cc413f5874b2e710210a4795516e23ecf8d457bd"
+      },
+      "order": [
+        "official",
+        "7c4f4d8"
+      ],
+      "childSleepSeconds": 22,
+      "pipe": {
+        "cliMs": [
+          4098,
+          7583
+        ],
+        "requestMs": [
+          200,
+          168
+        ],
+        "childAliveAtExit": [
+          true,
+          false
+        ]
+      },
+      "outputMiB": {
+        "cliMs": [
+          2071,
+          7942
+        ],
+        "requestMs": [
+          365,
+          313
+        ]
+      },
+      "exitEach": 0
+    },
+    "git": {
+      "python": "3.13.15",
+      "command": "git --version",
+      "tool": "mcp__local__gitcheck",
+      "cliExit": [
+        0,
+        0
+      ],
+      "gitExit": [
+        0,
+        0
+      ],
+      "modelRequests": [
+        2,
+        2
+      ],
+      "returned": [
+        "2.54.0.windows.1",
+        "2.54.0.windows.1"
+      ],
+      "evidence_id": "ev_b88d7520f23a8abf2adf92b418ff23e956e583c7a732fdc50dec430788e6447f"
+    }
+  }
+}
