@@ -86,6 +86,7 @@ export function createNativeVoiceInputController({
       if (event.type === 'helper-ready') {
         clearTimeout(timer);
         resolveReady();
+        sendControl({ child }, 'warm', { language: process.env.MOSS_VOICE_LANGUAGE || 'zh-CN' });
         return;
       }
       if (event.type === 'end' && active) {

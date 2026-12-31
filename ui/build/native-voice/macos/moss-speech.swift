@@ -13,6 +13,9 @@ var audioEngine: AVAudioEngine?
 var recognitionRequest: SFSpeechAudioBufferRecognitionRequest?
 var recognitionTask: SFSpeechRecognitionTask?
 var speechRecognizer: SFSpeechRecognizer?
+var speechRecognizerLanguage: String?
+var warmupRequest: SFSpeechAudioBufferRecognitionRequest?
+var warmupTask: SFSpeechRecognitionTask?
 var recognitionActive = false
 var recognitionGeneration = 0
 
@@ -51,6 +54,45 @@ func fail(_ code: String, _ message: String) {
   endRecognition()
 }
 
+func cancelWarmup() {
+  warmupRequest?.endAudio()
+  warmupRequest = nil
+  warmupTask?.cancel()
+  warmupTask = nil
+}
+
+func warmSpeech(language: String) {
+  guard !recognitionActive else { return }
+  guard SFSpeechRecognizer.authorizationStatus() == .authorized else { return }
+  guard let recognizer = SFSpeechRecognizer(locale: Locale(identifier: language)),
+        recognizer.isAvailable else { return }
+  speechRecognizer = recognizer
+  speechRecognizerLanguage = language
+  cancelWarmup()
+
+  let request = SFSpeechAudioBufferRecognitionRequest()
+  request.shouldReportPartialResults = false
+  if recognizer.supportsOnDeviceRecognition {
+    request.requiresOnDeviceRecognition = true
+  }
+  guard let format = AVAudioFormat(standardFormatWithSampleRate: 16000, channels: 1),
+        let silence = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 16000),
+        let samples = silence.floatChannelData?[0] else { return }
+  silence.frameLength = 16000
+  memset(samples, 0, Int(silence.frameLength) * MemoryLayout<Float>.size)
+  warmupRequest = request
+  warmupTask = recognizer.recognitionTask(with: request) { _, _ in
+    DispatchQueue.main.async {
+      if !recognitionActive {
+        warmupRequest = nil
+        warmupTask = nil
+      }
+    }
+  }
+  request.append(silence)
+  request.endAudio()
+}
+
 // Some Mac input devices expose a microphone array with three discrete channels.
 // Speech can accept these buffers without ever producing a transcription.
 func speechBuffer(_ input: AVAudioPCMBuffer) -> AVAudioPCMBuffer? {
@@ -77,7 +119,10 @@ func startRecognition(language: String) {
   recognitionGeneration += 1
   let generation = recognitionGeneration
   recognitionActive = true
-  speechRecognizer = SFSpeechRecognizer(locale: Locale(identifier: language))
+  if speechRecognizerLanguage != language {
+    speechRecognizer = SFSpeechRecognizer(locale: Locale(identifier: language))
+    speechRecognizerLanguage = language
+  }
   guard let speechRecognizer, speechRecognizer.isAvailable else {
     fail("unavailable", "系统语音识别服务不可用。")
     return
@@ -95,6 +140,7 @@ func startRecognition(language: String) {
     DispatchQueue.main.async {
       guard recognitionActive && generation == recognitionGeneration else { return }
       let engine = AVAudioEngine()
+      cancelWarmup()
       let request = SFSpeechAudioBufferRecognitionRequest()
       request.shouldReportPartialResults = true
       if speechRecognizer.supportsOnDeviceRecognition {
@@ -158,6 +204,9 @@ func startRecognition(language: String) {
 }
 
 writeEvent("helper-ready")
+DispatchQueue.main.async {
+  warmSpeech(language: Locale.current.identifier)
+}
 
 DispatchQueue.global(qos: .userInitiated).async {
   while let line = readLine(),
@@ -169,6 +218,8 @@ DispatchQueue.global(qos: .userInitiated).async {
           ?? ProcessInfo.processInfo.environment["MOSS_VOICE_LANGUAGE"]
           ?? "en-US"
         startRecognition(language: language)
+      } else if command.action == "warm" {
+        warmSpeech(language: command.language ?? Locale.current.identifier)
       } else if command.action == "stop" {
         if recognitionTask != nil {
           stopCapture()

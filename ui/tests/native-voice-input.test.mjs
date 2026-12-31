@@ -123,6 +123,14 @@ test('Mac system dictation keeps a late first transcript and bounds the remainin
   assert.equal(child.killed, true);
 });
 
+test('Mac helper starts an asynchronous language warmup before the first session', async t => {
+  const { controller, children } = voiceFixture(t, 'darwin');
+  await controller.status();
+  assert.deepEqual(JSON.parse(children[0].stdin.read()), {
+    action: 'warm', language: 'zh-CN',
+  });
+});
+
 test('a stalled start or stop cannot leave a session locked', async t => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const { controller, children, events } = voiceFixture(t);

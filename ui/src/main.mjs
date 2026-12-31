@@ -1071,6 +1071,9 @@ function markStartup(name) {
 app.whenReady().then(() => {
   powerMonitor.on('suspend', stallDiagnostics.suspend);
   powerMonitor.on('resume', stallDiagnostics.resume);
+  if (process.platform === 'darwin' && !isWebHost) {
+    void nativeVoiceInput.status().catch(() => undefined);
+  }
 });
 app.once('will-quit', () => { void stallDiagnostics.stop(); });
 app.once('will-quit', () => {
