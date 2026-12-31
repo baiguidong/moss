@@ -29,6 +29,7 @@ export const McpStdioServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('stdio').optional(), // Optional for backwards compatibility
     timeout: z.number().optional(),
+    bareElicitationCapability: z.boolean().optional(),
     alwaysLoad: z.boolean().optional(),
     command: z.string().min(1, 'Command cannot be empty'),
     args: z.array(z.string()).default([]),
@@ -82,6 +83,7 @@ export const McpSSEServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('sse'),
     timeout: z.number().optional(),
+    bareElicitationCapability: z.boolean().optional(),
     alwaysLoad: z.boolean().optional(),
     url: z.string(),
     headers: z.record(z.string(), z.string()).optional(),
@@ -118,6 +120,7 @@ export const McpHTTPServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('http'),
     timeout: z.number().optional(),
+    bareElicitationCapability: z.boolean().optional(),
     alwaysLoad: z.boolean().optional(),
     url: z.string(),
     headers: z.record(z.string(), z.string()).optional(),
@@ -131,6 +134,7 @@ export const McpWebSocketServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('ws'),
     timeout: z.number().optional(),
+    bareElicitationCapability: z.boolean().optional(),
     alwaysLoad: z.boolean().optional(),
     url: z.string(),
     headers: z.record(z.string(), z.string()).optional(),

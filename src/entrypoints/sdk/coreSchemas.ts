@@ -111,6 +111,7 @@ export const McpStdioServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('stdio').optional(), // Optional for backwards compatibility
     timeout: z.number().optional(),
+    bareElicitationCapability: z.boolean().optional(),
     alwaysLoad: z.boolean().optional(),
     command: z.string(),
     args: z.array(z.string()).optional(),
@@ -122,6 +123,7 @@ export const McpSSEServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('sse'),
     timeout: z.number().optional(),
+    bareElicitationCapability: z.boolean().optional(),
     alwaysLoad: z.boolean().optional(),
     url: z.string(),
     headers: z.record(z.string(), z.string()).optional(),
@@ -132,6 +134,7 @@ export const McpHttpServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('http'),
     timeout: z.number().optional(),
+    bareElicitationCapability: z.boolean().optional(),
     alwaysLoad: z.boolean().optional(),
     url: z.string(),
     headers: z.record(z.string(), z.string()).optional(),

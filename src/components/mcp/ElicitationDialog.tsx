@@ -1000,9 +1000,12 @@ function ElicitationURLDialog({
     message,
     url
   } = urlParams;
+  const { columns } = useTerminalSize();
+  const parsed = URL.parse(url);
+  const canOpen = parsed?.protocol === 'https:' || parsed?.protocol === 'http:';
   const [phase, setPhase] = useState<'prompt' | 'waiting'>('prompt');
   const phaseRef = useRef<'prompt' | 'waiting'>('prompt');
-  const [focusedButton, setFocusedButton] = useState<'accept' | 'decline' | 'open' | 'action' | 'cancel'>('accept');
+  const [focusedButton, setFocusedButton] = useState<'accept' | 'decline' | 'open' | 'action' | 'cancel'>(canOpen ? 'accept' : 'decline');
   const showCancel = waitingState?.showCancel ?? false;
   useNotifyAfterTimeout('Moss needs your input', 'elicitation_url_dialog');
   useRegisterOverlay('elicitation-url');
@@ -1027,19 +1030,13 @@ function ElicitationURLDialog({
     return () => signal.removeEventListener('abort', handleAbort);
   }, [signal, onResponse]);
 
-  // Parse URL to highlight the domain
-  let domain = '';
-  let urlBeforeDomain = '';
-  let urlAfterDomain = '';
-  try {
-    const parsed = new URL(url);
-    domain = parsed.hostname;
-    const domainStart = url.indexOf(domain);
-    urlBeforeDomain = url.slice(0, domainStart);
-    urlAfterDomain = url.slice(domainStart + domain.length);
-  } catch {
-    domain = url;
-  }
+  // Highlight the actual destination, even if the hostname also occurs
+  // in credentials. Limit the preview only, never the URL sent to the browser.
+  const domain = canOpen ? parsed.host : '';
+  const urlBeforeDomain = canOpen ? parsed.protocol + '//' : '';
+  const suffix = canOpen ? parsed.pathname + parsed.search + parsed.hash : parsed?.href ?? '';
+  const limit = Math.max(40, (columns - 6) * 3 - domain.length - urlBeforeDomain.length);
+  const urlAfterDomain = suffix.length > limit ? suffix.slice(0, limit - 1) + '…' : suffix;
 
   // Auto-dismiss when the server sends a completion notification (sets completed flag)
   useEffect(() => {
@@ -1048,16 +1045,21 @@ function ElicitationURLDialog({
     }
   }, [phase, event.completed, onWaitingDismiss, showCancel]);
   const handleAccept = useCallback(() => {
+    if (!canOpen || signal.aborted) return;
     void openBrowser(url);
     onResponse('accept');
     setPhase('waiting');
     phaseRef.current = 'waiting';
     setFocusedButton('open');
-  }, [onResponse, url]);
+  }, [canOpen, onResponse, signal, url]);
 
   // eslint-disable-next-line custom-rules/prefer-use-keybindings -- raw input for button navigation
   useInput((_input, key) => {
     if (phase === 'prompt') {
+      if (!canOpen) {
+        if (key.return) onResponse('decline');
+        return;
+      }
       if (key.leftArrow || key.rightArrow) {
         setFocusedButton(prev => prev === 'accept' ? 'decline' : 'accept');
         return;
@@ -1139,7 +1141,7 @@ function ElicitationURLDialog({
   }
   return <Dialog title={`MCP server \u201c${serverName}\u201d wants to open a URL`} subtitle={`\n${message}`} color="permission" onCancel={() => onResponse('cancel')} isCancelActive inputGuide={exitState_0 => exitState_0.pending ? <Text>Press {exitState_0.keyName} again to exit</Text> : <Byline>
             <ConfigurableShortcutHint action="confirm:no" context="Confirmation" fallback="Esc" description="cancel" />
-            <KeyboardShortcutHint shortcut="\u2190\u2192" action="switch" />
+            {canOpen && <KeyboardShortcutHint shortcut="←→" action="switch" />}
           </Byline>}>
       <Box flexDirection="column">
         <Box marginBottom={1} flexDirection="column">
@@ -1149,13 +1151,16 @@ function ElicitationURLDialog({
             {urlAfterDomain}
           </Text>
         </Box>
+        {!canOpen && <Text color="warning">Only HTTP and HTTPS links can be opened.</Text>}
         <Box>
-          <Text color="success">
-            {focusedButton === 'accept' ? figures.pointer : ' '}
-          </Text>
-          <Text bold={focusedButton === 'accept'} color={focusedButton === 'accept' ? 'success' : undefined} dimColor={focusedButton !== 'accept'}>
-            {' Accept  '}
-          </Text>
+          {canOpen && <>
+            <Text color="success">
+              {focusedButton === 'accept' ? figures.pointer : ' '}
+            </Text>
+            <Text bold={focusedButton === 'accept'} color={focusedButton === 'accept' ? 'success' : undefined} dimColor={focusedButton !== 'accept'}>
+              {' Accept  '}
+            </Text>
+          </>}
           <Text color="error">
             {focusedButton === 'decline' ? figures.pointer : ' '}
           </Text>

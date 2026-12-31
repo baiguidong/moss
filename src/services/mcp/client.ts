@@ -1035,6 +1035,11 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         }
       }
 
+      // Only the CLI offers URL prompts. Embedded hosts handle forms locally.
+      const cliElicitation = !getSessionRuntimeContext()
+      const bare = 'bareElicitationCapability' in serverRef && serverRef.bareElicitationCapability
+      const modes = { form: {}, url: {} }
+      const elicitation = cliElicitation && !bare ? modes : {}
       client = new Client(
         {
           name: 'moss',
@@ -1046,10 +1051,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         {
           capabilities: {
             roots: directoryLaunch?.roots ? {} : { listChanged: true },
-            // Empty object declares the capability. Sending {form:{},url:{}}
-            // breaks Java MCP SDK servers (Spring AI) whose Elicitation class
-            // has zero fields and fails on unknown properties.
-            elicitation: {},
+            elicitation,
           },
         },
       )
@@ -1144,6 +1146,9 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         await Promise.race([connectPromise, timeoutPromise, aborted]).finally(() => {
           if (abortConnect) controls.signal.removeEventListener('abort', abortConnect)
         })
+        // Older Spring AI servers only parse an empty handshake. The SDK
+        // consults this object again when dispatching incoming requests.
+        if (cliElicitation && bare) Object.assign(elicitation, modes)
         if (stderrOutput) {
           logMCPError(name, `Server stderr: ${stderrOutput}`)
           stderrOutput = '' // Release accumulated string to prevent memory growth

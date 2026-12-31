@@ -4,6 +4,21 @@ import { applyAppToolPolicy } from '../../utils/appToolPolicy.js'
 import { fetchToolsForClient } from './client.js'
 import { McpServerConfigSchema } from './types.js'
 
+test('legacy elicitation compatibility can be selected per server in file and SDK settings', () => {
+  for (const config of [
+    { command: 'node' }, { type: 'http', url: 'https://example.test' },
+    { type: 'sse', url: 'https://example.test' },
+  ]) {
+    for (const schema of [McpServerConfigSchema(), McpServerConfigForProcessTransportSchema()]) {
+      expect(schema.parse(config)).not.toHaveProperty('bareElicitationCapability')
+      for (const value of [true, false]) {
+        expect(schema.parse({ ...config, bareElicitationCapability: value })).toHaveProperty('bareElicitationCapability', value)
+      }
+      expect(schema.safeParse({ ...config, bareElicitationCapability: 'true' }).success).toBe(false)
+    }
+  }
+})
+
 test('server tool loading is optional and boolean in file and SDK configs', () => {
   for (const config of [
     { command: 'node' }, { type: 'http', url: 'https://example.test' },
