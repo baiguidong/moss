@@ -40,6 +40,13 @@ function unavailable(message, canFallback = true) {
   return Object.assign(new Error(message), { canFallback });
 }
 
+function isShellClose(action, { code, signal }) {
+  if (!['terminal', 'new', 'resume'].includes(action)) return false;
+  // A shell may report 128 + signal, or Windows STATUS_CONTROL_C_EXIT.
+  return ['SIGHUP', 'SIGINT', 'SIGTERM'].includes(signal)
+    || [129, 130, 143, 0xc000013a, -1073741510].includes(code);
+}
+
 export function createSystemTerminals({
   commands = systemTerminalCommands, open = invoke, timeoutMs, retryDelayMs = 5000, report, onFailure,
 } = {}) {
@@ -74,7 +81,8 @@ export function createSystemTerminals({
       channel?.destroy();
       releaseStage();
       runtime?.cleanup();
-      if (!started) reject(error || new Error('终端启动已取消。'));
+      if (!started && reason === 'window-closed') resolve({ ok: false });
+      else if (!started) reject(error || new Error('终端启动已取消。'));
       else if (error && !disposed) entry.onFailure?.(trace.snapshot(), error.message, reason);
     };
     entry.stop = (reason = 'host-quit') => finish(reason, reason === 'permission-revoked'
@@ -95,7 +103,9 @@ export function createSystemTerminals({
         const { shell, args, cwd, env } = runtime;
         socket.write(JSON.stringify({ shell, args, cwd, env, terminalId: trace.terminalId }) + '\n');
       } else if (socket === channel) {
-        if (message.event === 'started' && !started) {
+        if (message.event === 'window-closed') {
+          finish('window-closed', null, message);
+        } else if (message.event === 'started' && !started) {
           started = true;
           clearTimeout(timer);
           trace.record('process-started');
@@ -103,7 +113,7 @@ export function createSystemTerminals({
         } else if (message.event === 'failed' && !started) {
           finish('spawn-failed', unavailable('系统终端无法启动指定程序。'));
         } else if (message.event === 'exit' && started) {
-          const error = message.code === 0 ? null : new Error('终端进程异常退出。');
+          const error = message.code === 0 || isShellClose(launch.action, message) ? null : new Error('终端进程异常退出。');
           finish('process-exit', error, message);
         } else lost();
       }
@@ -127,9 +137,13 @@ export function createSystemTerminals({
         }
       });
       socket.on('error', () => socket.destroy());
-      socket.once('close', () => {
+      socket.once('close', hadError => {
         sockets.delete(socket);
-        if (socket === channel) lost();
+        if (socket !== channel || done) return;
+        // Windows can close the whole console before the helper can send its final event.
+        if (process.platform === 'win32' && started && !hadError && !buffer
+            && ['terminal', 'new', 'resume'].includes(launch.action)) finish('helper-disconnected');
+        else lost();
       });
     }
     function tryCommand(remaining) {

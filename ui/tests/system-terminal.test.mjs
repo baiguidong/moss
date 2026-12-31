@@ -132,6 +132,77 @@ test('exit after a committed handoff does not authorize a second launch', async 
   assert.ok(trace.some(e => e.event === 'helper-disconnected'));
 });
 
+test('closing a window signals the helper to release the child without reporting a failure',
+  { skip: process.platform === 'win32' }, async t => {
+    const { launch, commands, trace, report } = fixture(t);
+    const failures = [];
+    let helper;
+    const system = createSystemTerminals({ commands, report, onFailure: (...args) => failures.push(args),
+      open: command => (helper = spawn(command.file, command.args, { stdio: 'ignore' })) });
+    t.after(() => system.dispose());
+    await system.open({ ...launch, action: 'new', args: ['-e', 'setInterval(()=>{},1000)'] });
+    const exit = once(helper, 'exit');
+    helper.kill('SIGHUP');
+    assert.equal((await exit)[0], 0);
+    assert.equal(system.hasActive(), false);
+    assert.deepEqual(failures, []);
+    assert.ok(trace.some(e => e.event === 'window-closed' && e.signal === 'SIGHUP'));
+  });
+
+test('closing during startup cancels without offering another terminal', async t => {
+  const { launch, commands, trace, report } = fixture(t);
+  const system = createSystemTerminals({
+    commands, report, onFailure: () => assert.fail('unexpected failure dialog'),
+    open: command => {
+      const file = path.join(path.dirname(command.args[0]), 'handshake.json');
+      const { endpoint, nonce } = JSON.parse(fs.readFileSync(file, 'utf8'));
+      const socket = net.connect(endpoint, () => socket.write(JSON.stringify({ nonce }) + '\n'));
+      socket.once('data', () => socket.end('{"event":"window-closed","signal":"SIGHUP"}\n'));
+      return new EventEmitter();
+    },
+  });
+  t.after(() => system.dispose());
+  assert.deepEqual(await system.open({ ...launch, action: 'resume' }), { ok: false });
+  assert.equal(trace.at(-1).event, 'window-closed');
+  assert.equal(system.hasActive(), false);
+});
+
+test('closing started shells is quiet while unexpected failures still reach the desktop', { timeout: 10000 }, async t => {
+  const { launch, commands, report } = fixture(t);
+  for (const [action, exit, expected] of [
+    ['terminal', null, process.platform === 'win32' ? undefined : 'helper-disconnected'],
+    ['new', { code: 0 }], ['resume', { signal: 'SIGTERM' }],
+    ['terminal', { signal: 'SIGHUP' }], ['new', { code: 130 }], ['resume', { code: 0xc000013a }],
+    ['terminal', { code: 42 }, 'process-exit'], ['resume', { signal: 'SIGSEGV' }, 'process-exit'],
+    ['codex', { code: 130 }, 'process-exit'], ['codex', null, 'helper-disconnected'],
+  ]) {
+    const failures = [];
+    const finished = Promise.withResolvers();
+    const system = createSystemTerminals({
+      commands, report: event => {
+        report(event);
+        if (['helper-disconnected', 'process-exit'].includes(event.event)) finished.resolve();
+      },
+      onFailure: (_trace, _message, reason) => failures.push(reason),
+      open: command => {
+        const file = path.join(path.dirname(command.args[0]), 'handshake.json');
+        const { endpoint, nonce } = JSON.parse(fs.readFileSync(file, 'utf8'));
+        const socket = net.connect(endpoint, () => socket.write(JSON.stringify({ nonce }) + '\n'));
+        socket.once('data', () => {
+          socket.write('{"event":"started"}\n');
+          socket.end(exit ? JSON.stringify({ event: 'exit', ...exit }) + '\n' : '');
+        });
+        return new EventEmitter();
+      },
+    });
+    t.after(() => system.dispose());
+    await system.open({ ...launch, action });
+    await finished.promise;
+    assert.equal(system.hasActive(), false);
+    assert.deepEqual(failures, expected ? [expected] : []);
+  }
+});
+
 test('revocation disconnects the real helper and child, with no automatic restart', async t => {
   const { launch, commands, trace, report } = fixture(t);
   let allowed = true, helper;

@@ -9,12 +9,17 @@ let child;
 let socket;
 let finished = false;
 
-function disconnected() {
+function disconnected(signal) {
   if (finished) return;
   finished = true;
-  process.exitCode = 1;
-  console.error('\nMoss 终端连接已关闭，请从 Moss 重新打开终端。');
-  socket?.destroy();
+  if (signal === 'SIGHUP' || signal === 'SIGTERM') {
+    // Flush a close notification before tearing down the control channel.
+    if (socket?.writable) socket.end(JSON.stringify({ event: 'window-closed', signal }) + '\n');
+  } else {
+    process.exitCode = 1;
+    console.error('\nMoss 终端连接已关闭，请从 Moss 重新打开终端。');
+    socket?.destroy();
+  }
   if (child?.pid && child.exitCode === null && child.signalCode === null) {
     if (process.platform === 'win32') {
       const taskkill = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'taskkill.exe');
@@ -68,8 +73,8 @@ try {
   });
   // Interactive interrupts already reach the foreground process through the terminal.
   process.on('SIGINT', () => {});
-  process.on('SIGTERM', disconnected);
-  process.on('SIGHUP', disconnected);
+  process.on('SIGTERM', () => disconnected('SIGTERM'));
+  process.on('SIGHUP', () => disconnected('SIGHUP'));
 } catch {
   disconnected();
 }
