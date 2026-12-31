@@ -97,11 +97,12 @@ function sse(events: { type: string; [key: string]: unknown }[]): Response {
   )).join(''), { headers: { 'content-type': 'text/event-stream' } })
 }
 
-function captureHelperRequests(text: string, firstResponse?: Response) {
+function captureHelperRequests(text: string, ...responses: Response[]) {
   const requests: Record<string, unknown>[] = []
   fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(Object.assign(async (_input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
     requests.push(JSON.parse(String(init?.body)))
-    if (requests.length === 1 && firstResponse) return firstResponse
+    const response = responses.shift()
+    if (response) return response
     return sse([
       messageStart,
       { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } },
@@ -149,6 +150,61 @@ test('image size recovery omits only the rejected user turn and preserves later 
   expect(requests.map(request => JSON.stringify(request.messages).match(/b2xk|YmFk|bmV3/g)))
     .toEqual([['b2xk', 'YmFk'], ['b2xk'], ['b2xk', 'bmV3'], ['b2xk', 'bmV3']])
   expect(JSON.stringify(rejected.message)).toContain('YmFk')
+})
+
+test.each([
+  ['image', 0, false],
+  ['image', 1, true],
+  ['document', 1, false],
+] as const)('recovers the indexed %s at %i and remembers it after resume', async (kind, index, rejectBoth) => {
+  const reject = (i: number) => Response.json({
+    type: 'error', error: { type: 'invalid_request_error', message: `messages.2.content.${i}.${kind}: could not be processed` },
+  }, { status: 400 })
+  const requests = captureHelperRequests('done', reject(index), ...rejectBoth ? [reject(0)] : [])
+  const attachments = ['YWFh', 'YmJi'].map((data, i) => createUserMessage({
+    content: kind === 'image' ? [{
+      type: 'tool_result', tool_use_id: 'read-' + i, content: [
+        { type: 'image', source: { type: 'base64', media_type: 'image/png', data } },
+      ],
+    }] : [{ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data } }],
+    isMeta: kind === 'document',
+  }))
+  const history = [
+    createUserMessage({ content: 'inspect both' }),
+    createAssistantMessage({ content: kind === 'image' ? [0, 1].map(i => ({
+      type: 'tool_use' as const, id: 'read-' + i, name: 'Read', input: { file_path: '/tmp/' + i },
+    })) : 'ready' }),
+    ...attachments,
+  ]
+  for (let call = 0; call < 2; call++) {
+    for await (const reply of queryModelWithStreaming({
+      messages: [...history], systemPrompt: asSystemPrompt([]), thinkingConfig: { type: 'disabled' }, tools: [],
+      signal: new AbortController().signal,
+      options: {
+        model: 'fixture-model', isNonInteractiveSession: true, querySource: 'sdk',
+        agents: [], mcpTools: [], hasAppendSystemPrompt: false, effortScope: {},
+        getToolPermissionContext: async () => getEmptyToolPermissionContext(),
+      },
+    })) {
+      if (reply.type === 'assistant') {
+        expect(reply.isApiErrorMessage).not.toBe(true)
+        history.push(structuredClone(reply))
+      }
+    }
+    history.push(createUserMessage({ content: 'continue' }))
+  }
+  expect(requests).toHaveLength(rejectBoth ? 4 : 3)
+  expect(JSON.stringify(requests[1]?.messages)).not.toContain(index ? 'YmJi' : 'YWFh')
+  expect(JSON.stringify(requests[1]?.messages)).toContain(index ? 'YWFh' : 'YmJi')
+  for (const request of requests.slice(-2)) {
+    const sent = JSON.stringify(request.messages)
+    expect(sent).toContain('Do not retry reading')
+    expect(sent).not.toContain(index ? 'YmJi' : 'YWFh')
+    expect(sent.includes(index ? 'YWFh' : 'YmJi')).toBe(!rejectBoth)
+    if (kind === 'image') expect(sent.match(/"tool_use_id":"read-/g)).toHaveLength(2)
+  }
+  expect(JSON.stringify(attachments)).toContain('YmJi')
+  expect(JSON.stringify(attachments)).toContain('YWFh')
 })
 
 test('fast model title generation lets the endpoint choose reasoning and retains JSON output', async () => {

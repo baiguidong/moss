@@ -100,6 +100,7 @@ import { feature } from 'bun:bundle'
 import { ensureResponseId } from './responseIdentity.js'
 import { extractConnectionErrorDetails } from './errorUtils.js'
 import { normalizeToolImagesForModel } from './toolImageCompatibility.js'
+import { omitRejectedMedia, rejectedMediaKey } from './rejectedMedia.js'
 import type { ClientOptions } from '@anthropic-ai/sdk'
 import {
   APIConnectionTimeoutError,
@@ -1116,9 +1117,15 @@ async function* queryModel(
 > {
   const scope = options.effortScope
   let rejected = scope && rejectedImageTurns.get(scope)
+  const rejectedMedia = new Set<string>()
   // A resumed session has a fresh scope. Recover only IDs saved alongside
   // actual model replies, without mutating the stored user attachments.
   for (const message of messages) {
+    if (message.type === 'assistant' && Array.isArray(message.rejectedMedia)) {
+      for (const key of message.rejectedMedia) {
+        if (typeof key === 'string') rejectedMedia.add(key)
+      }
+    }
     if (message.type === 'assistant' && typeof message.rejectedImageTurn === 'string') {
       rejected ??= new Set<string>()
       rejected.add(message.rejectedImageTurn)
@@ -1129,6 +1136,7 @@ async function* queryModel(
       ? withoutTurnImages(message)
       : message)
   }
+  messages = omitRejectedMedia(messages, rejectedMedia)
   let latest: UserMessage | undefined
   for (let i = messages.length - 1; i >= 0; i--) {
     const message = messages[i]!
@@ -1138,33 +1146,32 @@ async function* queryModel(
       break
     }
   }
-  const canRetryImage = latest?.type === 'user' && Array.isArray(latest.message.content) &&
+  let canRetryImage = latest?.type === 'user' && Array.isArray(latest.message.content) &&
     latest.message.content.some((block: { type: string }) => block.type === 'image')
-  const result = yield* queryModelAttempt(
-    messages, systemPrompt, thinkingConfig, tools, signal, options, canRetryImage,
-  )
-  if (result === 'retry_without_images' && latest?.type === 'user' && !signal.aborted) {
-    if (scope) {
-      const turns = rejected ?? new Set<string>()
-      turns.add(latest.uuid)
-      rejectedImageTurns.set(scope, turns)
-    }
-    for await (const response of queryModelAttempt(
-      messages.map(m => m === latest ? withoutTurnImages(m) : m),
-      systemPrompt, thinkingConfig, tools, signal, options,
-    )) {
-      if (response.type === 'assistant') response.rejectedImageTurn = latest.uuid
-      yield response
-    }
-  }
-  if (result === 'retry_without_tool_search' && !signal.aborted) {
-    // Rebuild from the original input so deferred tools get their schemas
-    // and the synthetic list of searchable names isn't sent a second time.
-    yield* queryModelAttempt(
-      messages, systemPrompt, thinkingConfig,
-      tools.filter(t => !toolMatchesName(t, TOOL_SEARCH_TOOL_NAME)),
-      signal, options,
+  const removed: string[] = []
+  let rejectedTurn: string | undefined
+  while (true) {
+    const result = yield* queryModelAttempt(
+      messages, systemPrompt, thinkingConfig, tools, signal, options, canRetryImage, removed, rejectedTurn,
     )
+    if (!result || signal.aborted) return
+    if (result === 'retry_without_tool_search') {
+      // Rebuild without the search tool so deferred tools get their schemas.
+      tools = tools.filter(t => !toolMatchesName(t, TOOL_SEARCH_TOOL_NAME))
+    } else if (result === 'retry_without_images') {
+      if (!latest) return
+      rejectedTurn = latest.uuid
+      canRetryImage = false
+      if (scope) {
+        const turns = rejected ?? new Set<string>()
+        turns.add(rejectedTurn)
+        rejectedImageTurns.set(scope, turns)
+      }
+      messages = messages.map(m => m.type === 'user' && m.uuid === rejectedTurn ? withoutTurnImages(m) : m)
+    } else {
+      removed.push(result.rejectedMedia)
+      messages = omitRejectedMedia(messages, new Set([result.rejectedMedia]))
+    }
   }
 }
 
@@ -1176,9 +1183,11 @@ async function* queryModelAttempt(
   signal: AbortSignal,
   options: Options,
   canRetryImage = false,
+  removed: readonly string[] = [],
+  rejectedTurn?: string,
 ): AsyncGenerator<
   StreamEvent | AssistantMessage | SystemAPIErrorMessage,
-  void | 'retry_without_tool_search' | 'retry_without_images'
+  void | 'retry_without_tool_search' | 'retry_without_images' | { rejectedMedia: string }
 > {
   options = applySessionMossModel(options)
 
@@ -1963,12 +1972,15 @@ async function* queryModelAttempt(
   }
 
   const newMessages: AssistantMessage[] = []
+  let sentMessages: BetaMessageStreamParams['messages'] = []
   let missingSchemas: ReadonlySet<string> = new Set()
   function captureToolRequest(params: BetaMessageStreamParams) {
     missingSchemas = omittedToolSchemas(deferredToolNames, params.tools)
     captureAPIRequest(params, options.querySource)
   }
   function recordAssistantResponse(message: AssistantMessage) {
+    if (removed.length) message.rejectedMedia = removed
+    if (rejectedTurn) message.rejectedImageTurn = rejectedTurn
     if (newMessages.length === 0 && effortFallback && effortFallback.level !== initialEffort) {
       if (options.effortScope) {
         sessionEffortLimits.set(options.effortScope, { key: effortKey, level: effortFallback.level })
@@ -2055,6 +2067,7 @@ async function* queryModelAttempt(
         queryCheckpoint('query_client_creation_end')
 
         const params = paramsFromContext(context)
+        sentMessages = params.messages
         captureToolRequest(params)
 
         maxOutputTokens = params.max_tokens
@@ -3222,6 +3235,16 @@ async function* queryModelAttempt(
       }
 
       // Only retry a rejected request, never replay an accepted stream.
+      if (!streamResponse && !didFallBackToNonStreaming && !signal.aborted &&
+          error instanceof APIError && error.status === 400 &&
+          removed.length < API_MAX_MEDIA_PER_REQUEST) {
+        const body = error.error as { error?: { message?: unknown } } | undefined
+        const detail = body?.error?.message
+        if (typeof detail === 'string') {
+          const key = rejectedMediaKey(detail, sentMessages, messages)
+          if (key && !removed.includes(key)) return { rejectedMedia: key }
+        }
+      }
       if (
         canRetryImage &&
         !streamResponse &&

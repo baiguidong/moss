@@ -2178,6 +2178,7 @@ function recoverOrphanedParallelToolResults(
   // as the srcUUID, and --fork-session strips srcUUID but keeps parentUuid.
   const siblingsByMsgId = new Map<string, TranscriptMessage[]>()
   const toolResultsByAsst = new Map<UUID, TranscriptMessage[]>()
+  const pdfByResult = new Map<UUID, TranscriptMessage>()
   for (const m of messages.values()) {
     if (m.type === 'assistant' && m.message.id) {
       const group = siblingsByMsgId.get(m.message.id)
@@ -2192,6 +2193,14 @@ function recoverOrphanedParallelToolResults(
       const group = toolResultsByAsst.get(m.parentUuid)
       if (group) group.push(m)
       else toolResultsByAsst.set(m.parentUuid, [m])
+    } else if (
+      m.type === 'user' && m.isMeta && m.parentUuid &&
+      Array.isArray(m.message.content) && m.message.content.length === 1 &&
+      m.message.content[0]?.type === 'document'
+    ) {
+      // Read stores its PDF in a separate meta message immediately after
+      // the tool result. Restoring only the receipt loses the document.
+      pdfByResult.set(m.parentUuid, m)
     }
   }
 
@@ -2225,7 +2234,12 @@ function recoverOrphanedParallelToolResults(
     orphanedTRs.sort((a, b) => a.timestamp.localeCompare(b.timestamp))
 
     const anchor = anchorByMsgId.get(msgId)!
-    const recovered = [...orphanedSiblings, ...orphanedTRs]
+    const recovered = [...orphanedSiblings]
+    for (const tr of orphanedTRs) {
+      recovered.push(tr)
+      const pdf = pdfByResult.get(tr.uuid)
+      if (pdf && !seen.has(pdf.uuid)) recovered.push(pdf)
+    }
     for (const r of recovered) seen.add(r.uuid)
     recoveredCount += recovered.length
     inserts.set(anchor.uuid, recovered)

@@ -395,6 +395,26 @@ function restoreChain(messages: TranscriptMessage[], leaf: TranscriptMessage) {
   return { chain, incomplete }
 }
 
+it('restores the PDF attached to an off-chain parallel result without reviving sibling user prompts', () => {
+  const call = { ...transcriptEntry(1), type: 'assistant', message: { id: 'round', content: [
+    { type: 'tool_use', id: 'first' }, { type: 'tool_use', id: 'last' },
+  ] } } as TranscriptMessage
+  const result = (id: string) => ({ ...transcriptEntry(2, call.uuid), type: 'user',
+    message: { content: [{ type: 'tool_result', tool_use_id: id }] },
+  } as TranscriptMessage)
+  const pdf = (parent: TranscriptMessage) => ({
+    ...transcriptEntry(3, parent.uuid), isMeta: true, message: { content: [{ type: 'document' }] },
+  } as TranscriptMessage)
+  const a = result('first')
+  const b = result('last')
+  const first = pdf(a)
+  const last = pdf(b)
+  const branch = transcriptEntry(4, a.uuid)
+  const entries = [call, a, first, b, last, branch, pdf(branch), { ...pdf(a), isMeta: false }]
+  const { chain } = restoreChain(entries, last)
+  expect(chain.map(m => m.uuid)).toEqual([call, a, first, b, last].map(m => m.uuid))
+})
+
 it('restores persisted parallel hook context once and only for the matching tool turn', () => {
   const call = { ...transcriptEntry(1), type: 'assistant', message: { id: 'round', content: [
     { type: 'tool_use', id: 'a' }, { type: 'tool_use', id: 'b' },
