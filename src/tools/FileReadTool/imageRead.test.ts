@@ -10,10 +10,47 @@ import { createFileStateCacheWithSizeLimit } from '../../utils/fileStateCache.js
 import { getFsImplementation, setFsImplementation } from '../../utils/fsOperations.js'
 import { readImageWithTokenBudget } from './FileReadTool.js'
 import { MAX_IMAGE_READ_BYTES } from './limits.js'
+import { createImageMetadataText, maybeResizeAndDownsampleImageBuffer } from '../../utils/imageResizer.js'
+
+test('Read coordinate hints follow the model patch limit and actual encoded image', async () => {
+  for (const [model, width, height, expectedWidth, expectedHeight] of [
+    ['claude-sonnet-5-5', 2000, 2000, 1932, 1932],
+    ['claude-haiku-5-5', 2700, 2698, 1932, 1931],
+    ['claude-opus-4-7', 2698, 2700, 1931, 1932],
+    ['claude-sonnet-5-5', 2000, 1848, 2000, 1848],
+    ['claude-sonnet-5-5', 2000, 1849, 1999, 1848],
+    ['claude-sonnet-4-6', 2000, 2000, 2000, 2000],
+    ['custom', 2700, 2698, 2000, 1999],
+    ['claude-sonnet-5-5', 8200, 300, 1995, 73],
+  ] as const) {
+    const png = await sharp({ create: { width, height, channels: 3, background: 'black' } }).png().toBuffer()
+    const result = await maybeResizeAndDownsampleImageBuffer(png, png.length, 'png', model)
+    const actual = await sharp(result.buffer).metadata()
+    expect([actual.width, actual.height]).toEqual([expectedWidth, expectedHeight])
+    expect(result.dimensions).toEqual({ originalWidth: width, originalHeight: height, displayWidth: actual.width, displayHeight: actual.height })
+    const hint = createImageMetadataText(result.dimensions!)
+    if (width !== actual.width || height !== actual.height) expect(hint).toContain(`displayed at ${expectedWidth}x${expectedHeight}`)
+    else expect(hint).toBeNull()
+  }
+})
 
 if (!Object.getOwnPropertyDescriptor(globalThis, 'MACRO')) {
   Reflect.set(globalThis, 'MACRO', { VERSION: 'test' })
 }
+
+test('a second compression for the Read token budget retains the final coordinate mapping', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'moss-image-coordinates-'))
+  try {
+    const file = join(root, 'large.png')
+    await sharp({ create: { width: 2700, height: 2698, channels: 3, background: 'blue' } }).png().toFile(file)
+    const result = await readImageWithTokenBudget(file, 80)
+    const { width, height } = await sharp(Buffer.from(result.file.base64, 'base64')).metadata()
+    expect(width).toBeLessThan(1932)
+    expect(result.file.dimensions).toEqual({
+      originalWidth: 2700, originalHeight: 2698, displayWidth: width, displayHeight: height,
+    })
+  } finally { await rm(root, { recursive: true, force: true }) }
+})
 
 test('image reads always pass a hard input cap, even when callers request a larger one', async () => {
   const original = getFsImplementation()

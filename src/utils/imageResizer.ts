@@ -18,6 +18,8 @@ import { logForDebugging } from './debug.js'
 import { errorMessage } from './errors.js'
 import { formatFileSize } from './format.js'
 import { logError } from './log.js'
+import { getMainLoopModel } from './model/model.js'
+import { getSessionMossModel } from './sessionApiOverrides.js'
 
 type ImageMediaType = 'image/png' | 'image/jpeg' | 'image/gif' | 'image/webp'
 export const MAX_IMAGE_INPUT_PIXELS = 64_000_000
@@ -163,6 +165,44 @@ interface CompressedImageResult {
   originalSize: number
 }
 
+// High-resolution Claude models count partial 28px patches as full ones.
+// Under our 2000px side limit the largest square grid is 69 by 69 patches.
+function imageScale(width: number, height: number, model?: string): number {
+  const scale = Math.min(1, IMAGE_MAX_WIDTH / width, IMAGE_MAX_HEIGHT / height)
+  const patch = 28
+  const maxPatches = 69 * 69
+  const columns = Math.ceil(width * scale / patch)
+  if (columns * Math.ceil(height * scale / patch) <= maxPatches) return scale
+  let name = model ?? getSessionMossModel()
+  if (!name) {
+    try {
+      name = getMainLoopModel()
+    } catch {
+      // Image preparation may run before the host has selected a model.
+      return scale
+    }
+  }
+  if (!/\bclaude-(?:opus-4-[78]|(?:opus|sonnet|haiku)-5)(?:\b|_)/i.test(name)) return scale
+
+  // At most 72 candidate widths. Keep the largest proportional fit.
+  let best = 0
+  for (let x = 1; x <= columns; x++) {
+    const y = Math.floor(maxPatches / x)
+    best = Math.max(best, Math.min(x * patch / width, y * patch / height))
+  }
+  return Math.min(scale, best)
+}
+
+// fit: inside can round the long edge down again on very wide images.
+export async function encodedImageDimensions(
+  buffer: Buffer,
+  { originalWidth, originalHeight }: Pick<ImageDimensions, 'originalWidth' | 'originalHeight'>,
+): Promise<ImageDimensions> {
+  const sharp = await getImageProcessor()
+  const { width, height } = await sharp(buffer).metadata()
+  return { originalWidth, originalHeight, displayWidth: width, displayHeight: height }
+}
+
 /**
  * Extracted from FileReadTool's readImage function
  * Resizes image buffer to meet size and dimension constraints
@@ -171,6 +211,7 @@ export async function maybeResizeAndDownsampleImageBuffer(
   imageBuffer: Buffer,
   originalSize: number,
   ext: string,
+  model?: string,
 ): Promise<ResizeResult> {
   if (imageBuffer.length === 0) {
     // Empty buffer would fall through the catch block below (sharp throws
@@ -209,14 +250,15 @@ export async function maybeResizeAndDownsampleImageBuffer(
     const originalHeight = metadata.height
 
     // Calculate dimensions while maintaining aspect ratio
-    let width = originalWidth
-    let height = originalHeight
+    const scale = imageScale(originalWidth, originalHeight, model)
+    const width = Math.max(1, Math.round(originalWidth * scale))
+    const height = Math.max(1, Math.round(originalHeight * scale))
+    const needsDimensionResize = width !== originalWidth || height !== originalHeight
 
     // Check if the original file just works
     if (
       originalSize <= IMAGE_TARGET_RAW_SIZE &&
-      width <= IMAGE_MAX_WIDTH &&
-      height <= IMAGE_MAX_HEIGHT
+      !needsDimensionResize
     ) {
       return {
         buffer: imageBuffer,
@@ -230,8 +272,6 @@ export async function maybeResizeAndDownsampleImageBuffer(
       }
     }
 
-    const needsDimensionResize =
-      width > IMAGE_MAX_WIDTH || height > IMAGE_MAX_HEIGHT
     const isPng = normalizedMediaType === 'png'
 
     // If dimensions are within limits but file is too large, try compression first
@@ -278,15 +318,12 @@ export async function maybeResizeAndDownsampleImageBuffer(
       // Quality reduction alone wasn't enough, fall through to resize
     }
 
-    // Constrain dimensions if needed
-    if (width > IMAGE_MAX_WIDTH) {
-      height = Math.round((height * IMAGE_MAX_WIDTH) / width)
-      width = IMAGE_MAX_WIDTH
-    }
-
-    if (height > IMAGE_MAX_HEIGHT) {
-      width = Math.round((width * IMAGE_MAX_HEIGHT) / height)
-      height = IMAGE_MAX_HEIGHT
+    async function encoded(buffer: Buffer, mediaType: string): Promise<ResizeResult> {
+      return {
+        buffer,
+        mediaType,
+        dimensions: await encodedImageDimensions(buffer, { originalWidth, originalHeight }),
+      }
     }
 
     // IMPORTANT: Always create fresh sharp(imageBuffer) instances for each operation.
@@ -313,16 +350,7 @@ export async function maybeResizeAndDownsampleImageBuffer(
           .png({ compressionLevel: 9, palette: true })
           .toBuffer()
         if (pngCompressed.length <= IMAGE_TARGET_RAW_SIZE) {
-          return {
-            buffer: pngCompressed,
-            mediaType: 'png',
-            dimensions: {
-              originalWidth,
-              originalHeight,
-              displayWidth: width,
-              displayHeight: height,
-            },
-          }
+          return await encoded(pngCompressed, 'png')
         }
       }
 
@@ -336,16 +364,7 @@ export async function maybeResizeAndDownsampleImageBuffer(
           .jpeg({ quality })
           .toBuffer()
         if (compressedBuffer.length <= IMAGE_TARGET_RAW_SIZE) {
-          return {
-            buffer: compressedBuffer,
-            mediaType: 'jpeg',
-            dimensions: {
-              originalWidth,
-              originalHeight,
-              displayWidth: width,
-              displayHeight: height,
-            },
-          }
+          return await encoded(compressedBuffer, 'jpeg')
         }
       }
       // If still too large, resize smaller and compress aggressively
@@ -362,28 +381,10 @@ export async function maybeResizeAndDownsampleImageBuffer(
         .jpeg({ quality: 20 })
         .toBuffer()
       logForDebugging(`JPEG compressed buffer size: ${compressedBuffer.length}`)
-      return {
-        buffer: compressedBuffer,
-        mediaType: 'jpeg',
-        dimensions: {
-          originalWidth,
-          originalHeight,
-          displayWidth: smallerWidth,
-          displayHeight: smallerHeight,
-        },
-      }
+      return await encoded(compressedBuffer, 'jpeg')
     }
 
-    return {
-      buffer: resizedImageBuffer,
-      mediaType: normalizedMediaType,
-      dimensions: {
-        originalWidth,
-        originalHeight,
-        displayWidth: width,
-        displayHeight: height,
-      },
-    }
+    return await encoded(resizedImageBuffer, normalizedMediaType)
   } catch (error) {
     if (error instanceof ImageResizeError) throw error
     if (classifyImageError(error) === ERROR_TYPE_PIXEL_LIMIT) {

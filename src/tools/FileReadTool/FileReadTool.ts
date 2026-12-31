@@ -42,6 +42,7 @@ import { getFsImplementation, safeResolvePath } from '../../utils/fsOperations.j
 import {
   compressImageBufferWithTokenLimit,
   createImageMetadataText,
+  encodedImageDimensions,
   type ImageDimensions,
   ImageResizeError,
   maybeResizeAndDownsampleImageBuffer,
@@ -843,7 +844,9 @@ async function callInner(
     // Images have their own size limits (token budget + compression) —
     // don't apply the text maxSizeBytes cap.
     const stableImagePath = resolveStableImageReadPath(fullFilePath, context)
-    const data = await readImageWithTokenBudget(stableImagePath, maxTokens, undefined, context.abortController.signal)
+    const data = await readImageWithTokenBudget(
+      stableImagePath, maxTokens, undefined, context.abortController.signal, context.options.mainLoopModel,
+    )
     context.nestedMemoryAttachmentTriggers?.add(fullFilePath)
 
     logFileOperation({
@@ -1140,6 +1143,7 @@ export async function readImageWithTokenBudget(
   maxTokens: number = getDefaultFileReadingLimits().maxTokens,
   maxBytes?: number,
   signal?: AbortSignal,
+  model?: string,
 ): Promise<ImageResult> {
   // A caller may lower the input cap, but cannot bypass it with a larger cap.
   signal?.throwIfAborted()
@@ -1160,6 +1164,7 @@ export async function readImageWithTokenBudget(
     imageBuffer,
     originalSize,
     detectedMediaType?.slice(6) ?? 'png',
+    model,
   )
   // The resizer can fall back to the original bytes after a decoder failure.
   // Replaying those bytes as an image would invalidate every subsequent turn.
@@ -1178,12 +1183,12 @@ export async function readImageWithTokenBudget(
   // Check if it fits in token budget
   const estimatedTokens = Math.ceil(result.file.base64.length * 0.125)
   if (estimatedTokens > maxTokens) {
-    // Aggressive compression from the SAME buffer (no re-read)
+    // Preserve the model's dimension limit even when compressing again.
     try {
       const compressed = await compressImageBufferWithTokenLimit(
-        imageBuffer,
+        resized.buffer,
         maxTokens,
-        detectedMediaType,
+        result.file.type,
       )
       return {
         type: 'image',
@@ -1191,6 +1196,9 @@ export async function readImageWithTokenBudget(
           base64: compressed.base64,
           type: compressed.mediaType,
           originalSize,
+          dimensions: await encodedImageDimensions(
+            Buffer.from(compressed.base64, 'base64'), resized.dimensions,
+          ),
         },
       }
     } catch (e) {
@@ -1205,7 +1213,7 @@ export async function readImageWithTokenBudget(
             } & typeof sharpModule
           ).default || sharpModule
 
-        const fallbackBuffer = await sharp(imageBuffer)
+        const fallbackBuffer = await sharp(resized.buffer)
           .resize(400, 400, {
             fit: 'inside',
             withoutEnlargement: true,
@@ -1213,10 +1221,13 @@ export async function readImageWithTokenBudget(
           .jpeg({ quality: 20 })
           .toBuffer()
 
-        return createImageResponse(fallbackBuffer, 'jpeg', originalSize)
+        return createImageResponse(
+          fallbackBuffer, 'jpeg', originalSize,
+          await encodedImageDimensions(fallbackBuffer, resized.dimensions),
+        )
       } catch (error) {
         logError(error)
-        return createImageResponse(imageBuffer, detectedMediaType.slice(6), originalSize)
+        return result
       }
     }
   }
