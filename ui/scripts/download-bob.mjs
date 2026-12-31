@@ -12,6 +12,21 @@ export const bobAssets = Object.freeze({
   'win32-x64': 'bob-windows-x86_64.exe',
 });
 
+// GitHub's unauthenticated release API can be rate limited inside Docker builds.
+// Keep a verified fallback for the latest stable release so packaging remains
+// reproducible while the normal API path continues to pick up newer releases.
+export const bobFallbackRelease = Object.freeze({
+  tag_name: 'v1.4',
+  draft: false,
+  prerelease: false,
+  assets: [
+    { name: 'bob-macos-arm64', digest: 'sha256:5b0856df44a9b0b3c1d0c03f1945a4eb114a3623a3dbff65cfbad150027b240d' },
+    { name: 'bob-macos-x86_64', digest: 'sha256:53772c83c162aae5d5977fa398278ce26d11c84716a29828ba7f18d64e1c0a4c' },
+    { name: 'bob-linux-x86_64', digest: 'sha256:2a3dd9dfe9662a1d1102e6c570ca616c8ec1fc40fb0a387c3bdc3e0955964b2f' },
+    { name: 'bob-windows-x86_64.exe', digest: 'sha256:086e0b3cc08ebcf2597b311156ff30740c5593369c40c788a454b9f40fee518a' },
+  ],
+});
+
 function assetName(target) {
   if (!Object.hasOwn(bobAssets, target)) throw new Error(`Unsupported Bob target: ${target}`);
   return bobAssets[target];
@@ -34,11 +49,12 @@ export function bobArtifact(target, release) {
   };
 }
 
-async function latestRelease() {
-  const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+export async function latestRelease(fetchImpl = fetch) {
+  const response = await fetchImpl(`https://api.github.com/repos/${repo}/releases/latest`, {
     headers: { 'user-agent': 'moss-bob-downloader', accept: 'application/vnd.github+json' },
     signal: AbortSignal.timeout(30_000),
   });
+  if (response.status === 403 || response.status === 429) return bobFallbackRelease;
   if (!response.ok) throw new Error(`Cannot resolve latest Bob release: HTTP ${response.status}`);
   return response.json();
 }
