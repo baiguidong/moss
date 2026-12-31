@@ -302,6 +302,7 @@ import {
 } from 'src/utils/fileHistory.js'
 import {
   restoreAgentFromSession,
+  restoreCliReminders,
   restoreSessionStateFromLog,
   restoreWorktreeForResume,
 } from 'src/utils/sessionRestore.js'
@@ -4406,6 +4407,7 @@ async function loadInitialMessages(
         restoreSessionStateFromLog(result, setAppState)
 
         restorePrintSessionMetadata(result, options.forkSession)
+        await restoreCliReminders(result.sessionId)
 
         // Write mode entry for the resumed session
         if (feature('COORDINATOR_MODE') && coordinatorModeModule) {
@@ -4565,6 +4567,7 @@ async function loadInitialMessages(
       restoreSessionStateFromLog(result, setAppState)
 
       restorePrintSessionMetadata(result, options.forkSession)
+      await restoreCliReminders(result.sessionId)
 
       // Write mode entry for the resumed session
       if (feature('COORDINATOR_MODE') && coordinatorModeModule) {

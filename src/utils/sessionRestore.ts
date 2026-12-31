@@ -30,6 +30,7 @@ import {
   restoreAttributionStateFromSnapshots,
 } from './commitAttribution.js'
 import { updateSessionName } from './concurrentSessions.js'
+import { isEnvTruthy } from './envUtils.js'
 import { getCwd } from './cwd.js'
 import { logForDebugging } from './debug.js'
 import type { FileHistorySnapshot } from './fileHistory.js'
@@ -64,6 +65,13 @@ type ResumeResult = {
   messages?: Message[]
   fileHistorySnapshots?: FileHistorySnapshot[]
   attributionSnapshots?: AttributionSnapshotMessage[]
+}
+
+export async function restoreCliReminders(sourceId?: string): Promise<void> {
+  if (feature('AGENT_TRIGGERS') && sourceId && !isEnvTruthy(process.env.CLAUDE_CODE_DISABLE_CRON)) {
+    const { restoreSessionCronTasks } = await import('./cronTasks.js')
+    await restoreSessionCronTasks(sourceId)
+  }
 }
 
 /**
@@ -434,6 +442,7 @@ export async function processResumedConversation(
   restoreSessionMetadata(
     opts.forkSession ? { ...result, worktreeSession: undefined } : result,
   )
+  await restoreCliReminders(result.sessionId)
 
   if (!opts.forkSession) {
     // Cd back into the worktree the session was in when it last exited.

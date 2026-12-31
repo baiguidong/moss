@@ -207,6 +207,10 @@ export async function clearConversation({
 
   // Generate new session ID to provide fresh state
   // Set the old session as parent for analytics lineage tracking
+  if (feature('AGENT_TRIGGERS')) {
+    const { releaseSessionCronTasks } = await import('../../utils/cronTasks.js')
+    await releaseSessionCronTasks()
+  }
   regenerateSessionId({ setCurrentAsParent: true })
   await resetSessionFilePointer()
 

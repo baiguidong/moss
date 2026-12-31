@@ -3,9 +3,14 @@ import { mkdtemp, rm, access, mkdir, readFile, writeFile } from 'node:fs/promise
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { asSessionId } from '../types/ids.js'
+import {
+  getSessionCronTasks,
+  removeSessionCronTasks,
+  setSessionPersistenceDisabled,
+} from '../bootstrap/state.js'
 import { runWithSessionIdContext, runWithSessionContextOverridesGenerator } from './sessionIdContext.js'
 import { addCronTask, getCronFilePath, listAllCronTasks, markCronTasksFired, nextCronRunMs, removeCronTasks } from './cronTasks.js'
-import { readCronTaskStore, updateCronTaskStore } from '../../shared/cron-task-store.mjs'
+import { readCronTaskStore, readScheduledCronTasks, updateCronTaskStore } from '../../shared/cron-task-store.mjs'
 import { CronListTool } from '../tools/ScheduleCronTool/CronListTool.js'
 import { CronCreateTool } from '../tools/ScheduleCronTool/CronCreateTool.js'
 import { CronDeleteTool } from '../tools/ScheduleCronTool/CronDeleteTool.js'
@@ -38,6 +43,79 @@ async function setup() {
   )
   return { root, file, scope }
 }
+
+test('CLI restores only the originating project and session and never revives a cancelled job', async () => {
+  const f = await setup()
+  const scope = (id: string, root = f.root) => runWithCwdOverride(root, () =>
+    runWithSessionIdContext(asSessionId(id), null, () => cronTasks.restoreSessionCronTasks(id),
+      { kind: 'session', sessionId: id }, { MOSS_CONFIG_DIR: f.root }), root)
+  await runWithCwdOverride(f.root, () => runWithSessionIdContext(asSessionId('saved'), null, async () => {
+    const id = await addCronTask('*/11 * * * *', 'sample', true, false)
+    const agent = await addCronTask('*/11 * * * *', 'worker', true, false, 'worker')
+    try {
+      removeSessionCronTasks([id, agent])
+      await scope('other')
+      await scope('saved', join(f.root, 'unrelated'))
+      expect(getSessionCronTasks()).toHaveLength(0)
+      await scope('saved')
+      await scope('saved')
+      expect(getSessionCronTasks().map(t => t.id)).toEqual([id])
+      expect(await readScheduledCronTasks(f.file)).toEqual([])
+      await removeCronTasks([id])
+      await scope('saved')
+      expect(getSessionCronTasks()).toHaveLength(0)
+    } finally {
+      removeSessionCronTasks([id, agent])
+    }
+  }, { kind: 'session', sessionId: 'saved' }, { MOSS_CONFIG_DIR: f.root }), f.root)
+})
+
+test('a live owner blocks forks until it changes sessions and only one firing can be claimed', async () => {
+  const f = await setup()
+  await runWithCwdOverride(f.root, () => runWithSessionIdContext(asSessionId('fork'), null, async () => {
+    const task = {
+      id: '1234abcd', cron: '*/55 * * * *', prompt: 'delivery', createdAt: Date.now(),
+      recurring: true, cliProject: f.root, cliSessionIds: ['original'], cliPid: process.ppid,
+    }
+    await updateCronTaskStore(f.file, tasks => tasks.push(task))
+    try {
+      await cronTasks.restoreSessionCronTasks('original')
+      expect(getSessionCronTasks()).toHaveLength(0)
+      await updateCronTaskStore(f.file, tasks => { tasks[0]!.cliPid = 0 })
+      await cronTasks.restoreSessionCronTasks('original')
+      const reminder = getSessionCronTasks()[0]!
+      expect(reminder?.id).toBe(task.id)
+      const now = Date.now()
+      const claim = () => cronTasks.claimSessionCronTask(reminder, now, false)
+      expect((await Promise.all([claim(), claim()])).filter(Boolean)).toHaveLength(1)
+      await cronTasks.releaseSessionCronTasks()
+      expect((await readCronTaskStore(f.file))[0]?.cliPid).toBe(0)
+      removeSessionCronTasks([task.id])
+      await cronTasks.restoreSessionCronTasks('fork')
+      expect(getSessionCronTasks()[0]?.lastFiredAt).toBe(now)
+      await removeCronTasks([task.id])
+      await cronTasks.restoreSessionCronTasks('original')
+      expect(getSessionCronTasks()).toHaveLength(0)
+    } finally {
+      removeSessionCronTasks([task.id])
+    }
+  }, { kind: 'session', sessionId: 'fork' }, { MOSS_CONFIG_DIR: f.root }), f.root)
+})
+
+test('CLI --no-session-persistence does not save the session prompt', async () => {
+  const f = await setup()
+  await runWithCwdOverride(f.root, () => runWithSessionIdContext(asSessionId('temporary'), null, async () => {
+    setSessionPersistenceDisabled(true)
+    try {
+      const id = await addCronTask('* * * * *', 'private', false, false)
+      expect(getSessionCronTasks().map(t => t.id)).toContain(id)
+      removeSessionCronTasks([id])
+      expect(await readCronTaskStore(f.file)).toEqual([])
+    } finally {
+      setSessionPersistenceDisabled(false)
+    }
+  }, { kind: 'session', sessionId: 'temporary' }, { MOSS_CONFIG_DIR: f.root }), f.root)
+})
 
 test('CLI announces the same jittered minute on creation and list, including a persisted fire', async () => {
   const { root } = await setup()

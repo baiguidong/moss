@@ -1,6 +1,6 @@
 // Scheduled prompts. Desktop uses <MOSS_CONFIG_DIR>/cron_tasks.json as its
 // authoritative store. CLI uses <project>/.moss/scheduled_tasks.json for durable
-// tasks and process memory for session-only tasks.
+// tasks and the private app inventory for resumable session tasks.
 //
 // Tasks come in two flavors:
 //   - One-shot (recurring: false/undefined) — fire once, then auto-delete.
@@ -21,18 +21,22 @@ import {
   addSessionCronTask,
   getProjectRoot,
   getSessionCronTasks,
+  getSessionId,
+  isSessionPersistenceDisabled,
   removeSessionCronTasks,
+  setScheduledTasksEnabled,
 } from '../bootstrap/state.js'
 import { computeNextCronRun, parseCronExpression } from './cron.js'
 import { logForDebugging } from './debug.js'
 import { isENOENT, isFsInaccessible } from './errors.js'
 import { getMossConfigHomeDir } from './envUtils.js'
 import { getFsImplementation } from './fsOperations.js'
+import { isProcessRunning } from './genericProcessUtils.js'
 import { safeParseJSON } from './json.js'
 import { logError } from './log.js'
 import { jsonStringify } from './slowOperations.js'
 import { getSessionRuntimeContext, getTaskScopeContext } from './sessionIdContext.js'
-import { readScheduledCronTasks, updateCronTaskStore, updateScheduledCronTasks } from '../../shared/cron-task-store.mjs'
+import { readCronTaskStore, readScheduledCronTasks, updateCronTaskStore, updateScheduledCronTasks } from '../../shared/cron-task-store.mjs'
 
 export function getDesktopCronHostId(): string | undefined {
   const runtime = getSessionRuntimeContext()
@@ -224,11 +228,8 @@ export async function writeCronTasks(
  * already validated the cron string (the tool does this via validateInput).
  *
  * Desktop writes ownership and lifetime into its shared store atomically.
- * In CLI, when `durable` is false the task is held in process memory only
- * (bootstrap/state.ts) — it fires on schedule this session but is never
- * written to .moss/scheduled_tasks.json and dies with the process. The
- * scheduler merges session tasks into its tick loop directly, so no file
- * change event is needed.
+ * Session reminders can only be restored with the same project and conversation.
+ * They are never added to the project schedule.
  */
 export async function addCronTask(
   ...args: Parameters<typeof createCronTask>
@@ -276,9 +277,15 @@ export async function createCronTask(
     return { id }
   }
   if (!durable) {
-    addSessionCronTask({ ...task, ...(agentId ? { agentId } : {}) })
-    // Also write to global file so apps can list all tasks
-    await addCronTaskToGlobalFile(task)
+    const saved = !agentId && !isSessionPersistenceDisabled() && !getSessionRuntimeContext()
+    if (saved) {
+      await updateCronTaskStore<SavedSessionCron>(getGlobalCronFilePath(), tasks => {
+        tasks.push({
+          ...task, cliSessionIds: [getSessionId()], cliProject: getProjectRoot(), cliPid: process.pid,
+        })
+      })
+    }
+    addSessionCronTask({ ...task, saved, ...(agentId ? { agentId } : {}) })
     return { id, nextRunAt: nextCliCronRun(task) }
   }
   const root = getProjectRoot()
@@ -324,10 +331,16 @@ export async function removeCronTasks(
   // done — skip the file read entirely. removeSessionCronTasks is a no-op
   // (returns 0) on miss, so pre-existing durable-delete paths fall through
   // without allocating.
-  if (dir === undefined && removeSessionCronTasks(ids) === ids.length) {
-    // Still remove from global file so apps see accurate list
-    await removeCronTasksFromGlobalFile(ids)
-    return
+  if (dir === undefined) {
+    const savedIds = getSessionCronTasks().filter(t => t.saved && ids.includes(t.id)).map(t => t.id)
+    if (savedIds.length) {
+      await updateCronTaskStore<SavedSessionCron>(getGlobalCronFilePath(), tasks => {
+        for (let i = tasks.length - 1; i >= 0; i--) {
+          if (savedIds.includes(tasks[i]!.id) && ownsReminder(tasks[i]!, getSessionId())) tasks.splice(i, 1)
+        }
+      })
+    }
+    if (removeSessionCronTasks(ids) === ids.length) return
   }
   const idSet = new Set(ids)
   const root = dir ?? getProjectRoot()
@@ -344,8 +357,7 @@ export async function removeCronTasks(
 /**
  * Stamp `lastFiredAt` on the given recurring tasks and write back. Batched
  * so N fires in one scheduler tick = one read-modify-write, not N. Only
- * touches file-backed tasks — session tasks die with the process, no point
- * persisting their fire time. No-op if none of the ids match (task was
+ * touches project tasks. No-op if none of the ids match (task was
  * deleted between fire and write — e.g. user ran CronDelete mid-tick).
  *
  * Scheduler lock means at most one process calls this; chokidar picks up
@@ -573,6 +585,83 @@ const GLOBAL_CRON_FILE = 'cron_tasks.json'
 
 function getGlobalCronFilePath(): string {
   return join(getMossConfigHomeDir(), GLOBAL_CRON_FILE)
+}
+
+type SavedSessionCron = CronTask & {
+  cliSessionIds: string[]
+  cliProject: string
+  cliPid: number
+}
+
+function ownsReminder(task: SavedSessionCron, sessionId: string): boolean {
+  return task.cliProject === getProjectRoot() &&
+    Array.isArray(task.cliSessionIds) && task.cliSessionIds.includes(sessionId)
+}
+
+export async function releaseSessionCronTasks(): Promise<void> {
+  if (!getSessionCronTasks().some(t => t.saved)) return
+  const sessionId = getSessionId()
+  try {
+    await updateCronTaskStore<SavedSessionCron>(getGlobalCronFilePath(), tasks => {
+      for (const t of tasks) {
+        if (t.cliPid === process.pid && ownsReminder(t, sessionId)) t.cliPid = 0
+      }
+    })
+  } catch {
+    logForDebugging('[ScheduledTasks] unable to release session reminders', { level: 'error' })
+  }
+}
+
+// Use only successful creates in the private inventory. Rewound transcripts
+// and compact summaries are neither authoritative nor safe to execute.
+export async function restoreSessionCronTasks(sourceId?: string): Promise<void> {
+  if (!sourceId || getSessionRuntimeContext() || isSessionPersistenceDisabled()) return
+  const path = getGlobalCronFilePath()
+  const target = getSessionId()
+  try {
+    const belongs = (t: SavedSessionCron) => ownsReminder(t, sourceId)
+    if (!(await readCronTaskStore<SavedSessionCron>(path)).some(belongs)) return
+    const saved = await updateCronTaskStore<SavedSessionCron, CronTask[]>(path, tasks => {
+      const found: CronTask[] = []
+      for (const t of tasks) {
+        if (!belongs(t) || t.enabled === false || t.agentId || t.ownerSessionId ||
+            !Number.isFinite(t.createdAt) || typeof t.prompt !== 'string' ||
+            typeof t.cron !== 'string' || !parseCronExpression(t.cron) ||
+            (t.lastFiredAt !== undefined && !Number.isFinite(t.lastFiredAt))) continue
+        if (t.cliPid !== process.pid && isProcessRunning(t.cliPid)) continue
+        if (t.recurring && Date.now() - t.createdAt > DEFAULT_CRON_JITTER_CONFIG.recurringMaxAgeMs) continue
+        if (!t.cliSessionIds.includes(target)) t.cliSessionIds.push(target)
+        t.cliPid = process.pid
+        const { id, cron, prompt, createdAt, recurring, lastFiredAt } = t
+        found.push({ id, cron, prompt, createdAt, recurring, lastFiredAt })
+      }
+      return found
+    })
+    if (getSessionId() !== target) return
+    for (const task of saved) {
+      if (!getSessionCronTasks().some(t => t.id === task.id)) addSessionCronTask({ ...task, saved: true })
+    }
+    if (saved.length) setScheduledTasksEnabled(true)
+  } catch {
+    logForDebugging('[ScheduledTasks] cannot restore session reminders', { level: 'error' })
+  }
+}
+
+// A second process may have cancelled the job since this scheduler loaded it.
+// Claim one occurrence and its successor atomically, before enqueuing the prompt.
+export async function claimSessionCronTask(task: CronTask, now: number, final: boolean): Promise<boolean> {
+  const sessionId = getSessionId()
+  return updateCronTaskStore<SavedSessionCron, boolean>(getGlobalCronFilePath(), tasks => {
+    const index = tasks.findIndex(t => t.id === task.id && ownsReminder(t, sessionId))
+    const saved = tasks[index]
+    if (!saved || saved.cliPid !== process.pid || saved.enabled === false ||
+        saved.lastFiredAt !== task.lastFiredAt || saved.createdAt !== task.createdAt ||
+        saved.cron !== task.cron || saved.prompt !== task.prompt ||
+        getSessionId() !== sessionId || !getSessionCronTasks().includes(task)) return false
+    if (final) tasks.splice(index, 1)
+    else saved.lastFiredAt = now
+    return true
+  })
 }
 
 /**

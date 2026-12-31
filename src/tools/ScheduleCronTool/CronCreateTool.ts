@@ -1,6 +1,6 @@
 import { getSessionRuntimeContext } from '../../utils/sessionIdContext.js'
 import { z } from 'zod/v4'
-import { setScheduledTasksEnabled } from '../../bootstrap/state.js'
+import { isSessionPersistenceDisabled, setScheduledTasksEnabled } from '../../bootstrap/state.js'
 import type { ValidationResult } from '../../Tool.js'
 import { buildTool, type ToolDef } from '../../Tool.js'
 import { cronToHuman, parseCronExpression } from '../../utils/cron.js'
@@ -170,7 +170,9 @@ export const CronCreateTool = buildTool({
       ? 'Saved by Moss Desktop; survives restarts. Runs while the desktop app is running.'
       : output.durable
       ? 'Persisted to .moss/scheduled_tasks.json'
-      : 'Session-only (not written to disk, dies when Claude exits)'
+      : isSessionPersistenceDisabled() || getTeammateContext() || getSessionRuntimeContext()
+      ? 'Session-only (in memory until exit).'
+      : 'Session-only (resumes with this conversation in this project).'
     const where = output.nextRunAt == null ? location : `Next run: ${formatNextRun(output.nextRunAt)}. ${location}`
     const lifetime = output.expiresAt !== undefined
       ? `Stops automatically at ${new Date(output.expiresAt).toISOString()} and remains listed as expired. No cleanup task is needed.`

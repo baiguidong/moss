@@ -143,7 +143,7 @@ type State = {
   scheduledTasksEnabled: boolean
   // Session-only cron tasks created via CronCreate with durable: false.
   // Fire on schedule like file-backed tasks but are never written to
-  // .moss/scheduled_tasks.json — they die with the process. Typed via
+  // .moss/scheduled_tasks.json. Typed via
   // SessionCronTask below (not importing from cronTasks.ts keeps
   // bootstrap a leaf of the import DAG).
   sessionCronTasks: SessionCronTask[]
@@ -427,7 +427,9 @@ export function regenerateSessionId(
   // Regenerated sessions live in the current project: reset engineDir to
   // null so getTranscriptPath() derives from originalCwd.
   STATE.sessionId = randomUUID() as SessionId
+  STATE.sessionCronTasks = []
   STATE.sessionEngineDir = null
+  sessionSwitched.emit(STATE.sessionId)
   return STATE.sessionId
 }
 
@@ -455,6 +457,7 @@ export function switchSession(
   // across repeated /resume. Only the current session's slug is ever read
   // (plans.ts getPlanSlug defaults to getSessionId()).
   STATE.planSlugCache.delete(STATE.sessionId)
+  if (STATE.sessionId !== sessionId) STATE.sessionCronTasks = []
   STATE.sessionId = sessionId
   STATE.sessionEngineDir = engineDir
   sessionSwitched.emit(sessionId)
@@ -1294,6 +1297,7 @@ export type SessionCronTask = {
   prompt: string
   createdAt: number
   lastFiredAt?: number
+  saved?: boolean
   recurring?: boolean
   /**
    * When set, the task was created by an in-process teammate (not the team lead).

@@ -23,6 +23,7 @@ import { cronToHuman } from './cron.js'
 import {
   type CronJitterConfig,
   type CronTask,
+  claimSessionCronTask,
   DEFAULT_CRON_JITTER_CONFIG,
   findMissedTasks,
   getCronFilePath,
@@ -217,7 +218,7 @@ export function createCronScheduler(
     const seen = new Set<string>()
     // File-backed recurring tasks that fired this tick. Batched into one
     // markCronTasksFired call after the loop so N fires = one write. Session
-    // tasks excluded — they die with the process, no point persisting.
+    // tasks claim their occurrence in the private inventory separately.
     const firedFileRecurring: string[] = []
     // Read once per tick. REPL callers pass getJitterConfig backed by
     // feature flag so a config push takes effect without restart. Daemon and
@@ -228,7 +229,7 @@ export function createCronScheduler(
     // Shared loop body. `isSession` routes the one-shot cleanup path:
     // session tasks are removed synchronously from memory, file tasks go
     // through the async removeCronTasks + chokidar reload.
-    function process(t: CronTask, isSession: boolean) {
+    function process(t: CronTask & { saved?: boolean }, isSession: boolean) {
       seen.add(t.id)
       if (inFlight.has(t.id)) return
 
@@ -252,6 +253,26 @@ export function createCronScheduler(
 
       if (now < next) return
 
+      if (isSession && t.saved) {
+        inFlight.add(t.id)
+        const last = !t.recurring || isRecurringTaskAged(t, now, jitterCfg.recurringMaxAgeMs)
+        void claimSessionCronTask(t, now, last)
+          .then(claimed => {
+            if (stopped || !getSessionCronTasks().includes(t)) return
+            if (claimed) deliver(t, true)
+            else removeSessionCronTasks([t.id])
+          })
+          .catch(() => {
+            nextFireAt.set(t.id, Infinity)
+            logForDebugging('[ScheduledTasks] failed to claim reminder', { level: 'error' })
+          })
+          .finally(() => inFlight.delete(t.id))
+        return
+      }
+      deliver(t, isSession)
+    }
+
+    function deliver(t: CronTask, isSession: boolean) {
       logForDebugging(
         `[ScheduledTasks] firing ${t.id}${t.recurring ? ' (recurring)' : ''}`,
       )
@@ -300,7 +321,7 @@ export function createCronScheduler(
           jitteredNextCronRunMs(t.cron, now, t.id, jitterCfg) ?? Infinity
         nextFireAt.set(t.id, newNext)
         // Persist lastFiredAt=now so next process spawn reconstructs this
-        // same newNext on first-sight. Session tasks skip — process-local.
+        // same newNext on first-sight. Saved reminders already claimed it.
         if (isSession) t.lastFiredAt = now
         else firedFileRecurring.push(t.id)
       } else if (isSession) {
@@ -349,8 +370,7 @@ export function createCronScheduler(
           })
       }
     }
-    // Session-only tasks: process-private, the lock does not apply — the
-    // other session cannot see them and there is no double-fire risk. Read
+    // Session reminders use their own claim, outside the project lock. Read
     // fresh from bootstrap state every tick (no chokidar, no load()). This
     // is skipped on the daemon path (`dir !== undefined`) which never
     // touches bootstrap state.

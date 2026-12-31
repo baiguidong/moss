@@ -162,7 +162,7 @@ import type { AgentColorName } from '../tools/AgentTool/agentColorManager.js';
 import { fileHistoryMakeSnapshot, type FileHistoryState, fileHistoryRewind, type FileHistorySnapshot, copyFileHistoryForResume, fileHistoryEnabled, fileHistoryHasAnyChanges } from '../utils/fileHistory.js';
 import { type AttributionState, incrementPromptCount } from '../utils/commitAttribution.js';
 import { cacheSessionGatewayModel, recordAttributionSnapshot } from '../utils/sessionStorage.js';
-import { computeStandaloneAgentContext, restoreAgentFromSession, restoreSessionStateFromLog, restoreWorktreeForResume, exitRestoredWorktree } from '../utils/sessionRestore.js';
+import { computeStandaloneAgentContext, restoreAgentFromSession, restoreCliReminders, restoreSessionStateFromLog, restoreWorktreeForResume, exitRestoredWorktree } from '../utils/sessionRestore.js';
 import { isBgSession, updateSessionName, updateSessionActivity } from '../utils/concurrentSessions.js';
 import { isInProcessTeammateTask, type InProcessTeammateTaskState } from '../tasks/InProcessTeammateTask/types.js';
 import { useInboxPoller } from '../hooks/useInboxPoller.js';
@@ -1514,7 +1514,13 @@ export function REPL({
       // Switch session (id + project dir atomically). fullPath may point to
       // a different project (cross-worktree, /branch); null derives from
       // current originalCwd.
+      const reminderSource = entrypoint === 'fork' ? getSessionId() : sessionId;
+      if (feature('AGENT_TRIGGERS')) {
+        const { releaseSessionCronTasks } = await import('../utils/cronTasks.js');
+        await releaseSessionCronTasks();
+      }
       switchSession(asSessionId(sessionId), log.fullPath ? dirname(log.fullPath) : null);
+      await restoreCliReminders(reminderSource);
       await resetSessionFilePointer();
 
       // Clear then restore session metadata so it's re-appended on exit via

@@ -58,13 +58,13 @@ Returns a job ID for ${CRON_DELETE_TOOL_NAME}.`
   const durabilitySection = durableEnabled
     ? `## Durability
 
-By default (durable: false) the job lives only in this Claude session — nothing is written to disk, and the job is gone when Claude exits. Pass durable: true to write to .moss/scheduled_tasks.json so the job survives restarts. Only use durable: true when the user explicitly asks for the task to persist ("keep doing this every day", "set this up permanently"). Most "remind me in 5 minutes" / "check back in an hour" requests should stay session-only.`
+By default (durable: false) the job belongs to this conversation. It pauses on exit and resumes when this conversation is reopened in the same project. Teammate jobs and sessions without persistence end on exit. Pass durable: true to write to .moss/scheduled_tasks.json so the job can run in any session in this project. Only use durable: true when the user explicitly asks for the task to persist ("keep doing this every day", "set this up permanently"). Most "remind me in 5 minutes" / "check back in an hour" requests should stay session-only.`
     : `## Session-only
 
-Jobs live only in this Claude session — nothing is written to disk, and the job is gone when Claude exits.`
+Jobs run only in this conversation.`
 
   const durableRuntimeNote = durableEnabled
-    ? 'Durable jobs persist to .moss/scheduled_tasks.json and survive session restarts — on next launch they resume automatically. One-shot durable tasks that were missed while the REPL was closed are surfaced for catch-up. Session-only jobs die with the process. '
+    ? 'Durable jobs persist to .moss/scheduled_tasks.json and resume automatically on the next launch. One-shot durable tasks that were missed while the REPL was closed are surfaced for catch-up. '
     : ''
 
   return `Schedule a prompt to be enqueued at a future time. Use for both recurring schedules and one-shot reminders.
@@ -108,8 +108,8 @@ export function buildCronDeletePrompt(durableEnabled: boolean): string {
   if (getSessionRuntimeContext()?.cron) return 'Cancel a cloud scheduled task owned by this conversation.'
   if (getDesktopCronHostId()) return 'Cancel a scheduled task owned by this conversation in Moss Desktop.'
   return durableEnabled
-    ? `Cancel a cron job previously scheduled with ${CRON_CREATE_TOOL_NAME}. Removes it from .moss/scheduled_tasks.json (durable jobs) or the in-memory session store (session-only jobs).`
-    : `Cancel a cron job previously scheduled with ${CRON_CREATE_TOOL_NAME}. Removes it from the in-memory session store.`
+    ? `Cancel a cron job previously scheduled with ${CRON_CREATE_TOOL_NAME}. Removes it from the project schedule or this conversation.`
+    : `Cancel a cron job previously scheduled with ${CRON_CREATE_TOOL_NAME} in this conversation.`
 }
 
 export const CRON_LIST_DESCRIPTION = 'List scheduled cron jobs'

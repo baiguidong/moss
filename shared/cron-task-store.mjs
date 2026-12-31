@@ -5,7 +5,8 @@ import lockfile from 'proper-lockfile';
 import { parseMossCronExpression } from './desktop-cron-expression.mjs';
 
 const isStoreEntry = task => typeof task?.id === 'string';
-const isSchedule = task => isStoreEntry(task) && typeof task.prompt === 'string'
+// CLI session reminders share the app inventory, never the desktop scheduler.
+const isSchedule = task => isStoreEntry(task) && task.cliSessionIds === undefined && typeof task.prompt === 'string'
   && typeof task.cron === 'string' && parseMossCronExpression(task.cron) !== null;
 
 async function readEntries(filePath) {
