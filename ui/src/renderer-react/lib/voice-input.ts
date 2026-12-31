@@ -193,7 +193,11 @@ function nativeVoiceError(event: NativeVoiceEvent): Error {
     case 'win-language':
       return new Error('Windows 未安装当前语言的语音识别包。请在“时间和语言”中添加对应的语音功能。');
     case 'win-audio':
-      return new Error('无法使用默认麦克风。请检查 Windows 输入设备和桌面应用的麦克风权限。');
+      return new Error('Windows 语音识别无法读取麦克风音频，请重试。');
+    case 'win-no-speech':
+      return new Error('没有检测到语音。请检查 Windows 默认麦克风和输入音量。');
+    case 'win-rejected':
+      return new Error('Windows 没有听清，请靠近麦克风重试，或在设置中选择 X-ASR。');
     case 'win-start':
       return new Error('Windows 语音识别启动失败，请检查系统语音组件并重试。');
     case 'permission':
@@ -264,7 +268,7 @@ function createNativeVoiceInputProvider(): VoiceInputProvider | null {
       listener = window.agentDesktop.ipcOn('voice-native:event', eventHandler);
       try {
         const result = await window.agentDesktop.ipcInvoke('voice-native:start', {
-          language: typeof navigator !== 'undefined' && navigator.language ? navigator.language : 'en-US',
+          language: typeof navigator !== 'undefined' ? navigator.language : undefined,
         });
         sessionId = typeof result?.sessionId === 'string' ? result.sessionId : null;
         if (!sessionId) throw new Error('系统语音输入启动失败。');

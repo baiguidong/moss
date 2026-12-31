@@ -1,4 +1,4 @@
-// Only offline sessions capture PCM in Electron. Chromium resamples to mono 16 kHz.
+// Windows system dictation and X-ASR share the same 16 kHz mono capture.
 export function captureVoiceAudio(sessionId: string, onReady: () => void, onError: (error: Error) => void) {
   let closed = false;
   let ready = false;
@@ -16,7 +16,7 @@ export function captureVoiceAudio(sessionId: string, onReady: () => void, onErro
 
   function flush() {
     if (!offset) return;
-    void window.agentDesktop.ipcInvoke('voice-offline:audio', {
+    void window.agentDesktop.ipcInvoke('voice-native:audio', {
       sessionId, samples: offset === samples.length ? samples : samples.slice(0, offset),
     }).catch(() => fail('音频传输中断，请重试。'));
     samples = new Float32Array(640);
@@ -34,12 +34,7 @@ export function captureVoiceAudio(sessionId: string, onReady: () => void, onErro
   }
 
   async function start() {
-    stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1 }, video: false });
-    if (closed) {
-      stream.getTracks().forEach(track => track.stop());
-      return;
-    }
-    stream.getAudioTracks()[0].onended = () => fail('麦克风已断开，请检查输入设备。');
+    // A live MediaStream does not buffer speech while the worklet is loading.
     context = new AudioContext({ sampleRate: 16000 });
     await context.audioWorklet.addModule(new URL('./voice-processor.js', import.meta.url));
     if (closed) return;
@@ -61,8 +56,18 @@ export function captureVoiceAudio(sessionId: string, onReady: () => void, onErro
         if (offset === samples.length) flush();
       }
     };
-    context.createMediaStreamSource(stream).connect(processor);
     await context.resume();
+    if (closed) return;
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: { channelCount: 1, noiseSuppression: true, autoGainControl: true, echoCancellation: true },
+      video: false,
+    });
+    if (closed) {
+      stream.getTracks().forEach(track => track.stop());
+      return;
+    }
+    stream.getAudioTracks()[0].onended = () => fail('麦克风已断开，请检查输入设备。');
+    context.createMediaStreamSource(stream).connect(processor);
   }
   void start().catch(error => fail(error.name === 'NotAllowedError'
     ? '麦克风权限被拒绝，请在系统设置中允许 Moss 访问麦克风。'

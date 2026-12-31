@@ -114,6 +114,80 @@ describe('voice input capability', () => {
     expect(events).toEqual(['ready', '你好', 'off', 'end']);
   });
 
+  test('captured speech starts on the first frame and sends the partial tail before stop', async () => {
+    installSpeechEnvironment();
+    const events: string[] = [];
+    const chunks: Float32Array[] = [];
+    let send: (event: any) => void;
+    let receive: (event: { data: Float32Array }) => void;
+    let onConnected: () => void;
+    const connected = new Promise<void>(resolve => { onConnected = resolve; });
+    const track = { stop: () => events.push('release') };
+    const stream = { getAudioTracks: () => [track], getTracks: () => [track] };
+    const mocks = {
+      navigator: {
+        language: 'zh-CN',
+        mediaDevices: { getUserMedia: async (options: MediaStreamConstraints) => {
+          events.push('microphone');
+          expect(options.audio).toMatchObject({ channelCount: 1, noiseSuppression: true, autoGainControl: true });
+          return stream;
+        } },
+      },
+      AudioContext: class {
+        constructor(options: AudioContextOptions) { expect(options.sampleRate).toBe(16000); }
+        audioWorklet = { addModule: async () => { events.push('worklet'); } };
+        createMediaStreamSource() { return { connect: () => onConnected() }; }
+        async resume() { events.push('resume'); }
+        async close() {}
+      },
+      AudioWorkletNode: class {
+        port = { close() {}, set onmessage(handler: typeof receive) { receive = handler; } };
+        disconnect() {}
+      },
+    };
+    const originals = Object.keys(mocks).map(name => [name, Object.getOwnPropertyDescriptor(globalThis, name)] as const);
+    try {
+      for (const [name, value] of Object.entries(mocks)) {
+        Object.defineProperty(globalThis, name, { configurable: true, value });
+      }
+      window.agentDesktop = {
+        ipcOn: (_: string, handler: typeof send) => { send = handler; return handler; },
+        ipcOff: () => {},
+        ipcInvoke: async (channel: string, payload: any) => {
+          if (channel === 'voice-native:start') {
+            expect(payload.language).toBe('zh-CN');
+            return { sessionId: 'current', captureAudio: true };
+          }
+          expect(payload.sessionId).toBe('current');
+          if (channel === 'voice-native:audio') chunks.push(payload.samples);
+          events.push(channel);
+        },
+      } as any;
+      const controls = await createSystemVoiceInputProvider()!.start({
+        onReady: () => events.push('ready'),
+        onInterim: text => events.push(text),
+        onFinal: text => events.push(text),
+        onError: error => { throw error; },
+        onEnd: () => events.push('end'),
+      });
+      await connected;
+      expect(events.splice(0)).toEqual(['worklet', 'resume', 'microphone']);
+      for (let i = 0; i < 6; i++) receive!({ data: new Float32Array(128).fill(i / 8) });
+      controls.stop();
+      receive!({ data: new Float32Array(128) });
+      send!({ sessionId: 'current', type: 'final', text: '最后一句' });
+      send!({ sessionId: 'current', type: 'end' });
+      expect(events).toEqual(['ready', 'voice-native:audio', 'release', 'voice-native:audio', 'voice-native:stop', '最后一句', 'end']);
+      expect(chunks.map(chunk => chunk.length)).toEqual([640, 128]);
+      expect(chunks[1][127]).toBe(5 / 8);
+    } finally {
+      for (const [name, descriptor] of originals) {
+        if (descriptor) Object.defineProperty(globalThis, name, descriptor);
+        else Reflect.deleteProperty(globalThis, name);
+      }
+    }
+  });
+
   test('streams interim and final text without using a session transport', async () => {
     installSpeechEnvironment();
     const provider = createSystemVoiceInputProvider();

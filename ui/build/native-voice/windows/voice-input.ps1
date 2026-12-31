@@ -39,23 +39,65 @@ try {
   }
 
   $failure = 'win-start'
+  # System.Speech asks for Length and Seek(0, Current) even for live PCM.
+  # Report a forward-only stream, without keeping a copy of the recording.
+  Add-Type -TypeDefinition @'
+using System;
+using System.IO;
+
+public sealed class VoicePcmStream : Stream {
+  private readonly Stream input = Console.OpenStandardInput();
+  private long position;
+  public override bool CanRead { get { return true; } }
+  public override bool CanWrite { get { return false; } }
+  public override bool CanSeek { get { return false; } }
+  public override long Length { get { return long.MaxValue; } }
+  public override long Position {
+    get { return position; }
+    set { throw new NotSupportedException(); }
+  }
+
+  public override long Seek(long offset, SeekOrigin origin) {
+    if (origin == SeekOrigin.Current && offset == 0) return position;
+    throw new NotSupportedException();
+  }
+
+  public override int Read(byte[] buffer, int offset, int count) {
+    int total = 0;
+    while (total < count) {
+      int n = input.Read(buffer, offset + total, count - total);
+      if (n == 0) break;
+      total += n;
+    }
+    position += total;
+    return total;
+  }
+
+  public override void Flush() {}
+  public override void SetLength(long value) { throw new NotSupportedException(); }
+  public override void Write(byte[] buffer, int offset, int count) { throw new NotSupportedException(); }
+}
+'@
   $recognizer = [System.Speech.Recognition.SpeechRecognitionEngine]::new($info)
   $recognizer.LoadGrammar([System.Speech.Recognition.DictationGrammar]::new())
-  $recognizer.InitialSilenceTimeout = [TimeSpan]::FromSeconds(10)
-  $recognizer.BabbleTimeout = [TimeSpan]::FromSeconds(5)
+  $recognizer.EndSilenceTimeout = [TimeSpan]::FromMilliseconds(600)
+  $recognizer.EndSilenceTimeoutAmbiguous = [TimeSpan]::FromMilliseconds(1000)
 
   # Queue events for the PowerShell runspace. Speech callbacks run on .NET
   # threads which cannot safely invoke PowerShell script blocks directly.
-  foreach ($name in 'AudioStateChanged', 'SpeechHypothesized', 'SpeechRecognized', 'RecognizeCompleted') {
+  foreach ($name in 'AudioStateChanged', 'SpeechHypothesized', 'SpeechRecognized', 'SpeechRecognitionRejected', 'RecognizeCompleted') {
     Register-ObjectEvent -InputObject $recognizer -EventName $name -SourceIdentifier $name | Out-Null
   }
-  $reader = [System.IO.StreamReader]::new([Console]::OpenStandardInput(), [System.Text.Encoding]::UTF8)
   $failure = 'win-audio'
-  $recognizer.SetInputToDefaultAudioDevice()
+  $format = [System.Speech.AudioFormat.SpeechAudioFormatInfo]::new(
+    16000, [System.Speech.AudioFormat.AudioBitsPerSample]::Sixteen, [System.Speech.AudioFormat.AudioChannel]::Mono
+  )
+  $recognizer.SetInputToAudioStream([VoicePcmStream]::new(), $format)
   $recognizer.RecognizeAsync([System.Speech.Recognition.RecognizeMode]::Multiple)
   $ready = $false
   $completion = $null
-  $line = $reader.ReadLineAsync()
+  $lastResult = $null
+  $rejected = $false
   while ($true) {
     # PowerShell can enqueue the completion ahead of a concurrent last result.
     # Drain the event queue one more time before closing the session.
@@ -73,21 +115,30 @@ try {
       }
       switch ($notification.SourceIdentifier) {
         'SpeechHypothesized' { if ($result.Result.Text) { Write-VoiceEvent 'interim' $result.Result.Text } }
-        'SpeechRecognized' { if ($result.Result.Text) { Write-VoiceEvent 'final' $result.Result.Text } }
+        'SpeechRecognized' {
+          if ($result.Result.Text) {
+            $lastResult = $result.Result
+            Write-VoiceEvent 'final' $lastResult.Text
+          }
+        }
+        'SpeechRecognitionRejected' {
+          $rejected = $true
+          Write-VoiceEvent 'interim' ''
+        }
         'RecognizeCompleted' { $completion = $result }
       }
     }
     if ($finishing) {
       if ($completion.Error) { throw $completion.Error }
+      if ($completion.Result.Text -and -not [object]::ReferenceEquals($lastResult, $completion.Result)) {
+        $lastResult = $completion.Result
+        Write-VoiceEvent 'final' $lastResult.Text
+      }
+      if (-not $lastResult) {
+        $code = if ($rejected) { 'win-rejected' } else { 'win-no-speech' }
+        Write-VoiceEvent 'error' -code $code
+      }
       return
-    }
-    if ($line.IsCompleted) {
-      $json = $line.GetAwaiter().GetResult()
-      if ($null -eq $json) { return }
-      $command = $json | ConvertFrom-Json
-      if ($command.action -eq 'cancel') { return }
-      if ($command.action -eq 'stop' -and -not $completion) { $recognizer.RecognizeAsyncStop() }
-      $line = $reader.ReadLineAsync()
     }
     Start-Sleep -Milliseconds 25
   }
@@ -95,6 +146,10 @@ try {
   if ($Probe) { Write-VoiceEvent 'status' -code $failure }
   else { Write-VoiceEvent 'error' -code $failure }
 } finally {
-  if ($recognizer) { $recognizer.Dispose() }
+  if ($recognizer) {
+    Get-EventSubscriber | Unregister-Event
+    $recognizer.SetInputToNull()
+    $recognizer.Dispose()
+  }
   if (-not $Probe) { Write-VoiceEvent 'end' }
 }

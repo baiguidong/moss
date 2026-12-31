@@ -5,6 +5,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 
 const sourceRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../build/native-voice');
+const windowsPcmBytesPerSecond = 16000 * 2;
 
 function helperRoot(packaged) {
   return packaged ? path.join(process.resourcesPath, 'native-voice') : sourceRoot;
@@ -185,9 +186,9 @@ export function createNativeVoiceInputController({
     ], {
       stdio: ['pipe', 'pipe', 'pipe'],
       windowsHide: true,
-      env: { ...process.env, MOSS_VOICE_LANGUAGE: language || 'en-US' },
+      env: { ...process.env, MOSS_VOICE_LANGUAGE: language || '' },
     });
-    const session = { id, child, ready: false, stopping: false };
+    const session = { id, child, ready: false, hasAudio: false, stopping: false };
     active = session;
     expireAfter(session, 15000, 'Windows 语音识别启动超时，请重试。');
     let buffer = '';
@@ -201,7 +202,12 @@ export function createNativeVoiceInputController({
         }
         if (event.type === 'ready') {
           session.ready = true;
-          if (!session.stopping) clearTimeout(session.timer);
+          if (!session.stopping) {
+            if (session.hasAudio) clearTimeout(session.timer);
+            else expireAfter(session, 15000, '麦克风启动超时，请检查 Windows 输入设备和权限。');
+          }
+          // The renderer indicates listening as soon as the first frame is captured.
+          return;
         }
         emitSessionEvent(id, event);
         if (event.type === 'error') finish(session);
@@ -217,12 +223,44 @@ export function createNativeVoiceInputController({
     child.on('error', onFailure);
     child.stdin.on('error', onFailure);
     child.on('close', onFailure);
-    return { sessionId: id };
+    return { sessionId: id, captureAudio: true };
+  }
+
+  function audio({ sessionId, samples }) {
+    if (platform !== 'win32' || !active || active.id !== sessionId || active.stopping) return;
+    const session = active;
+    const input = session.child.stdin;
+    if (!(samples instanceof Float32Array) || !samples.length || samples.length > 4096) {
+      fail(session, 'Windows 语音数据格式无效。');
+      session.child.kill();
+      return;
+    }
+    // Bound the queue even if PowerShell stalls after startup (15 s of mono PCM).
+    if (!input.writable || input.writableLength > windowsPcmBytesPerSecond * 15) {
+      fail(session, 'Windows 语音识别没有响应，请重试。');
+      session.child.kill();
+      return;
+    }
+    const pcm = Buffer.allocUnsafe(samples.length * 2);
+    for (let i = 0; i < samples.length; i++) {
+      pcm.writeInt16LE(Math.max(-32768, Math.min(32767, Math.round(samples[i] * 32768))), i * 2);
+    }
+    if (!session.hasAudio) {
+      session.hasAudio = true;
+      if (session.ready) clearTimeout(session.timer);
+    }
+    input.write(pcm);
   }
 
   function stop(sessionId) {
     if (!active || active.id !== sessionId || active.stopping) return;
     active.stopping = true;
+    if (platform === 'win32') {
+      expireAfter(active, active.ready ? 5000 : 15000, '语音识别结束超时，请检查已输入的文字。');
+      // End the last phrase with silence, then signal EOF after all queued audio.
+      active.child.stdin.end(Buffer.alloc(windowsPcmBytesPerSecond * 1.2));
+      return;
+    }
     // Apple Speech may still be loading the on-device model after endAudio().
     // Capture has already stopped. Give the first result time to arrive.
     const cold = platform === 'darwin' && !active.hasText;
@@ -259,5 +297,5 @@ export function createNativeVoiceInputController({
     }
   }
 
-  return { status, start, stop, cancel, dispose };
+  return { status, start, audio, stop, cancel, dispose };
 }
