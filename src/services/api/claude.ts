@@ -1118,9 +1118,11 @@ async function* queryModel(
   const scope = options.effortScope
   let rejected = scope && rejectedImageTurns.get(scope)
   const rejectedMedia = new Set<string>()
+  let skipToolSearch = false
   // A resumed session has a fresh scope. Recover only IDs saved alongside
   // actual model replies, without mutating the stored user attachments.
   for (const message of messages) {
+    if (message.type === 'assistant' && message.rejectedToolSearch === true) skipToolSearch = true
     if (message.type === 'assistant' && Array.isArray(message.rejectedMedia)) {
       for (const key of message.rejectedMedia) {
         if (typeof key === 'string') rejectedMedia.add(key)
@@ -1137,6 +1139,7 @@ async function* queryModel(
       : message)
   }
   messages = omitRejectedMedia(messages, rejectedMedia)
+  if (skipToolSearch) tools = tools.filter(t => !toolMatchesName(t, TOOL_SEARCH_TOOL_NAME))
   let latest: UserMessage | undefined
   for (let i = messages.length - 1; i >= 0; i--) {
     const message = messages[i]!
@@ -1150,14 +1153,21 @@ async function* queryModel(
     latest.message.content.some((block: { type: string }) => block.type === 'image')
   const removed: string[] = []
   let rejectedTurn: string | undefined
+  let rememberToolSearchRejection = false
   while (true) {
     const result = yield* queryModelAttempt(
       messages, systemPrompt, thinkingConfig, tools, signal, options, canRetryImage, removed, rejectedTurn,
+      rememberToolSearchRejection,
     )
     if (!result || signal.aborted) return
     if (result === 'retry_without_tool_search') {
       // Rebuild without the search tool so deferred tools get their schemas.
       tools = tools.filter(t => !toolMatchesName(t, TOOL_SEARCH_TOOL_NAME))
+      // A refusal after a successful search may only concern that result.
+      rememberToolSearchRejection = !messages.some(m =>
+        m.type === 'assistant' && Array.isArray(m.message.content) &&
+        m.message.content.some(b => b.type === 'tool_use' && b.name === TOOL_SEARCH_TOOL_NAME),
+      )
     } else if (result === 'retry_without_images') {
       if (!latest) return
       rejectedTurn = latest.uuid
@@ -1185,6 +1195,7 @@ async function* queryModelAttempt(
   canRetryImage = false,
   removed: readonly string[] = [],
   rejectedTurn?: string,
+  rememberToolSearchRejection = false,
 ): AsyncGenerator<
   StreamEvent | AssistantMessage | SystemAPIErrorMessage,
   void | 'retry_without_tool_search' | 'retry_without_images' | { rejectedMedia: string }
@@ -1979,6 +1990,7 @@ async function* queryModelAttempt(
     captureAPIRequest(params, options.querySource)
   }
   function recordAssistantResponse(message: AssistantMessage) {
+    if (rememberToolSearchRejection) message.rejectedToolSearch = true
     if (removed.length) message.rejectedMedia = removed
     if (rejectedTurn) message.rejectedImageTurn = rejectedTurn
     if (newMessages.length === 0 && effortFallback && effortFallback.level !== initialEffort) {

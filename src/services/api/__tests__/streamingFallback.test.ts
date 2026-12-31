@@ -641,6 +641,40 @@ describe('independent stream recovery policy', () => {
     expect(other.requests[0]?.tools?.[1]).toHaveProperty('input_schema.properties')
   })
 
+  test('a successful ToolSearch fallback is remembered by this conversation only', async () => {
+    process.env.ENABLE_TOOL_SEARCH = 'true'
+    const reject = () => Response.json({
+      type: 'error', error: { type: 'invalid_request_error', message: 'tool_reference blocks are not supported' },
+    }, { status: 400 })
+    const tools = [ToolSearchTool, { ...FileReadTool, name: 'mcp__fixture__probe', isMcp: true }]
+    const requests = captureHelperRequests('done', reject())
+    const prompt = createUserMessage({ content: 'Use an available tool.' })
+    const run = async (messages: Parameters<typeof queryModelWithStreaming>[0]['messages']) => {
+      const replies = []
+      for await (const reply of queryModelWithStreaming({
+        messages, systemPrompt: asSystemPrompt([]), thinkingConfig: { type: 'disabled' },
+        tools, signal: new AbortController().signal,
+        options: {
+          model: 'fixture-model', isNonInteractiveSession: true, querySource: 'sdk',
+          agents: [], mcpTools: [], hasAppendSystemPrompt: false, effortScope: {},
+          getToolPermissionContext: async () => getEmptyToolPermissionContext(),
+        },
+      })) if (reply.type === 'assistant') replies.push(reply)
+      return replies
+    }
+    const replies = await run([prompt])
+    await run([prompt, ...structuredClone(replies), createUserMessage({ content: 'resume' })])
+    await run([createUserMessage({ content: 'Separate conversation' })])
+    expect(requests.map(r => JSON.stringify(r.tools).includes('"name":"ToolSearch"')))
+      .toEqual([true, false, false, true])
+    expect(requests.map(r => JSON.stringify(r.tools).includes('"name":"mcp__fixture__probe"')))
+      .toEqual([false, true, true, false])
+    fetchSpy?.mockRestore()
+    const failed = await runQuery({}, reject(), reject(), undefined, tools)
+    expect(failed.assistants[0]?.isApiErrorMessage).toBe(true)
+    expect(failed.assistants[0]).not.toHaveProperty('rejectedToolSearch')
+  })
+
   test.each([
     [400, 'ToolSearch is not supported', 2],
     [422, 'invalid request', 2],
