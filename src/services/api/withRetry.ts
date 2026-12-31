@@ -302,15 +302,19 @@ export async function* withRetry<T>(
       }
 
       if (retryContext.rejectedBetaHeaders && retryContext.sentBetaHeaders &&
-          error instanceof APIError && error.status === 400) {
+          error instanceof APIError && (error.status === 400 || error.status === 422)) {
         const body = error.error as { error?: { message?: unknown } } | undefined
         const message = body?.error?.message
         const match = typeof message === 'string' &&
-          /^Unsupported beta header:\s*([A-Za-z0-9][A-Za-z0-9._-]*)$/i.exec(message)
-        const header = match?.[1]
-        if (header && retryContext.sentBetaHeaders.has(header) &&
-            !retryContext.rejectedBetaHeaders.has(header)) {
-          retryContext.rejectedBetaHeaders.add(header)
+          /^Unsupported beta(?: header)?:\s*(.+)$/i.exec(message)
+        const headers = match?.[1]
+          ?.split(',')
+          .map(header => header.trim())
+          .filter(Boolean)
+        if (headers?.length && headers.every(header =>
+          retryContext.sentBetaHeaders!.has(header) &&
+          !retryContext.rejectedBetaHeaders!.has(header))) {
+          for (const header of headers) retryContext.rejectedBetaHeaders.add(header)
           maxAttempts++
           continue
         }

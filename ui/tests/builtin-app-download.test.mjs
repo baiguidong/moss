@@ -94,7 +94,7 @@ test('legacy signed releases retain the path order published in checksums.json',
   assert.equal((await store.get('moss.buddy', '1.0.0')).trust.status, 'trusted')
 })
 
-test('marketplace download validates identity, rebuildable source and trusted signature and preserves archive bytes', async t => {
+test('marketplace download validates identity and trusted signature without requiring App source', async t => {
   const f = await fixture(t), requests = []
   const download = async url => {
     requests.push(url)

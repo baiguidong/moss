@@ -73,6 +73,14 @@ describe('desktop package contract', () => {
     expect(desktopPackage.dependencies['@open-file-viewer/core']).toBe('0.1.45');
     expect(desktopPackage.dependencies.leaflet).toBe('1.9.4');
     expect(desktopPackage.build.files).toContain('dist/renderer/**/*');
+    expect(desktopPackage.build.files).toContain('!node_modules/@open-file-viewer/core/**/*');
+    expect(desktopPackage.build.files).toContain('!node_modules/mermaid/**/*');
+    expect(desktopPackage.build.files).toContain('!node_modules/pdfjs-dist/**/*');
+    expect(desktopPackage.build.mac.electronLanguages).toEqual(['en', 'zh_CN']);
+    expect(desktopPackage.build.win.electronLanguages).toEqual(['en-US', 'zh-CN']);
+    expect(existsSync(path.join(repoRoot, 'vendor', 'bob', 'darwin-arm64', 'bob'))).toBe(true);
+    expect(existsSync(path.join(repoRoot, 'vendor', 'bob', 'win32-x64', 'bob.exe'))).toBe(true);
+    expect(readFileSync(path.join(repoRoot, 'vendor', 'bob', 'README.md'), 'utf8')).toContain('v1.4');
 
     const macRipgrep = path.join(repoRoot, 'vendor', 'ripgrep', 'arm64-darwin', 'rg');
     const winRipgrep = path.join(repoRoot, 'vendor', 'ripgrep', 'x64-win32', 'rg.exe');

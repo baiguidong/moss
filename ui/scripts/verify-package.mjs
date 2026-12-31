@@ -53,6 +53,42 @@ function requireDirectory(dirPath, label) {
   return dirPath;
 }
 
+const NODE_PTY_RUNTIME_FILES = Object.freeze({
+  darwin: ['pty.node', 'spawn-helper'],
+  win32: [
+    'pty.node',
+    'conpty.node',
+    'conpty_console_list.node',
+    'winpty-agent.exe',
+    'winpty.dll',
+    'conpty/conpty.dll',
+    'conpty/OpenConsole.exe',
+  ],
+});
+
+function verifyNodePtyPackage(resourcesDir, platform, arch) {
+  const root = path.join(resourcesDir, 'app.asar.unpacked', 'node_modules', 'node-pty');
+  const target = `${platform}-${arch}`;
+  const targetDir = path.join(root, 'prebuilds', target);
+  for (const file of NODE_PTY_RUNTIME_FILES[platform] || []) {
+    requireFile(path.join(targetDir, file), `node-pty ${target}/${file}`);
+  }
+  const prebuilds = fs.readdirSync(path.join(root, 'prebuilds'));
+  if (prebuilds.some((entry) => entry !== target)) {
+    throw new Error(`Packaged node-pty contains foreign prebuilds: ${prebuilds.join(', ')}`);
+  }
+  for (const entry of ['build', 'deps', 'node-addon-api', 'scripts', 'src', 'third_party', 'typings']) {
+    if (fs.existsSync(path.join(root, entry))) throw new Error(`Packaged node-pty contains build-only ${entry}`);
+  }
+  const libEntries = fs.readdirSync(path.join(root, 'lib'), { recursive: true });
+  if (libEntries.some((entry) => entry.endsWith('.map') || entry.endsWith('.test.js') || entry.endsWith('.ts'))) {
+    throw new Error('Packaged node-pty contains source maps or tests.');
+  }
+  if (fs.readdirSync(targetDir).some((entry) => entry.endsWith('.pdb'))) {
+    throw new Error('Packaged node-pty contains PDB debug symbols.');
+  }
+}
+
 export function normalizeAsarEntry(entry) {
   const normalized = String(entry).replaceAll('\\', '/');
   return normalized.startsWith('/') ? normalized : `/${normalized}`;
@@ -530,6 +566,7 @@ async function main() {
   );
   const ripgrepVersion = run(ripgrepPath, ['--version']).split(/\r?\n/, 1)[0];
 
+  verifyNodePtyPackage(paths.resourcesDir, platform, arch);
   requireFile(path.join(paths.resourcesDir, 'node_modules', 'sharp', 'package.json'), 'sharp package');
   const sharpPlatformDir = requireDirectory(path.join(paths.resourcesDir, 'node_modules', '@img'), 'sharp platform packages');
   requireFile(path.join(sharpPlatformDir, `sharp-${target}`, 'package.json'), 'sharp native package');

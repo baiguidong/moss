@@ -1,10 +1,10 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { ensureArtifact, sha256File } from './download-runtimes.mjs';
+import { sha256File } from './download-runtimes.mjs';
 
 const repo = 'Bndrwe/bob';
-const cache = fileURLToPath(new URL('../node_modules/.cache/moss-bob/', import.meta.url));
+const vendorRoot = fileURLToPath(new URL('../../vendor/bob/', import.meta.url));
 export const bobAssets = Object.freeze({
   'darwin-arm64': 'bob-macos-arm64',
   'darwin-x64': 'bob-macos-x86_64',
@@ -61,24 +61,24 @@ export async function latestRelease(fetchImpl = fetch) {
 
 export async function downloadBob(target = `${process.platform}-${process.arch}`, release) {
   assetName(target);
-  const artifact = bobArtifact(target, release ?? await latestRelease());
-  const directory = path.join(cache, target);
-  const binary = await ensureArtifact(artifact, { directory });
+  const artifact = bobArtifact(target, release ?? bobFallbackRelease);
+  const binary = path.join(vendorRoot, target, artifact.filename);
+  const stat = await fs.stat(binary).catch(() => null);
+  if (!stat?.isFile() || stat.size === 0) {
+    throw new Error(`Vendored Bob ${target} is missing: ${binary}`);
+  }
+  const actualHash = await sha256File(binary);
+  if (actualHash !== artifact.sha256) {
+    throw new Error(`Vendored Bob checksum mismatch for ${target}: ${actualHash}`);
+  }
   if (!target.startsWith('win32-')) await fs.chmod(binary, 0o755);
-  console.log(`Bob ${artifact.tag} ${target}: ${binary}`);
   return { binary, artifact };
 }
 
 export async function localBob() {
   const target = `${process.platform}-${process.arch}`;
   const executable = assetName(target).endsWith('.exe') ? 'bob.exe' : 'bob';
-  const binary = path.join(cache, target, executable);
-  try {
-    await fs.access(binary, fs.constants.X_OK);
-    return binary;
-  } catch {
-    return (await downloadBob(target)).binary;
-  }
+  return (await downloadBob(target, bobFallbackRelease)).binary;
 }
 
 export async function installBob(resourcesDir, target) {

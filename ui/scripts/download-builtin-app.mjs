@@ -52,7 +52,9 @@ export async function stageBuiltinArchive({ bytes, directory, id, platform, vers
     const zip = path.join(temporary, 'app.zip'), extracted = path.join(temporary, 'package')
     await fs.writeFile(zip, bytes)
     await extractAppArchive(zip, extracted)
-    const pkg = await validateAppPackage(extracted, { platform, hostApiVersion, trustedPublishers, requireTrustedPublisher, requireSource: true })
+    // Marketplace archives are runtime artifacts. Their source is not needed by
+    // Moss Core and may be intentionally omitted from published releases.
+    const pkg = await validateAppPackage(extracted, { platform, hostApiVersion, trustedPublishers, requireTrustedPublisher, requireSource: false })
     if (pkg.manifest.id !== id || (version && pkg.manifest.version !== version)) throw new Error(`Builtin archive identity mismatch: ${id}`)
     const archive = `${id}-${pkg.manifest.version}${pkg.manifest.platforms ? `-${platform}` : ''}.zip`
     await fs.rename(zip, path.join(directory, archive))

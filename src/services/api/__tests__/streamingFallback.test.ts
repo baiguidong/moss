@@ -66,6 +66,7 @@ afterEach(async () => {
   if (originalMacro === undefined) delete testGlobal.MACRO
   else testGlobal.MACRO = originalMacro
   await rm(configDir, { recursive: true, force: true })
+  clearBetasCaches()
 })
 
 const responseMessage = {
@@ -429,6 +430,44 @@ describe('independent stream recovery policy', () => {
     expect(new Headers(fetchSpy?.mock.calls[0]?.[1]?.headers).get('anthropic-beta')).toContain('claude-code-20250219')
     expect(new Headers(fetchSpy?.mock.calls[1]?.[1]?.headers).get('anthropic-beta')).not.toContain('claude-code-20250219')
     expect(result.assistants.at(-1)?.message.content).toEqual([{ type: 'text', text: 'recovered' }])
+  })
+
+  test.each([400, 422])('retries without beta headers rejected by status %i', async status => {
+    process.env.ANTHROPIC_BETAS = 'claude-code-20250219,interleaved-thinking-2025-05-14'
+    clearBetasCaches()
+    const reject = () => Response.json({ type: 'error', error: {
+      type: 'invalid_request_error',
+      message: 'Unsupported beta: claude-code-20250219, interleaved-thinking-2025-05-14',
+    } }, { status })
+    const retry = sse([
+      messageStart,
+      { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } },
+      { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: 'recovered' } },
+      { type: 'content_block_stop', index: 0 },
+      { type: 'message_delta', delta: { stop_reason: 'end_turn' }, usage: { output_tokens: 5 } },
+      { type: 'message_stop' },
+    ])
+    const result = await runQuery({}, reject(), retry)
+    expect(result.requests).toHaveLength(2)
+    const firstBetas = new Headers(fetchSpy?.mock.calls[0]?.[1]?.headers).get('anthropic-beta') ?? ''
+    const secondBetas = new Headers(fetchSpy?.mock.calls[1]?.[1]?.headers).get('anthropic-beta') ?? ''
+    expect(firstBetas).toContain('claude-code-20250219')
+    expect(firstBetas).toContain('interleaved-thinking-2025-05-14')
+    expect(secondBetas).not.toContain('claude-code-20250219')
+    expect(secondBetas).not.toContain('interleaved-thinking-2025-05-14')
+  })
+
+  test.each([
+    [400, 'unsupported-unknown-20991231'],
+    [403, 'claude-code-20250219'],
+  ] as const)('does not retry an unknown or forbidden beta rejection: %i %s', async (status, header) => {
+    process.env.ANTHROPIC_BETAS = 'claude-code-20250219'
+    clearBetasCaches()
+    const reject = () => Response.json({ type: 'error', error: {
+      type: 'invalid_request_error', message: `Unsupported beta: ${header}`,
+    } }, { status })
+    const result = await runQuery({}, reject())
+    expect(result.requests).toHaveLength(1)
   })
 
   test('cap high search effort only when the search request has no thinking', async () => {

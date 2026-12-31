@@ -38,6 +38,67 @@ async function requireFile(filePath, label) {
   }
 }
 
+const NODE_PTY_RUNTIME_FILES = Object.freeze({
+  darwin: ['pty.node', 'spawn-helper'],
+  win32: [
+    'pty.node',
+    'conpty.node',
+    'conpty_console_list.node',
+    'winpty-agent.exe',
+    'winpty.dll',
+    'conpty/conpty.dll',
+    'conpty/OpenConsole.exe',
+  ],
+});
+
+/**
+ * Keep only the node-pty files loaded by the packaged target.  The npm package
+ * contains native builds for every supported platform, PDBs, and build-only
+ * sources.  None of those are needed once electron-builder has selected a
+ * target platform and architecture.
+ */
+export async function pruneNodePtyPackage(resourcesDir, platform, arch) {
+  const root = path.join(resourcesDir, 'app.asar.unpacked', 'node_modules', 'node-pty');
+  const prebuildsDir = path.join(root, 'prebuilds');
+  const target = `${platform}-${arch}`;
+  const targetDir = path.join(prebuildsDir, target);
+  const requiredFiles = NODE_PTY_RUNTIME_FILES[platform];
+  if (!requiredFiles) throw new Error(`Unsupported node-pty platform: ${platform}`);
+
+  await requireFile(path.join(root, 'package.json'), 'node-pty package');
+  await requireFile(path.join(targetDir, requiredFiles[0]), `node-pty ${target} native module`);
+  for (const entry of await fsp.readdir(prebuildsDir, { withFileTypes: true })) {
+    if (entry.name !== target) {
+      await fsp.rm(path.join(prebuildsDir, entry.name), { recursive: true, force: true });
+    }
+  }
+
+  for (const entry of ['build', 'deps', 'node-addon-api', 'scripts', 'src', 'third_party', 'typings']) {
+    await fsp.rm(path.join(root, entry), { recursive: true, force: true });
+  }
+
+  const pruneLibraryFiles = async (directory) => {
+    for (const entry of await fsp.readdir(directory, { withFileTypes: true })) {
+      const entryPath = path.join(directory, entry.name);
+      if (entry.isDirectory()) {
+        await pruneLibraryFiles(entryPath);
+      } else if (entry.name.endsWith('.map') || entry.name.endsWith('.test.js') || entry.name.endsWith('.ts')) {
+        await fsp.rm(entryPath, { force: true });
+      }
+    }
+  };
+  await pruneLibraryFiles(path.join(root, 'lib'));
+
+  for (const entry of await fsp.readdir(targetDir, { withFileTypes: true })) {
+    if (entry.name.endsWith('.pdb')) {
+      await fsp.rm(path.join(targetDir, entry.name), { force: true });
+    }
+  }
+  for (const required of requiredFiles) {
+    await requireFile(path.join(targetDir, required), `node-pty ${target}/${required}`);
+  }
+}
+
 export default async function afterPack(context) {
   const platform = context.electronPlatformName;
   const arch = targetArch(context);
@@ -46,6 +107,7 @@ export default async function afterPack(context) {
   if (!artifacts) throw new Error(`Unsupported package target: ${target}`);
 
   const resourcesDir = resourcesDirectory(context);
+  await pruneNodePtyPackage(resourcesDir, platform, arch);
   await installBob(resourcesDir, target);
   buildHostd({ directory: path.join(resourcesDir, 'hostd'), platform, arch, version: context.packager.appInfo.version });
   await requireFile(path.join(resourcesDir, 'cli', 'cli.js'), 'Moss terminal CLI');
