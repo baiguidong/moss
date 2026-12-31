@@ -65,6 +65,15 @@ export function indexAsarEntries(entries) {
   ]));
 }
 
+export function assertNoBundledVoiceEngine(entries) {
+  for (const entry of entries) {
+    const name = normalizeAsarEntry(entry).split('/').pop();
+    if (/^(?:sherpa-onnx|lib(?:sherpa-onnx|onnxruntime)|onnxruntime)[._-]|\.onnx$|^sherpa-onnx$/i.test(name)) {
+      throw new Error(`Offline voice files must be downloaded on demand: ${entry}`);
+    }
+  }
+}
+
 function digestFile(filePath, algorithm, encoding) {
   return new Promise((resolve, reject) => {
     const hash = createHash(algorithm);
@@ -383,6 +392,8 @@ async function main() {
   const asarPath = requireFile(path.join(paths.resourcesDir, 'app.asar'), 'app.asar');
   const asarEntryIndex = indexAsarEntries(listPackage(asarPath));
   const asarEntries = new Set(asarEntryIndex.keys());
+  assertNoBundledVoiceEngine(asarEntries);
+  assertNoBundledVoiceEngine(fs.readdirSync(paths.resourcesDir, { recursive: true }));
   const extractAsarFile = (entry) => {
     const normalized = normalizeAsarEntry(entry);
     const archiveEntry = asarEntryIndex.get(normalized);
@@ -392,6 +403,8 @@ async function main() {
   for (const entry of [
     '/dist/runtime/electron-direct.mjs',
     '/src/main.mjs',
+    '/src/voice/x-asr-worker.cjs',
+    '/src/voice/x-asr-controller.mjs',
     '/src/preload.mjs',
     '/src/screen-capture-preload.mjs',
     '/src/screen-capture-editor-preload.cjs',

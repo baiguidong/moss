@@ -2,6 +2,7 @@ import { ServerLoginDialog } from './server-login-dialog';
 import { useServerAuthentication, type ServerAuthentication } from '@/lib/server-authentication';
 import { CloudSnapshots } from './cloud-snapshots';
 import { StorageSettings } from './storage-settings';
+import { VoiceInputSettings } from './voice-input-settings';
 import './settings-view.css';
 import * as React from 'react';
 import { SessionToolSettings } from './session-tools';
@@ -191,7 +192,7 @@ const DEFAULT_ADVANCED_SETTINGS: NonNullable<DesktopSettings['advanced']> = {
 const SETTINGS_NAVIGATION_GROUPS: SettingsNavigationGroup[] = [
   {
     id: 'basic', title: '通用', icon: Monitor,
-    keywords: ['通用', '自动下载增量更新', 'general', '基础', '基本', '常规', '自动回顾会话', '会话回顾', 'recap'],
+    keywords: ['通用', '自动下载增量更新', 'general', '基础', '基本', '常规', '自动回顾会话', '会话回顾', 'recap', '语音输入', '系统听写', '麦克风', '离线包', 'x-asr', 'xasr', 'voice'],
     sections: [
       { id: 'basic-info', title: '基本信息', keywords: ['更新', '自动下载', '用户', '头像', 'avatar', '回复语言', '中文', 'language', '连接', 'connection', 'remote', 'server', 'workspace', '认证', '运行环境', 'runtime', 'node', 'python', 'git', 'bash', '终端', 'terminal', 'codex', '滚动历史', '新会话默认权限', '权限模式', 'permission', 'bypass', '上下文压缩策略', '主动压缩', '响应式压缩', '超限后压缩', 'compact'] },
     ],
@@ -1515,6 +1516,7 @@ export function SettingsView({
                           <option value="german">Deutsch</option>
                         </select>
                       </SettingsRow>
+                      {!isWebUI() && !mobile && <VoiceInputSettings />}
                       <SettingsRow
                         title="新会话默认权限"
                         description="新建会话会继承此模式，之后可在发送框中单独调整。"

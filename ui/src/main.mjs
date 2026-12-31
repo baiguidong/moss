@@ -102,6 +102,7 @@ import { createScreenCaptureController } from './screen-capture.mjs';
 import { createEditorCaptureController } from './screen-capture-controller.mjs';
 import { loadMacScreenCapture } from './mac-screen-capture.mjs';
 import { createNativeVoiceInputController } from './native-voice-input.mjs';
+import { createXAsrController } from './voice/x-asr-controller.mjs';
 import { screenCaptureShortcuts } from './shared/screen-capture-shortcuts.mjs';
 const { app, BrowserWindow, WebContentsView, clipboard, desktopCapturer, dialog, nativeImage, nativeTheme, net, screen, session, shell, systemPreferences, Menu, protocol, webContents, powerMonitor, globalShortcut } = electron;
 registerProcessOutputErrorHandlers();
@@ -704,6 +705,11 @@ const nativeVoiceInput = createNativeVoiceInputController({
   emit: (channel, payload) => emitToRenderer(channel, payload),
   packaged: app.isPackaged,
 });
+const offlineVoiceInput = !isWebHost && createXAsrController({
+  root: path.join(MOSS_HOME, 'voice'),
+  emit: (channel, payload) => emitToRenderer(channel, payload),
+  fetchImpl: (url, options) => net.fetch(url, options),
+});
 const legacyCapture = process.env.MOSS_LEGACY_SCREEN_CAPTURE === '1';
 const screenCapture = (legacyCapture ? createScreenCaptureController : createEditorCaptureController)({
   app,
@@ -1067,7 +1073,10 @@ app.whenReady().then(() => {
   powerMonitor.on('resume', stallDiagnostics.resume);
 });
 app.once('will-quit', () => { void stallDiagnostics.stop(); });
-app.once('will-quit', () => { nativeVoiceInput.dispose(); });
+app.once('will-quit', () => {
+  nativeVoiceInput.dispose();
+  if (offlineVoiceInput) offlineVoiceInput.dispose();
+});
 app.once('will-quit', () => {
   if (isWebHost || !globalShortcut) return;
   for (const { accelerator } of screenCaptureShortcuts) globalShortcut.unregister(accelerator);
@@ -7865,6 +7874,7 @@ function createWindow() {
     }
   });
   mainWindow.on('closed', () => {
+    if (offlineVoiceInput) offlineVoiceInput.dispose();
     if (!tunnelWebHostController?.current) for (const pending of pendingQuestionRequests.values()) {
       void respondToPendingQuestionRequest(pending, {
         permissionDecision: {
@@ -9561,22 +9571,37 @@ app.on('before-quit', (event) => {
 ipcMain.handle('agent:get-status', () => getBootStatus());
 ipcMain.handle('voice-native:status', async () => {
   if (isWebHost) return { available: false, platform: process.platform, reason: 'web-host' };
+  if (offlineVoiceInput.selected) return { available: true, platform: process.platform, engine: 'x-asr' };
   return nativeVoiceInput.status();
+});
+ipcMain.handle('voice-offline:manage', (event, { action } = {}) => {
+  if (!offlineVoiceInput || event.sender !== mainWindow?.webContents) throw new Error('语音设置请求来源无效。');
+  if (action === 'warm') return offlineVoiceInput.warm();
+  return offlineVoiceInput.manage(action);
+});
+ipcMain.handle('voice-offline:audio', (event, payload = {}) => {
+  if (!offlineVoiceInput || event.sender !== mainWindow?.webContents) throw new Error('语音输入请求来源无效。');
+  offlineVoiceInput.audio(payload);
 });
 ipcMain.handle('voice-native:start', async (event, payload = {}) => {
   if (isWebHost || event.sender !== mainWindow?.webContents) throw new Error('语音输入请求来源无效');
+  const offline = offlineVoiceInput.selected;
   if (process.platform === 'darwin' && systemPreferences.askForMediaAccess) {
     const microphoneAllowed = await systemPreferences.askForMediaAccess('microphone');
     if (!microphoneAllowed) throw new Error('麦克风权限被拒绝，请在系统设置中允许 Moss 使用麦克风。');
   }
+  if (offline !== offlineVoiceInput.selected) throw new Error('语音引擎已切换，请重新开始听写。');
+  if (offline) return offlineVoiceInput.start();
   return nativeVoiceInput.start(payload);
 });
 ipcMain.handle('voice-native:stop', (event, { sessionId } = {}) => {
   if (event.sender !== mainWindow?.webContents) return;
+  if (offlineVoiceInput) offlineVoiceInput.stop(sessionId);
   nativeVoiceInput.stop(sessionId);
 });
 ipcMain.handle('voice-native:cancel', (event, { sessionId } = {}) => {
   if (event.sender !== mainWindow?.webContents) return;
+  if (offlineVoiceInput) offlineVoiceInput.cancel(sessionId);
   nativeVoiceInput.cancel(sessionId);
 });
 ipcMain.handle('screen-capture:prepare', event => {

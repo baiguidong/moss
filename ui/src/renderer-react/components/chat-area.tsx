@@ -155,8 +155,7 @@ import {
 } from "@/lib/composer-mentions";
 import {
   createSystemVoiceInputProvider,
-  replaceVoiceRange,
-  voiceTextForInsertion,
+  insertVoiceTranscript,
   type VoiceInputProvider,
   type VoiceInputState,
 } from "@/lib/voice-input";
@@ -904,114 +903,106 @@ export function ComposerPanel({
     if (mobileComposer) return () => { active = false; };
     const provider = createSystemVoiceInputProvider();
     if (!provider) return () => { active = false; };
-    void Promise.resolve(provider.isAvailable()).then(available => {
-      if (active && available) setVoiceProvider(provider);
-    }).catch(() => undefined);
-    return () => { active = false; };
+    let request = 0;
+    const refresh = () => {
+      const current = ++request;
+      void Promise.resolve(provider.isAvailable()).then(available => {
+        if (active && current === request) setVoiceProvider(available ? provider : null);
+      }).catch(() => undefined);
+    };
+    refresh();
+    const desktop = !window.mossWeb && window.agentDesktop;
+    const listener = desktop && desktop.ipcOn?.('voice-offline:change', status => {
+      if (status.stage === 'idle') refresh();
+    });
+    return () => {
+      active = false;
+      if (desktop && listener) desktop.ipcOff('voice-offline:change', listener);
+    };
   }, [mobileComposer]);
   const [voiceState, setVoiceState] = React.useState<VoiceInputState>('idle');
   const voiceSessionRef = React.useRef<{
-    provider: VoiceInputProvider;
-    controls?: { stop: () => void; cancel: () => void };
-    rangeStart: number;
-    rangeEnd: number;
-    interimText: string;
-    userEdited: boolean;
+    controls?: Awaited<ReturnType<VoiceInputProvider['start']>>;
     stopRequested: boolean;
+    confirmed: string;
+    displayed: string;
+    start: number;
+    end: number;
   } | null>(null);
-  const voiceGenerationRef = React.useRef(0);
 
   const setVoiceValue = React.useCallback((nextValue: string, caret: number) => {
     latestValue.current = nextValue;
     onChange(nextValue);
     requestAnimationFrame(() => {
       const field = textareaRef.current;
-      if (!field?.isConnected) return;
-      field.focus();
-      field.setSelectionRange(caret, caret);
+      if (field && document.activeElement === field && field.value === nextValue) {
+        field.setSelectionRange(caret, caret);
+      }
     });
   }, [onChange]);
 
-  const stopVoiceInput = React.useCallback((cancel = false) => {
+  const cancelVoiceInput = React.useCallback((discardInterim = false) => {
     const session = voiceSessionRef.current;
     if (!session) return;
-    session.stopRequested = true;
-    setVoiceState('stopping');
-    if (cancel) session.controls?.cancel();
-    else session.controls?.stop();
-  }, []);
+    voiceSessionRef.current = null;
+    session.controls?.cancel();
+    setVoiceState('idle');
+    if (discardInterim && session.confirmed !== session.displayed && latestValue.current === session.displayed) {
+      setVoiceValue(session.confirmed, session.start);
+    }
+  }, [setVoiceValue]);
 
   const startVoiceInput = React.useCallback(async () => {
-    if (!voiceProvider || readOnlyReason || loading) return;
-    if (!await voiceProvider.isAvailable()) return;
+    if (!voiceProvider || readOnlyReason || loading || voiceSessionRef.current) return;
     const field = textareaRef.current;
-    const start = field?.selectionStart ?? value.length;
-    const end = field?.selectionEnd ?? start;
-    const generation = ++voiceGenerationRef.current;
-    const session = {
-      provider: voiceProvider,
-      controls: undefined as { stop: () => void; cancel: () => void } | undefined,
-      rangeStart: start,
-      rangeEnd: end,
-      interimText: '',
-      userEdited: false,
-      stopRequested: false,
+    const start = field?.selectionStart ?? latestValue.current.length;
+    const session: NonNullable<typeof voiceSessionRef.current> = {
+      start, end: field?.selectionEnd ?? start,
+      confirmed: latestValue.current, displayed: latestValue.current, stopRequested: false,
     };
     voiceSessionRef.current = session;
-    setVoiceState('listening');
+    setVoiceState('starting');
     field?.focus();
 
-    const isCurrent = () => voiceGenerationRef.current === generation && voiceSessionRef.current === session;
-    const handleInterim = (text: string) => {
-      if (!isCurrent() || session.userEdited) return;
-      let current = latestValue.current;
-      if (session.interimText && current.slice(session.rangeStart, session.rangeEnd) === session.interimText) {
-        current = current.slice(0, session.rangeStart) + current.slice(session.rangeEnd);
+    const isCurrent = () => voiceSessionRef.current === session;
+    const writeTranscript = (text: string, final: boolean) => {
+      if (!isCurrent()) return;
+      if (latestValue.current !== session.displayed) {
+        cancelVoiceInput();
+        return;
       }
-      const insertion = voiceTextForInsertion(current, session.rangeStart, text);
-      const next = replaceVoiceRange(current, session.rangeStart, session.rangeStart, insertion);
-      session.rangeStart = next.start;
-      session.rangeEnd = next.end;
-      session.interimText = insertion;
-      setVoiceValue(next.value, next.end);
-    };
-    const handleFinal = (text: string) => {
-      if (!isCurrent() || !text.trim()) return;
-      let current = latestValue.current;
-      let insertionStart = session.rangeStart;
-      if (!session.userEdited && session.interimText && current.slice(session.rangeStart, session.rangeEnd) === session.interimText) {
-        current = current.slice(0, session.rangeStart) + current.slice(session.rangeEnd);
-      } else if (session.userEdited) {
-        insertionStart = textareaRef.current?.selectionStart ?? current.length;
+      // Every hypothesis replaces the same range of the last confirmed draft.
+      const next = insertVoiceTranscript(session.confirmed, session.start, session.end, text);
+      if (final && text.trim()) {
+        session.confirmed = next.value;
+        session.start = session.end = next.end;
       }
-      const insertion = voiceTextForInsertion(current, insertionStart, text);
-      const next = replaceVoiceRange(current, insertionStart, insertionStart, insertion);
-      session.rangeStart = next.end;
-      session.rangeEnd = next.end;
-      session.interimText = '';
-      setVoiceValue(next.value, next.end);
+      if (next.value !== session.displayed) {
+        session.displayed = next.value;
+        setVoiceValue(next.value, next.end);
+      }
     };
     const handleError = (error: Error) => {
       if (!isCurrent()) return;
-      if (typeof window !== 'undefined') {
-        window.dispatchEvent(new CustomEvent('moss:toast', {
-          detail: { message: error.message, severity: 'error', durationMs: 5000 },
-        }));
-      }
-      setVoiceState('error');
-    };
-    const handleEnd = () => {
-      if (!isCurrent()) return;
-      voiceSessionRef.current = null;
-      setVoiceState(current => current === 'error' ? current : 'idle');
+      cancelVoiceInput();
+      window.dispatchEvent(new CustomEvent('moss:toast', {
+        detail: { message: cleanIpcErrorMessage(error.message), severity: 'error', durationMs: 5000 },
+      }));
     };
 
     try {
       const controls = await voiceProvider.start({
-        onInterim: handleInterim,
-        onFinal: handleFinal,
+        onReady: () => {
+          if (isCurrent() && !session.stopRequested) setVoiceState('listening');
+        },
+        onInterim: text => writeTranscript(text, false),
+        onFinal: text => writeTranscript(text, true),
         onError: handleError,
-        onEnd: handleEnd,
+        onEnd: () => {
+          if (!isCurrent()) return;
+          voiceSessionRef.current = null;
+          setVoiceState('idle');
+        },
       });
       if (!isCurrent()) {
         controls.cancel();
@@ -1021,17 +1012,17 @@ export function ComposerPanel({
       if (session.stopRequested) controls.stop();
     } catch (error) {
       handleError(error instanceof Error ? error : new Error(String(error)));
-      handleEnd();
     }
-  }, [loading, readOnlyReason, setVoiceValue, value, voiceProvider]);
+  }, [cancelVoiceInput, loading, readOnlyReason, setVoiceValue, voiceProvider]);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
+    setVoiceState('idle');
     return () => {
-      voiceGenerationRef.current += 1;
-      voiceSessionRef.current?.controls?.cancel();
+      const session = voiceSessionRef.current;
       voiceSessionRef.current = null;
+      session?.controls?.cancel();
     };
-  }, [sessionId, mobileComposer]);
+  }, [sessionId, mobileComposer, readOnlyReason, loading]);
 
   const mentionAnchorRef = React.useRef<HTMLDivElement | null>(null);
   React.useLayoutEffect(() => {
@@ -1341,6 +1332,7 @@ export function ComposerPanel({
   const sendLabel = '发送';
   const handleSendClick = (queue = false) => {
     if (submitDisabled || pendingImports.current > 0) return;
+    cancelVoiceInput();
     const prompt = value.trim();
     const command = prompt.split(/\s+/, 1)[0].toLowerCase();
     const sessionCommand = sessionSlashCommandNames.has(command);
@@ -1519,22 +1511,39 @@ export function ComposerPanel({
       onPickImage={mobileComposer && window.mossWeb ? importFiles : undefined} />
   );
 
+  const voiceLabel = {
+    idle: '语音输入',
+    starting: '正在启动麦克风，点击取消',
+    listening: '正在识别，点击停止听写',
+    stopping: '正在完成听写',
+  }[voiceState];
+  const voiceBusy = voiceState === 'starting' || voiceState === 'stopping';
   const voiceInputButton = voiceProvider ? (
-    <ResourceTooltip title={voiceState === 'listening' ? '停止听写' : '语音输入'}>
+    <ResourceTooltip title={voiceLabel}>
       <button
         type="button"
-        className={cn('session-composer-icon', voiceState === 'listening' && 'text-primary')}
-        aria-label={voiceState === 'listening' ? '停止听写' : '语音输入'}
-        title={voiceState === 'listening' ? '停止听写' : '语音输入'}
+        className="session-composer-icon composer-voice"
+        data-voice-state={voiceState}
+        aria-label={voiceLabel}
+        aria-pressed={voiceState === 'listening'}
+        aria-busy={voiceBusy}
         disabled={Boolean(readOnlyReason) || loading || voiceState === 'stopping'}
+        onPointerEnter={voiceProvider.warm}
+        onFocus={voiceProvider.warm}
+        onMouseDown={event => event.preventDefault()}
         onClick={() => {
-          if (voiceState === 'listening') stopVoiceInput();
-          else void startVoiceInput();
+          const session = voiceSessionRef.current;
+          if (!session) void startVoiceInput();
+          else if (voiceState === 'starting') cancelVoiceInput();
+          else if (!session.stopRequested) {
+            session.stopRequested = true;
+            setVoiceState('stopping');
+            session.controls?.stop();
+          }
         }}
       >
-        {voiceState === 'listening' || voiceState === 'stopping'
-          ? <Square className="size-4" />
-          : <Mic className="size-4" />}
+        <Mic className="size-4" aria-hidden="true" />
+        {voiceBusy && <LoaderCircle className="absolute size-6 motion-safe:animate-spin" aria-hidden="true" />}
       </button>
     </ResourceTooltip>
   ) : null;
@@ -1675,13 +1684,7 @@ export function ComposerPanel({
           value={value}
           onChange={(event) => {
             const newValue = event.target.value;
-            const voiceSession = voiceSessionRef.current;
-            if (voiceSession) {
-              voiceSession.userEdited = true;
-              voiceSession.interimText = '';
-              voiceSession.rangeStart = event.target.selectionStart ?? newValue.length;
-              voiceSession.rangeEnd = voiceSession.rangeStart;
-            }
+            cancelVoiceInput();
             onChange(newValue);
             latestValue.current = newValue;
             const caret = event.target.selectionStart ?? newValue.length;
@@ -1704,6 +1707,11 @@ export function ComposerPanel({
           )}
           rows={isHomeComposer && !mobileComposer ? 5 : 1}
           onKeyDown={(event) => {
+            if (event.key === 'Escape' && voiceSessionRef.current && !event.nativeEvent.isComposing) {
+              event.preventDefault();
+              cancelVoiceInput(true);
+              return;
+            }
             if (mentionFilter !== null) {
               if (mentionTab === 'apps' && mentionServiceAppId && (event.key === 'ArrowLeft' || event.key === 'Escape')) { event.preventDefault(); leaveServiceMenu(); return; }
               if (mentionTab === 'apps' && event.key === 'ArrowRight' && visibleToolApps[mentionIndex]?.expandable) { event.preventDefault(); applyToolAppMention(visibleToolApps[mentionIndex]); return; }

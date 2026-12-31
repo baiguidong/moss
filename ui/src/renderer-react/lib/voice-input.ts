@@ -1,6 +1,9 @@
-export type VoiceInputState = 'idle' | 'listening' | 'stopping' | 'error';
+import { captureVoiceAudio } from './voice-capture';
+
+export type VoiceInputState = 'idle' | 'starting' | 'listening' | 'stopping';
 
 export type VoiceInputCallbacks = {
+  onReady: () => void;
   onInterim: (text: string) => void;
   onFinal: (text: string) => void;
   onError: (error: Error) => void;
@@ -11,6 +14,7 @@ export type VoiceInputProvider = {
   id: string;
   source: 'system' | 'app';
   isAvailable: () => boolean | Promise<boolean>;
+  warm?: () => void;
   start: (callbacks: VoiceInputCallbacks) => Promise<{
     stop: () => void;
     cancel: () => void;
@@ -39,6 +43,7 @@ type SpeechRecognitionLike = {
   continuous: boolean;
   interimResults: boolean;
   lang: string;
+  onaudiostart: (() => void) | null;
   onresult: ((event: SpeechRecognitionEventLike) => void) | null;
   onerror: ((event: SpeechRecognitionErrorEventLike) => void) | null;
   onend: (() => void) | null;
@@ -99,14 +104,23 @@ function createBrowserVoiceInputProvider(): VoiceInputProvider | null {
     start: async callbacks => {
       const recognition = new Recognition();
       let ended = false;
-      let reportedError = false;
+      let ready = false;
+      let stopTimer: ReturnType<typeof setTimeout> | undefined;
       let finalizedResultCount = 0;
       recognition.continuous = true;
       recognition.interimResults = true;
       recognition.lang = typeof navigator !== 'undefined' && navigator.language
         ? navigator.language
         : 'zh-CN';
+      const markReady = () => {
+        if (ended || ready) return;
+        ready = true;
+        callbacks.onReady();
+      };
+      recognition.onaudiostart = markReady;
       recognition.onresult = event => {
+        if (ended) return;
+        markReady();
         let interim = '';
         for (let index = 0; index < event.results.length; index += 1) {
           const result = event.results[index];
@@ -123,44 +137,40 @@ function createBrowserVoiceInputProvider(): VoiceInputProvider | null {
         }
         callbacks.onInterim(interim);
       };
-      recognition.onerror = event => {
-        if (event.error === 'aborted') return;
-        reportedError = true;
-        callbacks.onError(speechError(event));
-      };
-      recognition.onend = () => {
+      const finish = (abort = false, error?: Error) => {
         if (ended) return;
         ended = true;
+        clearTimeout(stopTimer);
+        if (abort) {
+          try {
+            recognition.abort();
+          } catch {
+            // Recognition may already have stopped without sending an end event.
+          }
+        }
+        if (error) callbacks.onError(error);
         callbacks.onEnd();
       };
+      recognition.onerror = event => finish(false, event.error === 'aborted' ? undefined : speechError(event));
+      recognition.onend = () => finish();
 
       try {
         recognition.start();
       } catch (error) {
-        reportedError = true;
-        callbacks.onError(error instanceof Error ? error : new Error(String(error)));
-        ended = true;
-        callbacks.onEnd();
+        finish(false, error instanceof Error ? error : new Error(String(error)));
       }
 
       return {
         stop: () => {
-          if (ended) return;
+          if (ended || stopTimer !== undefined) return;
+          stopTimer = setTimeout(() => finish(true, new Error('语音识别结束超时，请检查已输入的文字。')), 5000);
           try {
             recognition.stop();
           } catch (error) {
-            if (!reportedError) callbacks.onError(error instanceof Error ? error : new Error(String(error)));
+            finish(true, error instanceof Error ? error : new Error(String(error)));
           }
         },
-        cancel: () => {
-          if (ended) return;
-          ended = true;
-          try {
-            recognition.abort();
-          } finally {
-            callbacks.onEnd();
-          }
-        },
+        cancel: () => finish(true),
       };
     },
   };
@@ -176,6 +186,16 @@ type NativeVoiceEvent = {
 
 function nativeVoiceError(event: NativeVoiceEvent): Error {
   switch (event.code) {
+    case 'win-component':
+      return new Error('无法加载 Windows 语音识别组件。请检查系统的语音功能。');
+    case 'win-no-engine':
+      return new Error('未找到 Windows 语音识别引擎。请在“时间和语言”中安装语音识别语言包。');
+    case 'win-language':
+      return new Error('Windows 未安装当前语言的语音识别包。请在“时间和语言”中添加对应的语音功能。');
+    case 'win-audio':
+      return new Error('无法使用默认麦克风。请检查 Windows 输入设备和桌面应用的麦克风权限。');
+    case 'win-start':
+      return new Error('Windows 语音识别启动失败，请检查系统语音组件并重试。');
     case 'permission':
       return new Error(event.message || '系统语音识别权限被拒绝，请在系统设置中允许 Moss 使用语音识别。');
     case 'audio':
@@ -189,21 +209,29 @@ function nativeVoiceError(event: NativeVoiceEvent): Error {
 
 function createNativeVoiceInputProvider(): VoiceInputProvider | null {
   if (typeof window === 'undefined' || !window.agentDesktop?.ipcInvoke || window.mossWeb) return null;
+  let offline = false;
   return {
     id: 'native-system-speech',
     source: 'system',
     isAvailable: async () => {
       try {
         const status = await window.agentDesktop.ipcInvoke('voice-native:status');
-        return status?.available === true;
+        offline = status?.engine === 'x-asr';
+        // Windows checks the installed speech language when starting, so an
+        // unavailable engine must not hide the only way to retry or see why.
+        return status?.available === true || status?.platform === 'win32';
       } catch {
         return false;
       }
+    },
+    warm: () => {
+      if (offline) void window.agentDesktop.ipcInvoke('voice-offline:manage', { action: 'warm' }).catch(() => undefined);
     },
     start: async callbacks => {
       let ended = false;
       let reportedError = false;
       let sessionId: string | null = null;
+      let closeCapture: ReturnType<typeof captureVoiceAudio> | undefined;
       const pendingEvents: NativeVoiceEvent[] = [];
       let listener: unknown = null;
       const unsubscribe = () => {
@@ -213,16 +241,19 @@ function createNativeVoiceInputProvider(): VoiceInputProvider | null {
       const end = () => {
         if (ended) return;
         ended = true;
+        closeCapture?.();
         unsubscribe();
         callbacks.onEnd();
       };
       const eventHandler = (event: NativeVoiceEvent) => {
+        if (ended) return;
         if (!sessionId) {
           pendingEvents.push(event);
           return;
         }
         if (event.sessionId !== sessionId) return;
-        if (event.type === 'interim') callbacks.onInterim(event.text || '');
+        if (event.type === 'ready') callbacks.onReady();
+        else if (event.type === 'interim') callbacks.onInterim(event.text || '');
         else if (event.type === 'final') callbacks.onFinal(event.text || '');
         else if (event.type === 'error') {
           if (reportedError) return;
@@ -238,6 +269,16 @@ function createNativeVoiceInputProvider(): VoiceInputProvider | null {
         sessionId = typeof result?.sessionId === 'string' ? result.sessionId : null;
         if (!sessionId) throw new Error('系统语音输入启动失败。');
         for (const event of pendingEvents.splice(0)) eventHandler(event);
+        if (result.captureAudio && !ended && !reportedError) {
+          closeCapture = captureVoiceAudio(sessionId, callbacks.onReady, error => {
+            if (ended) return;
+            callbacks.onError(error);
+            if (!ended) {
+              void window.agentDesktop.ipcInvoke('voice-native:cancel', { sessionId }).catch(() => undefined);
+              end();
+            }
+          });
+        }
       } catch (error) {
         unsubscribe();
         ended = true;
@@ -246,6 +287,7 @@ function createNativeVoiceInputProvider(): VoiceInputProvider | null {
       return {
         stop: () => {
           if (ended || !sessionId) return;
+          closeCapture?.(true);
           void window.agentDesktop.ipcInvoke('voice-native:stop', { sessionId }).catch(error => {
             if (!reportedError) {
               reportedError = true;
@@ -280,6 +322,13 @@ export function replaceVoiceRange(value: string, start: number, end: number, tex
     start: safeStart,
     end: safeStart + text.length,
   };
+}
+
+export function insertVoiceTranscript(value: string, start: number, end: number, text: string) {
+  if (!text.trim()) return { value, start, end };
+  const base = replaceVoiceRange(value, start, end, '');
+  const insertion = voiceTextForInsertion(base.value, base.start, text);
+  return replaceVoiceRange(base.value, base.start, base.start, insertion);
 }
 
 export function voiceTextForInsertion(value: string, start: number, text: string): string {

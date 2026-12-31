@@ -8,7 +8,7 @@
 
 语音输入属于 Composer 的输入方式，不直接创建会话、不直接发送 Agent 请求，也不新增 Host Contract。
 
-本次实现不增加第三方 npm 依赖、模型文件或远程官方 `voice_stream` 依赖。桌面端随 Moss 安装包携带很小的平台 helper，通过系统原生语音识别 API 工作。系统能力或 helper 不可用时，不显示麦克风按钮。
+本次实现不增加第三方 npm 依赖、模型文件或远程官方 `voice_stream` 依赖。桌面端通过随包的平台 helper 调用系统语音识别 API。Windows 桌面安装版保留麦克风入口，点击时再检查组件和语言包，失败后允许直接重试。
 
 ## 范围
 
@@ -19,6 +19,7 @@
 - 录音、听写状态和错误状态
 - 中间结果和最终结果写回当前输入框
 - macOS 和 Windows 系统原生听写 provider
+- 桌面设置中的 X-ASR 中英离线听写，模型和运行库按需安装
 - 桌面 WebUI 浏览器可用的默认听写能力
 - App 自定义转写 provider 的内部扩展点，暂不接入具体 App
 
@@ -51,7 +52,7 @@ WebUI 手机模式直接使用系统输入法自带的语音输入。Moss 只接
 
 1. 用户打开主会话输入框。
 2. 用户点击麦克风按钮。
-3. Composer 进入听写状态，按钮显示停止状态。
+3. 启动时显示进度，音频就绪后麦克风高亮。再次点击结束听写，等待最后一段文字。
 4. 中间识别结果显示在输入框中。
 5. 最终识别结果写入当前光标位置。
 6. 用户可以继续编辑、删除或补充文字。
@@ -69,6 +70,7 @@ export type VoiceInputProvider = {
   source: 'system' | 'app'
   isAvailable: () => boolean | Promise<boolean>
   start: (callbacks: {
+    onReady: () => void
     onInterim: (text: string) => void
     onFinal: (text: string) => void
     onError: (error: Error) => void
@@ -84,7 +86,7 @@ export type VoiceInputProvider = {
 
 1. Electron 桌面端使用 macOS 或 Windows 原生 provider
 2. 桌面 WebUI 使用浏览器听写 provider
-3. 没有可用 provider 时不渲染麦克风按钮
+3. 手机模式和不支持语音识别的宿主隐藏按钮。Windows 桌面区分入口是否可用和系统引擎是否可用
 
 provider 的生命周期必须与当前 Composer 绑定。切换会话、关闭窗口、卸载 App 或组件销毁时，应取消未完成的识别请求。
 
@@ -93,13 +95,22 @@ provider 的生命周期必须与当前 Composer 绑定。切换会话、关闭�
 Electron 桌面端使用平台原生 helper。实现时按以下顺序探测：
 
 1. macOS helper 使用 Apple Speech framework 和 AVFoundation
-2. Windows helper 使用系统 SAPI 和已安装的语音识别语言
+2. Windows 点击后才启动 PowerShell，通过 `System.Speech` 查找与 `navigator.language` 匹配的已安装识别器，优先完整区域匹配，再尝试同一语言
 3. 桌面 WebUI 使用浏览器暴露的 `SpeechRecognition` 或 `webkitSpeechRecognition`
-4. 不可用时不显示按钮，用户可以继续使用系统键盘听写
+
+Windows 的 `Win+H` 和 `System.Speech` 走不同的系统接口。要排查安装版，在 `Moss.exe` 所在目录打开 PowerShell，用新版脚本检查已安装的识别语言。此命令不会打开麦克风。
+
+```powershell
+powershell.exe -NoProfile -NonInteractive -File ".\resources\native-voice\windows\voice-input.ps1" -Probe
+```
+
+探测默认按系统界面语言匹配。可在当前 PowerShell 会话中先执行 `$env:MOSS_VOICE_LANGUAGE = 'zh-CN'` 指定中文。返回的 `available` 表示有匹配的引擎，`win-language` 表示语言不匹配，`win-no-engine` 表示未找到识别器，`win-component` 表示语音组件无法加载或枚举。设备可用性和权限仍需点击麦克风验证。
 
 macOS 和 Windows 的原生 API 由独立 helper 负责，Electron 主进程只管理 helper 生命周期、权限错误和 IPC 事件。浏览器语音识别只用于 WebUI，不作为 Electron 桌面安装包的回退路径。默认 provider 应报告自己的可用性和错误原因，避免静默失败。
 
 macOS helper 在桌面能力探测阶段常驻预热，只加载进程和系统框架，不请求麦克风权限。用户点击按钮后通过 IPC 启动识别，停止或取消时复用同一个 helper，避免每次点击重新启动系统语音框架。
+
+Mac 多声道麦克风的音频先混成单声道再交给 Apple Speech。收到第一帧音频后点亮按钮，启动采集 5 秒还没有音频时提示检查设备。点击停止立即释放麦克风。系统首次加载本地识别资源较慢，停止时还没有任何文字的会话最多再等待 30 秒，收到文字后恢复 5 秒收尾超时。等待期间可按 Esc 取消。
 
 系统原生识别是否使用系统厂商的网络服务由操作系统和隐私设置决定。Moss 不上传原始音频，也不连接官方 `voice_stream`。本方案不承诺所有语言都能离线识别，系统未安装相应语言包或语音服务被禁用时应隐藏按钮或提示不可用。
 
@@ -114,18 +125,38 @@ macOS helper 在桌面能力探测阶段常驻预热，只加载进程和系统�
 - 不把转写文本直接发送到会话
 - 能区分用户主动停止、识别自然结束、权限拒绝和网络错误
 
+## 可选的 X-ASR 离线听写
+
+在「设置 → 通用 → 对话 → 语音输入」选择「下载并启用」。默认继续用系统听写，首次启动和打开设置只检查本地状态。下载可取消，安装失败可以重试。安装成功后即可听写，切回系统时保留离线包。确认删除后释放磁盘并恢复默认。Linux 暂无原生系统听写，未启用 X-ASR 时不显示麦克风。WebUI 和手机端不展示离线包管理。
+
+| 运行中的桌面程序 | 下载合计，十进制近似值 |
+| --- | ---: |
+| Windows x64 | 143 MB |
+| macOS ARM64 | 144 MB |
+| macOS x64 | 146 MB |
+| Linux ARM64 | 148 MB |
+| Linux x64 | 145 MB |
+
+运行库按 Electron 的 `process.platform` 和 `process.arch` 选择。没有匹配的预编译库时禁用下载。模型来自 [X-ASR](https://github.com/Gilgamesh-J/X-ASR) 的中英流式带标点 INT8 版本，由 [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models) 发布。运行库使用 npm 上的平台专用 sherpa-onnx 1.13.8，包含 ONNX Runtime。应用只存下载地址、版本和固定 SHA-256。发布检查拒绝把模型和推理库放进应用资源。
+
+安装在本机 `MOSS_HOME/voice` 目录。下载时将两个压缩包写入临时目录，核对字节数和 SHA-256，再调用系统 tar 解压，要求 400 MB 可用空间。启动独立进程加载模型，验证通过后才安装并切换。下载依赖 npm 和 GitHub，安装后断网可用。选中离线引擎时遇到损坏或启动失败会报错，只有用户手动切换才能使用系统服务。
+
+只有已选 X-ASR 时，指针进入麦克风或按钮获得焦点才预热模型，预热不申请麦克风权限。点击麦克风后，桌面渲染进程通过 AudioWorklet 产生 16 kHz 单声道音频。主进程按会话标识把音频交给本地子进程，收音和加载模型可同时进行。收到第一帧时点亮麦克风。停止时立即释放麦克风并向解码器补 1.28 秒静音样本，等待最后一句。识别进程空闲两分钟后退出。原始音频只在内存流转。
+
+验收时检查全新安装无下载、断网可启动、取消和校验失败清理、安装后重启仍选中、连续两次听写、手动取消、切回系统和删除。对 Windows 安装版另测非英文用户名下的 DLL 加载、麦克风权限及默认输入设备。对 macOS 安装版另测 Intel 与 Apple Silicon 的运行库和权限。
+
 ## Composer 集成
 
 ### 状态
 
 Composer 增加以下本地状态：
 
-- `idle`
-- `listening`
-- `stopping`
-- `error`
+- `idle` 空闲，可点击启动
+- `starting` 等待音频就绪，可点击取消
+- `listening` 正在听写，可点击停止
+- `stopping` 等待最终结果，暂时禁用按钮
 
-中间识别文本不应破坏用户原有的输入内容。当前实现把中间结果作为临时文本写入 `value`，同时记录其范围。后续中间结果替换这个范围，最终结果确认时替换为最终文本。用户手动编辑后，后续结果以当前输入框内容和光标为准。
+每次中间结果都基于最近一次确认的草稿替换同一选区，最终结果确认后再移动插入位置。按 Esc 撤回未确认的文字。手动编辑、发送或切换会话会取消听写，后续回调不能覆盖新内容。出错后回到 `idle` 并显示提示。
 
 ### 光标和文本合并
 
@@ -137,7 +168,7 @@ Composer 增加以下本地状态：
 
 识别结果写入时：
 
-- 用选区内容替换当前选区
+- 用听写内容替换当前选区
 - 没有选区时插入到光标位置
 - 与前后文字之间按需要补一个空格或换行
 - 识别结束后将光标移动到插入内容末尾
@@ -149,7 +180,7 @@ Composer 增加以下本地状态：
 在 Composer 工具栏增加麦克风按钮，使用现有图标和 Tooltip 规范。
 
 - 空闲时显示麦克风图标
-- 听写中显示停止或录音状态图标
+- 启动和收尾时在麦克风周围显示进度，听写中高亮麦克风并显示脉冲。系统偏好减少动态效果时保留静态高亮
 - 错误时恢复为可重试状态
 - 错误通过全局通知浮层显示，不占用输入框内容区域
 - 只读输入框、忙碌输入框、应用页面、不可编辑会话中禁用
@@ -194,6 +225,10 @@ App provider 不应直接修改 Composer 状态，也不应直接发送会话消
 - `ui/build/native-voice/windows/voice-input.ps1`
 - `ui/scripts/build-native-voice.mjs` 和 `ui/scripts/after-pack.mjs`
 - `ui/tests/voice-input.test.ts`
+- `ui/tests/native-voice-input.test.mjs`
+- `ui/src/voice/`、`ui/src/renderer-react/components/voice-input-settings.tsx`
+- `ui/src/renderer-react/lib/voice-capture.ts` 和 `ui/src/renderer-react/lib/voice-processor.js`
+- `ui/tests/x-asr-install.test.mjs` 和 `ui/tests/x-asr-controller.test.mjs`
 
 Electron 主进程通过 `ui/src/native-voice-input.mjs` 管理平台 helper。语音识别逻辑放在 `ui/build/native-voice/macos/moss-speech.swift` 和 `ui/build/native-voice/windows/voice-input.ps1`，不要放进会话发送 Handler。
 
@@ -211,7 +246,7 @@ Electron 主进程通过 `ui/src/native-voice-input.mjs` 管理平台 helper。�
 
 ### UI 测试
 
-- 点击麦克风按钮进入听写状态
+- 点击后先进入启动状态，收到音频就绪事件才高亮麦克风
 - 中间结果出现在输入框
 - 最终结果留在输入框且不会自动发送
 - 继续编辑和发送行为保持原样
@@ -238,6 +273,6 @@ Electron 主进程通过 `ui/src/native-voice-input.mjs` 管理平台 helper。�
 - 手机端继续使用系统输入法，不增加额外语音链路
 - 不新增 `moss.voice/v1` 或其他会话协议
 - 不新增第三方 npm 依赖、模型文件或官方 `voice_stream` 依赖
-- 只有 provider 可用时才显示麦克风按钮
+- Windows 缺少组件或语言包时保留入口并提供错误提示，用户修复环境后可以直接重试
 - App provider 接口已保留，具体 App 接入留待后续
 - UI 测试和 `bun run --cwd ui check` 通过

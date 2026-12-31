@@ -154,6 +154,38 @@
   opacity: 0.5;
 }
 
+.session-composer-icon.composer-voice {
+  position: relative;
+  border-radius: 50%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.composer-voice[aria-busy="true"] {
+  color: var(--primary);
+}
+
+.composer-voice[data-voice-state="listening"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .composer-voice[data-voice-state="listening"]::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    border: 1px solid currentColor;
+    animation: composer-mic-pulse 1.5s ease-out infinite;
+  }
+}
+
+@keyframes composer-mic-pulse {
+  from { transform: scale(.65); opacity: .8; }
+  to { transform: scale(1); opacity: 0; }
+}
+
 @container chat-composer (max-width: 440px) {
   .composer-footer { padding-inline: 6px; }
   .composer-toolbar,

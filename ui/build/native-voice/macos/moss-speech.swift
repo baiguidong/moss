@@ -28,16 +28,20 @@ func writeEvent(_ type: String, text: String? = nil, code: String? = nil, messag
   outputLock.unlock()
 }
 
+func stopCapture() {
+  audioEngine?.stop()
+  audioEngine?.inputNode.removeTap(onBus: 0)
+  audioEngine = nil
+  recognitionRequest?.endAudio()
+  recognitionRequest = nil
+}
+
 func endRecognition() {
   if !recognitionActive { return }
   recognitionActive = false
   recognitionGeneration += 1
-  audioEngine?.stop()
-  audioEngine?.inputNode.removeTap(onBus: 0)
-  recognitionRequest?.endAudio()
+  stopCapture()
   recognitionTask?.cancel()
-  audioEngine = nil
-  recognitionRequest = nil
   recognitionTask = nil
   writeEvent("end")
 }
@@ -45,6 +49,27 @@ func endRecognition() {
 func fail(_ code: String, _ message: String) {
   writeEvent("error", code: code, message: message)
   endRecognition()
+}
+
+// Some Mac input devices expose a microphone array with three discrete channels.
+// Speech can accept these buffers without ever producing a transcription.
+func speechBuffer(_ input: AVAudioPCMBuffer) -> AVAudioPCMBuffer? {
+  let channels = Int(input.format.channelCount)
+  if channels == 1 { return input }
+  guard let source = input.floatChannelData,
+        let mono = AVAudioFormat(standardFormatWithSampleRate: input.format.sampleRate, channels: 1),
+        let output = AVAudioPCMBuffer(pcmFormat: mono, frameCapacity: input.frameLength),
+        let samples = output.floatChannelData?[0] else { return nil }
+  output.frameLength = input.frameLength
+  let stride = input.stride
+  for frame in 0..<Int(input.frameLength) {
+    var sum: Float = 0
+    for channel in 0..<channels {
+      sum += source[channel][frame * stride]
+    }
+    samples[frame] = sum / Float(channels)
+  }
+  return output
 }
 
 func startRecognition(language: String) {
@@ -77,8 +102,30 @@ func startRecognition(language: String) {
       }
       let inputNode = engine.inputNode
       let format = inputNode.outputFormat(forBus: 0)
+      guard format.channelCount > 0, format.sampleRate > 0 else {
+        fail("audio", "没有可用的麦克风，请检查系统输入设备。")
+        return
+      }
+      let startupTimeout = DispatchWorkItem {
+        if generation == recognitionGeneration && audioEngine != nil {
+          fail("audio", "未收到麦克风音频，请检查系统输入设备。")
+        }
+      }
       inputNode.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in
-        request.append(buffer)
+        guard buffer.frameLength > 0 else { return }
+        guard let audio = speechBuffer(buffer) else {
+          DispatchQueue.main.async {
+            if generation == recognitionGeneration { fail("audio", "无法处理麦克风音频，请检查输入设备。") }
+          }
+          return
+        }
+        request.append(audio)
+        if !startupTimeout.isCancelled {
+          startupTimeout.cancel()
+          DispatchQueue.main.async {
+            if generation == recognitionGeneration { writeEvent("ready") }
+          }
+        }
       }
       audioEngine = engine
       recognitionRequest = request
@@ -95,7 +142,7 @@ func startRecognition(language: String) {
       }
       do {
         try engine.start()
-        writeEvent("ready")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5, execute: startupTimeout)
       } catch {
         fail("audio", "无法访问麦克风，请在系统设置中允许 Moss 使用麦克风。")
       }
@@ -123,7 +170,11 @@ DispatchQueue.global(qos: .userInitiated).async {
           ?? "en-US"
         startRecognition(language: language)
       } else if command.action == "stop" {
-        recognitionRequest?.endAudio()
+        if recognitionTask != nil {
+          stopCapture()
+        } else {
+          endRecognition()
+        }
       } else if command.action == "cancel" {
         endRecognition()
       } else if command.action == "quit" {

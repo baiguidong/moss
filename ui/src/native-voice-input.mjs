@@ -10,10 +10,10 @@ function helperRoot(packaged) {
   return packaged ? path.join(process.resourcesPath, 'native-voice') : sourceRoot;
 }
 
-function helperPath(packaged) {
+function helperPath(packaged, platform) {
   const root = helperRoot(packaged);
-  if (process.platform === 'darwin') return path.join(root, 'macos', 'moss-speech');
-  if (process.platform === 'win32') return path.join(root, 'windows', 'voice-input.ps1');
+  if (platform === 'darwin') return path.join(root, 'macos', 'moss-speech');
+  if (platform === 'win32') return path.join(root, 'windows', 'voice-input.ps1');
   return null;
 }
 
@@ -27,48 +27,11 @@ async function canRead(filePath) {
   }
 }
 
-function nativeStatus(packaged) {
-  const file = helperPath(packaged);
-  return {
-    platform: process.platform,
-    helper: file,
-    supported: Boolean(file),
-  };
-}
-
-function probeWindowsHelper(helper) {
-  return new Promise(resolve => {
-    const child = spawn('powershell.exe', [
-      '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', helper, '-Probe',
-    ], { stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true });
-    let buffer = '';
-    let settled = false;
-    const finish = value => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      resolve(value);
-    };
-    const timer = setTimeout(() => { child.kill(); finish(false); }, 3000);
-    child.stdout.setEncoding('utf8');
-    child.stdout.on('data', chunk => {
-      buffer += chunk;
-      for (const line of buffer.split(/\r?\n/u).slice(0, -1)) {
-        try {
-          const event = JSON.parse(line);
-          if (event.type === 'status') finish(event.code !== 'unavailable');
-        } catch {}
-      }
-      buffer = buffer.includes('\n') ? buffer.slice(buffer.lastIndexOf('\n') + 1) : buffer;
-    });
-    child.on('error', () => finish(false));
-    child.on('close', () => finish(false));
-  });
-}
-
-export function createNativeVoiceInputController({ emit, packaged = false }) {
+export function createNativeVoiceInputController({
+  emit, packaged = false, platform = process.platform, spawnHelper = spawn,
+  helper = helperPath(packaged, platform),
+}) {
   let active = null;
-  let statusPromise = null;
   let macHelper = null;
   let macHelperReady = null;
 
@@ -107,7 +70,7 @@ export function createNativeVoiceInputController({ emit, packaged = false }) {
 
   function ensureMacHelper(helper) {
     if (macHelper?.child && !macHelper.child.killed) return macHelperReady;
-    const child = spawn(helper, [], { stdio: ['pipe', 'pipe', 'pipe'] });
+    const child = spawnHelper(helper, [], { stdio: ['pipe', 'pipe', 'pipe'] });
     let buffer = '';
     let resolveReady;
     let rejectReady;
@@ -119,6 +82,7 @@ export function createNativeVoiceInputController({ emit, packaged = false }) {
     macHelper = { child };
     macHelperReady = ready;
     const handleEvent = event => {
+      if (macHelper?.child !== child) return;
       if (event.type === 'helper-ready') {
         clearTimeout(timer);
         resolveReady();
@@ -128,6 +92,10 @@ export function createNativeVoiceInputController({ emit, packaged = false }) {
         finish(active);
         return;
       }
+      if (active && (event.type === 'interim' || event.type === 'final') && event.text && !active.hasText) {
+        active.hasText = true;
+        if (active.stopping) expireAfter(active, 5000, '语音识别结束超时，请检查已输入的文字。');
+      }
       emitSessionEvent(active?.id, event);
     };
     child.stdout.setEncoding('utf8');
@@ -136,46 +104,35 @@ export function createNativeVoiceInputController({ emit, packaged = false }) {
       buffer = parseOutput(buffer, handleEvent);
     });
     child.stderr.resume();
-    child.on('error', error => {
+    const onFailure = error => {
       clearTimeout(timer);
       rejectReady(error);
-      if (active) {
-        emitSessionEvent(active.id, { type: 'error', code: error.code, message: error.message });
-        finish(active);
-      }
+      if (macHelper?.child !== child) return;
+      if (active) fail(active, '系统语音输入已中断，请重试。');
       closeMacHelper();
-    });
+    };
+    child.on('error', onFailure);
+    child.stdin.on('error', onFailure);
     child.on('close', () => {
-      clearTimeout(timer);
-      rejectReady(new Error('系统语音输入 helper 已退出。'));
-      if (active) finish(active);
-      if (macHelper?.child === child) {
-        macHelper = null;
-        macHelperReady = null;
-      }
+      onFailure(new Error('系统语音输入已退出。'));
     });
     return ready;
   }
 
   async function status() {
-    statusPromise ??= (async () => {
-      const result = nativeStatus(packaged);
-      const helperAvailable = await canRead(result.helper);
-      if (!helperAvailable) return { ...result, available: false };
-      if (process.platform === 'win32') {
-        return { ...result, available: await probeWindowsHelper(result.helper) };
+    const result = { platform, helper, supported: Boolean(helper) };
+    if (!await canRead(helper)) return { ...result, available: false };
+    // Enumerate Windows recognizers only in the recording process. A separate
+    // PowerShell probe previously hid the button permanently on slow starts.
+    if (platform === 'darwin') {
+      try {
+        await ensureMacHelper(helper);
+      } catch {
+        closeMacHelper();
+        return { ...result, available: false };
       }
-      if (process.platform === 'darwin') {
-        try {
-          await ensureMacHelper(result.helper);
-        } catch {
-          closeMacHelper();
-          return { ...result, available: false };
-        }
-      }
-      return { ...result, available: true };
-    })();
-    return statusPromise;
+    }
+    return { ...result, available: true };
   }
 
   function sendControl(session, command, payload = {}) {
@@ -184,88 +141,118 @@ export function createNativeVoiceInputController({ emit, packaged = false }) {
   }
 
   function finish(session) {
-    if (!session || active !== session) return;
+    if (active !== session) return;
+    clearTimeout(session.timer);
     active = null;
-    if (!session.ended) {
-      session.ended = true;
-      emit('voice-native:event', { sessionId: session.id, type: 'end' });
-    }
+    emitSessionEvent(session.id, { type: 'end' });
+  }
+
+  function fail(session, message) {
+    if (active !== session) return;
+    emitSessionEvent(session.id, { type: 'error', message });
+    finish(session);
+  }
+
+  function expireAfter(session, ms, message) {
+    clearTimeout(session.timer);
+    session.timer = setTimeout(() => {
+      if (active !== session) return;
+      fail(session, message);
+      if (platform === 'darwin') closeMacHelper();
+      else session.child.kill();
+    }, ms);
   }
 
   async function start({ language } = {}) {
-    const available = await status();
-    if (!available.available) throw new Error('系统语音输入当前不可用。');
+    if (!(await status()).available) {
+      throw new Error(platform === 'win32'
+        ? '找不到 Windows 语音组件，请检查 Moss 安装是否完整。'
+        : '系统语音输入当前不可用。');
+    }
     if (active) throw new Error('已有语音输入正在进行。');
 
     const id = randomUUID();
-    if (process.platform === 'darwin') {
-      if (!macHelper) throw new Error('系统语音输入 helper 未就绪。');
-      const session = { id, child: macHelper.child, ended: false };
-      active = session;
-      sendControl(session, 'start', { language: language || 'en-US' });
+    if (platform === 'darwin') {
+      if (!macHelper) throw new Error('系统语音输入未就绪，请重试。');
+      active = { id, child: macHelper.child };
+      sendControl(active, 'start', { language: language || 'en-US' });
       return { sessionId: id };
     }
-    const args = process.platform === 'win32'
-      ? ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', available.helper]
-      : [language || 'en-US'];
-    const command = process.platform === 'win32' ? 'powershell.exe' : available.helper;
-    const child = spawn(command, args, {
+
+    const child = spawnHelper('powershell.exe', [
+      '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', helper,
+    ], {
       stdio: ['pipe', 'pipe', 'pipe'],
       windowsHide: true,
       env: { ...process.env, MOSS_VOICE_LANGUAGE: language || 'en-US' },
     });
-    const session = { id, child, ended: false, buffer: '' };
+    const session = { id, child, ready: false, stopping: false };
     active = session;
-
-    const handleLine = line => {
-      if (!line.trim()) return;
-      try {
-        const event = JSON.parse(line);
-        if (event && typeof event === 'object') emitSessionEvent(id, event);
-      } catch {
-        // Ignore diagnostic output that is not part of the JSON-lines protocol.
-      }
-    };
+    expireAfter(session, 15000, 'Windows 语音识别启动超时，请重试。');
+    let buffer = '';
     child.stdout.setEncoding('utf8');
     child.stdout.on('data', chunk => {
-      session.buffer += chunk;
-      const lines = session.buffer.split(/\r?\n/u);
-      session.buffer = lines.pop() || '';
-      for (const line of lines) handleLine(line);
+      buffer = parseOutput(buffer + chunk, event => {
+        if (active !== session) return;
+        if (event.type === 'end') {
+          finish(session);
+          return;
+        }
+        if (event.type === 'ready') {
+          session.ready = true;
+          if (!session.stopping) clearTimeout(session.timer);
+        }
+        emitSessionEvent(id, event);
+        if (event.type === 'error') finish(session);
+      });
     });
     child.stderr.resume();
-    child.on('error', error => {
-      emit('voice-native:event', { sessionId: id, type: 'error', code: error.code, message: error.message });
-      finish(session);
-    });
-    child.on('close', () => finish(session));
+    const onFailure = () => {
+      if (active !== session) return;
+      fail(session, session.ready ? 'Windows 语音识别已中断，请重试。'
+        : '无法启动 Windows 语音组件，请检查 PowerShell 是否可用。');
+      child.kill();
+    };
+    child.on('error', onFailure);
+    child.stdin.on('error', onFailure);
+    child.on('close', onFailure);
     return { sessionId: id };
   }
 
   function stop(sessionId) {
-    if (!active || active.id !== sessionId) return;
+    if (!active || active.id !== sessionId || active.stopping) return;
+    active.stopping = true;
+    // Apple Speech may still be loading the on-device model after endAudio().
+    // Capture has already stopped. Give the first result time to arrive.
+    const cold = platform === 'darwin' && !active.hasText;
+    expireAfter(active, cold ? 30000 : 5000, cold
+      ? '系统听写响应超时，请检查语音识别语言和系统资源后重试。'
+      : '语音识别结束超时，请检查已输入的文字。');
     sendControl(active, 'stop');
   }
 
   function cancel(sessionId) {
     if (!active || active.id !== sessionId) return;
-    sendControl(active, 'cancel');
-    if (process.platform !== 'darwin') {
-      active.child.kill();
-      finish(active);
+    if (platform === 'darwin') {
+      expireAfter(active, 2000, '取消听写超时。');
+      sendControl(active, 'cancel');
+    } else {
+      const session = active;
+      finish(session);
+      session.child.kill();
     }
   }
 
   function dispose() {
     if (active) {
-      if (process.platform === 'darwin') {
+      if (platform === 'darwin') {
         sendControl(active, 'cancel');
       } else {
         active.child.kill();
       }
       finish(active);
     }
-    if (process.platform === 'darwin') {
+    if (platform === 'darwin') {
       if (macHelper?.child.stdin?.writable) sendControl(macHelper, 'quit');
       closeMacHelper();
     }

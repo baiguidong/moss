@@ -1,90 +1,100 @@
 param([switch] $Probe)
 
 $ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 
-Add-Type -AssemblyName System.Speech
-
-$script:ended = $false
-
-function Write-Event([string] $type, [string] $text = $null, [string] $code = $null, [string] $message = $null) {
+function Write-VoiceEvent([string] $type, [string] $text, [string] $code) {
   $payload = @{ type = $type }
-  if ($null -ne $text) { $payload.text = $text }
-  if ($null -ne $code) { $payload.code = $code }
-  if ($null -ne $message) { $payload.message = $message }
+  if ($text) { $payload.text = $text }
+  if ($code) { $payload.code = $code }
   [Console]::Out.WriteLine(($payload | ConvertTo-Json -Compress))
   [Console]::Out.Flush()
 }
 
-function Finish {
-  if ($script:ended) { return }
-  $script:ended = $true
-  try { $script:recognizer.RecognizeAsyncCancel() } catch {}
-  try { $script:recognizer.Dispose() } catch {}
-  Write-Event 'end'
-  exit 0
-}
-
-if ($Probe) {
-  try {
-    $installed = [System.Speech.Recognition.SpeechRecognitionEngine]::InstalledRecognizers()
-    if ($installed.Count -gt 0) {
-      Write-Event 'status' $null $null 'available'
-    } else {
-      Write-Event 'status' $null 'unavailable' 'Windows 没有安装可用的系统语音识别语言。'
-    }
-  } catch {
-    Write-Event 'status' $null 'unavailable' $_.Exception.Message
-  }
-  exit 0
-}
-
+$failure = 'win-component'
+$recognizer = $null
 try {
-  $requestedLanguage = $env:MOSS_VOICE_LANGUAGE
-  $recognizers = [System.Speech.Recognition.SpeechRecognitionEngine]::InstalledRecognizers()
-  if ($recognizers.Count -eq 0) {
-    Write-Event 'error' $null 'unavailable' 'Windows 没有安装可用的系统语音识别语言。'
-    exit 1
+  Add-Type -AssemblyName System.Speech
+  $installed = [System.Speech.Recognition.SpeechRecognitionEngine]::InstalledRecognizers()
+  if ($installed.Count -eq 0) {
+    $failure = 'win-no-engine'
+    throw $failure
   }
 
-  $info = $recognizers | Where-Object {
-    $requestedLanguage -and $_.Culture.Name -ieq $requestedLanguage
-  } | Select-Object -First 1
-  if ($null -eq $info) { $info = $recognizers | Select-Object -First 1 }
-
-  $script:recognizer = New-Object -TypeName System.Speech.Recognition.SpeechRecognitionEngine -ArgumentList $info.Culture
-  $script:recognizer.LoadGrammar((New-Object System.Speech.Recognition.DictationGrammar))
-  $script:recognizer.InitialSilenceTimeout = [TimeSpan]::FromSeconds(10)
-  $script:recognizer.BabbleTimeout = [TimeSpan]::FromSeconds(5)
-  $script:recognizer.add_SpeechHypothesized({
-    param($sender, $event)
-    if (-not $script:ended -and $event.Result.Text) { Write-Event 'interim' $event.Result.Text }
-  })
-  $script:recognizer.add_SpeechRecognized({
-    param($sender, $event)
-    if (-not $script:ended -and $event.Result.Text) { Write-Event 'final' $event.Result.Text }
-  })
-  $script:recognizer.add_RecognizeCompleted({
-    param($sender, $event)
-    if ($event.Error -and -not $script:ended) {
-      Write-Event 'error' $null 'recognition' $event.Error.Message
-    }
-    Finish
-  })
-  $script:recognizer.SetInputToDefaultAudioDevice()
-  $script:recognizer.RecognizeAsync([System.Speech.Recognition.RecognizeMode]::Multiple)
-  Write-Event 'ready'
-
-  while ($null -ne ($line = [Console]::In.ReadLine())) {
-    if (-not $line) { continue }
-    try { $command = $line | ConvertFrom-Json } catch { continue }
-    if ($command.action -eq 'stop') {
-      $script:recognizer.RecognizeAsyncStop()
-    } elseif ($command.action -eq 'cancel') {
-      Finish
-    }
+  $requested = $env:MOSS_VOICE_LANGUAGE
+  if (-not $requested) { $requested = [System.Globalization.CultureInfo]::CurrentUICulture.Name }
+  $info = $installed | Where-Object { $_.Culture.Name -ieq $requested } | Select-Object -First 1
+  if (-not $info) {
+    $language = ($requested -split '-')[0]
+    $info = $installed | Where-Object { $_.Culture.TwoLetterISOLanguageName -ieq $language } | Select-Object -First 1
   }
-  Finish
+  if ($Probe) {
+    $code = if ($info) { 'available' } else { 'win-language' }
+    Write-VoiceEvent 'status' (($installed | ForEach-Object { $_.Culture.Name }) -join ', ') $code
+    return
+  }
+  if (-not $info) {
+    $failure = 'win-language'
+    throw $failure
+  }
+
+  $failure = 'win-start'
+  $recognizer = [System.Speech.Recognition.SpeechRecognitionEngine]::new($info)
+  $recognizer.LoadGrammar([System.Speech.Recognition.DictationGrammar]::new())
+  $recognizer.InitialSilenceTimeout = [TimeSpan]::FromSeconds(10)
+  $recognizer.BabbleTimeout = [TimeSpan]::FromSeconds(5)
+
+  # Queue events for the PowerShell runspace. Speech callbacks run on .NET
+  # threads which cannot safely invoke PowerShell script blocks directly.
+  foreach ($name in 'AudioStateChanged', 'SpeechHypothesized', 'SpeechRecognized', 'RecognizeCompleted') {
+    Register-ObjectEvent -InputObject $recognizer -EventName $name -SourceIdentifier $name | Out-Null
+  }
+  $reader = [System.IO.StreamReader]::new([Console]::OpenStandardInput(), [System.Text.Encoding]::UTF8)
+  $failure = 'win-audio'
+  $recognizer.SetInputToDefaultAudioDevice()
+  $recognizer.RecognizeAsync([System.Speech.Recognition.RecognizeMode]::Multiple)
+  $ready = $false
+  $completion = $null
+  $line = $reader.ReadLineAsync()
+  while ($true) {
+    # PowerShell can enqueue the completion ahead of a concurrent last result.
+    # Drain the event queue one more time before closing the session.
+    $finishing = $null -ne $completion
+    foreach ($notification in (Get-Event | Sort-Object EventIdentifier)) {
+      Remove-Event -EventIdentifier $notification.EventIdentifier
+      $result = $notification.SourceEventArgs
+      if (-not $ready -and (
+        ($notification.SourceIdentifier -eq 'AudioStateChanged' -and $result.AudioState -in 'Silence', 'Speech') -or
+        $notification.SourceIdentifier -in 'SpeechHypothesized', 'SpeechRecognized'
+      )) {
+        $ready = $true
+        $failure = 'recognition'
+        Write-VoiceEvent 'ready'
+      }
+      switch ($notification.SourceIdentifier) {
+        'SpeechHypothesized' { if ($result.Result.Text) { Write-VoiceEvent 'interim' $result.Result.Text } }
+        'SpeechRecognized' { if ($result.Result.Text) { Write-VoiceEvent 'final' $result.Result.Text } }
+        'RecognizeCompleted' { $completion = $result }
+      }
+    }
+    if ($finishing) {
+      if ($completion.Error) { throw $completion.Error }
+      return
+    }
+    if ($line.IsCompleted) {
+      $json = $line.GetAwaiter().GetResult()
+      if ($null -eq $json) { return }
+      $command = $json | ConvertFrom-Json
+      if ($command.action -eq 'cancel') { return }
+      if ($command.action -eq 'stop' -and -not $completion) { $recognizer.RecognizeAsyncStop() }
+      $line = $reader.ReadLineAsync()
+    }
+    Start-Sleep -Milliseconds 25
+  }
 } catch {
-  Write-Event 'error' $null 'audio' $_.Exception.Message
-  exit 1
+  if ($Probe) { Write-VoiceEvent 'status' -code $failure }
+  else { Write-VoiceEvent 'error' -code $failure }
+} finally {
+  if ($recognizer) { $recognizer.Dispose() }
+  if (-not $Probe) { Write-VoiceEvent 'end' }
 }
