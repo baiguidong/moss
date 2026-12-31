@@ -32,6 +32,16 @@ import { withTokenCountVCR } from './vcr.js'
 const TOKEN_COUNT_THINKING_BUDGET = 1024
 const TOKEN_COUNT_MAX_TOKENS = 2048
 
+// Counting replays existing thinking blocks. Only the receiving model's
+// protocol matters here, independently of the user's generation settings.
+function tokenCountThinking(model: string) {
+  const id = normalizeModelStringForAPI(model)
+  const adaptiveOnly = /^(?:(?:[a-z0-9-]+\.)?anthropic\.)?claude-(?:opus-4-[78]|(?:haiku|sonnet|opus)-5(?:-\d+)?)(?:-\d{8}|@\d{8}|-v\d+(?::\d+)?)?$/i
+  return adaptiveOnly.test(id)
+    ? { type: 'adaptive' as const }
+    : { type: 'enabled' as const, budget_tokens: TOKEN_COUNT_THINKING_BUDGET }
+}
+
 /**
  * Check if messages contain thinking blocks
  */
@@ -113,13 +123,7 @@ export async function countMessagesTokensWithAPI(
           messages.length > 0 ? messages : [{ role: 'user', content: 'foo' }],
         tools,
         ...(filteredBetas.length > 0 && { betas: filteredBetas }),
-        // Enable thinking if messages contain thinking blocks
-        ...(containsThinking && {
-          thinking: {
-            type: 'enabled',
-            budget_tokens: TOKEN_COUNT_THINKING_BUDGET,
-          },
-        }),
+        ...(containsThinking && { thinking: tokenCountThinking(model) }),
       }, { signal })
 
       if (typeof response.input_tokens !== 'number') {
@@ -238,13 +242,7 @@ export async function countTokensViaFastModelFallback(
     ...(filteredBetas.length > 0 && { betas: filteredBetas }),
     metadata: getAPIMetadata(),
     ...getExtraBodyParams(),
-    // Enable thinking if messages contain thinking blocks
-    ...(containsThinking && {
-      thinking: {
-        type: 'enabled',
-        budget_tokens: TOKEN_COUNT_THINKING_BUDGET,
-      },
-    }),
+    ...(containsThinking && { thinking: tokenCountThinking(model) }),
   })
 
   const usage = response.usage
@@ -405,12 +403,7 @@ async function countTokensWithBedrock({
       max_tokens: containsThinking ? TOKEN_COUNT_MAX_TOKENS : 1,
       ...(tools.length > 0 && { tools }),
       ...(betas.length > 0 && { anthropic_beta: betas }),
-      ...(containsThinking && {
-        thinking: {
-          type: 'enabled',
-          budget_tokens: TOKEN_COUNT_THINKING_BUDGET,
-        },
-      }),
+      ...(containsThinking && { thinking: tokenCountThinking(modelId) }),
     }
 
     const { CountTokensCommand } = await import(
