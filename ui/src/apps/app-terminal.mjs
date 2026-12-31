@@ -7,6 +7,21 @@ import { defaultInstanceId } from '../../../packages/app-runtime/src/state/index
 
 export const terminalApps = Object.freeze({ claude: 'moss.claude-code', codex: 'moss.codex', opencode: 'moss.opencode' });
 
+// The regular Moss CLI has no App launcher that can discover the server-issued
+// model settings. It uses the same loopback proxy as managed terminal Apps.
+export function createModelProxyExtension(getSettings, bin) {
+  return {
+    command: 'model',
+    bin,
+    data: '',
+    modelProxy: true,
+    validate() {},
+    async connection() {
+      return { ...getSettings(), custom: false };
+    },
+  };
+}
+
 export async function resolveAppTerminal(command, runtime, getMossConnection, trustStore) {
   if (!Object.hasOwn(terminalApps, command)) return null;
   const appId = terminalApps[command];
@@ -95,7 +110,8 @@ export async function startTerminalConnection(extension, onEvent = () => {}, onC
         res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
         return res.end(JSON.stringify({ model, fastModel, token, custom: Boolean(custom) }));
       }
-      if (auth !== 'Bearer ' + token) {
+      const expectedAuth = extension.modelProxy ? 'Bearer ' + ticket : 'Bearer ' + token;
+      if (auth !== expectedAuth) {
         onEvent('model-config-changed', { code: 403 });
         return fail(403, '模型配置已变更，请重新打开终端。');
       }
@@ -151,7 +167,9 @@ export async function startTerminalConnection(extension, onEvent = () => {}, onC
   await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
   server.unref();
   return {
-    env: { [prefix + 'ENDPOINT']: 'http://127.0.0.1:' + server.address().port, [prefix + 'TICKET']: ticket, [prefix + 'DATA']: extension.data },
+    env: extension.modelProxy
+      ? { MOSS_MODEL_BASE_URL: 'http://127.0.0.1:' + server.address().port, MOSS_MODEL_AUTH_TOKEN: ticket }
+      : { [prefix + 'ENDPOINT']: 'http://127.0.0.1:' + server.address().port, [prefix + 'TICKET']: ticket, [prefix + 'DATA']: extension.data },
     close() {
       if (closed) return;
       closed = true;

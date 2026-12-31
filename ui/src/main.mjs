@@ -92,7 +92,7 @@ import { createWebInteractions } from './web/interactions.mjs';
 import { createWebApps } from './web/apps.mjs';
 import { createWebOAuth } from './web/oauth.mjs';
 import { registerTerminalChat } from './apps/app-terminal-chat.mjs';
-import { terminalApps, resolveAppTerminal } from './apps/app-terminal.mjs';
+import { terminalApps, resolveAppTerminal, createModelProxyExtension } from './apps/app-terminal.mjs';
 import { createWebTerminals } from './web/terminal.mjs';
 import { createDesktopTunnel } from './web/desktop-tunnel.mjs';
 import { createOfflineAwareFetch } from './remote-network-fetch.mjs';
@@ -9047,10 +9047,12 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
   registerAgentIpcHandlers(resourceIpc);
   const resolveTerminalLaunch = async ({ sessionId, action } = {}, fromApp = false) => {
       assertUpdateWorkAllowed();
+      let terminalModelSettings;
+      const getTerminalModelSettings = () => terminalModelSettings || getConfiguredRuntimeModelSettings();
       const extensions = [];
       for (const command of Object.keys(terminalApps)) {
         if (isWebHost || (Object.hasOwn(terminalApps, action) && command !== action)) continue;
-        const extension = await resolveAppTerminal(command, appRuntime, getConfiguredRuntimeModelSettings, enterpriseAccountTrustStore).catch(error => {
+        const extension = await resolveAppTerminal(command, appRuntime, getTerminalModelSettings, enterpriseAccountTrustStore).catch(error => {
           if (action === command) throw error;
           mossLog('warn', 'terminal', '无法加载 ' + command + ' 终端扩展');
         });
@@ -9066,9 +9068,12 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
       } else sessionRecord = getSessionRecord(sessionId);
       await waitForManagedRuntimesBeforeLocalSession();
       assertUpdateWorkAllowed();
+      terminalModelSettings = sessionRecord.id
+        ? await getSessionRuntimeModelSettings(sessionRecord)
+        : getConfiguredRuntimeModelSettings();
       if (!Object.hasOwn(terminalApps, action)) await localTranscriptSync.refresh(sessionRecord);
       const managedRuntimes = getManagedRuntimeStatus();
-      return buildTerminalLaunch({
+      const launch = buildTerminalLaunch({
         action,
         session: sessionRecord,
         extensions,
@@ -9081,6 +9086,16 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
         mossHome: MOSS_HOME,
         env: { ...process.env, ...dependencyPathEnv(await resolveAppDependencies(appRuntime)) },
       });
+      // The CLI used by "new" and "resume" reads its model endpoint from
+      // environment variables. When the model comes from Moss Server those
+      // variables are intentionally absent from the desktop process, so add a
+      // loopback proxy for the non-App terminal entries.
+      if (!fromApp && !Object.hasOwn(terminalApps, action) && managedRuntimes.node.installed) {
+        launch.extensions = [...launch.extensions, createModelProxyExtension(
+          getTerminalModelSettings, path.dirname(managedRuntimes.node.path),
+        )];
+      }
+      return launch;
     };
   if (isWebHost) {
     webTerminals = createWebTerminals({ registry: ipcMain, resolveLaunch: resolveTerminalLaunch });
