@@ -120,6 +120,8 @@ export interface RetryContext {
   effortParam?: { rejected: boolean }
   omitMcpSchema?: (index: number) => boolean
   compactMcpSchemas?: () => boolean
+  rejectedBetaHeaders?: Set<string>
+  sentBetaHeaders?: Set<string>
   fastMode?: boolean
 }
 
@@ -297,6 +299,21 @@ export async function* withRetry<T>(
       ) {
         maxAttempts++
         continue
+      }
+
+      if (retryContext.rejectedBetaHeaders && retryContext.sentBetaHeaders &&
+          error instanceof APIError && error.status === 400) {
+        const body = error.error as { error?: { message?: unknown } } | undefined
+        const message = body?.error?.message
+        const match = typeof message === 'string' &&
+          /^Unsupported beta header:\s*([A-Za-z0-9][A-Za-z0-9._-]*)$/i.exec(message)
+        const header = match?.[1]
+        if (header && retryContext.sentBetaHeaders.has(header) &&
+            !retryContext.rejectedBetaHeaders.has(header)) {
+          retryContext.rejectedBetaHeaders.add(header)
+          maxAttempts++
+          continue
+        }
       }
 
       if (retryContext.effortParam && error instanceof APIError && error.status === 400) {

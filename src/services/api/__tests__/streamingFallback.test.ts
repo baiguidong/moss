@@ -14,6 +14,7 @@ import * as settings from '../../../utils/settings/settings.js'
 import { RetryBudget } from '../retryBudget.js'
 import { normalizeMessages } from '../../../utils/messages.js'
 import type { AdvancedSettings } from '../../../../packages/direct-connect-protocol/src/index.js'
+import { clearBetasCaches } from '../../../utils/betas.js'
 
 const envKeys = [
   'API_TIMEOUT_MS',
@@ -22,7 +23,8 @@ const envKeys = [
   'CLAUDE_CODE_MAX_RETRIES',
   'MOSS_CONFIG_DIR', 'MOSS_FEATURE_FLAG_OVERRIDES', 'MOSS_RUNTIME_ADVANCED_SETTINGS',
   'CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK', 'MOSS_MODEL_AUTH_TOKEN',
-  'MOSS_MODEL_BASE_URL', 'ANTHROPIC_API_KEY', 'CLAUDE_CODE_TEST_FIXTURES_ROOT', 'VCR_RECORD',
+  'MOSS_MODEL_BASE_URL', 'ANTHROPIC_API_KEY', 'ANTHROPIC_BETAS',
+  'CLAUDE_CODE_TEST_FIXTURES_ROOT', 'VCR_RECORD',
 ]
 let originalEnv: Record<string, string | undefined>
 const testGlobal = globalThis as typeof globalThis & { MACRO?: { VERSION: string } }
@@ -407,6 +409,27 @@ describe('independent stream recovery policy', () => {
       if (result.requests[1]) expect(result.requests[1]).not.toHaveProperty('output_config.effort')
     })
   }
+
+  test('retries once without the beta header rejected by a gateway', async () => {
+    process.env.ANTHROPIC_BETAS = 'claude-code-20250219'
+    clearBetasCaches()
+    const reject = () => Response.json({ type: 'error', error: {
+      type: 'invalid_request_error', message: 'Unsupported beta header: claude-code-20250219',
+    } }, { status: 400 })
+    const retry = sse([
+      messageStart,
+      { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } },
+      { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: 'recovered' } },
+      { type: 'content_block_stop', index: 0 },
+      { type: 'message_delta', delta: { stop_reason: 'end_turn' }, usage: { output_tokens: 5 } },
+      { type: 'message_stop' },
+    ])
+    const result = await runQuery({}, reject(), retry)
+    expect(result.requests).toHaveLength(2)
+    expect(new Headers(fetchSpy?.mock.calls[0]?.[1]?.headers).get('anthropic-beta')).toContain('claude-code-20250219')
+    expect(new Headers(fetchSpy?.mock.calls[1]?.[1]?.headers).get('anthropic-beta')).not.toContain('claude-code-20250219')
+    expect(result.assistants.at(-1)?.message.content).toEqual([{ type: 'text', text: 'recovered' }])
+  })
 
   test('cap high search effort only when the search request has no thinking', async () => {
     const requests = captureHelperRequests('ok')

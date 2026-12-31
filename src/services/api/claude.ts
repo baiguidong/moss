@@ -1712,6 +1712,7 @@ async function* queryModelAttempt(
   // Shared by streamed attempts and their non-streaming fallback only.
   const context1m = { rejected: false }
   const effortParam = { rejected: false }
+  const rejectedBetaHeaders = new Set<string>()
   const paramsFromContext = (retryContext: RetryContext) => {
     let betasParams = [...betas]
 
@@ -1861,6 +1862,23 @@ async function* queryModelAttempt(
         'Cache editing beta header enabled for cached microcompact',
       )
     }
+
+    if (rejectedBetaHeaders.size > 0) {
+      betasParams = betasParams.filter(header => !rejectedBetaHeaders.has(header))
+      const bodyBetas = extraBodyParams.anthropic_beta
+      if (Array.isArray(bodyBetas)) {
+        extraBodyParams.anthropic_beta = bodyBetas.filter(
+          header => typeof header !== 'string' || !rejectedBetaHeaders.has(header),
+        )
+      }
+    }
+    retryContext.rejectedBetaHeaders = rejectedBetaHeaders
+    retryContext.sentBetaHeaders = new Set([
+      ...betasParams,
+      ...(Array.isArray(extraBodyParams.anthropic_beta)
+        ? extraBodyParams.anthropic_beta.filter((header): header is string => typeof header === 'string')
+        : []),
+    ])
 
     // Only send temperature when thinking is disabled — the API requires
     // temperature: 1 when thinking is enabled, which is already the default.
