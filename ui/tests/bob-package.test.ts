@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { bobArtifact } from '../scripts/download-bob.mjs';
+import { bobArtifact, bobFallbackRelease, latestRelease } from '../scripts/download-bob.mjs';
 
 const targets = [
   ['darwin-arm64', 'bob-macos-arm64', 'bob'],
@@ -30,6 +30,12 @@ test('preserves two-part stable Bob tags when downloading a verified asset', () 
   const artifact = bobArtifact('darwin-arm64', { ...release, tag_name: 'v1.4' });
   expect(artifact.url).toBe('https://github.com/Bndrwe/bob/releases/download/v1.4/bob-macos-arm64');
   expect(artifact.sha256).toBe(sha);
+});
+
+test('uses the verified stable fallback when GitHub rate limits release metadata', async () => {
+  const release = await latestRelease(async () => ({ ok: false, status: 403 }));
+  expect(release).toBe(bobFallbackRelease);
+  expect(bobArtifact('darwin-arm64', release).tag).toBe('v1.4');
 });
 
 test('rejects missing, unverified and unsupported Bob releases', () => {
