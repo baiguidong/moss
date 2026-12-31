@@ -18,6 +18,7 @@ import { clearBetasCaches } from '../../../utils/betas.js'
 
 const envKeys = [
   'API_TIMEOUT_MS',
+  'CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS',
   'ENABLE_TOOL_SEARCH',
   'CLAUDE_CODE_ALWAYS_ENABLE_EFFORT', 'CLAUDE_CODE_EFFORT_LEVEL', 'CLAUDE_CODE_EXTRA_BODY',
   'CLAUDE_CODE_MAX_RETRIES',
@@ -430,6 +431,25 @@ describe('independent stream recovery policy', () => {
     expect(new Headers(fetchSpy?.mock.calls[0]?.[1]?.headers).get('anthropic-beta')).toContain('claude-code-20250219')
     expect(new Headers(fetchSpy?.mock.calls[1]?.[1]?.headers).get('anthropic-beta')).not.toContain('claude-code-20250219')
     expect(result.assistants.at(-1)?.message.content).toEqual([{ type: 'text', text: 'recovered' }])
+  })
+
+  test.each([400, 403, 422])('drops rejected native context management once on %i', async status => {
+    process.env.CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS = '0'
+    process.env.CLAUDE_CODE_EXTRA_BODY = JSON.stringify({ sibling: 'keep' })
+    clearBetasCaches()
+    const reject = () => Response.json({ type: 'error', error: {
+      type: 'invalid_request_error', message: 'context_management: Extra inputs are not permitted',
+    } }, { status })
+    const { requests, assistants } = await runQuery({}, reject(), reject(), undefined, [],
+      undefined, 'Context management', undefined, undefined, false, { type: 'adaptive' })
+    expect(requests[0]).toHaveProperty('context_management')
+    expect(requests).toHaveLength(2)
+    expect(requests[1]).not.toHaveProperty('context_management')
+    expect(requests[1]).toHaveProperty('sibling', 'keep')
+    expect(assistants.at(-1)?.isApiErrorMessage).toBe(true)
+    const betas = (i: number) => new Headers(fetchSpy?.mock.calls[i]?.[1]?.headers).get('anthropic-beta')?.split(',')
+    expect(betas(0)).toContain('context-management-2025-06-27')
+    expect(betas(1)).toEqual(betas(0)?.filter(header => header !== 'context-management-2025-06-27'))
   })
 
   test.each([400, 422])('retries without beta headers rejected by status %i', async status => {

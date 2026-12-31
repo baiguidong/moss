@@ -8,7 +8,7 @@ import {
   APIUserAbortError,
 } from '@anthropic-ai/sdk'
 import type { QuerySource } from 'src/constants/querySource.js'
-import { CONTEXT_1M_BETA_HEADER } from 'src/constants/betas.js'
+import { CONTEXT_1M_BETA_HEADER, CONTEXT_MANAGEMENT_BETA_HEADER } from 'src/constants/betas.js'
 import type { SystemAPIErrorMessage } from 'src/types/message.js'
 import { isAwsCredentialsProviderError } from 'src/utils/aws.js'
 import { logForDebugging } from 'src/utils/debug.js'
@@ -302,10 +302,20 @@ export async function* withRetry<T>(
       }
 
       if (retryContext.rejectedBetaHeaders && retryContext.sentBetaHeaders &&
-          error instanceof APIError && (error.status === 400 || error.status === 422)) {
+          error instanceof APIError && (error.status === 400 || error.status === 422 || error.status === 403)) {
         const body = error.error as { error?: { message?: unknown } } | undefined
         const message = body?.error?.message
-        const match = typeof message === 'string' &&
+        // The native field is emitted only with its beta. Removing the beta
+        // on the next attempt leaves user-supplied extra body fields intact.
+        if (typeof message === 'string' &&
+            /^context_management:\s*Extra inputs are not permitted\b/i.test(message) &&
+            retryContext.sentBetaHeaders.has(CONTEXT_MANAGEMENT_BETA_HEADER) &&
+            !retryContext.rejectedBetaHeaders.has(CONTEXT_MANAGEMENT_BETA_HEADER)) {
+          retryContext.rejectedBetaHeaders.add(CONTEXT_MANAGEMENT_BETA_HEADER)
+          maxAttempts++
+          continue
+        }
+        const match = error.status !== 403 && typeof message === 'string' &&
           /^Unsupported beta(?: header)?:\s*(.+)$/i.exec(message)
         const headers = match?.[1]
           ?.split(',')
