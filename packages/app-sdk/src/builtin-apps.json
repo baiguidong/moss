@@ -14,15 +14,15 @@
   ],
   "versions": {
     "moss.visualize": "0.2.1",
-    "moss.document": "0.4.6",
-    "moss.pdf": "0.3.6",
+    "moss.document": "0.4.7",
+    "moss.pdf": "0.3.7",
     "moss.spreadsheets": "0.2.20",
     "moss.presentations": "0.3.5",
     "moss.templates": "0.2.5",
     "moss.app-builder": "0.1.12",
     "moss.buddy": "0.1.12",
     "moss.browser-use": "0.1.13",
-    "moss.computer-use": "0.3.0"
+    "moss.computer-use": "0.3.7"
   },
   "toolDefaults": {
     "moss.visualize": { "scope": "global", "loading": "always" },
