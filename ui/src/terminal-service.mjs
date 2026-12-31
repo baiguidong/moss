@@ -25,7 +25,10 @@ export function buildTerminalLaunch({
     ? (env.SystemRoot ? path.win32.join(env.SystemRoot, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe') : 'powershell.exe')
     : env.SHELL || '/bin/bash';
   const terminalEnv = Object.fromEntries(Object.entries(env).filter(([, value]) => typeof value === 'string'));
-  for (const key of ['ELECTRON_RUN_AS_NODE', 'NODE_OPTIONS', 'CLAUDECODE', 'CLAUDE_CODE_ENTRYPOINT']) {
+  // The desktop host may use NO_COLOR for its own non-interactive output.
+  // Do not leak that setting into an interactive terminal where ANSI colors
+  // are supported by the shell or the embedded xterm.js renderer.
+  for (const key of ['ELECTRON_RUN_AS_NODE', 'NODE_OPTIONS', 'CLAUDECODE', 'CLAUDE_CODE_ENTRYPOINT', 'NO_COLOR']) {
     delete terminalEnv[key];
   }
   terminalEnv.TERM = 'xterm-256color';

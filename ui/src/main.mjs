@@ -9093,7 +9093,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
       // loopback proxy for the non-App terminal entries.
       if (!fromApp && !Object.hasOwn(terminalApps, action) && managedRuntimes.node.installed) {
         launch.extensions = [...launch.extensions, createModelProxyExtension(
-          getTerminalModelSettings, path.dirname(managedRuntimes.node.path),
+          getTerminalModelSettings, path.dirname(managedRuntimes.node.path), enterpriseAccountTrustStore,
         )];
       }
       return launch;

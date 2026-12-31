@@ -34,6 +34,20 @@ describe('desktop settings', () => {
     const restarted = createDesktopSettingsStore({ settingsPath });
     expect(restarted.value.modelListMode).toBe('auto');
     expect(restarted.value.availableModels).toEqual(['main', 'other']);
+    expect(JSON.parse(fs.readFileSync(settingsPath, 'utf8'))).not.toHaveProperty('availableModels');
+  });
+
+  it('migrates the legacy top-level model catalog before the CLI reads settings', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'moss-model-list-migration-'));
+    temporaryRoots.push(root);
+    const settingsPath = path.join(root, 'settings.json');
+    fs.writeFileSync(settingsPath, JSON.stringify({
+      availableModels: [],
+      models: { text: { model: 'managed-model' } },
+    }));
+    const store = createDesktopSettingsStore({ settingsPath });
+    expect(store.value.availableModels).toEqual(['managed-model']);
+    expect(JSON.parse(fs.readFileSync(settingsPath, 'utf8'))).not.toHaveProperty('availableModels');
   });
 
   it('routes to the selected source and keeps local credentials across restarts', () => {

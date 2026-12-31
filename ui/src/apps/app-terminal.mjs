@@ -9,12 +9,13 @@ export const terminalApps = Object.freeze({ claude: 'moss.claude-code', codex: '
 
 // The regular Moss CLI has no App launcher that can discover the server-issued
 // model settings. It uses the same loopback proxy as managed terminal Apps.
-export function createModelProxyExtension(getSettings, bin) {
+export function createModelProxyExtension(getSettings, bin, trustStore) {
   return {
     command: 'model',
     bin,
     data: '',
     modelProxy: true,
+    trustStore,
     validate() {},
     async connection() {
       return { ...getSettings(), custom: false };

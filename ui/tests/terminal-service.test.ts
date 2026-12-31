@@ -91,6 +91,7 @@ describe('terminal launch', () => {
       ELECTRON_RUN_AS_NODE: '1', NODE_OPTIONS: '--inspect', CLAUDECODE: '1', CLAUDE_CODE_ENTRYPOINT: 'local-agent',
       npm_config_prefix: '/pnpm/global/node', NPM_CONFIG_PREFIX: '/npm/global', Npm_Config_Prefix: '/mixed/global',
       npm_config_registry: 'https://registry.npmjs.org', NVM_DIR: '/user/.nvm', NVM_BIN: '/user/.nvm/versions/node/v22/bin',
+      NO_COLOR: '1',
       DIAGNOSTIC_MARKER: 'inherited', HOME: '/user', MOSS_HOME: '/user/.moss',
     };
     const launch = buildTerminalLaunch({ ...options, action, env });
@@ -99,6 +100,7 @@ describe('terminal launch', () => {
     expect(launch.env.CLAUDECODE).toBeUndefined();
     expect(launch.env.ELECTRON_RUN_AS_NODE).toBeUndefined();
     expect(launch.env.NODE_OPTIONS).toBeUndefined();
+    expect(launch.env.NO_COLOR).toBeUndefined();
     expect(launch.env.npm_config_prefix).toBe(env.npm_config_prefix);
     expect(launch.env.NPM_CONFIG_PREFIX).toBe(env.NPM_CONFIG_PREFIX);
     expect(launch.env.Npm_Config_Prefix).toBe(env.Npm_Config_Prefix);

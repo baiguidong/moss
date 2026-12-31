@@ -54,7 +54,10 @@ test('model proxy supplies the CLI endpoint for server-managed settings', async 
   await new Promise(resolve => upstream.listen(0, '127.0.0.1', resolve));
   t.after(() => upstream.close());
   const settings = { model: 'cloud-model', apiKey: 'server-token', url: 'http://127.0.0.1:' + upstream.address().port };
-  const broker = await startTerminalConnection(createModelProxyExtension(() => settings, '/node'));
+  const trustStore = { nodeTlsOptions: async () => ({}) };
+  const extension = createModelProxyExtension(() => settings, '/node', trustStore);
+  assert.equal(extension.trustStore, trustStore);
+  const broker = await startTerminalConnection(extension);
   t.after(() => broker.close());
   assert.match(broker.env.MOSS_MODEL_BASE_URL, /^http:\/\/127\.0\.0\.1:/);
   const response = await fetch(broker.env.MOSS_MODEL_BASE_URL + '/v1/messages', {

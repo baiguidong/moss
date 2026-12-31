@@ -864,6 +864,22 @@ function loadDesktopSettings(settingsPath, log) {
     const raw = fs.readFileSync(settingsPath, 'utf8');
     const parsed = JSON.parse(raw);
     result.appearancePersisted = hasPersistedAppearance(parsed);
+    // Desktop model catalogs are stored under models.text. A top-level
+    // availableModels belongs to the CLI enterprise allowlist, so remove
+    // the legacy desktop copy before the CLI can interpret it as a policy.
+    const hasDesktopTextModel = parsed?.models?.text && typeof parsed.models.text === 'object'
+      && !Array.isArray(parsed.models.text);
+    if (hasDesktopTextModel && Object.hasOwn(parsed, 'availableModels')) {
+      const migrated = { ...parsed };
+      delete migrated.availableModels;
+      try {
+        fs.writeFileSync(settingsPath, JSON.stringify(migrated, null, 2) + '\n', 'utf8');
+      } catch (error) {
+        log('warn', 'settings', 'Could not migrate the legacy model catalog', {
+          error: error instanceof Error ? error.message : String(error),
+        });
+      }
+    }
     // 启动加载时，保留原始 JSON 中的所有 key，只对标准 key 进行合并/格式化
     const normalized = normalizePersistedDesktopSettings(parsed);
     result.value = {
@@ -1039,6 +1055,10 @@ function saveDesktopSettingsFile(settingsPath, nextSettings, currentSettings) {
   delete toSave.enterpriseAccountProfileMode;
   delete toSave.model;
   delete toSave.modelListMode;
+  // This is the desktop model catalog, not the CLI enterprise allowlist.
+  // Keeping it at the top level makes the CLI treat an empty catalog as a
+  // policy that rejects every session model.
+  delete toSave.availableModels;
   delete toSave.fastModel;
   delete toSave.declaredContextByModel;
   delete toSave.maxTurns;
