@@ -1,0 +1,133 @@
+{
+  "ids": [
+    "CC-238-c73951483c",
+    "CC-323-2deb9e699d"
+  ],
+  "platform": "macOS arm64",
+  "runtime": "Node 22.22.2",
+  "commit": "874ff35e8",
+  "traces": [
+    {
+      "version": "Claude Code 2.1.346",
+      "run": "upBare",
+      "evidence_id": "ev_06cd767d47b5d2895b25412582f18ae9717b2adfff42c17152ab3b05b4f09d77",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "bare",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "url",
+              "length": 24,
+              "same": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {}
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Moss 77edeed36",
+      "run": "oldBare",
+      "evidence_id": "ev_b3d7f14a04c319ab50e582e076da6e39eeb5898809824f7513269c1385291946",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "bare",
+          "events": [],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {}
+            },
+            {
+              "error": -32602
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Moss 874ff35e8",
+      "run": "newBare",
+      "evidence_id": "ev_80fd11e0ec662797e37d3f82fcf95cb896f7946b3113baec7182fc654a5964d1",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "bare",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "url",
+              "length": 24,
+              "same": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {}
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

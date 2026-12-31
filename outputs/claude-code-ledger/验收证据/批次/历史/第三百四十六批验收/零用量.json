@@ -1,0 +1,749 @@
+{
+  "ids": [
+    "CC-288-7653677bb1"
+  ],
+  "platform": "macOS arm64",
+  "runtime": "Node 22.22.2",
+  "commit": "c963f51ef",
+  "traces": [
+    {
+      "version": "Claude Code 2.1.346",
+      "run": "upZero",
+      "evidence_id": "ev_60e9868f49c8b5a59abc1aa05d8943cf18a373c0eb50462bb538c0d3770e6d7e",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "zero",
+          "events": [
+            {
+              "summarize": false,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 88101
+            },
+            {
+              "summarize": false,
+              "isNext": true,
+              "old": true,
+              "compacted": false,
+              "length": 88206
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_1 ",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MORE_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "low",
+          "events": [
+            {
+              "summarize": false,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 88101
+            },
+            {
+              "summarize": false,
+              "isNext": true,
+              "old": true,
+              "compacted": false,
+              "length": 88206
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_1 ",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MORE_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "accurate",
+          "events": [
+            {
+              "summarize": false,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 88101
+            },
+            {
+              "summarize": false,
+              "isNext": true,
+              "old": true,
+              "compacted": false,
+              "length": 88206
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_1 ",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MORE_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "short",
+          "events": [
+            {
+              "summarize": false,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 211
+            },
+            {
+              "summarize": false,
+              "isNext": true,
+              "old": true,
+              "compacted": false,
+              "length": 316
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_1 ",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MORE_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "disabled",
+          "events": [
+            {
+              "summarize": false,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 88101
+            },
+            {
+              "summarize": false,
+              "isNext": true,
+              "old": true,
+              "compacted": false,
+              "length": 88206
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_1 ",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MORE_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "real",
+          "events": [
+            {
+              "summarize": false,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 211
+            },
+            {
+              "summarize": true,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 845892
+            },
+            {
+              "summarize": false,
+              "isNext": true,
+              "old": false,
+              "compacted": true,
+              "length": 1255
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_1 + 840000 characters",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MORE_OK",
+              "servers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Moss 77edeed36",
+      "run": "oldZero",
+      "evidence_id": "ev_220cf63a71afe2191051fe92ae3e33d7f71cfe03fc75af581d659f2ec2fc6ff8",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "zero",
+          "events": [
+            {
+              "summarize": false,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 88441
+            },
+            {
+              "summarize": true,
+              "isNext": true,
+              "old": true,
+              "compacted": false,
+              "length": 93524
+            },
+            {
+              "summarize": false,
+              "isNext": false,
+              "old": false,
+              "compacted": true,
+              "length": 1234
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_1 ",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MISSING_ACTION",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "low",
+          "events": [
+            {
+              "summarize": false,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 88441
+            },
+            {
+              "summarize": false,
+              "isNext": true,
+              "old": true,
+              "compacted": false,
+              "length": 88571
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_1 ",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MORE_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "accurate",
+          "events": [
+            {
+              "summarize": false,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 88441
+            },
+            {
+              "summarize": true,
+              "isNext": true,
+              "old": true,
+              "compacted": false,
+              "length": 93524
+            },
+            {
+              "summarize": false,
+              "isNext": false,
+              "old": false,
+              "compacted": true,
+              "length": 1234
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_1 ",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MISSING_ACTION",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "short",
+          "events": [
+            {
+              "summarize": false,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 551
+            },
+            {
+              "summarize": false,
+              "isNext": true,
+              "old": true,
+              "compacted": false,
+              "length": 681
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_1 ",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MORE_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "disabled",
+          "events": [
+            {
+              "summarize": false,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 88441
+            },
+            {
+              "summarize": false,
+              "isNext": true,
+              "old": true,
+              "compacted": false,
+              "length": 88571
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_1 ",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MORE_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "real",
+          "events": [
+            {
+              "summarize": false,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 551
+            },
+            {
+              "summarize": true,
+              "isNext": true,
+              "old": true,
+              "compacted": false,
+              "length": 845634
+            },
+            {
+              "summarize": false,
+              "isNext": false,
+              "old": false,
+              "compacted": true,
+              "length": 1234
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_1 + 840000 characters",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MISSING_ACTION",
+              "servers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Moss c963f51ef",
+      "run": "newZero",
+      "evidence_id": "ev_f746949c0714c0285e5e31d77e8aceb4803d1857ca04f8543431ffb6abe19ff0",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "zero",
+          "events": [
+            {
+              "summarize": false,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 88441
+            },
+            {
+              "summarize": true,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 93461
+            },
+            {
+              "summarize": false,
+              "isNext": true,
+              "old": false,
+              "compacted": true,
+              "length": 1272
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_1 ",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MORE_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "low",
+          "events": [
+            {
+              "summarize": false,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 88441
+            },
+            {
+              "summarize": false,
+              "isNext": true,
+              "old": true,
+              "compacted": false,
+              "length": 88571
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_1 ",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MORE_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "accurate",
+          "events": [
+            {
+              "summarize": false,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 88441
+            },
+            {
+              "summarize": true,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 93461
+            },
+            {
+              "summarize": false,
+              "isNext": true,
+              "old": false,
+              "compacted": true,
+              "length": 1272
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_1 ",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MORE_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "short",
+          "events": [
+            {
+              "summarize": false,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 551
+            },
+            {
+              "summarize": false,
+              "isNext": true,
+              "old": true,
+              "compacted": false,
+              "length": 681
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_1 ",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MORE_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "disabled",
+          "events": [
+            {
+              "summarize": false,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 88441
+            },
+            {
+              "summarize": false,
+              "isNext": true,
+              "old": true,
+              "compacted": false,
+              "length": 88571
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_1 ",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MORE_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "real",
+          "events": [
+            {
+              "summarize": false,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 551
+            },
+            {
+              "summarize": true,
+              "isNext": false,
+              "old": true,
+              "compacted": false,
+              "length": 845571
+            },
+            {
+              "summarize": false,
+              "isNext": true,
+              "old": false,
+              "compacted": true,
+              "length": 1272
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_1 + 840000 characters",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MORE_OK",
+              "servers": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1717 @@
+{
+  "ids": [
+    "CC-325-e8f6737756"
+  ],
+  "platform": "macOS arm64",
+  "runtime": "Node 22.22.0",
+  "commit": "c963f51ef",
+  "traces": [
+    {
+      "version": "Claude Code 2.1.346",
+      "run": "upOverflow",
+      "evidence_id": "ev_55d81c448002facf9ad33a569de830f9c9df6273ca82e7c811d55e56c732dada",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RECOVERED_ACTION",
+              "servers": []
+            }
+          ],
+          "boundary": 0
+        },
+        {
+          "key": "context",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 3
+            },
+            {
+              "old": true,
+              "current": false,
+              "summary": true,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 3
+            },
+            {
+              "old": false,
+              "current": true,
+              "summary": false,
+              "compacted": true,
+              "stream": true,
+              "cm": true,
+              "n": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RECOVERED_ACTION",
+              "servers": []
+            }
+          ],
+          "boundary": 1
+        },
+        {
+          "key": "standard",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 3
+            },
+            {
+              "old": false,
+              "current": false,
+              "summary": true,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 3
+            },
+            {
+              "old": false,
+              "current": true,
+              "summary": false,
+              "compacted": true,
+              "stream": true,
+              "cm": true,
+              "n": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RECOVERED_ACTION",
+              "servers": []
+            }
+          ],
+          "boundary": 1
+        },
+        {
+          "key": "unknown",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 3
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RECOVERED_ACTION",
+              "servers": []
+            }
+          ],
+          "boundary": 0
+        },
+        {
+          "key": "always",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 3
+            },
+            {
+              "old": true,
+              "current": false,
+              "summary": true,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 3
+            },
+            {
+              "old": false,
+              "current": true,
+              "summary": false,
+              "compacted": true,
+              "stream": true,
+              "cm": true,
+              "n": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "Prompt is too long · compacted as far as it can go",
+              "servers": []
+            }
+          ],
+          "boundary": 1
+        },
+        {
+          "key": "code",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 3
+            },
+            {
+              "old": true,
+              "current": false,
+              "summary": true,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 3
+            },
+            {
+              "old": false,
+              "current": true,
+              "summary": false,
+              "compacted": true,
+              "stream": true,
+              "cm": true,
+              "n": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RECOVERED_ACTION",
+              "servers": []
+            }
+          ],
+          "boundary": 1
+        },
+        {
+          "key": "literal",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 3
+            },
+            {
+              "old": true,
+              "current": false,
+              "summary": true,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 3
+            },
+            {
+              "old": false,
+              "current": true,
+              "summary": false,
+              "compacted": true,
+              "stream": true,
+              "cm": true,
+              "n": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RECOVERED_ACTION",
+              "servers": []
+            }
+          ],
+          "boundary": 1
+        },
+        {
+          "key": "window",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 3
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RECOVERED_ACTION",
+              "servers": []
+            }
+          ],
+          "boundary": 0
+        },
+        {
+          "key": "limit",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 3
+            },
+            {
+              "old": true,
+              "current": false,
+              "summary": true,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 3
+            },
+            {
+              "old": false,
+              "current": true,
+              "summary": false,
+              "compacted": true,
+              "stream": true,
+              "cm": true,
+              "n": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RECOVERED_ACTION",
+              "servers": []
+            }
+          ],
+          "boundary": 1
+        },
+        {
+          "key": "tokens",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 3
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RECOVERED_ACTION",
+              "servers": []
+            }
+          ],
+          "boundary": 0
+        },
+        {
+          "key": "short",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 3
+            },
+            {
+              "old": true,
+              "current": false,
+              "summary": true,
+              "compacted": false,
+              "stream": true,
+              "cm": true,
+              "n": 3
+            },
+            {
+              "old": false,
+              "current": true,
+              "summary": false,
+              "compacted": true,
+              "stream": true,
+              "cm": true,
+              "n": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RECOVERED_ACTION",
+              "servers": []
+            }
+          ],
+          "boundary": 1
+        }
+      ]
+    },
+    {
+      "version": "Moss 77edeed36",
+      "run": "oldOverflow",
+      "evidence_id": "ev_798120146b7fe5ce088ede7c01922985ed7bb536fc933f42a1ae815d564b673f",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RECOVERED_ACTION",
+              "servers": []
+            }
+          ],
+          "boundary": 0
+        },
+        {
+          "key": "context",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 This model’s maximum context length is 8192 tokens. However, you requested 9102 tokens.",
+              "servers": []
+            }
+          ],
+          "boundary": 0
+        },
+        {
+          "key": "standard",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": true,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            },
+            {
+              "old": false,
+              "current": false,
+              "summary": false,
+              "compacted": true,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MISSING_ACTION",
+              "servers": []
+            }
+          ],
+          "boundary": 1
+        },
+        {
+          "key": "unknown",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 invalid temperature 2.5",
+              "servers": []
+            }
+          ],
+          "boundary": 0
+        },
+        {
+          "key": "always",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 This model’s maximum context length is 8192 tokens. However, you requested 9102 tokens.",
+              "servers": []
+            }
+          ],
+          "boundary": 0
+        },
+        {
+          "key": "code",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 input rejected",
+              "servers": []
+            }
+          ],
+          "boundary": 0
+        },
+        {
+          "key": "literal",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 context_length_exceeded",
+              "servers": []
+            }
+          ],
+          "boundary": 0
+        },
+        {
+          "key": "window",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 Context window exceeded",
+              "servers": []
+            }
+          ],
+          "boundary": 0
+        },
+        {
+          "key": "limit",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 Your request exceeded the maximum context length.",
+              "servers": []
+            }
+          ],
+          "boundary": 0
+        },
+        {
+          "key": "tokens",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 input length and max_tokens exceed context limit: 9102 + 128 > 8192",
+              "servers": []
+            }
+          ],
+          "boundary": 0
+        },
+        {
+          "key": "short",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 maximum context length",
+              "servers": []
+            }
+          ],
+          "boundary": 0
+        }
+      ]
+    },
+    {
+      "version": "Moss c963f51ef",
+      "run": "newOverflow",
+      "evidence_id": "ev_af59c36be4b44b0605e6595bfe10f1e65a1aea8f882271633bdd14daccf8ffcf",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RECOVERED_ACTION",
+              "servers": []
+            }
+          ],
+          "boundary": 0
+        },
+        {
+          "key": "context",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            },
+            {
+              "old": true,
+              "current": false,
+              "summary": true,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            },
+            {
+              "old": false,
+              "current": true,
+              "summary": false,
+              "compacted": true,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RECOVERED_ACTION",
+              "servers": []
+            }
+          ],
+          "boundary": 1
+        },
+        {
+          "key": "standard",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            },
+            {
+              "old": true,
+              "current": false,
+              "summary": true,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            },
+            {
+              "old": false,
+              "current": true,
+              "summary": false,
+              "compacted": true,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RECOVERED_ACTION",
+              "servers": []
+            }
+          ],
+          "boundary": 1
+        },
+        {
+          "key": "unknown",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 invalid temperature 2.5",
+              "servers": []
+            }
+          ],
+          "boundary": 0
+        },
+        {
+          "key": "always",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            },
+            {
+              "old": true,
+              "current": false,
+              "summary": true,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            },
+            {
+              "old": false,
+              "current": true,
+              "summary": false,
+              "compacted": true,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "Prompt is too long",
+              "servers": []
+            }
+          ],
+          "boundary": 1
+        },
+        {
+          "key": "code",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            },
+            {
+              "old": true,
+              "current": false,
+              "summary": true,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            },
+            {
+              "old": false,
+              "current": true,
+              "summary": false,
+              "compacted": true,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RECOVERED_ACTION",
+              "servers": []
+            }
+          ],
+          "boundary": 1
+        },
+        {
+          "key": "literal",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            },
+            {
+              "old": true,
+              "current": false,
+              "summary": true,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            },
+            {
+              "old": false,
+              "current": true,
+              "summary": false,
+              "compacted": true,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RECOVERED_ACTION",
+              "servers": []
+            }
+          ],
+          "boundary": 1
+        },
+        {
+          "key": "window",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 Context window exceeded",
+              "servers": []
+            }
+          ],
+          "boundary": 0
+        },
+        {
+          "key": "limit",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            },
+            {
+              "old": true,
+              "current": false,
+              "summary": true,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            },
+            {
+              "old": false,
+              "current": true,
+              "summary": false,
+              "compacted": true,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RECOVERED_ACTION",
+              "servers": []
+            }
+          ],
+          "boundary": 1
+        },
+        {
+          "key": "tokens",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 input length and max_tokens exceed context limit: 9102 + 128 > 8192",
+              "servers": []
+            }
+          ],
+          "boundary": 0
+        },
+        {
+          "key": "short",
+          "events": [
+            {
+              "old": true,
+              "current": false,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            },
+            {
+              "old": true,
+              "current": true,
+              "summary": false,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            },
+            {
+              "old": true,
+              "current": false,
+              "summary": true,
+              "compacted": false,
+              "stream": true,
+              "cm": false,
+              "n": 3
+            },
+            {
+              "old": false,
+              "current": true,
+              "summary": false,
+              "compacted": true,
+              "stream": true,
+              "cm": false,
+              "n": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RECOVERED_ACTION",
+              "servers": []
+            }
+          ],
+          "boundary": 1
+        }
+      ]
+    }
+  ]
+}

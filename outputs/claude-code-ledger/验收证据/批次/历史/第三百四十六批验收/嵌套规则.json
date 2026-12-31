@@ -1,0 +1,907 @@
+{
+  "ids": [
+    "CC-287-7ad848eb18"
+  ],
+  "platform": "macOS arm64",
+  "runtime": "Node 22.22.2",
+  "commit": "e8f536603",
+  "traces": [
+    {
+      "version": "Claude Code 2.1.346",
+      "run": "upNested",
+      "evidence_id": "ev_ef8ba81144b0dd3a2236d0ef81d98c133f09a67fd45f1450ededd1ead68a0079",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "same",
+          "events": [
+            {
+              "phase": "first",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "first",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "edited",
+          "events": [
+            {
+              "phase": "first",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "first",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 1,
+              "two": 1,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "removed",
+          "events": [
+            {
+              "phase": "first",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "first",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "sibling",
+          "events": [
+            {
+              "phase": "first",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "first",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 1,
+              "two": 0,
+              "other": 1,
+              "summary": false,
+              "tools": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "compact",
+          "events": [
+            {
+              "phase": "first",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "first",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "compact",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": true,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Moss 77edeed36",
+      "run": "oldNested",
+      "evidence_id": "ev_a18bda850c8c360240113d4423e96dc5e51a9ff4f4894aaef557eb53cdff1734",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "same",
+          "events": [
+            {
+              "phase": "first",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "first",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "edited",
+          "events": [
+            {
+              "phase": "first",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "first",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 0,
+              "two": 1,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "removed",
+          "events": [
+            {
+              "phase": "first",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "first",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "sibling",
+          "events": [
+            {
+              "phase": "first",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "first",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 0,
+              "two": 0,
+              "other": 1,
+              "summary": false,
+              "tools": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "compact",
+          "events": [
+            {
+              "phase": "first",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "first",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "compact",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": true,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Moss e8f536603",
+      "run": "newNested",
+      "evidence_id": "ev_6657c60ffc90ed56406a2ac641a80e1c24ab913281079ca53ef77a23b2a8a8da",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "same",
+          "events": [
+            {
+              "phase": "first",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "first",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "edited",
+          "events": [
+            {
+              "phase": "first",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "first",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 1,
+              "two": 1,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "removed",
+          "events": [
+            {
+              "phase": "first",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "first",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "sibling",
+          "events": [
+            {
+              "phase": "first",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "first",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 1,
+              "two": 0,
+              "other": 1,
+              "summary": false,
+              "tools": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "compact",
+          "events": [
+            {
+              "phase": "first",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "first",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "compact",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": true,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 0,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            },
+            {
+              "phase": "next",
+              "one": 1,
+              "two": 0,
+              "other": 0,
+              "summary": false,
+              "tools": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "NESTED_OK",
+              "servers": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

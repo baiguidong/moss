@@ -1,0 +1,390 @@
+{
+  "ids": [
+    "CC-290-1b471f58c0",
+    "CC-323-be82204562",
+    "CC-337-9efa517fec",
+    "CC-341-ad46a52537"
+  ],
+  "platform": "macOS arm64",
+  "runtime": "Node 22.22.2",
+  "commit": "8e6b075ea",
+  "traces": [
+    {
+      "version": "Claude Code 2.1.346",
+      "run": "upWide",
+      "evidence_id": "ev_e2250901e7fffe02cf6a3b37df6c763db369a0171c2aac8320e49160d0509a14",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "projectSame",
+          "events": [
+            {
+              "actor": "main",
+              "stamp": "12:16:02",
+              "result": "Scheduled recurring job 991739b3 (Every minute). Next run: Dec 31 8:17pm. Persisted to .claude/scheduled_tasks.json. Auto-expires after 30 days. Use CronDelete to cancel sooner.",
+              "ok": true,
+              "hasId": true
+            },
+            {
+              "actor": "main",
+              "stamp": "12:16:02",
+              "result": "991739b3 — Every minute (recurring), next run Dec 31 8:17pm: DELIVER_NOTICE",
+              "ok": true,
+              "hasId": true
+            },
+            {
+              "actor": "child",
+              "stamp": "12:16:02",
+              "result": "991739b3 — Every minute (recurring), next run Dec 31 8:17pm: DELIVER_NOTICE",
+              "ok": true,
+              "hasId": true
+            },
+            {
+              "actor": "main",
+              "stamp": "12:17:18",
+              "fire": 1
+            },
+            {
+              "actor": "child",
+              "stamp": "12:17:18",
+              "fire": 2
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            }
+          ],
+          "fires": 2
+        },
+        {
+          "key": "fork",
+          "events": [
+            {
+              "actor": "main",
+              "stamp": "12:17:55",
+              "result": "Scheduled recurring job 08e8f3ab (Every minute). Next run: Dec 31 8:18pm. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.",
+              "ok": true,
+              "hasId": true
+            },
+            {
+              "actor": "main",
+              "stamp": "12:17:56",
+              "result": "08e8f3ab — Every minute (recurring) [session-only], next run Dec 31 8:18pm: DELIVER_NOTICE",
+              "ok": true,
+              "hasId": true
+            },
+            {
+              "actor": "child",
+              "stamp": "12:17:56",
+              "result": "No scheduled jobs.",
+              "ok": true,
+              "hasId": false
+            },
+            {
+              "actor": "main",
+              "stamp": "12:18:01",
+              "fire": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            }
+          ],
+          "fires": 1
+        }
+      ]
+    },
+    {
+      "version": "Moss 77edeed36",
+      "run": "oldDuel",
+      "evidence_id": "ev_040b2caf93a1da694face8af159d0fc3aedeb7b412f4a3380c8528e9df317eb2",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "projectSame",
+          "events": [
+            {
+              "actor": "main",
+              "stamp": "12:13:38",
+              "result": "Scheduled recurring job 3cb0f321 (* * * * *). Persisted to .moss/scheduled_tasks.json Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "ok": true,
+              "hasId": true
+            },
+            {
+              "actor": "main",
+              "stamp": "12:13:39",
+              "result": "3cb0f321 — * * * * * (recurring): DELIVER_NOTICE",
+              "ok": true,
+              "hasId": true
+            },
+            {
+              "actor": "child",
+              "stamp": "12:13:40",
+              "result": "3cb0f321 — * * * * * (recurring): DELIVER_NOTICE",
+              "ok": true,
+              "hasId": true
+            },
+            {
+              "actor": "child",
+              "stamp": "12:14:02",
+              "fire": 1
+            },
+            {
+              "actor": "main",
+              "stamp": "12:14:02",
+              "fire": 2
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            }
+          ],
+          "fires": 2
+        },
+        {
+          "key": "fork",
+          "events": [
+            {
+              "actor": "main",
+              "stamp": "12:14:13",
+              "result": "Scheduled recurring job 2f4ca488 (* * * * *). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "ok": true,
+              "hasId": true
+            },
+            {
+              "actor": "main",
+              "stamp": "12:14:13",
+              "result": "No scheduled jobs.",
+              "ok": true,
+              "hasId": false
+            },
+            {
+              "actor": "child",
+              "stamp": "12:14:14",
+              "result": "No scheduled jobs.",
+              "ok": true,
+              "hasId": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            }
+          ],
+          "fires": 0
+        }
+      ]
+    },
+    {
+      "version": "Moss 8e6b075ea",
+      "run": "finalDuel",
+      "evidence_id": "ev_c473bb1db53c19f0ea404c7a8cff23d8f1f1601ba3d8abcf91f3461102c89015",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "projectSame",
+          "events": [
+            {
+              "actor": "main",
+              "stamp": "12:29:54",
+              "result": "Scheduled recurring job 6b3d0774 (* * * * *). Next run: Dec 31, 8:30 PM GMT+8. Persisted to .moss/scheduled_tasks.json Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "ok": true,
+              "hasId": true
+            },
+            {
+              "actor": "main",
+              "stamp": "12:29:55",
+              "result": "6b3d0774 — * * * * * (recurring), next run Dec 31, 8:30 PM GMT+8: DELIVER_NOTICE",
+              "ok": true,
+              "hasId": true
+            },
+            {
+              "actor": "child",
+              "stamp": "12:29:55",
+              "result": "6b3d0774 — * * * * * (recurring), next run Dec 31, 8:30 PM GMT+8: DELIVER_NOTICE",
+              "ok": true,
+              "hasId": true
+            },
+            {
+              "actor": "main",
+              "stamp": "12:30:03",
+              "fire": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            }
+          ],
+          "fires": 1
+        },
+        {
+          "key": "fork",
+          "events": [
+            {
+              "actor": "main",
+              "stamp": "12:28:01",
+              "result": "Scheduled recurring job 6c349e30 (* * * * *). Next run: Dec 31, 8:29 PM GMT+8. Session-only (resumes with this conversation in this project). Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "ok": true,
+              "hasId": true
+            },
+            {
+              "actor": "main",
+              "stamp": "12:28:01",
+              "result": "6c349e30 — * * * * * (recurring) [session-only], next run Dec 31, 8:29 PM GMT+8: DELIVER_NOTICE",
+              "ok": true,
+              "hasId": true
+            },
+            {
+              "actor": "child",
+              "stamp": "12:28:02",
+              "result": "No scheduled jobs.",
+              "ok": true,
+              "hasId": false
+            },
+            {
+              "actor": "main",
+              "stamp": "12:29:03",
+              "fire": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            }
+          ],
+          "fires": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1079 @@
+{
+  "ids": [
+    "CC-238-c73951483c",
+    "CC-323-2deb9e699d"
+  ],
+  "platform": "macOS arm64",
+  "runtime": "Node 22.22.2",
+  "commit": "874ff35e8",
+  "traces": [
+    {
+      "version": "Claude Code 2.1.346",
+      "run": "upElicit",
+      "evidence_id": "ev_4f081e21f2eda3d5266bfe7816a02cac89c96e10769d22ec23811334bb180b41",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "https",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "url",
+              "length": 24,
+              "same": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {
+                "form": {},
+                "url": {}
+              }
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        },
+        {
+          "key": "http",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "url",
+              "length": 27,
+              "same": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {
+                "form": {},
+                "url": {}
+              }
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        },
+        {
+          "key": "file",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "url",
+              "length": 16,
+              "same": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {
+                "form": {},
+                "url": {}
+              }
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        },
+        {
+          "key": "mailto",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "url",
+              "length": 29,
+              "same": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {
+                "form": {},
+                "url": {}
+              }
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        },
+        {
+          "key": "ftp",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "url",
+              "length": 26,
+              "same": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {
+                "form": {},
+                "url": {}
+              }
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        },
+        {
+          "key": "long4096",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "url",
+              "length": 4096,
+              "same": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {
+                "form": {},
+                "url": {}
+              }
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        },
+        {
+          "key": "long4121",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "url",
+              "length": 4121,
+              "same": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {
+                "form": {},
+                "url": {}
+              }
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        },
+        {
+          "key": "huge",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "url",
+              "length": 33000,
+              "same": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {
+                "form": {},
+                "url": {}
+              }
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        },
+        {
+          "key": "form",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "form",
+              "same": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {
+                "form": {},
+                "url": {}
+              }
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        },
+        {
+          "key": "unknown",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "url",
+              "length": 11,
+              "same": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {
+                "form": {},
+                "url": {}
+              }
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Moss 77edeed36",
+      "run": "oldElicit",
+      "evidence_id": "ev_845d9b0e55ca2cfcc48f5250427bbcdccf9bb24cfb9a9a490b85897659c14e13",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "https",
+          "events": [],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {}
+            },
+            {
+              "error": -32602
+            }
+          ]
+        },
+        {
+          "key": "http",
+          "events": [],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {}
+            },
+            {
+              "error": -32602
+            }
+          ]
+        },
+        {
+          "key": "file",
+          "events": [],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {}
+            },
+            {
+              "error": -32602
+            }
+          ]
+        },
+        {
+          "key": "mailto",
+          "events": [],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {}
+            },
+            {
+              "error": -32602
+            }
+          ]
+        },
+        {
+          "key": "ftp",
+          "events": [],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {}
+            },
+            {
+              "error": -32602
+            }
+          ]
+        },
+        {
+          "key": "long4096",
+          "events": [],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {}
+            },
+            {
+              "error": -32602
+            }
+          ]
+        },
+        {
+          "key": "long4121",
+          "events": [],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {}
+            },
+            {
+              "error": -32602
+            }
+          ]
+        },
+        {
+          "key": "huge",
+          "events": [],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {}
+            },
+            {
+              "error": -32602
+            }
+          ]
+        },
+        {
+          "key": "form",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "form",
+              "same": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {}
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        },
+        {
+          "key": "unknown",
+          "events": [],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {}
+            },
+            {
+              "error": -32602
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Moss 874ff35e8",
+      "run": "newElicit",
+      "evidence_id": "ev_bf9ca56ddeb265f6427f541ae3bbabafae761895c57711b9b44a8cfae7132254",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "https",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "url",
+              "length": 24,
+              "same": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {
+                "form": {},
+                "url": {}
+              }
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        },
+        {
+          "key": "http",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "url",
+              "length": 27,
+              "same": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {
+                "form": {},
+                "url": {}
+              }
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        },
+        {
+          "key": "file",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "url",
+              "length": 16,
+              "same": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {
+                "form": {},
+                "url": {}
+              }
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        },
+        {
+          "key": "mailto",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "url",
+              "length": 29,
+              "same": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {
+                "form": {},
+                "url": {}
+              }
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        },
+        {
+          "key": "ftp",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "url",
+              "length": 26,
+              "same": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {
+                "form": {},
+                "url": {}
+              }
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        },
+        {
+          "key": "long4096",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "url",
+              "length": 4096,
+              "same": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {
+                "form": {},
+                "url": {}
+              }
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        },
+        {
+          "key": "long4121",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "url",
+              "length": 4121,
+              "same": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {
+                "form": {},
+                "url": {}
+              }
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        },
+        {
+          "key": "huge",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "url",
+              "length": 33000,
+              "same": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {
+                "form": {},
+                "url": {}
+              }
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        },
+        {
+          "key": "form",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "form",
+              "same": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {
+                "form": {},
+                "url": {}
+              }
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        },
+        {
+          "key": "unknown",
+          "events": [
+            {
+              "type": "elicitation",
+              "mode": "url",
+              "length": 11,
+              "same": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ELICIT_DONE",
+              "servers": [
+                [
+                  "sample",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "called": true,
+          "handshake": [
+            {
+              "cap": {
+                "form": {},
+                "url": {}
+              }
+            },
+            {
+              "action": "decline"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

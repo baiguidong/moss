@@ -1,0 +1,2815 @@
+{
+  "ids": [
+    "CC-248-c500ec1565"
+  ],
+  "platform": "macOS arm64",
+  "runtime": "Node 22.22.2",
+  "commit": "d84bc3539",
+  "traces": [
+    {
+      "version": "Claude Code 2.1.346",
+      "run": "upCall",
+      "evidence_id": "ev_687ed6638054d1ce8b34707081cd26a5d1850cc3d2196e48e3b665679e5ad68b",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "ok",
+          "events": [
+            [
+              "server/discover",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": true,
+              "failed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_SUCCESS",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 1
+        },
+        {
+          "key": "refresh",
+          "events": [
+            [
+              "server/discover",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": false,
+              "result": false,
+              "failed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "failed"
+                ]
+              ]
+            }
+          ],
+          "helpers": 1
+        },
+        {
+          "key": "call",
+          "events": [
+            [
+              "server/discover",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "server/discover",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "initialize",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "GET",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "tools/call",
+              "new",
+              "2",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": true,
+              "failed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_SUCCESS",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 2
+        },
+        {
+          "key": "same",
+          "events": [
+            [
+              "server/discover",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "server/discover",
+              "old",
+              "2",
+              "yes"
+            ],
+            [
+              "initialize",
+              "old",
+              "2",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "2",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "2",
+              "yes"
+            ],
+            [
+              "tools/call",
+              "old",
+              "2",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 2
+        },
+        {
+          "key": "lower",
+          "events": [
+            [
+              "server/discover",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "server/discover",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "initialize",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "GET",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "tools/call",
+              "new",
+              "2",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": true,
+              "failed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_SUCCESS",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 2
+        },
+        {
+          "key": "static",
+          "events": [
+            [
+              "server/discover",
+              "old",
+              null,
+              "yes"
+            ],
+            [
+              "initialize",
+              "old",
+              null,
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              null,
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              null,
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              null,
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              null,
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 0
+        },
+        {
+          "key": "noauth",
+          "events": [
+            [
+              "server/discover",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "initialize",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "none",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "none",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 1
+        },
+        {
+          "key": "forbid",
+          "events": [
+            [
+              "server/discover",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "server/discover",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "initialize",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "GET",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "tools/call",
+              "new",
+              "2",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": true,
+              "failed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_SUCCESS",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 2
+        },
+        {
+          "key": "failure",
+          "events": [
+            [
+              "server/discover",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "server/discover",
+              "none",
+              null,
+              "yes"
+            ],
+            [
+              "initialize",
+              "none",
+              null,
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "none",
+              null,
+              "yes"
+            ],
+            [
+              "GET",
+              "none",
+              null,
+              "yes"
+            ],
+            [
+              "tools/call",
+              "none",
+              null,
+              "yes"
+            ],
+            [
+              "discovery",
+              "none",
+              null,
+              "yes"
+            ],
+            [
+              "discovery",
+              "none",
+              null,
+              "yes"
+            ],
+            [
+              "discovery",
+              "none",
+              null,
+              "yes"
+            ],
+            [
+              "discovery",
+              "none",
+              null,
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 2
+        },
+        {
+          "key": "invalid",
+          "events": [
+            [
+              "server/discover",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "server/discover",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "initialize",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "GET",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "tools/call",
+              "new",
+              "2",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 2
+        },
+        {
+          "key": "reused",
+          "events": [
+            [
+              "server/discover",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "server/discover",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "initialize",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "GET",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "tools/call",
+              "new",
+              "2",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": true,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "new",
+              "2",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": true,
+              "failed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_SUCCESS",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 2
+        }
+      ]
+    },
+    {
+      "version": "Moss 77edeed36",
+      "run": "oldCall",
+      "evidence_id": "ev_34f9e451de34bb7741ef22d747471c6268ffe5cb0c128f31428bb115e71cd518",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "ok",
+          "events": [
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": true,
+              "failed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_SUCCESS",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 1
+        },
+        {
+          "key": "refresh",
+          "events": [
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": false,
+              "result": false,
+              "failed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "needs-auth"
+                ]
+              ]
+            }
+          ],
+          "helpers": 1
+        },
+        {
+          "key": "call",
+          "events": [
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 1
+        },
+        {
+          "key": "same",
+          "events": [
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 1
+        },
+        {
+          "key": "lower",
+          "events": [
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 1
+        },
+        {
+          "key": "static",
+          "events": [
+            [
+              "initialize",
+              "old",
+              null,
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              null,
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              null,
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              null,
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              null,
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              null,
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              null,
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              null,
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              null,
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 0
+        },
+        {
+          "key": "noauth",
+          "events": [
+            [
+              "initialize",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "none",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "none",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 1
+        },
+        {
+          "key": "forbid",
+          "events": [
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 1
+        },
+        {
+          "key": "failure",
+          "events": [
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 1
+        },
+        {
+          "key": "invalid",
+          "events": [
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 1
+        },
+        {
+          "key": "reused",
+          "events": [
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": true
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 1
+        }
+      ]
+    },
+    {
+      "version": "Moss d84bc3539",
+      "run": "newCall",
+      "evidence_id": "ev_caae639d8ef4556492bb0fcc1b05d526f76273dcda1ce90b3a17bf0f8b464b14",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "ok",
+          "events": [
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": true,
+              "failed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_SUCCESS",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 1
+        },
+        {
+          "key": "refresh",
+          "events": [
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": false,
+              "result": false,
+              "failed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "failed"
+                ]
+              ]
+            }
+          ],
+          "helpers": 1
+        },
+        {
+          "key": "call",
+          "events": [
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "initialize",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "GET",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "tools/call",
+              "new",
+              "2",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": true,
+              "failed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_SUCCESS",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 2
+        },
+        {
+          "key": "same",
+          "events": [
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "initialize",
+              "old",
+              "2",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "2",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "2",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "2",
+              "yes"
+            ],
+            [
+              "tools/call",
+              "old",
+              "2",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 2
+        },
+        {
+          "key": "lower",
+          "events": [
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "initialize",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "GET",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "tools/call",
+              "new",
+              "2",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": true,
+              "failed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_SUCCESS",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 2
+        },
+        {
+          "key": "static",
+          "events": [
+            [
+              "initialize",
+              "old",
+              null,
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              null,
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              null,
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              null,
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              null,
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 0
+        },
+        {
+          "key": "noauth",
+          "events": [
+            [
+              "initialize",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "none",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "none",
+              "1",
+              "yes"
+            ],
+            [
+              "discovery",
+              "none",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 1
+        },
+        {
+          "key": "forbid",
+          "events": [
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "initialize",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "GET",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "tools/call",
+              "new",
+              "2",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": true,
+              "failed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_SUCCESS",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 2
+        },
+        {
+          "key": "failure",
+          "events": [
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "initialize",
+              "none",
+              null,
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "none",
+              null,
+              "yes"
+            ],
+            [
+              "GET",
+              "none",
+              null,
+              "yes"
+            ],
+            [
+              "tools/list",
+              "none",
+              null,
+              "yes"
+            ],
+            [
+              "tools/call",
+              "none",
+              null,
+              "yes"
+            ],
+            [
+              "discovery",
+              "none",
+              null,
+              "yes"
+            ],
+            [
+              "discovery",
+              "none",
+              null,
+              "yes"
+            ],
+            [
+              "discovery",
+              "none",
+              null,
+              "yes"
+            ],
+            [
+              "discovery",
+              "none",
+              null,
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 2
+        },
+        {
+          "key": "invalid",
+          "events": [
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "initialize",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "GET",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "tools/call",
+              "new",
+              "2",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 2
+        },
+        {
+          "key": "reused",
+          "events": [
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "initialize",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "GET",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "new",
+              "2",
+              "yes"
+            ],
+            [
+              "tools/call",
+              "new",
+              "2",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": true,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "new",
+              "2",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": true,
+              "failed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_SUCCESS",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 2
+        }
+      ]
+    }
+  ]
+}

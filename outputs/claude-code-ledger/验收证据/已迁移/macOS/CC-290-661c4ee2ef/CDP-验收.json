@@ -1,0 +1,17 @@
+{
+  "platform": "macOS arm64 Electron",
+  "result": "passed",
+  "requests": [
+    {
+      "attempt": 1,
+      "anthropic_beta": "claude-code-20250219,interleaved-thinking-2025-05-14,effort-2025-11-24"
+    },
+    {
+      "attempt": 2,
+      "anthropic_beta": "effort-2025-11-24"
+    }
+  ],
+  "visible_text": "CDP_BETA_RECOVERED",
+  "session_result": "ok",
+  "notes": "Isolated Electron launched with launchTestInstance and connected through Playwright chromium.connectOverCDP. The first 400 response named two beta headers. The second request removed both and the UI rendered the recovered reply."
+}

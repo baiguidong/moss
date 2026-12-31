@@ -1,0 +1,516 @@
+{
+  "ids": [
+    "CC-295-9086687b57"
+  ],
+  "platform": "macOS arm64",
+  "runtime": "Node 22.22.2",
+  "commit": null,
+  "traces": [
+    {
+      "version": "Claude Code 2.1.346",
+      "run": "upMtime",
+      "evidence_id": "ev_d972467c29689581382d1054fc7c397769f05f2e861ef68d34ff048bab50302e",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "ok",
+          "events": [
+            {
+              "n": 0,
+              "read": false,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 1,
+              "read": true,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 2,
+              "read": true,
+              "error": false,
+              "changed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE",
+              "servers": []
+            }
+          ],
+          "mtimeMatch": true,
+          "after": "line1 EDITED\nline2 A\n"
+        },
+        {
+          "key": "preserved",
+          "events": [
+            {
+              "n": 0,
+              "read": false,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 1,
+              "read": true,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 2,
+              "read": true,
+              "error": false,
+              "changed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE",
+              "servers": []
+            }
+          ],
+          "mtimeMatch": true,
+          "after": "line1 EDITED\nline2 B\n"
+        },
+        {
+          "key": "different",
+          "events": [
+            {
+              "n": 0,
+              "read": false,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 1,
+              "read": true,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 2,
+              "read": true,
+              "error": false,
+              "changed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE",
+              "servers": []
+            }
+          ],
+          "mtimeMatch": false,
+          "after": "line1 EDITED\nline2 B\n"
+        },
+        {
+          "key": "partial",
+          "events": [
+            {
+              "n": 0,
+              "read": false,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 1,
+              "read": false,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 2,
+              "read": false,
+              "error": false,
+              "changed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE",
+              "servers": []
+            }
+          ],
+          "mtimeMatch": true,
+          "after": "line1 EDITED\nline2 B\n"
+        },
+        {
+          "key": "write",
+          "events": [
+            {
+              "n": 0,
+              "read": false,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 1,
+              "read": true,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 2,
+              "read": true,
+              "error": true,
+              "changed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE",
+              "servers": []
+            }
+          ],
+          "mtimeMatch": true,
+          "after": "line1 stable\nline2 B\n"
+        },
+        {
+          "key": "same",
+          "events": [
+            {
+              "n": 0,
+              "read": false,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 1,
+              "read": true,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 2,
+              "read": true,
+              "error": false,
+              "changed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE",
+              "servers": []
+            }
+          ],
+          "mtimeMatch": true,
+          "after": "line1 EDITED\nline2 A\n"
+        },
+        {
+          "key": "wide",
+          "events": [
+            {
+              "n": 0,
+              "read": false,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 1,
+              "read": true,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 2,
+              "read": true,
+              "error": false,
+              "changed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE",
+              "servers": []
+            }
+          ],
+          "mtimeMatch": true,
+          "after": "line1 EDITED\nline2 EXTENDED\n"
+        }
+      ]
+    },
+    {
+      "version": "Moss 77edeed36",
+      "run": "oldMtime",
+      "evidence_id": "ev_3f323c5a9c60ab7f898ca66b715dac71f280bf8fb43ffa31ac391cdbc1fc33ca",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "ok",
+          "events": [
+            {
+              "n": 0,
+              "read": false,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 1,
+              "read": true,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 2,
+              "read": true,
+              "error": false,
+              "changed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE",
+              "servers": []
+            }
+          ],
+          "mtimeMatch": true,
+          "after": "line1 EDITED\nline2 A\n"
+        },
+        {
+          "key": "preserved",
+          "events": [
+            {
+              "n": 0,
+              "read": false,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 1,
+              "read": true,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 2,
+              "read": true,
+              "error": false,
+              "changed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE",
+              "servers": []
+            }
+          ],
+          "mtimeMatch": true,
+          "after": "line1 EDITED\nline2 B\n"
+        },
+        {
+          "key": "different",
+          "events": [
+            {
+              "n": 0,
+              "read": false,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 1,
+              "read": true,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 2,
+              "read": true,
+              "error": false,
+              "changed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE",
+              "servers": []
+            }
+          ],
+          "mtimeMatch": false,
+          "after": "line1 EDITED\nline2 B\n"
+        },
+        {
+          "key": "partial",
+          "events": [
+            {
+              "n": 0,
+              "read": false,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 1,
+              "read": false,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 2,
+              "read": false,
+              "error": false,
+              "changed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE",
+              "servers": []
+            }
+          ],
+          "mtimeMatch": true,
+          "after": "line1 EDITED\nline2 B\n"
+        },
+        {
+          "key": "write",
+          "events": [
+            {
+              "n": 0,
+              "read": false,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 1,
+              "read": true,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 2,
+              "read": true,
+              "error": true,
+              "changed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE",
+              "servers": []
+            }
+          ],
+          "mtimeMatch": true,
+          "after": "line1 stable\nline2 B\n"
+        },
+        {
+          "key": "same",
+          "events": [
+            {
+              "n": 0,
+              "read": false,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 1,
+              "read": true,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 2,
+              "read": true,
+              "error": false,
+              "changed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE",
+              "servers": []
+            }
+          ],
+          "mtimeMatch": true,
+          "after": "line1 EDITED\nline2 A\n"
+        },
+        {
+          "key": "wide",
+          "events": [
+            {
+              "n": 0,
+              "read": false,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 1,
+              "read": true,
+              "error": false,
+              "changed": false
+            },
+            {
+              "n": 2,
+              "read": true,
+              "error": false,
+              "changed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE",
+              "servers": []
+            }
+          ],
+          "mtimeMatch": true,
+          "after": "line1 EDITED\nline2 EXTENDED\n"
+        }
+      ]
+    }
+  ]
+}

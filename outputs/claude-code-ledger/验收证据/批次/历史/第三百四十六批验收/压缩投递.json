@@ -1,0 +1,280 @@
+{
+  "ids": [
+    "CC-290-d6e38912a5",
+    "CC-290-1b471f58c0",
+    "CC-295-7efafe11ae",
+    "CC-299-edc9ce7401",
+    "CC-323-be82204562",
+    "CC-339-9fbd307e72"
+  ],
+  "platform": "macOS arm64",
+  "runtime": "Node 22.22.2",
+  "commit": "8e6b075ea",
+  "traces": [
+    {
+      "version": "Claude Code 2.1.346",
+      "run": "upLong",
+      "evidence_id": "ev_f283fb38545e627f35a9b2129b0d45c641d186bf9f07f62044ddd5477d83b9c2",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "compact",
+          "events": [
+            {
+              "phase": "schedule",
+              "stamp": "12:16:02",
+              "create": true
+            },
+            {
+              "phase": "schedule",
+              "stamp": "12:16:02",
+              "result": "Scheduled recurring job 8baecbf6 (Every minute). Next run: Dec 31 8:17pm. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.",
+              "ok": true,
+              "hasId": true
+            },
+            {
+              "phase": "compact",
+              "stamp": "12:16:02",
+              "result": "Scheduled recurring job 8baecbf6 (Every minute). Next run: Dec 31 8:17pm. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.",
+              "ok": true,
+              "hasId": true
+            },
+            {
+              "phase": "compact",
+              "stamp": "12:16:02",
+              "result": "Scheduled recurring job 8baecbf6 (Every minute). Next run: Dec 31 8:17pm. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.",
+              "ok": true,
+              "hasId": true
+            },
+            {
+              "phase": "open",
+              "stamp": "12:16:02",
+              "result": "8baecbf6 — Every minute (recurring) [session-only], next run Dec 31 8:17pm: DELIVER_MESSAGE",
+              "ok": true,
+              "hasId": true
+            },
+            {
+              "phase": "open",
+              "stamp": "12:17:17",
+              "fire": 1,
+              "elapsedMs": 75432
+            },
+            {
+              "phase": "after",
+              "stamp": "12:17:55",
+              "result": "8baecbf6 — Every minute (recurring) [session-only], next run Dec 31 8:18pm: DELIVER_MESSAGE",
+              "ok": true,
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Moss 77edeed36",
+      "run": "oldFire",
+      "evidence_id": "ev_12a52612af965ea0007e98970f004ccfc5fcf828b47db6350c249c892cf4cf12",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "compact",
+          "events": [
+            {
+              "phase": "schedule",
+              "stamp": "12:13:13",
+              "create": true
+            },
+            {
+              "phase": "schedule",
+              "stamp": "12:13:13",
+              "result": "Scheduled recurring job 30361c47 (* * * * *). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "ok": true,
+              "hasId": true
+            },
+            {
+              "phase": "compact",
+              "stamp": "12:13:14",
+              "other": true
+            },
+            {
+              "phase": "compact",
+              "stamp": "12:13:14",
+              "other": true
+            },
+            {
+              "phase": "open",
+              "stamp": "12:13:15",
+              "result": "No scheduled jobs.",
+              "ok": true,
+              "hasId": false
+            },
+            {
+              "phase": "after",
+              "stamp": "12:14:13",
+              "result": "No scheduled jobs.",
+              "ok": true,
+              "hasId": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Moss 8e6b075ea",
+      "run": "newFire",
+      "evidence_id": "ev_6ab83957f3d3525cac951fdfb0d276c8c9b9bfde023a1aad4e55b1b76b9e4794",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "compact",
+          "events": [
+            {
+              "phase": "schedule",
+              "stamp": "12:25:55",
+              "create": true
+            },
+            {
+              "phase": "schedule",
+              "stamp": "12:25:55",
+              "result": "Scheduled recurring job 40a8df8d (* * * * *). Next run: Dec 31, 8:26 PM GMT+8. Session-only (resumes with this conversation in this project). Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "ok": true,
+              "hasId": true
+            },
+            {
+              "phase": "compact",
+              "stamp": "12:25:56",
+              "other": true
+            },
+            {
+              "phase": "compact",
+              "stamp": "12:25:56",
+              "other": true
+            },
+            {
+              "phase": "open",
+              "stamp": "12:25:56",
+              "result": "40a8df8d — * * * * * (recurring) [session-only], next run Dec 31, 8:26 PM GMT+8: DELIVER_MESSAGE",
+              "ok": true,
+              "hasId": true
+            },
+            {
+              "phase": "open",
+              "stamp": "12:26:01",
+              "fire": 1,
+              "elapsedMs": 6275
+            },
+            {
+              "phase": "after",
+              "stamp": "12:26:54",
+              "result": "40a8df8d — * * * * * (recurring) [session-only], next run Dec 31, 8:27 PM GMT+8: DELIVER_MESSAGE",
+              "ok": true,
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "DONE_JOB",
+              "servers": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

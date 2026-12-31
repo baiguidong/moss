@@ -1,0 +1,2144 @@
+{
+  "ids": [
+    "CC-290-d6e38912a5",
+    "CC-290-1b471f58c0",
+    "CC-295-7efafe11ae",
+    "CC-299-edc9ce7401",
+    "CC-323-be82204562",
+    "CC-337-9efa517fec",
+    "CC-339-9fbd307e72"
+  ],
+  "platform": "macOS arm64",
+  "runtime": "Node 22.22.2",
+  "commit": "8e6b075ea",
+  "traces": [
+    {
+      "version": "Claude Code 2.1.346",
+      "run": "upCron",
+      "evidence_id": "ev_5d64fac327cc7928f8e4bf5fe303a6b71d05e7af2034c788c76d4938138bf2c3",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "eleven",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job d6d692c6 (Every 11 minutes). Next run: Dec 31 8:27pm. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "d6d692c6 — Every 11 minutes (recurring) [session-only], next run Dec 31 8:27pm: REMINDER_eleven\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "d6d692c6 — Every 11 minutes (recurring) [session-only], next run Dec 31 8:27pm: REMINDER_eleven\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "fiftyfive",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job c6b0b3e1 (Every 55 minutes). Next run: Dec 31 8:57pm. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "c6b0b3e1 — Every 55 minutes (recurring) [session-only], next run Dec 31 8:57pm: REMINDER_fiftyfive\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "c6b0b3e1 — Every 55 minutes (recurring) [session-only], next run Dec 31 8:57pm: REMINDER_fiftyfive\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "once",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled one-shot task 3c09ae8a (Every day at 9:00 AM). Next run: Jan 1 9:00am. Session-only (not written to disk, dies when Claude exits). It will fire once then auto-delete.\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "3c09ae8a — Every day at 9:00 AM (one-shot) [session-only], next run Jan 1 9:00am: REMINDER_once\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "3c09ae8a — Every day at 9:00 AM (one-shot) [session-only], next run Jan 1 9:00am: REMINDER_once\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "deleted",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job 86768389 (Every 11 minutes). Next run: Dec 31 8:25pm. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "86768389 — Every 11 minutes (recurring) [session-only], next run Dec 31 8:25pm: REMINDER_deleted\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronDelete",
+              "ok": true,
+              "msg": "Cancelled job 86768389.\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": false
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "durable",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job 5942f303 (Every 11 minutes). Next run: Dec 31 8:24pm. Persisted to .claude/scheduled_tasks.json. Auto-expires after 30 days. Use CronDelete to cancel sooner.\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "5942f303 — Every 11 minutes (recurring), next run Dec 31 8:24pm: REMINDER_durable\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "5942f303 — Every 11 minutes (recurring), next run Dec 31 8:24pm: REMINDER_durable\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "compact",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job 45024724 (Every 11 minutes). Next run: Dec 31 8:23pm. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "45024724 — Every 11 minutes (recurring) [session-only], next run Dec 31 8:23pm: REMINDER_compact\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "45024724 — Every 11 minutes (recurring) [session-only], next run Dec 31 8:23pm: REMINDER_compact\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "summary": true,
+          "data": [
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "cancelCompact",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job 75266563 (Every 11 minutes). Next run: Dec 31 8:25pm. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "75266563 — Every 11 minutes (recurring) [session-only], next run Dec 31 8:25pm: REMINDER_cancelCompact\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "cancel",
+              "tool": "CronDelete",
+              "ok": true,
+              "msg": "Cancelled job 75266563.\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "cancel",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": false
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "summary": true,
+          "data": [
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "fork",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job 6fd60bb6 (Every 11 minutes). Next run: Dec 31 8:24pm. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "6fd60bb6 — Every 11 minutes (recurring) [session-only], next run Dec 31 8:24pm: REMINDER_fork\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "6fd60bb6 — Every 11 minutes (recurring) [session-only], next run Dec 31 8:24pm: REMINDER_fork\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "parent",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "6fd60bb6 — Every 11 minutes (recurring) [session-only], next run Dec 31 8:24pm: REMINDER_fork\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "child",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "6fd60bb6 — Every 11 minutes (recurring) [session-only], next run Dec 31 8:24pm: REMINDER_fork\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "changed": true,
+          "data": [
+            [
+              "log",
+              []
+            ],
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "fresh",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job 1580bc60 (Every 11 minutes). Next run: Dec 31 8:22pm. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "1580bc60 — Every 11 minutes (recurring) [session-only], next run Dec 31 8:22pm: REMINDER_fresh\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "prev",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job 087049bc (Every 11 minutes). Next run: Dec 31 8:22pm. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "087049bc — Every 11 minutes (recurring) [session-only], next run Dec 31 8:22pm: REMINDER_prev\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "087049bc — Every 11 minutes (recurring) [session-only], next run Dec 31 8:22pm: REMINDER_prev\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "different",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job f9788ffa (Every 11 minutes). Next run: Dec 31 8:27pm. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "f9788ffa — Every 11 minutes (recurring) [session-only], next run Dec 31 8:27pm: REMINDER_different\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "f9788ffa — Every 11 minutes (recurring) [session-only], next run Dec 31 8:27pm: REMINDER_different\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "noSave",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job a4775cbe (Every 11 minutes). Next run: Dec 31 8:26pm. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "a4775cbe — Every 11 minutes (recurring) [session-only], next run Dec 31 8:26pm: REMINDER_noSave\n\n<system-reminder>\n<total_tokens>14999795 tokens left</total_tokens>\n</system-reminder>",
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "version": "Moss 77edeed36",
+      "run": "oldCron",
+      "evidence_id": "ev_a74d73e6c33f4e1e443a9587c46b4a5121a034b3b115f1361b8d8442ed7a4368",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "eleven",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job 99cb14cd (Every 11 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "99cb14cd — Every 11 minutes (recurring) [session-only]: REMINDER_eleven",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.",
+              "hasId": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "cron_tasks.json",
+              []
+            ],
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "fiftyfive",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job 9cbe7f27 (Every 55 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "9cbe7f27 — Every 55 minutes (recurring) [session-only]: REMINDER_fiftyfive",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.",
+              "hasId": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "cron_tasks.json",
+              []
+            ],
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "once",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled one-shot task 912aa716 (Every day at 9:00 AM). Session-only (not written to disk, dies when Claude exits) It will fire once then auto-delete.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "912aa716 — Every day at 9:00 AM (one-shot) [session-only]: REMINDER_once",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.",
+              "hasId": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "cron_tasks.json",
+              []
+            ],
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "deleted",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job c4e60922 (Every 11 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "c4e60922 — Every 11 minutes (recurring) [session-only]: REMINDER_deleted",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronDelete",
+              "ok": true,
+              "msg": "Cancelled job c4e60922.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.",
+              "hasId": false
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.",
+              "hasId": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "durable",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job f57247da (Every 11 minutes). Persisted to .moss/scheduled_tasks.json Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "f57247da — Every 11 minutes (recurring): REMINDER_durable",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "f57247da — Every 11 minutes (recurring): REMINDER_durable",
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "cron_tasks.json",
+              []
+            ],
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "compact",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job af5621b3 (Every 11 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "af5621b3 — Every 11 minutes (recurring) [session-only]: REMINDER_compact",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.",
+              "hasId": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "summary": true,
+          "data": [
+            [
+              "cron_tasks.json",
+              []
+            ],
+            [
+              "log",
+              []
+            ],
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "cancelCompact",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job a76b496a (Every 11 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "a76b496a — Every 11 minutes (recurring) [session-only]: REMINDER_cancelCompact",
+              "hasId": true
+            },
+            {
+              "phase": "cancel",
+              "tool": "CronDelete",
+              "ok": false,
+              "msg": "<tool_use_error>No scheduled job with id 'a76b496a'</tool_use_error>",
+              "hasId": true
+            },
+            {
+              "phase": "cancel",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.",
+              "hasId": false
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.",
+              "hasId": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "summary": true,
+          "data": [
+            [
+              "cron_tasks.json",
+              []
+            ],
+            [
+              "log",
+              []
+            ],
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "fork",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job 38a74971 (Every 11 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "38a74971 — Every 11 minutes (recurring) [session-only]: REMINDER_fork",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.",
+              "hasId": false
+            },
+            {
+              "phase": "parent",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.",
+              "hasId": false
+            },
+            {
+              "phase": "child",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.",
+              "hasId": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "changed": true,
+          "data": [
+            [
+              "cron_tasks.json",
+              []
+            ],
+            [
+              "log",
+              []
+            ],
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "fresh",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job 14b823b0 (Every 11 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "14b823b0 — Every 11 minutes (recurring) [session-only]: REMINDER_fresh",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.",
+              "hasId": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "cron_tasks.json",
+              []
+            ],
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "prev",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job 8df56585 (Every 11 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "8df56585 — Every 11 minutes (recurring) [session-only]: REMINDER_prev",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.",
+              "hasId": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "cron_tasks.json",
+              []
+            ],
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "different",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job cb4de20a (Every 11 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "cb4de20a — Every 11 minutes (recurring) [session-only]: REMINDER_different",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.",
+              "hasId": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "cron_tasks.json",
+              []
+            ],
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "noSave",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job 230d41b9 (Every 11 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "230d41b9 — Every 11 minutes (recurring) [session-only]: REMINDER_noSave",
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "cron_tasks.json",
+              []
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Moss 8e6b075ea",
+      "run": "newCron",
+      "evidence_id": "ev_e45d1a06e35d1fec05648d9b70629c298c80ced9325401eee1be45d0e98922b3",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "eleven",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job d85acc0c (Every 11 minutes). Next run: Dec 31, 8:33 PM GMT+8. Session-only (resumes with this conversation in this project). Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "d85acc0c — Every 11 minutes (recurring) [session-only], next run Dec 31, 8:33 PM GMT+8: REMINDER_eleven",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "d85acc0c — Every 11 minutes (recurring) [session-only], next run Dec 31, 8:33 PM GMT+8: REMINDER_eleven",
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "cron_tasks.json",
+              []
+            ],
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "fiftyfive",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job b911ef6b (Every 55 minutes). Next run: Dec 31, 8:55 PM GMT+8. Session-only (resumes with this conversation in this project). Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "b911ef6b — Every 55 minutes (recurring) [session-only], next run Dec 31, 8:55 PM GMT+8: REMINDER_fiftyfive",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "b911ef6b — Every 55 minutes (recurring) [session-only], next run Dec 31, 8:55 PM GMT+8: REMINDER_fiftyfive",
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "cron_tasks.json",
+              []
+            ],
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "once",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled one-shot task 6566b125 (Every day at 9:00 AM). Next run: Jan 1, 8:59 AM GMT+8. Session-only (resumes with this conversation in this project). It will fire once then auto-delete.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "6566b125 — Every day at 9:00 AM (one-shot) [session-only], next run Jan 1, 8:59 AM GMT+8: REMINDER_once",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "6566b125 — Every day at 9:00 AM (one-shot) [session-only], next run Jan 1, 8:59 AM GMT+8: REMINDER_once",
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "cron_tasks.json",
+              []
+            ],
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "deleted",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job 90cf71fe (Every 11 minutes). Next run: Dec 31, 8:33 PM GMT+8. Session-only (resumes with this conversation in this project). Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "90cf71fe — Every 11 minutes (recurring) [session-only], next run Dec 31, 8:33 PM GMT+8: REMINDER_deleted",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronDelete",
+              "ok": true,
+              "msg": "Cancelled job 90cf71fe.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.",
+              "hasId": false
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.",
+              "hasId": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "durable",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job 34cf2c59 (Every 11 minutes). Next run: Dec 31, 8:33 PM GMT+8. Persisted to .moss/scheduled_tasks.json Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "34cf2c59 — Every 11 minutes (recurring), next run Dec 31, 8:33 PM GMT+8: REMINDER_durable",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "34cf2c59 — Every 11 minutes (recurring), next run Dec 31, 8:33 PM GMT+8: REMINDER_durable",
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "cron_tasks.json",
+              []
+            ],
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "compact",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job 2e55bfb5 (Every 11 minutes). Next run: Dec 31, 8:33 PM GMT+8. Session-only (resumes with this conversation in this project). Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "2e55bfb5 — Every 11 minutes (recurring) [session-only], next run Dec 31, 8:33 PM GMT+8: REMINDER_compact",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "2e55bfb5 — Every 11 minutes (recurring) [session-only], next run Dec 31, 8:33 PM GMT+8: REMINDER_compact",
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "summary": true,
+          "data": [
+            [
+              "cron_tasks.json",
+              []
+            ],
+            [
+              "log",
+              []
+            ],
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "cancelCompact",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job 3332a744 (Every 11 minutes). Next run: Dec 31, 8:33 PM GMT+8. Session-only (resumes with this conversation in this project). Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "3332a744 — Every 11 minutes (recurring) [session-only], next run Dec 31, 8:33 PM GMT+8: REMINDER_cancelCompact",
+              "hasId": true
+            },
+            {
+              "phase": "cancel",
+              "tool": "CronDelete",
+              "ok": true,
+              "msg": "Cancelled job 3332a744.",
+              "hasId": true
+            },
+            {
+              "phase": "cancel",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.",
+              "hasId": false
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.",
+              "hasId": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "summary": true,
+          "data": [
+            [
+              "log",
+              []
+            ],
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "fork",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job e563c4b8 (Every 11 minutes). Next run: Dec 31, 8:33 PM GMT+8. Session-only (resumes with this conversation in this project). Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "e563c4b8 — Every 11 minutes (recurring) [session-only], next run Dec 31, 8:33 PM GMT+8: REMINDER_fork",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "e563c4b8 — Every 11 minutes (recurring) [session-only], next run Dec 31, 8:33 PM GMT+8: REMINDER_fork",
+              "hasId": true
+            },
+            {
+              "phase": "parent",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "e563c4b8 — Every 11 minutes (recurring) [session-only], next run Dec 31, 8:33 PM GMT+8: REMINDER_fork",
+              "hasId": true
+            },
+            {
+              "phase": "child",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "e563c4b8 — Every 11 minutes (recurring) [session-only], next run Dec 31, 8:33 PM GMT+8: REMINDER_fork",
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "changed": true,
+          "data": [
+            [
+              "cron_tasks.json",
+              []
+            ],
+            [
+              "log",
+              []
+            ],
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "fresh",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job d07696ec (Every 11 minutes). Next run: Dec 31, 8:33 PM GMT+8. Session-only (resumes with this conversation in this project). Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "d07696ec — Every 11 minutes (recurring) [session-only], next run Dec 31, 8:33 PM GMT+8: REMINDER_fresh",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "No scheduled jobs.",
+              "hasId": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "cron_tasks.json",
+              []
+            ],
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "prev",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job d066cd49 (Every 11 minutes). Next run: Dec 31, 8:33 PM GMT+8. Session-only (resumes with this conversation in this project). Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "d066cd49 — Every 11 minutes (recurring) [session-only], next run Dec 31, 8:33 PM GMT+8: REMINDER_prev",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "d066cd49 — Every 11 minutes (recurring) [session-only], next run Dec 31, 8:33 PM GMT+8: REMINDER_prev",
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "cron_tasks.json",
+              []
+            ],
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "different",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job 852e315a (Every 11 minutes). Next run: Dec 31, 8:33 PM GMT+8. Session-only (resumes with this conversation in this project). Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "852e315a — Every 11 minutes (recurring) [session-only], next run Dec 31, 8:33 PM GMT+8: REMINDER_different",
+              "hasId": true
+            },
+            {
+              "phase": "check",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "852e315a — Every 11 minutes (recurring) [session-only], next run Dec 31, 8:33 PM GMT+8: REMINDER_different",
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": [
+            [
+              "cron_tasks.json",
+              []
+            ],
+            [
+              "log",
+              []
+            ]
+          ]
+        },
+        {
+          "key": "noSave",
+          "events": [
+            {
+              "phase": "create",
+              "tool": "CronCreate",
+              "ok": true,
+              "msg": "Scheduled recurring job 23cd78ed (Every 11 minutes). Next run: Dec 31, 8:33 PM GMT+8. Session-only (in memory until exit). Auto-expires after 7 days. Use CronDelete to cancel sooner.",
+              "hasId": true
+            },
+            {
+              "phase": "create",
+              "tool": "CronList",
+              "ok": true,
+              "msg": "23cd78ed — Every 11 minutes (recurring) [session-only], next run Dec 31, 8:33 PM GMT+8: REMINDER_noSave",
+              "hasId": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CRON_DONE",
+              "servers": []
+            }
+          ],
+          "data": []
+        }
+      ]
+    }
+  ]
+}

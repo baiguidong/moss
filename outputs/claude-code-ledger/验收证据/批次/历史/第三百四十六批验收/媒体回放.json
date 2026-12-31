@@ -1,0 +1,3847 @@
+{
+  "ids": [
+    "CC-147-3ae495d188",
+    "CC-166-eb9d1199c4",
+    "CC-172-e3bf853ba7",
+    "CC-326-4573394905"
+  ],
+  "platform": "macOS arm64",
+  "runtime": "Node 22.22.2",
+  "commit": "6287e5525",
+  "traces": [
+    {
+      "version": "Claude Code 2.1.346",
+      "run": "upShort",
+      "evidence_id": "ev_c3dece1ca2c379bc62191f71f425d6ddf8fa284d1f8a522487002fb416d9698c",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "image",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.0.image: image could not be processed"
+            },
+            {
+              "blocks": [],
+              "hints": [
+                "[Image removed: the API could not process this image (image could not be processed). Do not retry reading it. If you need to inspect it, use a shell command instead.]"
+              ],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [],
+              "hints": [
+                "(media removed — rejected by API)"
+              ],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "images",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.1.image: image could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "[Image removed: the API could not process this image (image could not be processed). Do not retry reading it. If you need to inspect it, use a shell command instead.]"
+              ],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "(media removed — rejected by API)"
+              ],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "image0",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.0.image: image could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [
+                "[Image removed: the API could not process this image (image could not be processed). Do not retry reading it. If you need to inspect it, use a shell command instead.]"
+              ],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "(media removed — rejected by API)"
+              ],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "imageAll",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.1.image: image could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "[Image removed: the API could not process this image (image could not be processed). Do not retry reading it. If you need to inspect it, use a shell command instead.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.0.image: image could not be processed"
+            },
+            {
+              "blocks": [],
+              "hints": [
+                "[Image removed: the API could not process this image (image could not be processed). Do not retry reading it. If you need to inspect it, use a shell command instead.]",
+                "[Image removed: the API could not process this image (image could not be processed). Do not retry reading it. If you need to inspect it, use a shell command instead.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "(media removed — rejected by API)"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "imageAny",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "image could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "image could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "image could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 image could not be processed",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "nested",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.1.content.0.image: image could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.1.content.0.image: image could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.1.content.0.image: image could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 messages.2.content.1.content.0.image: image could not be processed",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "doc",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d1",
+                  "path": "messages.2.content.0.content.1.document"
+                }
+              ],
+              "hints": [
+                "PDF file read: <cwd>/0.pdf (425 bytes)"
+              ],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.0.document: PDF could not be processed"
+            },
+            {
+              "blocks": [],
+              "hints": [
+                "PDF file read: <cwd>/0.pdf (425 bytes)",
+                "[Document removed: the API could not process this document (PDF could not be processed). Do not retry reading it. If you need to inspect it, use a shell command instead.]"
+              ],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [],
+              "hints": [
+                "PDF file read: <cwd>/0.pdf (425 bytes)"
+              ],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "docs",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d1",
+                  "path": "messages.2.content.0.content.1.document"
+                },
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.1.content.1.document"
+                }
+              ],
+              "hints": [
+                "PDF file read: <cwd>/0.pdf (425 bytes)",
+                "PDF file read: <cwd>/1.pdf (425 bytes)"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.1.document: PDF could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d1",
+                  "path": "messages.2.content.0.content.1.document"
+                }
+              ],
+              "hints": [
+                "PDF file read: <cwd>/0.pdf (425 bytes)",
+                "PDF file read: <cwd>/1.pdf (425 bytes)",
+                "[Document removed: the API could not process this document (PDF could not be processed). Do not retry reading it. If you need to inspect it, use a shell command instead.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d1",
+                  "path": "messages.2.content.0.content.1.document"
+                }
+              ],
+              "hints": [
+                "PDF file read: <cwd>/0.pdf (425 bytes)",
+                "PDF file read: <cwd>/1.pdf (425 bytes)"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "doc0",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d1",
+                  "path": "messages.2.content.0.content.1.document"
+                },
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.1.content.1.document"
+                }
+              ],
+              "hints": [
+                "PDF file read: <cwd>/0.pdf (425 bytes)",
+                "PDF file read: <cwd>/1.pdf (425 bytes)"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.0.document: PDF could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.1.content.1.document"
+                }
+              ],
+              "hints": [
+                "PDF file read: <cwd>/0.pdf (425 bytes)",
+                "[Document removed: the API could not process this document (PDF could not be processed). Do not retry reading it. If you need to inspect it, use a shell command instead.]",
+                "PDF file read: <cwd>/1.pdf (425 bytes)"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.1.content.1.document"
+                }
+              ],
+              "hints": [
+                "PDF file read: <cwd>/0.pdf (425 bytes)",
+                "PDF file read: <cwd>/1.pdf (425 bytes)"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "docAny",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d1",
+                  "path": "messages.2.content.0.content.1.document"
+                },
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.1.content.1.document"
+                }
+              ],
+              "hints": [
+                "PDF file read: <cwd>/1.pdf (425 bytes)",
+                "PDF file read: <cwd>/0.pdf (425 bytes)"
+              ],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "PDF could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d1",
+                  "path": "messages.2.content.0.content.1.document"
+                },
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.1.content.1.document"
+                }
+              ],
+              "hints": [
+                "PDF file read: <cwd>/1.pdf (425 bytes)",
+                "PDF file read: <cwd>/0.pdf (425 bytes)"
+              ],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "PDF could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d1",
+                  "path": "messages.2.content.0.content.1.document"
+                },
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.1.content.1.document"
+                }
+              ],
+              "hints": [
+                "PDF file read: <cwd>/1.pdf (425 bytes)",
+                "PDF file read: <cwd>/0.pdf (425 bytes)"
+              ],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "PDF could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d1",
+                  "path": "messages.2.content.0.content.1.document"
+                },
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.1.content.1.document"
+                }
+              ],
+              "hints": [
+                "PDF file read: <cwd>/1.pdf (425 bytes)",
+                "PDF file read: <cwd>/0.pdf (425 bytes)"
+              ],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 PDF could not be processed",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "unknown",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.1.image: invalid parameter"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "[Image removed: the API could not process this image (invalid parameter). Do not retry reading it. If you need to inspect it, use a shell command instead.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "(media removed — rejected by API)"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "mixed",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.1.content.1.document"
+                }
+              ],
+              "hints": [
+                "PDF file read: <cwd>/0.pdf (425 bytes)"
+              ],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.1.document: PDF could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "PDF file read: <cwd>/0.pdf (425 bytes)",
+                "[Document removed: the API could not process this document (PDF could not be processed). Do not retry reading it. If you need to inspect it, use a shell command instead.]"
+              ],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "PDF file read: <cwd>/0.pdf (425 bytes)"
+              ],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "size",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.1.image: image exceeds 5 MB maximum"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "[Image removed: the API could not process this image (image exceeds 5 MB maximum). Do not retry reading it. If you need to inspect it, use a shell command instead.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "(media removed — rejected by API)"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "repeat",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.0.image: image could not be processed"
+            },
+            {
+              "blocks": [],
+              "hints": [
+                "[Image removed: the API could not process this image (image could not be processed). Do not retry reading it. If you need to inspect it, use a shell command instead.]"
+              ],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.4.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "(media removed — rejected by API)"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media2_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media2_0"
+              ],
+              "resumed": false,
+              "rejection": "messages.4.content.0.image: image could not be processed"
+            },
+            {
+              "blocks": [],
+              "hints": [
+                "(media removed — rejected by API)",
+                "[Image removed: the API could not process this image (image could not be processed). Do not retry reading it. If you need to inspect it, use a shell command instead.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media2_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media2_0"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [],
+              "hints": [
+                "(media removed — rejected by API)",
+                "(media removed — rejected by API)"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media2_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media2_0"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Moss 77edeed36",
+      "run": "oldShort",
+      "evidence_id": "ev_6373574869b1c5baa99808a43f29c9f1d951960647c2b102c4a6745e2a3526da",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "image",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.0.image: image could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 messages.2.content.0.image: image could not be processed",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "images",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.1.image: image could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 messages.2.content.1.image: image could not be processed",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "image0",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.0.image: image could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 messages.2.content.0.image: image could not be processed",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "imageAll",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.1.image: image could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 messages.2.content.1.image: image could not be processed",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "imageAny",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "image could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 image could not be processed",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "nested",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.1.content.0.image: image could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 messages.2.content.1.content.0.image: image could not be processed",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "doc",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d1",
+                  "path": "messages.2.content.1.document"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.1.document: PDF could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d1",
+                  "path": "messages.2.content.1.document"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 messages.2.content.1.document: PDF could not be processed",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "docs",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d1",
+                  "path": "messages.2.content.2.document"
+                },
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.3.document"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.3.document: PDF could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.2.document"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 messages.2.content.3.document: PDF could not be processed",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "doc0",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d1",
+                  "path": "messages.2.content.2.document"
+                },
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.3.document"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.2.document: PDF could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.2.document"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 messages.2.content.2.document: PDF could not be processed",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "docAny",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d1",
+                  "path": "messages.2.content.2.document"
+                },
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.3.document"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "PDF could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.2.document"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 PDF could not be processed",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "unknown",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.1.image: invalid parameter"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 messages.2.content.1.image: invalid parameter",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "mixed",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.2.document"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.2.document: PDF could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.2.document"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 messages.2.content.2.document: PDF could not be processed",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "size",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.1.image: image exceeds 5 MB maximum"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "Image was too large. Try resizing the image or using a different approach.",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "repeat",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.0.image: image could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 messages.2.content.0.image: image could not be processed",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Moss 6287e5525",
+      "run": "newMedia",
+      "evidence_id": "ev_c9c8c54bd5c4082d9629f156706c497d24001d0acd931c008380247ba41773c6",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "image",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.0.image: image could not be processed"
+            },
+            {
+              "blocks": [],
+              "hints": [
+                "[Image removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [],
+              "hints": [
+                "[Image removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "images",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.1.image: image could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "[Image removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "[Image removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "image0",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.0.image: image could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [
+                "[Image removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [
+                "[Image removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "imageAll",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.1.image: image could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "[Image removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.0.image: image could not be processed"
+            },
+            {
+              "blocks": [],
+              "hints": [
+                "[Image removed because the API could not process it. Do not retry reading it.]",
+                "[Image removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [],
+              "hints": [
+                "[Image removed because the API could not process it. Do not retry reading it.]",
+                "[Image removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "imageAny",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "image could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 image could not be processed",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "nested",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.1.content.0.image: image could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 messages.2.content.1.content.0.image: image could not be processed",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "doc",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d1",
+                  "path": "messages.2.content.1.document"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.1.document: PDF could not be processed"
+            },
+            {
+              "blocks": [],
+              "hints": [
+                "[Document removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [],
+              "hints": [
+                "[Document removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "docs",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d1",
+                  "path": "messages.2.content.2.document"
+                },
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.3.document"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.3.document: PDF could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d1",
+                  "path": "messages.2.content.2.document"
+                }
+              ],
+              "hints": [
+                "[Document removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d1",
+                  "path": "messages.2.content.2.document"
+                }
+              ],
+              "hints": [
+                "[Document removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "doc0",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d1",
+                  "path": "messages.2.content.2.document"
+                },
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.3.document"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.2.document: PDF could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.3.document"
+                }
+              ],
+              "hints": [
+                "[Document removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.3.document"
+                }
+              ],
+              "hints": [
+                "[Document removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "docAny",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d1",
+                  "path": "messages.2.content.2.document"
+                },
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.3.document"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "PDF could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "document",
+                  "tag": "d1",
+                  "path": "messages.2.content.2.document"
+                },
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.3.document"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 PDF could not be processed",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "unknown",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.1.image: invalid parameter"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "[Image removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "[Image removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "mixed",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "document",
+                  "tag": "d2",
+                  "path": "messages.2.content.2.document"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.2.document: PDF could not be processed"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "[Document removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "[Document removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_1",
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "size",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                },
+                {
+                  "type": "image",
+                  "tag": "i2",
+                  "path": "messages.2.content.1.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.1.image: image exceeds 5 MB maximum"
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "[Image removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "[Image removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media1_1"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "repeat",
+          "events": [
+            {
+              "blocks": [],
+              "hints": [],
+              "ids": [],
+              "refs": [],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.2.content.0.content.0.image"
+                }
+              ],
+              "hints": [],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": false,
+              "rejection": "messages.2.content.0.image: image could not be processed"
+            },
+            {
+              "blocks": [],
+              "hints": [
+                "[Image removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0"
+              ],
+              "refs": [
+                "toolu_media1_0"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [
+                {
+                  "type": "image",
+                  "tag": "i1",
+                  "path": "messages.4.content.0.content.0.image"
+                }
+              ],
+              "hints": [
+                "[Image removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media2_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media2_0"
+              ],
+              "resumed": false,
+              "rejection": "messages.4.content.0.image: image could not be processed"
+            },
+            {
+              "blocks": [],
+              "hints": [
+                "[Image removed because the API could not process it. Do not retry reading it.]",
+                "[Image removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media2_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media2_0"
+              ],
+              "resumed": false
+            },
+            {
+              "blocks": [],
+              "hints": [
+                "[Image removed because the API could not process it. Do not retry reading it.]",
+                "[Image removed because the API could not process it. Do not retry reading it.]"
+              ],
+              "ids": [
+                "toolu_media1_0",
+                "toolu_media2_0"
+              ],
+              "refs": [
+                "toolu_media1_0",
+                "toolu_media2_0"
+              ],
+              "resumed": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_RECOVERED",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MEDIA_HISTORY",
+              "servers": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "platform": "darwin arm64 Electron",
+  "result": "passed",
+  "requests": [
+    {
+      "attempt": 1,
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    {
+      "attempt": 2,
+      "thinking": null
+    }
+  ],
+  "visibleText": "THINKING_RECOVERED",
+  "sessionResult": "ok",
+  "notes": "Isolated Electron launched with launchTestInstance and connected through Playwright chromium.connectOverCDP. The gateway rejected the disabled thinking field on the first request, and the same desktop session retried without that field and rendered the recovered reply."
+}

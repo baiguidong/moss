@@ -1,0 +1,1158 @@
+{
+  "ids": [
+    "CC-304-01ba6c0ba5"
+  ],
+  "platform": "macOS arm64",
+  "runtime": "Node 22.22.2",
+  "commit": "a41b12255",
+  "traces": [
+    {
+      "version": "Claude Code 2.1.346",
+      "run": "upCM",
+      "evidence_id": "ev_6bdc24bb93138c995afeb969c2a22fcf74750d8ac03c0c0625fec40b4df09d9b",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "native",
+          "events": [
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            },
+            {
+              "cm": null,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CM_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "unknown",
+          "events": [
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            },
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CM_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "always",
+          "events": [
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            },
+            {
+              "cm": null,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 context_management: Extra inputs are not permitted",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "disabled",
+          "events": [
+            {
+              "cm": null,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CM_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "forbid",
+          "events": [
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            },
+            {
+              "cm": null,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CM_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "user",
+          "events": [
+            {
+              "cm": {
+                "edits": []
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            },
+            {
+              "cm": {
+                "edits": []
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CM_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "422",
+          "events": [
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            },
+            {
+              "cm": null,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CM_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "specific",
+          "events": [
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            },
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CM_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "beta",
+          "events": [
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            },
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CM_OK",
+              "servers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Moss 77edeed36",
+      "run": "oldCM",
+      "evidence_id": "ev_6a50f8b4d7264be4768468e6f3bf8d409e302184cb7d95577d1224a2f580f7be",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "native",
+          "events": [
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 context_management: Extra inputs are not permitted",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "unknown",
+          "events": [
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 invalid input",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "always",
+          "events": [
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 context_management: Extra inputs are not permitted",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "disabled",
+          "events": [
+            {
+              "cm": null,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CM_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "forbid",
+          "events": [
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "Failed to authenticate. API Error: 403 context_management: Extra inputs are not permitted",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "user",
+          "events": [
+            {
+              "cm": {
+                "edits": []
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 context_management: Extra inputs are not permitted",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "422",
+          "events": [
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 422 context_management: Extra inputs are not permitted",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "specific",
+          "events": [
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 context_management.edits.0: unexpected value",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "beta",
+          "events": [
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            },
+            {
+              "cm": null,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CM_OK",
+              "servers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Moss a41b12255",
+      "run": "newCM",
+      "evidence_id": "ev_0dbf07a613a2e27291cccdd9f2aadebc48ceb9da014f0d483d4ed7fc7180e441",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "native",
+          "events": [
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            },
+            {
+              "cm": null,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CM_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "unknown",
+          "events": [
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 invalid input",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "always",
+          "events": [
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            },
+            {
+              "cm": null,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 context_management: Extra inputs are not permitted",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "disabled",
+          "events": [
+            {
+              "cm": null,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CM_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "forbid",
+          "events": [
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            },
+            {
+              "cm": null,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CM_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "user",
+          "events": [
+            {
+              "cm": {
+                "edits": []
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            },
+            {
+              "cm": {
+                "edits": []
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CM_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "422",
+          "events": [
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            },
+            {
+              "cm": null,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CM_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "specific",
+          "events": [
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 context_management.edits.0: unexpected value",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "beta",
+          "events": [
+            {
+              "cm": {
+                "edits": [
+                  {
+                    "type": "clear_thinking_20251015",
+                    "keep": "all"
+                  }
+                ]
+              },
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            },
+            {
+              "cm": null,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "prompt-caching-scope-2026-01-05",
+                "effort-2025-11-24"
+              ],
+              "other": "keep",
+              "thinking": "adaptive",
+              "main": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "CM_OK",
+              "servers": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

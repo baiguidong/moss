@@ -1,0 +1,339 @@
+{
+  "ids": [
+    "CC-345-b36e0b44a4",
+    "CC-248-c500ec1565"
+  ],
+  "platform": "macOS arm64",
+  "runtime": "Node 22.22.2",
+  "commit": "d84bc3539",
+  "traces": [
+    {
+      "version": "Claude Code 2.1.346",
+      "run": "upCache",
+      "evidence_id": "ev_4bea96a130a111e18002f8370bb6c49e3474e747b93f5d973776f29d39dd2e16",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "cache",
+          "events": [
+            [
+              "server/discover",
+              "none",
+              null,
+              null
+            ],
+            [
+              "initialize",
+              "none",
+              null,
+              null
+            ],
+            [
+              "discovery",
+              "none",
+              null,
+              null
+            ],
+            [
+              "discovery",
+              "none",
+              null,
+              null
+            ],
+            [
+              "discovery",
+              "none",
+              null,
+              null
+            ],
+            [
+              "discovery",
+              "none",
+              null,
+              null
+            ],
+            {
+              "model": false,
+              "result": false,
+              "failed": false
+            },
+            [
+              "server/discover",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": true,
+              "failed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "failed"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_SUCCESS",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 1
+        }
+      ]
+    },
+    {
+      "version": "Moss 77edeed36",
+      "run": "oldCache",
+      "evidence_id": "ev_f4b6700d2cfe2959ed9c5eee351d4ebc7e2021ebcb27c1859e222399733fedbd",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "cache",
+          "events": [
+            [
+              "initialize",
+              "none",
+              null,
+              null
+            ],
+            [
+              "discovery",
+              "none",
+              null,
+              null
+            ],
+            [
+              "discovery",
+              "none",
+              null,
+              null
+            ],
+            [
+              "discovery",
+              "none",
+              null,
+              null
+            ],
+            [
+              "discovery",
+              "none",
+              null,
+              null
+            ],
+            {
+              "model": false,
+              "result": false,
+              "failed": false
+            },
+            {
+              "model": false,
+              "result": false,
+              "failed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "needs-auth"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "needs-auth"
+                ]
+              ]
+            }
+          ],
+          "helpers": 0
+        }
+      ]
+    },
+    {
+      "version": "Moss d84bc3539",
+      "run": "newCache",
+      "evidence_id": "ev_2ffdaa41b12cdee2d62502c9c0ab802b7116af7eb2d56f4ff9c440fa241f83c7",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "cache",
+          "events": [
+            [
+              "initialize",
+              "none",
+              null,
+              null
+            ],
+            [
+              "discovery",
+              "none",
+              null,
+              null
+            ],
+            [
+              "discovery",
+              "none",
+              null,
+              null
+            ],
+            [
+              "discovery",
+              "none",
+              null,
+              null
+            ],
+            [
+              "discovery",
+              "none",
+              null,
+              null
+            ],
+            {
+              "model": false,
+              "result": false,
+              "failed": false
+            },
+            [
+              "initialize",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "notifications/initialized",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "GET",
+              "old",
+              "1",
+              "yes"
+            ],
+            [
+              "tools/list",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": false,
+              "failed": false
+            },
+            [
+              "tools/call",
+              "old",
+              "1",
+              "yes"
+            ],
+            {
+              "model": true,
+              "result": true,
+              "failed": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_FAILED",
+              "servers": [
+                [
+                  "fixture",
+                  "needs-auth"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MCP_ECHO_SUCCESS",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "helpers": 1
+        }
+      ]
+    }
+  ]
+}

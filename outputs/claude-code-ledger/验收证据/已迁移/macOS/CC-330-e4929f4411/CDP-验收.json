@@ -1,0 +1,38 @@
+{
+  "platform": "darwin arm64 Electron",
+  "result": "passed",
+  "requests": [
+    {
+      "attempt": 1,
+      "toolIndex": 31,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "description": "value"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+    },
+    {
+      "attempt": 2,
+      "toolIndex": 31,
+      "inputSchema": {
+        "type": "object"
+      }
+    }
+  ],
+  "visibleText": "CDP_SCHEMA_RECOVERED",
+  "sessionResult": "ok",
+  "mcpMethods": [
+    "initialize",
+    "notifications/initialized",
+    "tools/list",
+    "notifications/cancelled"
+  ],
+  "notes": "Isolated Electron launched with launchTestInstance and connected through Playwright chromium.connectOverCDP. The same desktop session received a 400 schema rejection, retried once with only the MCP schema degraded to object, and rendered the recovered reply."
+}

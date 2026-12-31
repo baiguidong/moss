@@ -1,0 +1,1765 @@
+{
+  "ids": [
+    "CC-314-20a2cba932"
+  ],
+  "platform": "macOS arm64",
+  "runtime": "Node 22.22.2",
+  "commit": "392c72840",
+  "traces": [
+    {
+      "version": "Claude Code 2.1.346",
+      "run": "upSearchFull",
+      "evidence_id": "ev_eb2fd28c4585e73ccb1dcc1e195650706574440f5d993732454ad3b3d93f154a",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            },
+            {
+              "phase": "resume",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "FIRST_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "SECOND_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        },
+        {
+          "key": "explicit",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            },
+            {
+              "phase": "resume",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "FIRST_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "SECOND_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        },
+        {
+          "key": "reference",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            },
+            {
+              "phase": "resume",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "FIRST_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "SECOND_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        },
+        {
+          "key": "after",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            },
+            {
+              "phase": "first",
+              "search": true,
+              "tool": true,
+              "defer": true,
+              "ref": true,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": true,
+              "tool": true,
+              "defer": true,
+              "ref": true,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": true,
+              "tool": true,
+              "defer": true,
+              "ref": true,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            },
+            {
+              "phase": "resume",
+              "search": true,
+              "tool": true,
+              "defer": false,
+              "ref": true,
+              "prior": true,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": true,
+              "tool": true,
+              "defer": false,
+              "ref": true,
+              "prior": true,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": true,
+              "tool": true,
+              "defer": false,
+              "ref": true,
+              "prior": true,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "FIRST_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "SECOND_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        },
+        {
+          "key": "unknown",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            },
+            {
+              "phase": "resume",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "FIRST_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "SECOND_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        },
+        {
+          "key": "always",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 messages.2.content.0: tool_reference blocks are not supported",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 messages.2.content.0: tool_reference blocks are not supported",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        },
+        {
+          "key": "blocked",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "Failed to authenticate. API Error: 403 messages.2.content.0: tool_reference blocks are not supported",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "Failed to authenticate. API Error: 403 messages.2.content.0: tool_reference blocks are not supported",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        },
+        {
+          "key": "independent",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            },
+            {
+              "phase": "resume",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": true
+            },
+            {
+              "phase": "new",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "FIRST_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "SECOND_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "SECOND_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        }
+      ]
+    },
+    {
+      "version": "Moss 77edeed36",
+      "run": "oldSearchSafe",
+      "evidence_id": "ev_2e86df153620a663994ad6a0110147b6608bc662860ad3ee545e5bc7101af010",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            },
+            {
+              "phase": "resume",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "FIRST_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "SECOND_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        },
+        {
+          "key": "explicit",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            },
+            {
+              "phase": "resume",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": true,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "FIRST_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "SECOND_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        },
+        {
+          "key": "reference",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            },
+            {
+              "phase": "resume",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": true,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "FIRST_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "SECOND_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        },
+        {
+          "key": "after",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            },
+            {
+              "phase": "first",
+              "search": true,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            },
+            {
+              "phase": "resume",
+              "search": true,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": true,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "FIRST_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "SECOND_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        },
+        {
+          "key": "unknown",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            },
+            {
+              "phase": "resume",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": true,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "FIRST_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "SECOND_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        },
+        {
+          "key": "always",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 messages.2.content.0: tool_reference blocks are not supported",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 messages.2.content.0: tool_reference blocks are not supported",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        },
+        {
+          "key": "blocked",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "Failed to authenticate. API Error: 403 messages.2.content.0: tool_reference blocks are not supported",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "Failed to authenticate. API Error: 403 messages.2.content.0: tool_reference blocks are not supported",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        },
+        {
+          "key": "independent",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            },
+            {
+              "phase": "resume",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": true,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": true
+            },
+            {
+              "phase": "new",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "FIRST_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "SECOND_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "SECOND_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        }
+      ]
+    },
+    {
+      "version": "Moss 392c72840",
+      "run": "newSearch",
+      "evidence_id": "ev_9b901225590c8151d826d760c67cfa4015d03346fa93e0144f1224d814eea680",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            },
+            {
+              "phase": "resume",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "FIRST_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "SECOND_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        },
+        {
+          "key": "explicit",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            },
+            {
+              "phase": "resume",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "FIRST_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "SECOND_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        },
+        {
+          "key": "reference",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            },
+            {
+              "phase": "resume",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "FIRST_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "SECOND_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        },
+        {
+          "key": "after",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            },
+            {
+              "phase": "first",
+              "search": true,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            },
+            {
+              "phase": "resume",
+              "search": true,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": true,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "FIRST_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "SECOND_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        },
+        {
+          "key": "unknown",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            },
+            {
+              "phase": "resume",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "FIRST_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "SECOND_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        },
+        {
+          "key": "always",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 messages.2.content.0: tool_reference blocks are not supported",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 messages.2.content.0: tool_reference blocks are not supported",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        },
+        {
+          "key": "blocked",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "resume",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "Failed to authenticate. API Error: 403 messages.2.content.0: tool_reference blocks are not supported",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "Failed to authenticate. API Error: 403 messages.2.content.0: tool_reference blocks are not supported",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        },
+        {
+          "key": "independent",
+          "events": [
+            {
+              "phase": "first",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false,
+              "reject": true
+            },
+            {
+              "phase": "first",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            },
+            {
+              "phase": "resume",
+              "search": false,
+              "tool": true,
+              "defer": false,
+              "ref": false,
+              "prior": true
+            },
+            {
+              "phase": "new",
+              "search": true,
+              "tool": false,
+              "defer": false,
+              "ref": false,
+              "prior": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "FIRST_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "SECOND_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "SECOND_DONE",
+              "servers": [
+                [
+                  "fixture",
+                  "connected"
+                ]
+              ]
+            }
+          ],
+          "calls": 0
+        }
+      ]
+    }
+  ]
+}

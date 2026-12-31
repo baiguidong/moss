@@ -1,0 +1,24 @@
+{
+  "evidence_id": "ev_4359532d0cbeb17b8a07978b5b024420283b2b04f6d7407aaa5906401b84f07e",
+  "exit": {
+    "code": 0,
+    "signal": 0,
+    "reason": "exited"
+  },
+  "requests": [
+    {
+      "beta": "claude-code-20250219,interleaved-thinking-2025-05-14,claude-code-20250219,interleaved-thinking-2025-05-14,effort-2025-11-24",
+      "bodyBytes": 17966
+    },
+    {
+      "beta": "interleaved-thinking-2025-05-14,interleaved-thinking-2025-05-14,effort-2025-11-24",
+      "bodyBytes": 17966
+    }
+  ],
+  "child": {
+    "code": 0,
+    "signal": null
+  },
+  "stdout": "MOSS_REA_RECOVERED\n",
+  "stderr": ""
+}

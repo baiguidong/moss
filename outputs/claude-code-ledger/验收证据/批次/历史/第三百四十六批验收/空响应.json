@@ -1,0 +1,3211 @@
+{
+  "ids": [
+    "CC-290-44decffdc7",
+    "CC-321-73a90279bc"
+  ],
+  "platform": "macOS arm64",
+  "runtime": "Node 22.22.2",
+  "commit": "614d52700",
+  "traces": [
+    {
+      "version": "Claude Code 2.1.346",
+      "run": "upFiltered",
+      "evidence_id": "ev_11d26d75e80a26dce95c5edc1df98bb434da3ffebaf014cfb6c51f49044b2bb0",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "quiet",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MATH_4",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              null,
+              [
+                "thinking"
+              ]
+            ],
+            [
+              null,
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "refusal",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": true,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "resume",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text"
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": true,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MATH_4",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RESUMED",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              null,
+              [
+                "thinking"
+              ]
+            ],
+            [
+              null,
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "always",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": true,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "resume",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": false
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: Sonnet 4.6 can't help with this. Start a new session to continue.\n\nLearn more: https://www.anthropic.com/legal/aup\n\nMessage ID: msg_2d2f63e3d1d94035b89c417e25e9008d",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RESUMED",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              null,
+              [
+                "thinking"
+              ]
+            ],
+            [
+              null,
+              [
+                "thinking"
+              ]
+            ],
+            [
+              "invalid_request",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "empty",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": true,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "resume",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text"
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": true,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MATH_4",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RESUMED",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              null,
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "text",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  "str"
+                ],
+                [
+                  "assistant",
+                  [
+                    "text"
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": true,
+              "partial": true,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MATH_4",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              null,
+              [
+                "text"
+              ]
+            ],
+            [
+              null,
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "mixed",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  "str"
+                ],
+                [
+                  "assistant",
+                  [
+                    "thinking",
+                    "text"
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": true,
+              "partial": true,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "resume",
+              "msg": [
+                [
+                  "user",
+                  "str"
+                ],
+                [
+                  "assistant",
+                  [
+                    "thinking",
+                    "text"
+                  ]
+                ],
+                [
+                  "user",
+                  "str"
+                ],
+                [
+                  "assistant",
+                  [
+                    "text"
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": true,
+              "partial": true,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MATH_4",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RESUMED",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              null,
+              [
+                "thinking"
+              ]
+            ],
+            [
+              null,
+              [
+                "text"
+              ]
+            ],
+            [
+              null,
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "redacted",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": true,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MATH_4",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              null,
+              [
+                "redacted_thinking"
+              ]
+            ],
+            [
+              null,
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "blank",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": true,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MATH_4",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              null,
+              [
+                "thinking"
+              ]
+            ],
+            [
+              null,
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "tool",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  "str"
+                ],
+                [
+                  "assistant",
+                  [
+                    "tool_use"
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "tool_result",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": true,
+              "partial": false,
+              "id": true,
+              "filter": true
+            },
+            {
+              "phase": "resume",
+              "msg": [
+                [
+                  "user",
+                  "str"
+                ],
+                [
+                  "assistant",
+                  [
+                    "tool_use"
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "tool_result",
+                    "text"
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text"
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": true,
+              "partial": false,
+              "id": true,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MATH_4",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RESUMED",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              null,
+              [
+                "tool_use"
+              ]
+            ],
+            [
+              null,
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "content_filter",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              null,
+              [
+                "thinking"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "blocked",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              null,
+              [
+                "thinking"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "fallback",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": true,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "resume",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text"
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": true,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MATH_4",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RESUMED",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              null,
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "403",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "Failed to authenticate. API Error: 403 Your request was blocked by our content filtering policy",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "authentication_failed",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "400",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MATH_4",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              null,
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "noThinking",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": true,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MATH_4",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              null,
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "other",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              null,
+              [
+                "thinking"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Moss 77edeed36",
+      "run": "oldFiltered",
+      "evidence_id": "ev_8fb11a17f5198fa7b5d3e695beef6b1d0517fc3fd26e9dcd47cca13830734ea5",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "quiet",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MATH_4",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "end_turn",
+              [
+                "thinking"
+              ]
+            ],
+            [
+              "end_turn",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "refusal",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "resume",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "nd to this request, which appears to violate the usage policy. Try rephrasing the request or attempting a different approach. If you are seeing this refusal repeatedly, try running /model claude-sonnet-4-20250514 to switch models.",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RESUMED",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "invalid_request",
+              [
+                "text"
+              ]
+            ],
+            [
+              "refusal",
+              [
+                "thinking"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "always",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "resume",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "nd to this request, which appears to violate the usage policy. Try rephrasing the request or attempting a different approach. If you are seeing this refusal repeatedly, try running /model claude-sonnet-4-20250514 to switch models.",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RESUMED",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "invalid_request",
+              [
+                "text"
+              ]
+            ],
+            [
+              "refusal",
+              [
+                "thinking"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "empty",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "resume",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "nd to this request, which appears to violate the usage policy. Try rephrasing the request or attempting a different approach. If you are seeing this refusal repeatedly, try running /model claude-sonnet-4-20250514 to switch models.",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RESUMED",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "invalid_request",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "text",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "nd to this request, which appears to violate the usage policy. Try rephrasing the request or attempting a different approach. If you are seeing this refusal repeatedly, try running /model claude-sonnet-4-20250514 to switch models.",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "invalid_request",
+              [
+                "text"
+              ]
+            ],
+            [
+              "refusal",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "mixed",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "resume",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text"
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": true,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "nd to this request, which appears to violate the usage policy. Try rephrasing the request or attempting a different approach. If you are seeing this refusal repeatedly, try running /model claude-sonnet-4-20250514 to switch models.",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RESUMED",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "invalid_request",
+              [
+                "text"
+              ]
+            ],
+            [
+              "refusal",
+              [
+                "thinking"
+              ]
+            ],
+            [
+              "refusal",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "redacted",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "nd to this request, which appears to violate the usage policy. Try rephrasing the request or attempting a different approach. If you are seeing this refusal repeatedly, try running /model claude-sonnet-4-20250514 to switch models.",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "invalid_request",
+              [
+                "text"
+              ]
+            ],
+            [
+              "refusal",
+              [
+                "redacted_thinking"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "blank",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "nd to this request, which appears to violate the usage policy. Try rephrasing the request or attempting a different approach. If you are seeing this refusal repeatedly, try running /model claude-sonnet-4-20250514 to switch models.",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "invalid_request",
+              [
+                "text"
+              ]
+            ],
+            [
+              "refusal",
+              [
+                "thinking"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "tool",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "tool_use"
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "tool_result"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": true,
+              "filter": true
+            },
+            {
+              "phase": "resume",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "tool_use"
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "tool_result"
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text"
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": true,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MATH_4",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RESUMED",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "invalid_request",
+              [
+                "text"
+              ]
+            ],
+            [
+              "refusal",
+              [
+                "tool_use"
+              ]
+            ],
+            [
+              "end_turn",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "content_filter",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "content_filter",
+              [
+                "thinking"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "blocked",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "blocked",
+              [
+                "thinking"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "fallback",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "resume",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "nd to this request, which appears to violate the usage policy. Try rephrasing the request or attempting a different approach. If you are seeing this refusal repeatedly, try running /model claude-sonnet-4-20250514 to switch models.",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RESUMED",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "invalid_request",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "403",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "Failed to authenticate. API Error: 403 Your request was blocked by our content filtering policy",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "authentication_failed",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "400",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 Your request was blocked by our content filtering policy",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "unknown",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "noThinking",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "nd to this request, which appears to violate the usage policy. Try rephrasing the request or attempting a different approach. If you are seeing this refusal repeatedly, try running /model claude-sonnet-4-20250514 to switch models.",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "invalid_request",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "other",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "other",
+              [
+                "thinking"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Moss 614d52700",
+      "run": "newFiltered",
+      "evidence_id": "ev_acf97b28b5cfed0b13f18f8baf704011b57849e2beae065f4ca00d335164123a",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "quiet",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MATH_4",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "end_turn",
+              [
+                "thinking"
+              ]
+            ],
+            [
+              "end_turn",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "refusal",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "resume",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text"
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MATH_4",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RESUMED",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "refusal",
+              [
+                "thinking"
+              ]
+            ],
+            [
+              "end_turn",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "always",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "resume",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "nd to this request, which appears to violate the usage policy. Try rephrasing the request or attempting a different approach. If you are seeing this refusal repeatedly, try running /model claude-sonnet-4-20250514 to switch models.",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RESUMED",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "refusal",
+              [
+                "thinking"
+              ]
+            ],
+            [
+              "invalid_request",
+              [
+                "text"
+              ]
+            ],
+            [
+              "refusal",
+              [
+                "thinking"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "empty",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "resume",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text"
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MATH_4",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RESUMED",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "end_turn",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "text",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "nd to this request, which appears to violate the usage policy. Try rephrasing the request or attempting a different approach. If you are seeing this refusal repeatedly, try running /model claude-sonnet-4-20250514 to switch models.",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "invalid_request",
+              [
+                "text"
+              ]
+            ],
+            [
+              "refusal",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "mixed",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "resume",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text"
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": true,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "nd to this request, which appears to violate the usage policy. Try rephrasing the request or attempting a different approach. If you are seeing this refusal repeatedly, try running /model claude-sonnet-4-20250514 to switch models.",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RESUMED",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "invalid_request",
+              [
+                "text"
+              ]
+            ],
+            [
+              "refusal",
+              [
+                "thinking"
+              ]
+            ],
+            [
+              "refusal",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "redacted",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MATH_4",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "refusal",
+              [
+                "redacted_thinking"
+              ]
+            ],
+            [
+              "end_turn",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "blank",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MATH_4",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "refusal",
+              [
+                "thinking"
+              ]
+            ],
+            [
+              "end_turn",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "tool",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "tool_use"
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "tool_result"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": true,
+              "filter": true
+            },
+            {
+              "phase": "resume",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "tool_use"
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "tool_result"
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text"
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": true,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MATH_4",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RESUMED",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "invalid_request",
+              [
+                "text"
+              ]
+            ],
+            [
+              "refusal",
+              [
+                "tool_use"
+              ]
+            ],
+            [
+              "end_turn",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "content_filter",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "content_filter",
+              [
+                "thinking"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "blocked",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "blocked",
+              [
+                "thinking"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "fallback",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "resume",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text"
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MATH_4",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "RESUMED",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "end_turn",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "403",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "Failed to authenticate. API Error: 403 Your request was blocked by our content filtering policy",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "authentication_failed",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "400",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 Your request was blocked by our content filtering policy",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "unknown",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "noThinking",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            },
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "MATH_4",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "end_turn",
+              [
+                "text"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "other",
+          "events": [
+            {
+              "phase": "first",
+              "msg": [
+                [
+                  "user",
+                  [
+                    "text",
+                    "text"
+                  ]
+                ]
+              ],
+              "model": "claude-sonnet-4-6",
+              "stopNotice": false,
+              "partial": false,
+              "id": false,
+              "filter": true
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "",
+              "servers": []
+            }
+          ],
+          "out": [
+            [
+              "other",
+              [
+                "thinking"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

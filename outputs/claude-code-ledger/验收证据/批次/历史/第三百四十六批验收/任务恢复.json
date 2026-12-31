@@ -1,0 +1,1081 @@
+{
+  "ids": [
+    "CC-325-e8f6737756",
+    "CC-269-08c3f230e2"
+  ],
+  "platform": "macOS arm64",
+  "runtime": "Node 22.22.2",
+  "commit": "c963f51ef",
+  "traces": [
+    {
+      "version": "Claude Code 2.1.346",
+      "run": "upResume",
+      "evidence_id": "ev_fe2a20bcd7fd2961680b11f00ca735aaf6d54e17c3af4390eee9a497a27dc839",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "context",
+          "events": [
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 1,
+              "pending": 1,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            },
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": true,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            },
+            {
+              "old": 0,
+              "pending": 1,
+              "compact": 1,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 0,
+              "pending": 1,
+              "compact": 1,
+              "summary": false,
+              "again": 1,
+              "answer": 1,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "OLD_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ACTION_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "standard",
+          "events": [
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 1,
+              "pending": 1,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            },
+            {
+              "old": 0,
+              "pending": 0,
+              "compact": 0,
+              "summary": true,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            },
+            {
+              "old": 0,
+              "pending": 1,
+              "compact": 1,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 0,
+              "pending": 1,
+              "compact": 1,
+              "summary": false,
+              "again": 1,
+              "answer": 1,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "OLD_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ACTION_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "auto",
+          "events": [
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": true,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            },
+            {
+              "old": 0,
+              "pending": 1,
+              "compact": 1,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 0,
+              "pending": 1,
+              "compact": 1,
+              "summary": false,
+              "again": 1,
+              "answer": 1,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "OLD_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ACTION_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "first",
+          "events": [
+            {
+              "old": 0,
+              "pending": 1,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "Prompt is too long · the provider said: This model’s maximum context length is 8192 tokens. However, you requested 9102 tokens.",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "never",
+          "events": [
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 1,
+              "pending": 1,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            },
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": true,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            },
+            {
+              "old": 0,
+              "pending": 1,
+              "compact": 1,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "OLD_OK",
+              "servers": []
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "Prompt is too long · compacted as far as it can go",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "short",
+          "events": [
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 1,
+              "pending": 1,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            },
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": true,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            },
+            {
+              "old": 0,
+              "pending": 1,
+              "compact": 1,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 0,
+              "pending": 1,
+              "compact": 1,
+              "summary": false,
+              "again": 1,
+              "answer": 1,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "OLD_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ACTION_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Moss 77edeed36",
+      "run": "oldResume",
+      "evidence_id": "ev_2de435aed07d3885097c511284d2f517b8d8a88342d2da2ec9bb8d768953ba04",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "context",
+          "events": [
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 1,
+              "pending": 1,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "OLD_OK",
+              "servers": []
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 This model’s maximum context length is 8192 tokens. However, you requested 9102 tokens.",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "standard",
+          "events": [
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 1,
+              "pending": 1,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            },
+            {
+              "old": 1,
+              "pending": 1,
+              "compact": 0,
+              "summary": true,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            },
+            {
+              "old": 0,
+              "pending": 0,
+              "compact": 1,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 0,
+              "pending": 0,
+              "compact": 1,
+              "summary": false,
+              "again": 1,
+              "answer": 0,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "OLD_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ACTION_LOST",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_BAD",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "auto",
+          "events": [
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 1,
+              "pending": 1,
+              "compact": 0,
+              "summary": true,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            },
+            {
+              "old": 0,
+              "pending": 0,
+              "compact": 1,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 0,
+              "pending": 0,
+              "compact": 1,
+              "summary": false,
+              "again": 1,
+              "answer": 0,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "OLD_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ACTION_LOST",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_BAD",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "first",
+          "events": [
+            {
+              "old": 0,
+              "pending": 1,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 This model’s maximum context length is 8192 tokens. However, you requested 9102 tokens.",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "never",
+          "events": [
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 1,
+              "pending": 1,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "OLD_OK",
+              "servers": []
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 This model’s maximum context length is 8192 tokens. However, you requested 9102 tokens.",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "short",
+          "events": [
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 1,
+              "pending": 1,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "OLD_OK",
+              "servers": []
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "API Error: 400 maximum context length",
+              "servers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Moss c963f51ef",
+      "run": "newResume",
+      "evidence_id": "ev_91a3c6cbb49a44dc53148df731c4e873c8d19a583b8c6b5f950365ccbcac0d9e",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "context",
+          "events": [
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 1,
+              "pending": 1,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            },
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": true,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            },
+            {
+              "old": 0,
+              "pending": 1,
+              "compact": 1,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 0,
+              "pending": 1,
+              "compact": 1,
+              "summary": false,
+              "again": 1,
+              "answer": 1,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "OLD_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ACTION_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "standard",
+          "events": [
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 1,
+              "pending": 1,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            },
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": true,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            },
+            {
+              "old": 0,
+              "pending": 1,
+              "compact": 1,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 0,
+              "pending": 1,
+              "compact": 1,
+              "summary": false,
+              "again": 1,
+              "answer": 1,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "OLD_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ACTION_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "auto",
+          "events": [
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": true,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            },
+            {
+              "old": 0,
+              "pending": 1,
+              "compact": 1,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 0,
+              "pending": 1,
+              "compact": 1,
+              "summary": false,
+              "again": 1,
+              "answer": 1,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "OLD_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ACTION_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "first",
+          "events": [
+            {
+              "old": 0,
+              "pending": 1,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "Prompt is too long",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "never",
+          "events": [
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 1,
+              "pending": 1,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            },
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": true,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            },
+            {
+              "old": 0,
+              "pending": 1,
+              "compact": 1,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "OLD_OK",
+              "servers": []
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "status": "success",
+              "error": true,
+              "answer": "Prompt is too long",
+              "servers": []
+            }
+          ]
+        },
+        {
+          "key": "short",
+          "events": [
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 1,
+              "pending": 1,
+              "compact": 0,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            },
+            {
+              "old": 1,
+              "pending": 0,
+              "compact": 0,
+              "summary": true,
+              "again": 0,
+              "answer": 0,
+              "n": 3
+            },
+            {
+              "old": 0,
+              "pending": 1,
+              "compact": 1,
+              "summary": false,
+              "again": 0,
+              "answer": 0,
+              "n": 1
+            },
+            {
+              "old": 0,
+              "pending": 1,
+              "compact": 1,
+              "summary": false,
+              "again": 1,
+              "answer": 1,
+              "n": 3
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "OLD_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "ACTION_OK",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "HISTORY_OK",
+              "servers": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
