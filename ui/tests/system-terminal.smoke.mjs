@@ -45,7 +45,7 @@ for (const host of terminals) {
         getSession: () => session, getSettings: () => ({ terminalHost: windows ? 'system' : host }), isReadOnly: () => false,
         isAppSession: () => false, assertAllowed() {},
         resolveLaunch: ({ action }) => buildTerminalLaunch({
-          action, session, transcriptPath, extensions, cliPath: launcher,
+          action, session, transcriptPath, extensions, cliPath: launcher, modelSettings: { model: 'fixture' },
           nodePath: process.execPath, pythonPath: process.execPath,
           env: { ...process.env, TEST_TERMINAL_WORKSPACE: workspace, TEST_TERMINAL_RESULT: result,
             ...(!windows && { HOME: workspace, ZDOTDIR: workspace, SHELL: process.platform === 'darwin' ? '/bin/zsh' : '/bin/bash' }),

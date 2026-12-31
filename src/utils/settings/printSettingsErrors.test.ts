@@ -1,7 +1,7 @@
 import { expect, spyOn, test } from 'bun:test'
 import * as settings from './settings.js'
 import { getMainLoopModelOverride, setMainLoopModelOverride } from '../../bootstrap/state.js'
-import { getMainLoopModel, getStartupModel } from '../model/model.js'
+import { getDefaultMainLoopModel, getMainLoopModel, getStartupModel } from '../model/model.js'
 import { isModelAllowed } from '../model/modelAllowlist.js'
 import { getModelStrings } from '../model/modelStrings.js'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
@@ -36,6 +36,32 @@ test('model aliases check the resolved deployment and fall back without the bloc
     read.mockRestore()
     setMainLoopModelOverride(previous)
     for (const key of ['ANTHROPIC_DEFAULT_HAIKU_MODEL', 'ANTHROPIC_DEFAULT_SONNET_MODEL']) {
+      if (env[key] === undefined) delete process.env[key]
+      else process.env[key] = env[key]
+    }
+  }
+})
+
+test('managed terminals never replace a missing or restricted session model with a built-in ID', () => {
+  const read = spyOn(settings, 'getSettings_DEPRECATED').mockReturnValue({})
+  const previous = getMainLoopModelOverride()
+  const env = { ...process.env }
+  try {
+    process.env.CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST = '1'
+    delete process.env.ANTHROPIC_MODEL
+    setMainLoopModelOverride(undefined)
+    expect(getStartupModel).toThrow('配置可用的文本模型')
+    process.env.ANTHROPIC_MODEL = 'project/Model-A'
+    expect(getStartupModel().resolved).toBe('project/Model-A')
+    expect(getDefaultMainLoopModel()).toBe('project/Model-A')
+    read.mockReturnValue({ availableModels: ['other-model'] })
+    setMainLoopModelOverride('project/Model-A')
+    expect(getStartupModel).toThrow('允许的模型列表')
+    expect(getMainLoopModel).toThrow('允许的模型列表')
+  } finally {
+    read.mockRestore()
+    setMainLoopModelOverride(previous)
+    for (const key of ['CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST', 'ANTHROPIC_MODEL']) {
       if (env[key] === undefined) delete process.env[key]
       else process.env[key] = env[key]
     }

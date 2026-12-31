@@ -6,6 +6,8 @@ import path from 'node:path';
 import http from 'node:http';
 import { WebSocketServer, WebSocket } from 'ws';
 import { createWebTerminals } from '../src/web/terminal.mjs';
+import { createModelProxyExtension } from '../src/apps/app-terminal.mjs';
+import { buildTerminalLaunch } from '../src/terminal-service.mjs';
 import { createWebOAuth } from '../src/web/oauth.mjs';
 import { performRemoteDirectOAuth } from '../src/remote-direct-oauth.mjs';
 import { createWebResources } from '../src/web/resources.mjs';
@@ -35,6 +37,45 @@ test('terminal serializes concurrent attach/restart, retains exit state, and rej
   await call('stop', { terminalId, generation: 2 }); assert.equal((await call('start', { terminalId })).status, 'exited');
   await assert.rejects(terminals.handlers.get('terminal:start')({ principal: { userId: 'other' } }, { terminalId }), /过期/);
   terminals.close();
+});
+
+test('Web terminal starts a private model proxy and refreshes the session model on restart', async t => {
+  let model = 'session-one';
+  let env;
+  const terminals = createWebTerminals({
+    registry: { publish() {} },
+    resolveLaunch: ({ action, sessionId }) => {
+      assert.equal(sessionId, 'one');
+      const modelSettings = { model, url: 'https://model.invalid', apiKey: 'server-key' };
+      const launch = buildTerminalLaunch({
+        action, session: { workspace: '/workspace' }, modelSettings,
+        cliPath: '/cli.js', nodePath: '/node', pythonPath: '/python', env: {}, fileExists: () => true,
+      });
+      launch.extensions = [createModelProxyExtension(() => modelSettings, '/bin')];
+      return launch;
+    },
+    loadPty: async () => ({ spawn(_shell, _args, options) {
+      env = options.env;
+      return { onData() {}, onExit() {}, kill() {} };
+    } }),
+  });
+  t.after(() => terminals.close());
+  const call = (method, payload) => terminals.handlers.get('terminal:' + method)(owner, payload);
+  const { terminalId } = await call('open', { action: 'new', sessionId: 'one' });
+  for (const generation of [0, 1]) {
+    const snapshot = await call('start', { terminalId, generation, restart: Boolean(generation) });
+    assert.equal(env.ANTHROPIC_MODEL, model);
+    assert.match(env.MOSS_MODEL_BASE_URL, /^http:\/\/127\.0\.0\.1:/);
+    assert.notEqual(env.MOSS_MODEL_AUTH_TOKEN, 'server-key');
+    assert.ok(!JSON.stringify(snapshot).includes(env.MOSS_MODEL_AUTH_TOKEN));
+    const connection = () => fetch(env.MOSS_MODEL_BASE_URL + '/connection', {
+      headers: { authorization: 'Bearer ' + env.MOSS_MODEL_AUTH_TOKEN },
+    });
+    assert.equal((await (await connection()).json()).model, model);
+    await call('stop', { terminalId, generation: snapshot.generation });
+    await assert.rejects(connection());
+    model = 'session-two';
+  }
 });
 
 test('Web terminal stops after its browser connection closes and survives a prompt reconnect', async () => {

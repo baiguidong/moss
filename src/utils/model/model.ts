@@ -26,6 +26,8 @@ export type ModelShortName = string
 export type ModelName = string
 export type ModelSetting = ModelName | ModelAlias | null
 
+export class ModelConfigurationError extends Error {}
+
 export function getSmallFastModel(): ModelName {
   return process.env.ANTHROPIC_SMALL_FAST_MODEL || getDefaultHaikuModel()
 }
@@ -111,6 +113,14 @@ export function getMainLoopModel(): ModelName {
 }
 
 function getFallbackModel(restricted?: string): ModelName {
+  // A host-managed endpoint may expose only the selected deployment. Never
+  // substitute a built-in family ID for a rejected session model.
+  if (isEnvTruthy(process.env.CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST)) {
+    if (restricted) {
+      throw new ModelConfigurationError('当前会话模型不在允许的模型列表中，请检查模型配置后重新打开终端。')
+    }
+    return getDefaultMainLoopModel()
+  }
   if (restricted) {
     const family = restricted.trim().toLowerCase().replace(/\[1m\]$/, '')
     const models = getModelStrings()
@@ -202,6 +212,13 @@ export function getRuntimeMainLoopModel(params: {
  * @returns The default model setting to use
  */
 export function getDefaultMainLoopModelSetting(): ModelName | ModelAlias {
+  if (isEnvTruthy(process.env.CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST)) {
+    const model = process.env.ANTHROPIC_MODEL?.trim()
+    if (!model || !isModelAllowed(model)) {
+      throw new ModelConfigurationError('请先为当前会话配置可用的文本模型。')
+    }
+    return model
+  }
   if (process.env.ANTHROPIC_DEFAULT_SONNET_MODEL && !isModelAllowed('sonnet')) {
     return getBuiltinSonnetModel()
   }

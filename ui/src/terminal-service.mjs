@@ -12,7 +12,7 @@ const dimension = (value, fallback) => Number.isFinite(value)
   ? Math.min(500, Math.max(2, Math.floor(value))) : fallback;
 
 export function buildTerminalLaunch({
-  action, session, transcriptPath, cliPath, nodePath, pythonPath, mossHome, extensions = [],
+  action, session, modelSettings, transcriptPath, cliPath, nodePath, pythonPath, mossHome, extensions = [],
   env = process.env, platform = process.platform, fileExists = fs.existsSync,
 }) {
   if (!Object.hasOwn(ACTION_TITLES, action)) throw new Error('未知终端操作。');
@@ -51,6 +51,8 @@ export function buildTerminalLaunch({
     return { action, shell: nodePath, args: [selected.launcher], cwd, env: terminalEnv,
       extensions: [selected], title: ACTION_TITLES[action] + ' · ' + (session.title || 'Moss') };
   }
+  const model = modelSettings?.model?.trim();
+  const fastModel = modelSettings?.fastModel?.trim() || model;
   if (action !== 'terminal') {
     if (!cliPath || !fileExists(cliPath)) throw new Error('Moss CLI 尚未构建，请先运行桌面构建。');
     cliArgs = [nodePath, cliPath, '--trust-directory', cwd];
@@ -62,11 +64,23 @@ export function buildTerminalLaunch({
       }
       cliArgs.push('--resume', transcriptPath);
     }
+    if (!model) throw new Error('请先为当前会话配置文本模型。');
+    cliArgs.push('--model', model);
   }
   // Apply again after user profiles, which can change PATH, runtime variables and cwd.
   const runtimeEnv = { MOSS_NODE_PATH: nodePath, ...(hasPython ? { MOSS_PYTHON_PATH: pythonPath } : {}),
     ...(mossHome ? { MOSS_HOME: mossHome } : {}),
+    // Manual CLI starts, agent aliases and background requests share the session's routes.
+    ...(model ? {
+      CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST: '1',
+      ANTHROPIC_MODEL: model,
+      ANTHROPIC_DEFAULT_SONNET_MODEL: model,
+      ANTHROPIC_DEFAULT_OPUS_MODEL: model,
+      ANTHROPIC_DEFAULT_HAIKU_MODEL: fastModel,
+      ANTHROPIC_SMALL_FAST_MODEL: fastModel,
+    } : {}),
   };
+  Object.assign(terminalEnv, runtimeEnv);
   let args;
   let startup;
   if (platform === 'win32') {

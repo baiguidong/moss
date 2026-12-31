@@ -9,7 +9,7 @@ const session = { workspace: '/test', permissionMode: 'bypassPermissions', agent
 const extensions = ['codex', 'claude', 'opencode'].map(command => ({ command, bin: '/bin/' + command, launcher: '/' + command + '/launcher.mjs' }));
 
 function setup(record = { ...session }, opts = {}) {
-  const args = { session: record, nodePath: '/node', pythonPath: '/python', env: {}, extensions,
+  const args = { session: record, nodePath: '/node', pythonPath: '/python', env: {}, extensions, modelSettings: { model: 'fixture' },
     fileExists: () => true, cliPath: '/cli.js', transcriptPath: '/test.jsonl' };
   const calls = [];
   const resolve = createDesktopTerminalResolver({

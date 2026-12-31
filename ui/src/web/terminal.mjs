@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { prepareTerminalShell } from '../terminal-shell.mjs';
+import { prepareTerminalRuntime } from '../terminal-runtime.mjs';
 
 const dimension = (value, fallback) => Number.isFinite(value) ? Math.min(500, Math.max(2, Math.floor(value))) : fallback;
 export function createWebTerminals({ registry, resolveLaunch, loadPty = () => import('node-pty'), now = Date.now, retentionMs = 24 * 60 * 60_000, disconnectGraceMs = 15_000 }) {
@@ -41,7 +41,8 @@ export function createWebTerminals({ registry, resolveLaunch, loadPty = () => im
       const terminalId = randomUUID();
       const entry = { userId: principal.userId, connectionId, terminalId, buffer: '', pty: null, status: 'reserved', generation: 0, sequence: 0, touchedAt: now(), starting: true };
       terminals.set(terminalId, entry); // Reserve before awaiting to enforce the limit under concurrency.
-      try { entry.launch = await resolveLaunch(payload); }
+      entry.request = { sessionId: payload.sessionId, action: payload.action };
+      try { entry.launch = await resolveLaunch(entry.request); }
       catch (error) { terminals.delete(terminalId); throw error; }
       finally { entry.starting = null; }
       return { terminalId };
@@ -54,12 +55,17 @@ export function createWebTerminals({ registry, resolveLaunch, loadPty = () => im
       // Restart may only target the generation the user actually saw.
       if (payload.restart && payload.generation !== entry.generation) return snapshot(entry);
       entry.starting = (async () => {
+        if (entry.status === 'exited') entry.launch = await resolveLaunch(entry.request);
         const module = await loadPty();
         if (closed) throw new Error('Host 已停止。');
-        const launch = prepareTerminalShell(entry.launch);
+        // A desktop tunnel can include optional desktop Apps. Web shells only use the Moss proxy.
+        const launch = await prepareTerminalRuntime({
+          ...entry.launch, extensions: entry.launch.extensions?.filter(extension => extension.modelProxy),
+        });
         entry.cleanup = launch.cleanup;
         entry.requestId = payload.requestId;
         try {
+          if (closed) throw new Error('Host 已停止。');
           const pty = (module.default || module).spawn(launch.shell, launch.args, {
             name: 'xterm-256color', cwd: launch.cwd, env: launch.env,
             cols: dimension(payload.cols, 100), rows: dimension(payload.rows, 30),

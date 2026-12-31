@@ -10,6 +10,7 @@ import { prepareTerminalShell } from '../src/terminal-shell.mjs';
 const session = { workspace: '/workspace', title: 'Test', underlyingSessionId: 'engine-session', agentMode: 'local' };
 const options = {
   session, cliPath: '/app/cli.js', nodePath: '/runtime/node', pythonPath: '/python/bin/python3', transcriptPath: '/data/engine-session.jsonl',
+  modelSettings: { model: 'session/Model-A', fastModel: 'session/Small-B' },
   env: { SHELL: '/bin/zsh', PATH: '/usr/bin:/bin' }, platform: 'darwin', fileExists: () => true,
 };
 
@@ -41,7 +42,35 @@ describe('terminal launch', () => {
     expect(fresh.startup).not.toContain('--resume');
     expect(fresh.startup).toContain("'--trust-directory' '/workspace'");
     expect(resumed.startup).toContain("'--resume' '/data/engine-session.jsonl'");
+    for (const launch of [fresh, resumed]) {
+      expect(launch.startup).toContain("'--model' 'session/Model-A'");
+    }
     expect(resumed.cwd).toBe('/workspace');
+  });
+
+  it.each(['new', 'resume'])('requires an explicit model for %s even with inherited settings', action => {
+    const env = { ...options.env, ANTHROPIC_MODEL: 'old-model' };
+    for (const modelSettings of [undefined, { model: '  ', fastModel: 'small' }]) {
+      expect(() => buildTerminalLaunch({ ...options, action, env, modelSettings })).toThrow('模型');
+    }
+  });
+
+  it.each(['terminal', 'new', 'resume'])('routes %s model aliases and fast requests to configured models', action => {
+    const env = { ...options.env, ANTHROPIC_MODEL: 'old-model', ANTHROPIC_SMALL_FAST_MODEL: 'old-fast' };
+    for (const fastModel of ['fast', '  ', undefined]) {
+      const modelSettings = { model: ' Current/Model ', fastModel, apiKey: 'private-key' };
+      const launch = buildTerminalLaunch({ ...options, action, env, modelSettings });
+      expect(launch.env).toMatchObject({
+        ANTHROPIC_MODEL: 'Current/Model',
+        ANTHROPIC_DEFAULT_SONNET_MODEL: 'Current/Model',
+        ANTHROPIC_DEFAULT_OPUS_MODEL: 'Current/Model',
+        ANTHROPIC_DEFAULT_HAIKU_MODEL: fastModel?.trim() || 'Current/Model',
+        ANTHROPIC_SMALL_FAST_MODEL: fastModel?.trim() || 'Current/Model',
+        CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST: '1',
+      });
+      expect(JSON.stringify(launch)).not.toContain('private-key');
+    }
+    expect(env.ANTHROPIC_MODEL).toBe('old-model');
   });
 
   it('rejects remote, missing and busy resume targets', () => {
@@ -101,7 +130,7 @@ describe('terminal launch', () => {
       const result = spawnSync(prepared.shell, prepared.args, { cwd, env: prepared.env, input: 'exit\n', encoding: 'utf8', timeout: 10000 });
       expect(result.status).toBe(0);
       const output = JSON.parse(result.stdout.trim());
-      expect(output.args).toEqual(['--trust-directory', cwd, '--resume', transcriptPath]);
+      expect(output.args).toEqual(['--trust-directory', cwd, '--resume', transcriptPath, '--model', options.modelSettings.model]);
       expect(output.node).toBe(process.execPath);
       expect(output.path.split(':')[0]).toBe(path.dirname(process.execPath));
       // macOS resolves /var to /private/var for the child process cwd.
@@ -118,6 +147,7 @@ describe('terminal launch', () => {
     expect(command).toContain("'C:\\Program Files\\Moss''s\\cli.js'");
     expect(command).toContain("'--resume' 'C:\\work\\$session.jsonl'");
     expect(command).toContain("'--trust-directory' '/workspace'");
+    expect(command).toContain("'--model' 'session/Model-A'");
     expect(command).toContain('$env:Path =');
     expect(command).toContain("'C:\\runtime;C:\\python;C:\\python\\Scripts;'");
     expect(command).toContain("Set-Location -LiteralPath '/workspace'");
@@ -175,6 +205,7 @@ describe('terminal shell initialization', () => {
       }
       const profile = `export PATH=${quoteShell(shadowDir)}:/usr/bin:/bin
 export MOSS_NODE_PATH=/other/node MOSS_PYTHON_PATH=/other/python
+export ANTHROPIC_MODEL=old-model ANTHROPIC_SMALL_FAST_MODEL=old-fast
 alias moss_test_alias='echo user-shell-ready'
 cd "$HOME"
 printf 'profile-diagnostic-visible\\n' >&2
@@ -183,6 +214,7 @@ printf 'profile-diagnostic-visible\\n' >&2
       writeFileSync(path.join(root, '.bash_profile'), '. "$HOME/.bashrc"\n');
       const cliPath = path.join(root, 'report.cjs');
       writeFileSync(cliPath, `console.log(JSON.stringify({args:process.argv.slice(2),cwd:process.cwd(),home:process.env.HOME,
+        model:process.env.ANTHROPIC_MODEL,fastModel:process.env.ANTHROPIC_SMALL_FAST_MODEL,
         node:process.env.MOSS_NODE_PATH,python:process.env.MOSS_PYTHON_PATH,path:process.env.PATH,
         prefix:process.env.npm_config_prefix,diagnostic:process.env.DIAGNOSTIC_MARKER,zdotdir:process.env.ZDOTDIR}));`);
       const launch = buildTerminalLaunch({
@@ -204,6 +236,8 @@ printf 'profile-diagnostic-visible\\n' >&2
         expect(report.path.split(':').slice(0, 2)).toEqual([nodeDir, pythonDir]);
         expect(report.node).toBe(path.join(nodeDir, 'node'));
         expect(report.python).toBe(path.join(pythonDir, 'python3'));
+        expect(report.model).toBe(options.modelSettings.model);
+        expect(report.fastModel).toBe(options.modelSettings.fastModel);
         expect(report.prefix).toBe('/pnpm/global/node');
         expect(report.diagnostic).toBe('keep-me');
         expect(report.zdotdir).toBeUndefined();

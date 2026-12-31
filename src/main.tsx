@@ -89,7 +89,7 @@ import { getWorktreePaths } from './utils/getWorktreePaths.js';
 import { safeParseJSON } from './utils/json.js';
 import { logError } from './utils/log.js';
 import { getModelDeprecationWarning } from './utils/model/deprecation.js';
-import { getDefaultMainLoopModel, getStartupModel, normalizeModelStringForAPI, parseUserSpecifiedModel } from './utils/model/model.js';
+import { getDefaultMainLoopModel, getStartupModel, ModelConfigurationError, normalizeModelStringForAPI, parseUserSpecifiedModel } from './utils/model/model.js';
 import { ensureModelStringsInitialized } from './utils/model/modelStrings.js';
 import { PERMISSION_MODES } from './utils/permissions/PermissionMode.js';
 import { initializeToolPermissionContext, initialPermissionModeFromCLI, parseToolListFromCLI } from './utils/permissions/permissionSetup.js';
@@ -1332,7 +1332,15 @@ async function run(): Promise<CommanderCommand> {
     setMainLoopModelOverride(effectiveModel);
 
     // Compute resolved model for hooks (use user-specified model at launch)
-    const { setting: initialMainLoopModel, resolved: resolvedInitialModel, override: printModel, restricted } = getStartupModel();
+    let startupModel;
+    try {
+      startupModel = getStartupModel();
+    } catch (error) {
+      if (!(error instanceof ModelConfigurationError)) throw error;
+      writeToStderr(`${error.message}\n`);
+      process.exit(1);
+    }
+    const { setting: initialMainLoopModel, resolved: resolvedInitialModel, override: printModel, restricted } = startupModel;
     setInitialMainLoopModel(initialMainLoopModel);
     let advisorModel: string | undefined;
     if (isAdvisorEnabled()) {

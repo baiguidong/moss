@@ -9076,6 +9076,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
       const launch = buildTerminalLaunch({
         action,
         session: sessionRecord,
+        modelSettings: terminalModelSettings,
         extensions,
         transcriptPath: action === 'resume' ? getLocalSessionTranscriptPath(sessionRecord) : null,
         cliPath: app.isPackaged
