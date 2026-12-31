@@ -37,6 +37,22 @@ import { isEnvDefinedFalsy, isEnvTruthy } from './envUtils.js'
 import { jsonStringify } from './slowOperations.js'
 import { zodToJsonSchema } from './zodToJsonSchema.js'
 
+// A native App's localized name is absent from the deferred tool list. Give
+// a lookup hint only on explicit mentions, without loading its schema.
+export function mentionedNativeTools(
+  text: string,
+  tools: Tools,
+  deferred: ReadonlySet<string>,
+  discovered: ReadonlySet<string>,
+): string[] {
+  return tools.flatMap(tool => {
+    const label = tool.appInfo?.appDisplayName?.trim()
+    if (!tool.requiresInteractiveMainSession || !label || !text.includes(label) ||
+        !deferred.has(tool.name) || discovered.has(tool.name)) return []
+    return [tool.name]
+  })
+}
+
 /**
  * Default percentage of context window at which to auto-enable tool search.
  * When MCP tool descriptions exceed this percentage (in tokens), tool search is enabled.
