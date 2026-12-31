@@ -18,6 +18,7 @@ import { getErrnoCode } from './errors.js'
 import { isProcessRunning } from './genericProcessUtils.js'
 import { safeParseJSON } from './json.js'
 import { lazySchema } from './lazySchema.js'
+import { lock as lockFile } from './lockfile.js'
 import { jsonStringify } from './slowOperations.js'
 
 const LOCK_FILE_REL = join('.moss', 'scheduled_tasks.lock')
@@ -42,7 +43,7 @@ export type SchedulerLockOptions = {
   lockIdentity?: string
 }
 
-let unregisterCleanup: (() => void) | undefined
+const cleanups = new Map<string, () => void>()
 // Suppress repeat "held by X" log lines when polling a live owner.
 let lastBlockedBy: string | undefined
 
@@ -90,11 +91,28 @@ async function tryCreateExclusive(
   }
 }
 
-function registerLockCleanup(opts?: SchedulerLockOptions): void {
-  unregisterCleanup?.()
-  unregisterCleanup = registerCleanup(async () => {
+function registerLockCleanup(opts: SchedulerLockOptions): void {
+  const path = getLockPath(opts.dir)
+  cleanups.get(path)?.()
+  cleanups.set(path, registerCleanup(async () => {
     await releaseSchedulerLock(opts)
+  }))
+}
+
+// Serialize read/check/unlink as well as creation. Otherwise two contenders
+// recovering a stale PID can unlink the lease the other just acquired.
+async function withLeaseUpdate<T>(dir: string, update: () => Promise<T>): Promise<T> {
+  const path = getLockPath(dir)
+  await mkdir(dirname(path), { recursive: true })
+  const release = await lockFile(path, {
+    realpath: false,
+    retries: { retries: 10, minTimeout: 10, maxTimeout: 100 },
   })
+  try {
+    return await update()
+  } finally {
+    await release()
+  }
 }
 
 /**
@@ -111,11 +129,15 @@ function registerLockCleanup(opts?: SchedulerLockOptions): void {
 export async function tryAcquireSchedulerLock(
   opts?: SchedulerLockOptions,
 ): Promise<boolean> {
-  const dir = opts?.dir
+  const dir = opts?.dir ?? getProjectRoot()
   // "sessionId" in the lock file is really just a stable owner key. REPL
   // uses getSessionId(); daemon callers supply their own UUID. PID remains
   // the liveness signal regardless.
   const sessionId = opts?.lockIdentity ?? getSessionId()
+  return withLeaseUpdate(dir, () => acquireLease(dir, sessionId))
+}
+
+async function acquireLease(dir: string, sessionId: string): Promise<boolean> {
   const lock: SchedulerLock = {
     sessionId,
     pid: process.pid,
@@ -124,7 +146,7 @@ export async function tryAcquireSchedulerLock(
 
   if (await tryCreateExclusive(lock, dir)) {
     lastBlockedBy = undefined
-    registerLockCleanup(opts)
+    registerLockCleanup({ dir, lockIdentity: sessionId })
     logForDebugging(
       `[ScheduledTasks] acquired scheduler lock (PID ${process.pid})`,
     )
@@ -133,16 +155,8 @@ export async function tryAcquireSchedulerLock(
 
   const existing = await readLock(dir)
 
-  // Already ours (idempotent). After --resume the session ID is restored
-  // but the process has a new PID — update the lock file so other sessions
-  // see a live PID and don't steal it.
-  if (existing?.sessionId === sessionId) {
-    if (existing.pid !== process.pid) {
-      await writeFile(getLockPath(dir), jsonStringify(lock))
-      registerLockCleanup(opts)
-    }
-    return true
-  }
+  // --resume can open the same session in two live processes.
+  if (existing?.sessionId === sessionId && existing.pid === process.pid) return true
 
   // Corrupt or unparseable — treat as stale.
   // Another live session — blocked.
@@ -165,7 +179,7 @@ export async function tryAcquireSchedulerLock(
   await unlink(getLockPath(dir)).catch(() => {})
   if (await tryCreateExclusive(lock, dir)) {
     lastBlockedBy = undefined
-    registerLockCleanup(opts)
+    registerLockCleanup({ dir, lockIdentity: sessionId })
     return true
   }
   // Another session won the recovery race.
@@ -178,18 +192,16 @@ export async function tryAcquireSchedulerLock(
 export async function releaseSchedulerLock(
   opts?: SchedulerLockOptions,
 ): Promise<void> {
-  unregisterCleanup?.()
-  unregisterCleanup = undefined
-  lastBlockedBy = undefined
-
-  const dir = opts?.dir
+  const dir = opts?.dir ?? getProjectRoot()
   const sessionId = opts?.lockIdentity ?? getSessionId()
-  const existing = await readLock(dir)
-  if (!existing || existing.sessionId !== sessionId) return
-  try {
-    await unlink(getLockPath(dir))
+  await withLeaseUpdate(dir, async () => {
+    const existing = await readLock(dir)
+    if (existing?.sessionId !== sessionId || existing.pid !== process.pid) return
+    const path = getLockPath(dir)
+    cleanups.get(path)?.()
+    cleanups.delete(path)
+    lastBlockedBy = undefined
+    await unlink(path)
     logForDebugging('[ScheduledTasks] released scheduler lock')
-  } catch {
-    // Already gone.
-  }
+  }).catch(e => logForDebugging(`[ScheduledTasks] failed to release scheduler lock: ${e}`))
 }

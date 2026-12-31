@@ -12,6 +12,7 @@ import { CronDeleteTool } from '../tools/ScheduleCronTool/CronDeleteTool.js'
 import { runWithCwdOverride } from './cwd.js'
 import { cronToHuman } from './cron.js'
 import { createCronScheduler } from './cronScheduler.js'
+import { releaseSchedulerLock, tryAcquireSchedulerLock } from './cronTasksLock.js'
 import * as cronTasks from './cronTasks.js'
 
 test('cron descriptions do not promise intervals longer than the field cycle', () => {
@@ -37,6 +38,54 @@ async function setup() {
   )
   return { root, file, scope }
 }
+
+test('resuming a session cannot take or release a living process’s project schedule', async () => {
+  const { root } = await setup()
+  const opts = { dir: root, lockIdentity: 'shared-session' }
+  const file = join(root, '.moss', 'scheduled_tasks.lock')
+  await mkdir(join(root, '.moss'))
+  const owner = { sessionId: opts.lockIdentity, pid: process.ppid, acquiredAt: 1 }
+  await writeFile(file, JSON.stringify(owner))
+  expect(await tryAcquireSchedulerLock(opts)).toBe(false)
+  await releaseSchedulerLock(opts)
+  expect(JSON.parse(await readFile(file, 'utf8'))).toEqual(owner)
+  await writeFile(file, JSON.stringify({ ...owner, pid: 0 }))
+  expect(await tryAcquireSchedulerLock(opts)).toBe(true)
+  expect(await tryAcquireSchedulerLock(opts)).toBe(true)
+  await releaseSchedulerLock(opts)
+  await expect(access(file)).rejects.toThrow()
+})
+
+test('only the project scheduler owner announces and removes missed one-shots', async () => {
+  const { root } = await setup()
+  const opts = { dir: root, lockIdentity: 'first' }
+  expect(await tryAcquireSchedulerLock(opts)).toBe(true)
+  const task = { id: 'past', cron: '* * * * *', prompt: 'reminder', createdAt: Date.now() - 600_000 }
+  const file = getCronFilePath(root)
+  const body = JSON.stringify({ tasks: [task] })
+  await writeFile(file, body)
+  const notices: string[] = []
+  const scheduler = createCronScheduler({
+    dir: root, lockIdentity: 'second', isLoading: () => false,
+    onFire: prompt => notices.push(prompt),
+    onMissed: tasks => notices.push(...tasks.map(t => t.id)),
+  })
+  const timers = spyOn(globalThis, 'setInterval')
+  try {
+    scheduler.start()
+    for (let i = 0; !timers.mock.calls.some(([fn]) => fn.name === 'check') && i < 200; i++) {
+      await new Promise(resolve => setTimeout(resolve, 5))
+    }
+    expect(timers.mock.calls.some(([fn]) => fn.name === 'check')).toBe(true)
+    await new Promise(resolve => setTimeout(resolve, 25))
+    expect(notices).toEqual([])
+    expect(await readFile(file, 'utf8')).toBe(body)
+  } finally {
+    timers.mockRestore()
+    scheduler.stop()
+    await releaseSchedulerLock(opts)
+  }
+})
 
 for (const fails of [false, true]) {
   test(`one-shot jobs do not repeat when delivery ${fails ? 'throws' : 'succeeds'} and the watcher stays silent`, async () => {

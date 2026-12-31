@@ -8,8 +8,10 @@
 
 import type { FSWatcher } from 'chokidar'
 import {
+  getProjectRoot,
   getScheduledTasksEnabled,
   getSessionCronTasks,
+  getSessionId,
   removeSessionCronTasks,
   setScheduledTasksEnabled,
 } from '../bootstrap/state.js'
@@ -126,7 +128,11 @@ export function createCronScheduler(
     getJitterConfig,
     isKilled,
   } = options
-  const lockOpts = dir || lockIdentity ? { dir, lockIdentity } : undefined
+  // /clear and /resume change the session id while this scheduler is alive.
+  const lockOpts = {
+    dir: dir ?? getProjectRoot(),
+    lockIdentity: lockIdentity ?? getSessionId(),
+  }
 
   // File-backed tasks only. Session tasks (durable: false) are NOT loaded
   // here — they can be added/removed mid-session with no file event, so
@@ -161,7 +167,7 @@ export function createCronScheduler(
     // Recurring tasks are NOT surfaced or deleted — check() handles them
     // correctly (fires on first tick, reschedules forward). Only one-shot
     // missed tasks need user input (run once now, or discard forever).
-    if (!initial) return
+    if (!initial || !isOwner) return
 
     const now = Date.now()
     const missed = findMissedTasks(next, now).filter(
@@ -409,11 +415,13 @@ export function createCronScheduler(
               return
             }
             if (owned) {
-              isOwner = true
               if (lockProbeTimer) {
                 clearInterval(lockProbeTimer)
                 lockProbeTimer = null
               }
+              isOwner = true
+              tasks = []
+              void load(true)
             }
           })
           .catch(e => logForDebugging(String(e), { level: 'error' }))
@@ -421,7 +429,7 @@ export function createCronScheduler(
       lockProbeTimer.unref?.()
     }
 
-    void load(true)
+    if (isOwner) void load(true)
 
     const path = getCronFilePath(dir)
     watcher = chokidar.watch(path, {
