@@ -116,6 +116,15 @@ test('remote connections distinguish forbidden responses from server failures', 
         return ['http-forbidden', 'sse-forbidden', 'http-unauthorized', 'sse-unauthorized']
           .every(name => cache.includes(name))
       })
+      // Reconfiguring a cached name with an explicit credential must reach
+      // the server. A second rejection is not a request to log in via OAuth.
+      for (const credentials of [
+        { headersHelper: `printf '%s' '{"authorization":"Bearer fixture"}'` },
+        { headers: { Authorization: 'Bearer fixture' } },
+      ]) {
+        const { clients } = await prefetchAllMcpResources({ gated: { ...authConfig, ...credentials } })
+        expect(clients[0]?.type).toBe('failed')
+      }
     })
   } finally {
     setIsInteractive(interactive)
@@ -267,6 +276,90 @@ test('SSE disconnect rejects the pending call and negotiates a fresh endpoint on
     await rm(root, { recursive: true, force: true })
   }
 })
+
+test('HTTP MCP refreshes rejected helper authorization once, without OAuth or replaying RPC errors', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'moss-mcp-helper-'))
+  const owner = session(root)
+  const helper = path.join(root, 'headers.cjs')
+  const count = path.join(root, 'count')
+  await writeFile(helper, `
+    const fs = require('node:fs')
+    const file = ${JSON.stringify(count)}
+    const n = fs.existsSync(file) ? Number(fs.readFileSync(file)) + 1 : 1
+    fs.writeFileSync(file, String(n))
+    console.log(JSON.stringify({authorization: 'Bearer fixture-' + n, 'X-Generation': String(n)}))
+  `)
+  let discovery = 0
+  const calls: (string | undefined)[][] = []
+  const server = createServer(async (req, res) => {
+    if (req.url !== '/mcp') { discovery++; res.writeHead(404).end(); return }
+    if (req.method !== 'POST') { res.writeHead(405).end(); return }
+    let raw = ''
+    for await (const chunk of req) raw += chunk
+    const { id, method, params } = JSON.parse(raw)
+    if (id == null) { res.writeHead(202).end(); return }
+    const reply = (result: object) => {
+      res.writeHead(200, { 'Content-Type': 'application/json' })
+      res.end(JSON.stringify({ jsonrpc: '2.0', id, result }))
+    }
+    if (method === 'initialize') return reply({
+      protocolVersion: params.protocolVersion, serverInfo: { name: 'fixture', version: '1' }, capabilities: { tools: {} },
+    })
+    if (method === 'tools/list') return reply({
+      tools: ['refresh', 'always', 'rpc', 'ok'].map(name => ({ name, inputSchema: { type: 'object', properties: {} } })),
+    })
+    if (method !== 'tools/call') return reply({})
+    calls.push([params.name, req.headers.authorization, req.headers['x-generation'] as string, req.headers['x-hold'] as string])
+    if (params.name === 'rpc') {
+      res.writeHead(200, { 'Content-Type': 'application/json' })
+      res.end(JSON.stringify({ jsonrpc: '2.0', id, error: { code: 401, message: 'RPC error' } }))
+      return
+    }
+    if (params.name === 'always' || (params.name === 'refresh' && req.headers.authorization !== 'Bearer fixture-2')) {
+      res.writeHead(params.name === 'always' ? 403 : 401).end()
+      return
+    }
+    reply({ content: [{ type: 'text', text: 'completed' }] })
+  })
+  try {
+    server.listen(0, '127.0.0.1')
+    await once(server, 'listening')
+    const addr = server.address()
+    if (!addr || typeof addr === 'string') throw new Error('Expected local TCP server')
+    await owner.run(async () => {
+      const client = await connectToServer('helper', {
+        type: 'http', url: `http://127.0.0.1:${addr.port}/mcp`, scope: 'dynamic',
+        headersHelper: `node "${helper}"`, headers: { 'X-Hold': 'yes', Authorization: 'Bearer static' },
+      }) as ConnectedMCPServer
+      const catalog = await fetchToolsForClient(client)
+      const invoke = (key: string, abortController = new AbortController()) => catalog.find(t => t.name.endsWith(key))!.call(
+        {}, { abortController } as any, undefined as any, { message: { content: [] } } as any,
+      )
+      const stopped = new AbortController()
+      stopped.abort()
+      await expect(invoke('refresh', stopped)).rejects.toThrow()
+      await invoke('refresh')
+      await invoke('ok')
+      await expect(invoke('rpc')).rejects.toThrow()
+      await expect(invoke('always')).rejects.toThrow()
+      expect(calls).toEqual([
+        ['refresh', 'Bearer fixture-1', '1', 'yes'],
+        ['refresh', 'Bearer fixture-2', '2', 'yes'],
+        ['ok', 'Bearer fixture-2', '2', 'yes'],
+        ['rpc', 'Bearer fixture-2', '2', 'yes'],
+        ['always', 'Bearer fixture-2', '2', 'yes'],
+        ['always', 'Bearer fixture-3', '3', 'yes'],
+      ])
+      expect(discovery).toBe(0)
+      expect(await readFile(count, 'utf8')).toBe('3')
+    })
+  } finally {
+    await owner.dispose()
+    server.closeAllConnections()
+    server.close()
+    await rm(root, { recursive: true, force: true })
+  }
+}, 15000)
 
 test('HTTP MCP only replays ambiguous calls for read-only or idempotent tools', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'moss-mcp-retry-'))

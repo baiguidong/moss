@@ -193,6 +193,10 @@ class McpSessionExpiredError extends Error {
   }
 }
 
+// Only the HTTP transport can establish that the server rejected a call
+// before running it. A tool's JSON-RPC error with the same code cannot.
+class McpHelperRejectedError extends Error {}
+
 /**
  * Thrown when an MCP tool returns `isError: true`. Carries the result's `_meta`
  * so SDK consumers can still receive it — per the MCP spec, `_meta` is on the
@@ -683,6 +687,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
     // OAuth discovery can replace the initial 401 with a metadata error.
     // Only the configured endpoint can set or clear this challenge.
     let authChallenge = false
+    let authorizationSource: 'static' | 'helper' | undefined
     let initializeRejected = false
     let eventStreamOpens = 0
     let lastEventStreamOpen = 0
@@ -699,6 +704,14 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         lastEventStreamOpen = performance.now()
       }
       const response = await fetch(url, init)
+      if (
+        authorizationSource === 'helper' && (response.status === 401 || response.status === 403) &&
+        init?.method === 'POST' && typeof init.body === 'string' &&
+        jsonParse(init.body)?.method === 'tools/call'
+      ) {
+        await response.body?.cancel().catch(() => {})
+        throw new McpHelperRejectedError(`MCP server "${name}" rejected headersHelper authorization (HTTP ${response.status})`)
+      }
       if (
         (serverRef.type === 'http' || serverRef.type === 'sse') &&
         new URL(url).href === new URL(serverRef.url).href
@@ -734,11 +747,13 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         const authProvider = new McpAuthProvider(name, serverRef)
 
         // Get combined headers (static + dynamic)
-        const combinedHeaders = await getMcpServerHeaders(name, serverRef)
+        const resolved = await getMcpServerHeaders(name, serverRef)
+        const combinedHeaders = resolved.headers
+        authorizationSource = resolved.authorizationSource
 
         // Use the auth provider with SSEClientTransport
         const transportOptions: SSEClientTransportOptions = {
-          authProvider,
+          authProvider: authorizationSource ? undefined : authProvider,
           // Use fresh timeout per request to avoid stale AbortSignal bug.
           // Step-up detection wraps innermost so the 403 is seen before the
           // SDK's handler calls auth() → tokens().
@@ -762,7 +777,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
           fetch: async (url: string | URL, init?: RequestInit) => {
             // Get auth headers from the auth provider
             const authHeaders: Record<string, string> = {}
-            const tokens = await authProvider.tokens()
+            const tokens = !authorizationSource && await authProvider.tokens()
             if (tokens) {
               authHeaders.Authorization = `Bearer ${tokens.access_token}`
             }
@@ -855,7 +870,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
           `Initializing WebSocket transport to ${serverOrigin}`,
         )
 
-        const combinedHeaders = await getMcpServerHeaders(name, serverRef)
+        const { headers: combinedHeaders } = await getMcpServerHeaders(name, serverRef)
 
         const tlsOptions = getWebSocketTLSOptions()
         const wsHeaders = {
@@ -914,14 +929,16 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         const authProvider = new McpAuthProvider(name, serverRef)
 
         // Get combined headers (static + dynamic)
-        const combinedHeaders = await getMcpServerHeaders(name, serverRef)
+        const resolved = await getMcpServerHeaders(name, serverRef)
+        const combinedHeaders = resolved.headers
+        authorizationSource = resolved.authorizationSource
 
         // Check if this server has stored OAuth tokens. If so, the SDK's
         // authProvider will set Authorization — don't override with the
         // session ingress token (SDK merges requestInit AFTER authProvider).
         // Proxied MCP URLs have no stored OAuth, so they still
         // get the ingress token. See PR #24454 discussion.
-        const hasOAuthTokens = !!(await authProvider.tokens())
+        const hasOAuthTokens = !authorizationSource && !!(await authProvider.tokens())
 
         // Use the auth provider with StreamableHTTPClientTransport
         const proxyOptions = getProxyFetchOptions()
@@ -931,7 +948,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         )
 
         const transportOptions: StreamableHTTPClientTransportOptions = {
-          authProvider,
+          authProvider: authorizationSource ? undefined : authProvider,
           // Use fresh timeout per request to avoid stale AbortSignal bug.
           // Step-up detection wraps innermost so the 403 is seen before the
           // SDK's handler calls auth() → tokens().
@@ -956,7 +973,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
           `HTTP transport options: ${jsonStringify({
             url: serverOrigin,
             headerNames: Object.keys(transportOptions.requestInit?.headers ?? {}),
-            hasAuthProvider: !!authProvider,
+            hasAuthProvider: !!transportOptions.authProvider,
             timeoutMs: MCP_REQUEST_TIMEOUT_MS,
           })}`,
         )
@@ -1141,11 +1158,11 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         if (serverRef.type === 'http' || serverRef.type === 'sse') {
           const detail = connectionErrorMessage(error, serverRef)
           logMCPDebug(name, `${serverRef.type.toUpperCase()} connection failed after ${elapsed}ms: ${detail}`)
-          if (
+          if (!authorizationSource && (
             error instanceof UnauthorizedError ||
             (authChallenge && !controls.signal.aborted) ||
             ((error instanceof SseError || error instanceof StreamableHTTPError) && error.code === 403)
-          ) {
+          )) {
             return handleRemoteAuthFailure(name, serverRef, serverRef.type)
           }
           // Older HTTP+SSE servers reject the initial POST. Keep the original
@@ -1809,7 +1826,9 @@ export const fetchToolsForClient = memoizeWithLRU(
               const MAX_SESSION_RETRIES = context.toolDraftConfirmed ? 0 : 1
               for (let attempt = 0; ; attempt++) {
                 try {
+                  context.abortController.signal.throwIfAborted()
                   const connectedClient = await ensureConnectedClient(client)
+                  context.abortController.signal.throwIfAborted()
                   const latest = liveCatalogs.get(connectedClient.client)?.snapshot?.result.tools.find(item => item.name === tool.name)
                   // The model-facing schema can differ from the server's original oneOf/anyOf.
                   if (latest && catalogRevision(recursivelySanitizeUnicode(latest)) !== catalogRevision(source) || (!latest && liveCatalogs.get(connectedClient.client)?.snapshot)) {
@@ -1864,6 +1883,11 @@ export const fetchToolsForClient = memoizeWithLRU(
                     }),
                   }
                 } catch (error) {
+                  if (error instanceof McpHelperRejectedError && attempt < MAX_SESSION_RETRIES &&
+                      !context.abortController.signal.aborted) {
+                    await clearServerCache(client.name, client.config)
+                    continue
+                  }
                   // Do not repeat a possible write after losing the response.
                   if (
                     error instanceof McpSessionExpiredError &&
@@ -2274,9 +2298,10 @@ export async function getMcpToolsCommandsAndResources(
       // discovery, and print mode awaits the whole batch (main.tsx:3503).
       if (
         (config.type === 'http' || config.type === 'sse') &&
-        ((await isMcpAuthCached(name)) ||
-          ((config.type === 'http' || config.type === 'sse') &&
-            hasMcpDiscoveryButNoToken(name, config)))
+        // A new explicit credential can resolve an earlier OAuth challenge.
+        !config.headersHelper &&
+        !Object.keys(config.headers ?? {}).some(key => key.toLowerCase() === 'authorization') &&
+        ((await isMcpAuthCached(name)) || hasMcpDiscoveryButNoToken(name, config))
       ) {
         logMCPDebug(name, `Skipping connection (cached needs-auth)`)
         onConnectionAttempt({

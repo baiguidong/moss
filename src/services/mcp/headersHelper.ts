@@ -143,14 +143,28 @@ export async function getMcpHeadersFromHelper(
 export async function getMcpServerHeaders(
   serverName: string,
   config: McpSSEServerConfig | McpHTTPServerConfig | McpWebSocketServerConfig,
-): Promise<Record<string, string>> {
+): Promise<{
+  headers: Record<string, string>
+  authorizationSource?: 'helper' | 'static'
+}> {
   const staticHeaders = config.headers || {}
   const dynamicHeaders =
     (await getMcpHeadersFromHelper(serverName, config)) || {}
 
-  // Dynamic headers override static headers if both are present
-  return {
-    ...staticHeaders,
-    ...dynamicHeaders,
+  // Normalize the name before merging. Fetch otherwise joins differently
+  // cased Authorization values instead of replacing the static credential.
+  const headers = { ...staticHeaders, ...dynamicHeaders }
+  const authorization = (values: Record<string, string>) =>
+    Object.keys(values).find(key => key.toLowerCase() === 'authorization')
+  const helperKey = authorization(dynamicHeaders)
+  const key = helperKey ?? authorization(staticHeaders)
+  if (key) {
+    const value = headers[key]!
+    for (const name of Object.keys(headers)) {
+      if (name.toLowerCase() === 'authorization') delete headers[name]
+    }
+    headers.Authorization = value
+    return { headers, authorizationSource: helperKey ? 'helper' : 'static' }
   }
+  return { headers }
 }
