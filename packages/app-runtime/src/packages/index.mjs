@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import fsp from 'node:fs/promises'
 import path from 'node:path'
 import { createHash, randomUUID, verify as verifySignature } from 'node:crypto'
+import { isDeepStrictEqual } from 'node:util'
 import semver from 'semver'
 import { validateSourcePackage } from './source.mjs'
 import { readMcpAppConfig } from './mcp-app.mjs'
@@ -35,18 +36,22 @@ function deepFreeze(value) {
   return Object.freeze(value)
 }
 
-function canonicalChecksums(checksums) {
-  return Object.fromEntries(Object.entries(checksums || {}).sort(([left], [right]) => left.localeCompare(right)))
-}
+// Match the official v1 release builder, independent of the desktop locale.
+const compareSignaturePaths = new Intl.Collator('en-US').compare
 
 export function createAppSignaturePayload(manifest, checksums, metadata) {
+  const entries = Object.entries(checksums || {}).sort(([left], [right]) => compareSignaturePaths(left, right))
+  return encodeSignaturePayload(manifest, Object.fromEntries(entries), metadata)
+}
+
+function encodeSignaturePayload(manifest, checksums, metadata) {
   return Buffer.from(JSON.stringify({
     schemaVersion: 1,
     appId: manifest.id,
     version: manifest.version,
     publisherId: metadata.publisherId,
     keyId: metadata.keyId,
-    checksums: canonicalChecksums(checksums),
+    checksums,
   }), 'utf8')
 }
 
@@ -105,12 +110,13 @@ async function validatePackageSignature(root, manifest, checksums, options) {
   }
   let valid = false
   try {
-    valid = verifySignature(
-      null,
-      createAppSignaturePayload(manifest, checksums, raw),
-      publicKey,
-      signature,
-    )
+    const payload = createAppSignaturePayload(manifest, checksums, raw)
+    valid = verifySignature(null, payload, publicKey, signature)
+    if (!valid) {
+      // Older v1 publishers wrote checksums.json in their own locale's signing order.
+      const published = encodeSignaturePayload(manifest, checksums, raw)
+      valid = !published.equals(payload) && verifySignature(null, published, publicKey, signature)
+    }
   } catch {}
   if (!valid) throw new AppServiceError(APP_ERROR_CODES.integrityFailed, 'App package signature verification failed')
   return Object.freeze({
@@ -340,7 +346,8 @@ export async function validateAppPackage(packageRoot, options = {}) {
       throw new AppServiceError(APP_ERROR_CODES.integrityFailed, `Checksum mismatch: ${relativePath}`)
     }
   }
-  const trust = await validatePackageSignature(root, manifest, actualChecksums, options)
+  // Every name and digest matched above. Preserve the publisher's original key order.
+  const trust = await validatePackageSignature(root, manifest, declaredChecksums, options)
   await validateSourcePackage(root, { required: options.requireSource === true || Boolean(manifest.mcpApp && files.some(file => file.relativePath.startsWith('source/'))) })
   return deepFreeze({ root, manifest, checksums: actualChecksums, files, trust })
 }
@@ -486,7 +493,7 @@ export class AppPackageStore {
     if (fs.existsSync(destination)) {
       const source = await validateAppPackage(sourceDir, validationOptions)
       const current = await this.get(manifest.id, manifest.version)
-      if (JSON.stringify(current.checksums) !== JSON.stringify(source.checksums)) {
+      if (!isDeepStrictEqual(current.checksums, source.checksums)) {
         throw new AppServiceError(APP_ERROR_CODES.integrityFailed, 'An immutable App version already exists with different contents')
       }
       return { ...current, installed: false }
@@ -511,7 +518,7 @@ export class AppPackageStore {
       } catch (error) {
         if (!fs.existsSync(destination)) throw error
         const current = await this.get(manifest.id, manifest.version)
-        if (JSON.stringify(current.checksums) !== JSON.stringify(staged.checksums)) {
+        if (!isDeepStrictEqual(current.checksums, staged.checksums)) {
           throw new AppServiceError(APP_ERROR_CODES.integrityFailed, 'An immutable App version was installed concurrently with different contents')
         }
         return { ...current, installed: false }

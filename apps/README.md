@@ -9,9 +9,10 @@ Moss 主仓库通过 [`builtin-apps.json`](../packages/app-sdk/src/builtin-apps.
 
 本地验证可用 `--local-archive=moss.buddy=/absolute/path.zip` 替换指定版本的 ZIP。
 
-首次启动使用普通 App 安装流程提供内置 App。既有安装、停用和卸载决定会保留；
-应用管理页可恢复已卸载的内置 App。Moss 升级不会覆盖用户已有的 App 版本。
-应用市场仍用于安装其他 App 和更新 App。
+安装准备阶段或新版首次启动时，Moss 会在加载应用市场前同步内置 App。
+如果随包版本更新，原有内置版本通过完整性检查后会自动升级，保留停用状态和用户设置。
+同步失败会保留原版，下次启动再试。已卸载、主动回退、本地修改或从市场单独安装的版本不会被自动覆盖。
+可在应用管理页恢复已卸载的内置 App，也可从应用市场手动更新。
 
 App 及其 Backend 安装后默认启用。Host API 契约见
 `ui/docs/app-host-capability-api.md`，安装、进程和数据模型见 `ui/docs/app-runtime.md`。

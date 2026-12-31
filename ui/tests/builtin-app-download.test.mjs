@@ -8,7 +8,7 @@ import JSZip from 'jszip'
 import { createBuiltinDownloader, selectBuiltinVersion, stageBuiltinArchive } from '../scripts/download-builtin-app.mjs'
 import { prepareBuiltinApps } from '../scripts/prepare-builtin-apps.mjs'
 import { attachSourcePackage } from '../../packages/app-runtime/src/packages/source.mjs'
-import { createAppSignaturePayload, writePackageChecksums } from '../../packages/app-runtime/src/packages/index.mjs'
+import { AppPackageStore, createAppSignaturePayload, writePackageChecksums } from '../../packages/app-runtime/src/packages/index.mjs'
 
 test('only the pinned version is selected; missing and incompatible releases fail without fallback', () => {
   const version = (value, hostApi = '^3.6.0', platforms = ['darwin-arm64']) => ({ version: value, hostApi, platforms, artifact: {} })
@@ -21,7 +21,7 @@ test('only the pinned version is selected; missing and incompatible releases fai
   assert.throws(() => selectBuiltinVersion(detail, 'darwin-arm64', '^1.0.0'), /exact builtin App version/)
 })
 
-async function fixture(t) {
+async function fixture(t, { instructions = 'instructions', legacyLocale } = {}) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-builtin-download-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   const pkg = path.join(root, 'package'), source = path.join(root, 'source'), output = path.join(root, 'output')
@@ -29,6 +29,7 @@ async function fixture(t) {
   const manifest = { schemaVersion: 2, id: 'moss.buddy', version: '1.0.0', displayName: 'Buddy', hostApi: '^3.22.0', publisher: { id: 'moss', name: 'Moss' }, permissions: [], ui: { entry: 'index.html' }, navigation: { location: 'details' } }
   for (const dir of [pkg, source]) await fs.writeFile(path.join(dir, 'app.moss.json'), JSON.stringify(manifest))
   await fs.writeFile(path.join(pkg, 'index.html'), '<h1>Buddy</h1>')
+  await fs.writeFile(path.join(pkg, '\u5b89\u88c5\u8bf4\u660e.txt'), instructions)
   await fs.writeFile(path.join(source, 'index.html'), '<h1>Buddy</h1>')
   await fs.writeFile(path.join(source, 'package.json'), JSON.stringify({ name: 'buddy-test', packageManager: 'npm@10.9.0', scripts: { build: 'node build.mjs' } }))
   await fs.writeFile(path.join(source, 'build.mjs'), 'console.log("build")')
@@ -36,7 +37,15 @@ async function fixture(t) {
   const checksums = await writePackageChecksums(pkg)
   const { publicKey, privateKey } = generateKeyPairSync('ed25519')
   const metadata = { schemaVersion: 1, algorithm: 'ed25519', publisherId: 'moss', keyId: 'test' }
-  await fs.writeFile(path.join(pkg, 'app-signature.json'), JSON.stringify({ ...metadata, signature: sign(null, createAppSignaturePayload(manifest, checksums, metadata), privateKey).toString('base64') }))
+  let payload = createAppSignaturePayload(manifest, checksums, metadata)
+  if (legacyLocale) {
+    const entries = Object.entries(checksums).sort(([a], [b]) => a.localeCompare(b, legacyLocale))
+    const published = Object.fromEntries(entries)
+    await fs.writeFile(path.join(pkg, 'checksums.json'), JSON.stringify(published))
+    payload = Buffer.from(JSON.stringify({ schemaVersion: 1, appId: manifest.id, version: manifest.version,
+      publisherId: metadata.publisherId, keyId: metadata.keyId, checksums: published }))
+  }
+  await fs.writeFile(path.join(pkg, 'app-signature.json'), JSON.stringify({ ...metadata, signature: sign(null, payload, privateKey).toString('base64') }))
   const zip = new JSZip()
   for (const name of await fs.readdir(pkg, { recursive: true })) if ((await fs.stat(path.join(pkg, name))).isFile()) zip.file(name.split(path.sep).join('/'), await fs.readFile(path.join(pkg, name)))
   const bytes = await zip.generateAsync({ type: 'nodebuffer' })
@@ -47,8 +56,43 @@ async function fixture(t) {
   const summary = { id: 'moss.buddy', displayName: 'Buddy', summary: 'Buddy guide', publisher: manifest.publisher, detailUrl: 'https://example.com/detail.json', latestVersion: version.version, latest: version }
   const detail = { schemaVersion: 1, ...summary, versions: [version] }
   const index = { schemaVersion: 1, catalogId: 'test', displayName: 'Test', generatedAt: new Date().toISOString(), apps: [summary] }
-  return { output, bytes, sha256, trustedPublishers, index, detail }
+  return { pkg, output, bytes, sha256, trustedPublishers, index, detail }
 }
+
+test('a signed builtin installs and retries when the desktop sorts Chinese paths differently from the publisher', async t => {
+  const compare = String.prototype.localeCompare
+  let locale = 'en-US'
+  t.mock.method(String.prototype, 'localeCompare', function (other, locales, options) {
+    return compare.call(this, other, locales ?? locale, options)
+  })
+  const { pkg, output, trustedPublishers } = await fixture(t)
+  locale = 'zh-CN'
+  // Builtin publication writes the version before activation checks the trusted publisher.
+  const first = await new AppPackageStore({ appsDir: output }).installFromDirectory(pkg)
+  assert.equal(first.installed, true)
+  assert.equal(first.trust.status, 'untrusted')
+  const store = new AppPackageStore({ appsDir: output, trustedPublishers, requireTrustedPublisher: true })
+  assert.equal((await store.get('moss.buddy', '1.0.0')).trust.status, 'trusted')
+  const retry = await store.installFromDirectory(pkg)
+  assert.equal(retry.installed, false)
+  assert.equal(retry.trust.status, 'trusted')
+
+  const changed = await fixture(t, { instructions: 'different instructions' })
+  await assert.rejects(store.installFromDirectory(changed.pkg, { trustedPublishers: changed.trustedPublishers }), /immutable App version/)
+  const signaturePath = path.join(pkg, 'app-signature.json')
+  const signature = JSON.parse(await fs.readFile(signaturePath, 'utf8'))
+  await fs.writeFile(signaturePath, JSON.stringify({ ...signature, signature: Buffer.alloc(64).toString('base64') }))
+  await assert.rejects(store.installFromDirectory(pkg), /signature verification failed/)
+})
+
+test('legacy signed releases retain the path order published in checksums.json', async t => {
+  const { pkg, output, trustedPublishers } = await fixture(t, { legacyLocale: 'zh-CN' })
+  const store = new AppPackageStore({ appsDir: output, trustedPublishers, requireTrustedPublisher: true })
+  const installed = await store.installFromDirectory(pkg)
+  assert.equal(installed.trust.status, 'trusted')
+  await fs.rm(path.join(output, 'moss.buddy', 'verification', '1.0.0.json'))
+  assert.equal((await store.get('moss.buddy', '1.0.0')).trust.status, 'trusted')
+})
 
 test('marketplace download validates identity, rebuildable source and trusted signature and preserves archive bytes', async t => {
   const f = await fixture(t), requests = []
