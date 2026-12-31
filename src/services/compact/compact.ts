@@ -63,6 +63,8 @@ import {
   getLastAssistantMessage,
   getMessagesAfterCompactBoundary,
   isCompactBoundaryMessage,
+  isSyntheticMessage,
+  isUserPrompt,
   normalizeMessagesForAPI,
 } from '../../utils/messages.js'
 import { expandPath } from '../../utils/path.js'
@@ -436,8 +438,20 @@ export async function compactConversation(
       content: compactPrompt,
     })
 
-    let messagesToSummarize = messages
-    let retryCacheSafeParams = cacheSafeParams
+    // An automatic compact can happen before the model sees the latest task.
+    // Preserve that input verbatim instead of asking a summary to reproduce it.
+    const answered = isAutoCompact ? messages.findLastIndex(m =>
+      (m.type === 'assistant' && !m.isApiErrorMessage && !isSyntheticMessage(m)) ||
+      (m.type === 'user' && m.isCompactSummary),
+    ) : -1
+    const pending = answered >= 0
+      ? messages.findIndex((m, i) => i > answered && isUserPrompt(m))
+      : -1
+    const messagesToKeep = pending >= 0 ? messages.slice(pending) : undefined
+    let messagesToSummarize = messagesToKeep ? messages.slice(0, pending) : messages
+    let retryCacheSafeParams = messagesToKeep
+      ? { ...cacheSafeParams, forkContextMessages: messagesToSummarize }
+      : cacheSafeParams
     let summaryResponse: AssistantMessage
     let summary: string | null
     let ptlAttempts = 0
@@ -622,6 +636,7 @@ export async function compactConversation(
     const truePostCompactTokenCount = roughTokenCountEstimationForMessages([
       boundaryMarker,
       ...summaryMessages,
+      ...(messagesToKeep ?? []),
       ...postCompactFileAttachments,
       ...hookMessages,
     ])
@@ -714,7 +729,12 @@ export async function compactConversation(
       .join('\n')
 
     return {
-      boundaryMarker,
+      boundaryMarker: annotateBoundaryWithPreservedSegment(
+        boundaryMarker,
+        summaryMessages.at(-1)!.uuid,
+        messagesToKeep,
+      ),
+      messagesToKeep,
       summaryMessages,
       attachments: postCompactFileAttachments,
       hookResults: hookMessages,

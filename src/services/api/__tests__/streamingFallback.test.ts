@@ -569,6 +569,8 @@ describe('independent stream recovery policy', () => {
     [400, 'ToolSearch is not supported', 2],
     [422, 'invalid request', 2],
     [400, 'prompt is too long', 1],
+    [400, 'This model’s maximum context length is 8192 tokens.', 1],
+    [400, 'context_length_exceeded', 1],
     [403, 'forbidden', 1],
   ] as const)('bounds tool search recovery for %d %s', async (status, message, count) => {
     process.env.ENABLE_TOOL_SEARCH = 'true'
@@ -582,6 +584,27 @@ describe('independent stream recovery policy', () => {
       .toEqual([['ToolSearch'], ['mcp__fixture__probe']].slice(0, count))
     expect(result.assistants).toHaveLength(1)
     expect(result.assistants[0]?.isApiErrorMessage).toBe(true)
+  })
+
+  test.each([
+    [400, 'input rejected', 'context_length_exceeded', true],
+    [400, 'invalid temperature', 'invalid_request_error', false],
+    [400, 'Context window exceeded', undefined, false],
+    [400, 'Your request exceeded the maximum context length.', undefined, true],
+    [403, 'maximum context length', undefined, false],
+  ] as const)('recognizes context overflow on %d %s', async (status, message, code, overflow) => {
+    process.env.ENABLE_TOOL_SEARCH = 'false'
+    const rejection = Response.json({
+      type: 'error', error: { type: 'invalid_request_error', message, code },
+    }, { status })
+    const result = await runQuery({}, rejection)
+    expect(result.requests).toHaveLength(1)
+    expect(result.assistants[0]?.message.content).toEqual([
+      expect.objectContaining({
+        type: 'text',
+        text: overflow ? 'Prompt is too long' : expect.not.stringContaining('Prompt is too long'),
+      }),
+    ])
   })
 
   test.each(['max_tokens', 'model_context_window_exceeded'])(

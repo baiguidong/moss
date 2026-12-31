@@ -244,6 +244,12 @@ export function isSyntheticMessage(message: Message): boolean {
   )
 }
 
+export function isUserPrompt(message: Message): boolean {
+  return message.type === 'user' && !message.isMeta && !message.isCompactSummary && !message.toolUseResult &&
+    !message.isVisibleInTranscriptOnly && !isSyntheticMessage(message) &&
+    !(Array.isArray(message.message.content) && message.message.content.some(block => block.type === 'tool_result'))
+}
+
 function isSyntheticApiErrorMessage(
   message: Message,
 ): message is AssistantMessage & { isApiErrorMessage: true } {

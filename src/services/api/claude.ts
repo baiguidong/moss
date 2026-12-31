@@ -221,6 +221,7 @@ import {
   getAssistantMessageFromError,
   getErrorMessageIfRefusal,
   isMediaSizeError,
+  isPromptTooLongError,
 } from './errors.js'
 import {
   EMPTY_USAGE,
@@ -3239,7 +3240,7 @@ async function* queryModelAttempt(
         !signal.aborted &&
         error instanceof APIError &&
         (error.status === 400 || error.status === 422) &&
-        !/prompt is too long/i.test(error.message) &&
+        !isPromptTooLongError(error) &&
         !isMediaSizeError(error.message)
       ) {
         return 'retry_without_tool_search'

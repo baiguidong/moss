@@ -41,6 +41,19 @@ export function startsWithApiErrorPrefix(text: string): boolean {
 }
 export const PROMPT_TOO_LONG_ERROR_MESSAGE = 'Prompt is too long'
 
+export function isPromptTooLongError(error: unknown): boolean {
+  if (!(error instanceof Error)) return false
+  if (/prompt is too long/i.test(error.message)) return true
+  if (!(error instanceof APIError) || ![400, 413, 422].includes(error.status ?? 0)) {
+    return false
+  }
+  // Some gateways preserve the provider's error code but replace its message.
+  const body = error.error as { code?: unknown; error?: { code?: unknown } } | undefined
+  return body?.error?.code === 'context_length_exceeded' ||
+    body?.code === 'context_length_exceeded' ||
+    /\b(?:maximum context length|context_length_exceeded)\b/i.test(error.message)
+}
+
 export function isPromptTooLongMessage(msg: AssistantMessage): boolean {
   if (!msg.isApiErrorMessage) {
     return false
@@ -422,12 +435,7 @@ export function getAssistantMessageFromError(
     })
   }
 
-  // Handle prompt too long errors (Vertex returns 413, direct API returns 400)
-  // Use case-insensitive check since Vertex returns "Prompt is too long" (capitalized)
-  if (
-    error instanceof Error &&
-    error.message.toLowerCase().includes('prompt is too long')
-  ) {
+  if (error instanceof Error && isPromptTooLongError(error)) {
     // Content stays generic (UI matches on exact string). The raw error with
     // token counts goes into errorDetails — reactive compact's retry loop
     // parses the gap from there via getPromptTooLongTokenGap.
@@ -787,12 +795,7 @@ export function classifyAPIError(error: unknown): string {
   }
 
   // Prompt/content size errors
-  if (
-    error instanceof Error &&
-    error.message
-      .toLowerCase()
-      .includes(PROMPT_TOO_LONG_ERROR_MESSAGE.toLowerCase())
-  ) {
+  if (isPromptTooLongError(error)) {
     return 'prompt_too_long'
   }
 

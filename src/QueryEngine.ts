@@ -3,7 +3,7 @@ import { TurnInputQueue, type TurnInputState } from './utils/turnInputQueue.js'
 import { attachToolSources } from './utils/toolSources.js'
 import { stripMemoryTags } from './utils/displayTags.js'
 import { toolSourceMetadata } from '../shared/tool-source.mjs'
-import { createUserMessage, getMessagesAfterCompactBoundary, isSyntheticMessage } from './utils/messages.js'
+import { createUserMessage, getMessagesAfterCompactBoundary, isSyntheticMessage, isUserPrompt } from './utils/messages.js'
 import type { CacheSafeParams } from './utils/forkedAgent.js'
 import { runIsolatedContextQuery, runSideQuestion } from './utils/sideQuestion.js'
 import { feature } from 'bun:bundle'
@@ -170,12 +170,6 @@ export type QueryEngineConfig = {
   emitAppEvent?: (event: MossAppEvent) => Promise<MossAppEventResult>
   /** Optional callback to get the latest tools, including dynamically connected MCP tools. */
   refreshTools?: () => Tools
-}
-
-function isUserPrompt(message: Message): boolean {
-  return message.type === 'user' && !message.isMeta && !message.isCompactSummary && !message.toolUseResult &&
-    !message.isVisibleInTranscriptOnly && !isSyntheticMessage(message) &&
-    !(Array.isArray(message.message.content) && message.message.content.some(block => block.type === 'tool_result'))
 }
 
 /**

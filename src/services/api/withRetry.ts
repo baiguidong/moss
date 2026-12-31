@@ -30,7 +30,7 @@ import {
   type AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
   logEvent,
 } from '../analytics/index.js'
-import { REPEATED_529_ERROR_MESSAGE } from './errors.js'
+import { isPromptTooLongError, REPEATED_529_ERROR_MESSAGE } from './errors.js'
 import { extractConnectionErrorDetails } from './errorUtils.js'
 import {
   getThinkingFallbackMode,
@@ -294,7 +294,7 @@ export async function* withRetry<T>(
       if (
         retryContext.compactMcpSchemas && error instanceof APIError &&
         (error.status === 400 || error.status === 413) &&
-        /prompt is too long/i.test(error.message) &&
+        isPromptTooLongError(error) &&
         retryContext.compactMcpSchemas()
       ) {
         maxAttempts++

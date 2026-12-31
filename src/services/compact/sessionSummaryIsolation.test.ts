@@ -152,6 +152,35 @@ describe('compaction ignores optional session summaries', () => {
 })
 
 describe('full conversation compaction', () => {
+  test('prompt overflow summarizes completed exchanges and relinks pending input without relying on the summary', async () => {
+    await session(async () => {
+      spyOn(hooks, 'executePreCompactHooks').mockResolvedValue({})
+      spyOn(hooks, 'executePostCompactHooks').mockResolvedValue({})
+      spyOn(sessionStart, 'processSessionStartHooks').mockResolvedValue([])
+      spyOn(sessionStorage, 'reAppendSessionMetadata').mockImplementation(() => {})
+      const { messages, context, cache } = fixture()
+      messages.push(createUserMessage({
+        content: [{ type: 'tool_result', tool_use_id: 'tool_a', content: 'done' }],
+      }))
+      const task = createUserMessage({ content: 'Keep this exact instruction' })
+      const extra = createUserMessage({ content: 'Additional context', isMeta: true })
+      const history = [...messages, task, extra]
+      const answer = createAssistantMessage({ content: '<summary>Old exchange only.</summary>' })
+      const fork = spyOn(forkedAgent, 'runForkedAgent').mockResolvedValue({
+        messages: [answer], totalUsage: answer.message.usage,
+      } as Awaited<ReturnType<typeof forkedAgent.runForkedAgent>>)
+      const result = await compactAfterPromptTooLong(history, context, { ...cache, forkContextMessages: history }, 'sdk')
+      expect(fork.mock.calls[0]![0].cacheSafeParams.forkContextMessages).toEqual(messages)
+      expect(result?.messagesToKeep).toEqual([task, extra])
+      expect(result?.boundaryMarker.compactMetadata?.preservedSegment).toEqual({
+        headUuid: task.uuid,
+        anchorUuid: result?.summaryMessages[0]?.uuid,
+        tailUuid: extra.uuid,
+      })
+      expect(compactor.buildPostCompactMessages(result!).filter(m => m.uuid === task.uuid)).toEqual([task])
+    })
+  })
+
   test('an exhausted output limit stops compaction before the streaming fallback', async () => {
     await session(async () => {
       spyOn(hooks, 'executePreCompactHooks').mockResolvedValue({})
