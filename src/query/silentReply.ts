@@ -12,6 +12,18 @@ type Reply = {
   isApiErrorMessage?: boolean
 }
 
+export function shouldRetryEmptyRefusal(
+  source: string,
+  request: Parameters<typeof hasToolCallInCurrentTurn>[0],
+  reply: readonly Reply[],
+): boolean {
+  return !backgroundSources.has(source) &&
+    reply.every(m => !m.isApiErrorMessage && m.message.content.every(b =>
+      b.type === 'thinking' || b.type === 'redacted_thinking' ||
+      (b.type === 'text' && !b.text.trim()),
+    )) && !hasToolCallInCurrentTurn(request, SYNTHETIC_OUTPUT_TOOL_NAME)
+}
+
 export function shouldRetrySilentReply(
   source: string,
   request: Parameters<typeof hasToolCallInCurrentTurn>[0],

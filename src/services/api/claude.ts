@@ -719,6 +719,7 @@ export type Options = {
   onStreamingFallback?: () => void
   onNonStreamingUsage?: (usage: NonNullableUsage) => void
   onIncompleteStream?: (reason: 'truncated' | 'malformed' | 'thinking_timeout') => void
+  deferEmptyRefusal?: (messages: readonly AssistantMessage[]) => boolean
   streamRecoveryExhausted?: boolean
   querySource: QuerySource
   agents: AgentDefinition[]
@@ -2619,7 +2620,7 @@ async function* queryModelAttempt(
               part.delta.stop_reason,
               options.model,
             )
-            if (refusalMessage) {
+            if (refusalMessage && !options.deferEmptyRefusal?.(newMessages)) {
               yield refusalMessage
             }
 

@@ -44,7 +44,7 @@ import {
   isPromptTooLongMessage,
 } from './services/api/errors.js'
 import { logForDebugging } from './utils/debug.js'
-import { shouldRetrySilentReply } from './query/silentReply.js'
+import { shouldRetryEmptyRefusal, shouldRetrySilentReply } from './query/silentReply.js'
 import { outputLimitReminder } from './query/outputLimit.js'
 import {
   createUserMessage,
@@ -577,6 +577,7 @@ async function* queryLoop(
     const toolUseBlocks: ToolUseBlock[] = []
     let needsFollowUp = false
     let incompleteStream: 'truncated' | 'malformed' | 'thinking_timeout' | undefined
+    let emptyRefusal = false
     let streamStopReason: string | null = null
 
     queryCheckpoint('query_setup_start')
@@ -684,6 +685,12 @@ async function* queryLoop(
               streamRecoveryExhausted: (state.streamRecoveryCount ?? 0) >= MAX_STREAM_RECOVERIES,
               onIncompleteStream: reason => {
                 incompleteStream = reason
+              },
+              deferEmptyRefusal: reply => {
+                if (silentReplyRetried || toolUseContext.abortController.signal.aborted ||
+                    !shouldRetryEmptyRefusal(querySource, messagesForQuery, reply)) return false
+                emptyRefusal = true
+                return true
               },
               onStreamingFallback: () => {
                 streamingFallbackOccured = true
@@ -1068,6 +1075,17 @@ async function* queryLoop(
 
     if (!needsFollowUp) {
       const lastMessage = assistantMessages.at(-1)
+      if (emptyRefusal && !lastMessage?.isApiErrorMessage) {
+        // Retry the original input once. A stopped thinking block does not
+        // belong in the new request or in the transcript on resume.
+        silentReplyRetried = true
+        for (const message of assistantMessages) yield { type: 'tombstone' as const, message }
+        state = {
+          ...state, messages: messagesForQuery, toolUseContext, autoCompactTracking: tracking,
+          pendingToolUseSummary: undefined, transition: { reason: 'thinking_only_retry' },
+        }
+        continue
+      }
       // A gateway can finish with tool_use before closing the input block.
       // Never replay a completed block, which may already have run.
       if (!lastMessage && streamStopReason === 'tool_use' &&

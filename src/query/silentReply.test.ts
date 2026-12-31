@@ -4,7 +4,25 @@ import {
   createAssistantMessage,
   createUserMessage,
 } from '../utils/messages.js'
-import { shouldRetrySilentReply } from './silentReply.js'
+import { shouldRetryEmptyRefusal, shouldRetrySilentReply } from './silentReply.js'
+
+test('stream refusals qualify for one identical attempt only before a visible reply or tool call', () => {
+  const thinking = createAssistantMessage({
+    content: [{ type: 'thinking', thinking: 'fixture', signature: 'fixture' }],
+  })
+  const blank = createAssistantMessage({ content: '   ' })
+  const visible = createAssistantMessage({ content: 'Visible' })
+  const call = createAssistantMessage({
+    content: [{ type: 'tool_use', id: 'x', name: 'Read', input: {} }],
+  })
+  const error = createAssistantAPIErrorMessage({ content: 'error' })
+  expect(shouldRetryEmptyRefusal('sdk', [], [])).toBe(true)
+  expect(shouldRetryEmptyRefusal('sdk', [], [thinking, blank])).toBe(true)
+  for (const completed of [visible, call, error]) {
+    expect(shouldRetryEmptyRefusal('sdk', [], [thinking, completed])).toBe(false)
+  }
+  expect(shouldRetryEmptyRefusal('compact', [], [thinking])).toBe(false)
+})
 
 test('only completed replies without visible text can be nudged', () => {
   for (const reason of ['end_turn', 'stop_sequence']) {
