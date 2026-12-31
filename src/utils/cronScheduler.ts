@@ -29,7 +29,7 @@ import {
   hasCronTasksSync,
   jitteredNextCronRunMs,
   markCronTasksFired,
-  oneShotJitteredNextCronRunMs,
+  nextCliCronRun,
   readCronTasks,
   removeCronTasks,
 } from './cronTasks.js'
@@ -243,19 +243,7 @@ export function createCronScheduler(
         // set in-memory here. Without this, a daemon child despawning on
         // idle loses nextFireAt and the next spawn re-anchors from 10-day-
         // old createdAt → fires every task every cycle.
-        next = t.recurring
-          ? (jitteredNextCronRunMs(
-              t.cron,
-              t.lastFiredAt ?? t.createdAt,
-              t.id,
-              jitterCfg,
-            ) ?? Infinity)
-          : (oneShotJitteredNextCronRunMs(
-              t.cron,
-              t.createdAt,
-              t.id,
-              jitterCfg,
-            ) ?? Infinity)
+        next = nextCliCronRun(t, jitterCfg) ?? Infinity
         nextFireAt.set(t.id, next)
         logForDebugging(
           `[ScheduledTasks] scheduled ${t.id} for ${next === Infinity ? 'never' : new Date(next).toISOString()}`,
@@ -313,7 +301,8 @@ export function createCronScheduler(
         nextFireAt.set(t.id, newNext)
         // Persist lastFiredAt=now so next process spawn reconstructs this
         // same newNext on first-sight. Session tasks skip — process-local.
-        if (!isSession) firedFileRecurring.push(t.id)
+        if (isSession) t.lastFiredAt = now
+        else firedFileRecurring.push(t.id)
       } else if (isSession) {
         // One-shot (or aged-out recurring) session task: synchronous memory
         // removal. No inFlight window — the next tick will read a session

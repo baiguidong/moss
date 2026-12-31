@@ -6,6 +6,12 @@ import type { CreateOutput } from './CronCreateTool.js';
 import type { DeleteOutput } from './CronDeleteTool.js';
 import type { ListOutput } from './CronListTool.js';
 
+export function formatNextRun(time: number): string {
+  return new Date(time).toLocaleString('en-US', {
+    month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
+  });
+}
+
 // --- CronCreate -------------------------------------------------------------
 
 export function renderCreateToolUseMessage(input: Partial<{
@@ -19,6 +25,7 @@ export function renderCreateResultMessage(output: CreateOutput): React.ReactNode
       <Text>
         Scheduled <Text bold>{output.id}</Text>{' '}
         <Text dimColor>({output.humanSchedule})</Text>
+        {output.nextRunAt != null && <Text> Next run: {formatNextRun(output.nextRunAt)}</Text>}
       </Text>
     </MessageResponse>;
 }
@@ -52,6 +59,7 @@ export function renderListResultMessage(output: ListOutput): React.ReactNode {
   return <MessageResponse>
       {output.jobs.map(j => <Text key={j.id}>
           <Text bold>{j.id}</Text> <Text dimColor>{j.humanSchedule}</Text>
+          {j.nextRunAt != null && j.enabled !== false && <Text> Next run: {formatNextRun(j.nextRunAt)}</Text>}
         </Text>)}
     </MessageResponse>;
 }

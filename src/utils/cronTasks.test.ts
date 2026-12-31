@@ -39,7 +39,32 @@ async function setup() {
   return { root, file, scope }
 }
 
-test('resuming a session cannot take or release a living process’s project schedule', async () => {
+test('CLI announces the same jittered minute on creation and list, including a persisted fire', async () => {
+  const { root } = await setup()
+  await runWithCwdOverride(root, () => runWithSessionIdContext(asSessionId('cron-time'), null, async () => {
+    const scheduled = await CronCreateTool.call({ cron: '0 9 * * *', prompt: 'daily', durable: true })
+    const task = (await listAllCronTasks())[0]!
+    const next = cronTasks.jitteredNextCronRunMs(task.cron, task.createdAt, task.id)!
+    expect(scheduled.data.nextRunAt).toBe(next)
+    const receipt = CronCreateTool.mapToolResultToToolResultBlockParam(scheduled.data, 'create')
+    expect(receipt.content).toContain('Next run: ')
+    const listed = await CronListTool.call()
+    expect(listed.data.jobs[0]?.nextRunAt).toBe(next)
+    expect(CronListTool.mapToolResultToToolResultBlockParam(listed.data, 'list').content)
+      .toContain('next run ' + String(receipt.content).split('Next run: ')[1]!.split('. ')[0]!)
+    await markCronTasksFired([task.id], next)
+    expect((await CronListTool.call()).data.jobs[0]?.nextRunAt)
+      .toBe(cronTasks.jitteredNextCronRunMs(task.cron, next, task.id)!)
+
+    const createdAt = new Date(2026, 5, 9, 8, 0).getTime()
+    await cronTasks.writeCronTasks([{ ...task, id: 'ffffffff', recurring: false, createdAt }])
+    const early = (await CronListTool.call()).data.jobs[0]?.nextRunAt
+    expect(early).toBe(cronTasks.oneShotJitteredNextCronRunMs(task.cron, createdAt, 'ffffffff'))
+    expect(new Date(early!).getMinutes()).toBe(58)
+  }, { kind: 'session', sessionId: 'cron-time' }, { MOSS_CONFIG_DIR: root }), root)
+})
+
+test('resuming a session cannot take or release a live process lock', async () => {
   const { root } = await setup()
   const opts = { dir: root, lockIdentity: 'shared-session' }
   const file = join(root, '.moss', 'scheduled_tasks.lock')
@@ -104,7 +129,7 @@ for (const fails of [false, true]) {
     const read = spyOn(cronTasks, 'readCronTasks').mockResolvedValue([
       task, { ...task, id: 'second', prompt: 'next' },
     ])
-    const due = spyOn(cronTasks, 'oneShotJitteredNextCronRunMs').mockReturnValue(1)
+    const due = spyOn(cronTasks, 'nextCliCronRun').mockReturnValue(1)
     const removed = spyOn(cronTasks, 'removeCronTasks').mockResolvedValue(undefined)
     try {
       scheduler.start()

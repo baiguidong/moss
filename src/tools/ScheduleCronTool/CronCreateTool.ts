@@ -5,7 +5,7 @@ import type { ValidationResult } from '../../Tool.js'
 import { buildTool, type ToolDef } from '../../Tool.js'
 import { cronToHuman, parseCronExpression } from '../../utils/cron.js'
 import {
-  addCronTask,
+  createCronTask,
   getCronFilePath,
   getDesktopCronHostId,
   listAllCronTasks,
@@ -22,7 +22,7 @@ import {
   isDurableCronEnabled,
   isCronEnabled,
 } from './prompt.js'
-import { renderCreateResultMessage, renderCreateToolUseMessage } from './UI.js'
+import { formatNextRun, renderCreateResultMessage, renderCreateToolUseMessage } from './UI.js'
 
 const MAX_JOBS = 50
 
@@ -54,6 +54,7 @@ const outputSchema = lazySchema(() =>
     humanSchedule: z.string(),
     recurring: z.boolean(),
     durable: z.boolean().optional(),
+    nextRunAt: z.number().nullable().optional(),
     expiresAt: z.number().optional(),
   }),
 )
@@ -136,7 +137,7 @@ export const CronCreateTool = buildTool({
     const cloud = Boolean(getSessionRuntimeContext()?.cron)
     const effectiveDurable = cloud || Boolean(getDesktopCronHostId()) || (Boolean(durable) && isDurableCronEnabled())
     const expiresAt = expires_at === undefined ? undefined : Date.parse(expires_at)
-    const id = await addCronTask(
+    const { id, nextRunAt } = await createCronTask(
       cron,
       prompt,
       recurring,
@@ -155,6 +156,7 @@ export const CronCreateTool = buildTool({
         humanSchedule: cronToHuman(cron),
         recurring,
         durable: effectiveDurable,
+        ...(nextRunAt !== undefined ? { nextRunAt } : {}),
         ...(expiresAt !== undefined ? { expiresAt } : {}),
       },
     }
@@ -164,11 +166,12 @@ export const CronCreateTool = buildTool({
       tool_use_id: toolUseID, type: 'tool_result',
       content: `Created cloud task ${output.id} (${output.humanSchedule}). Persistent; runs on Moss Server while desktop is offline. ${output.recurring ? 'Repeats until cancelled.' : 'Removed after successful execution.'} Failures pause the task for review.`,
     }
-    const where = getDesktopCronHostId()
+    const location = getDesktopCronHostId()
       ? 'Saved by Moss Desktop; survives restarts. Runs while the desktop app is running.'
       : output.durable
       ? 'Persisted to .moss/scheduled_tasks.json'
       : 'Session-only (not written to disk, dies when Claude exits)'
+    const where = output.nextRunAt == null ? location : `Next run: ${formatNextRun(output.nextRunAt)}. ${location}`
     const lifetime = output.expiresAt !== undefined
       ? `Stops automatically at ${new Date(output.expiresAt).toISOString()} and remains listed as expired. No cleanup task is needed.`
       : `Auto-expires after ${DEFAULT_MAX_AGE_DAYS} days.`

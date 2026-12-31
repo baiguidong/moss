@@ -1293,6 +1293,7 @@ export type SessionCronTask = {
   cron: string
   prompt: string
   createdAt: number
+  lastFiredAt?: number
   recurring?: boolean
   /**
    * When set, the task was created by an in-process teammate (not the team lead).

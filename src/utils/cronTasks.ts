@@ -231,6 +231,12 @@ export async function writeCronTasks(
  * change event is needed.
  */
 export async function addCronTask(
+  ...args: Parameters<typeof createCronTask>
+): Promise<string> {
+  return (await createCronTask(...args)).id
+}
+
+export async function createCronTask(
   cron: string,
   prompt: string,
   recurring: boolean,
@@ -238,7 +244,7 @@ export async function addCronTask(
   agentId?: string,
   timezone?: string,
   expiresAt?: number,
-): Promise<string> {
+): Promise<{ id: string; nextRunAt?: number | null }> {
   const provider = getSessionRuntimeContext()?.cron
   const desktopHostId = getDesktopCronHostId()
   if (expiresAt !== undefined) {
@@ -249,7 +255,7 @@ export async function addCronTask(
       throw new Error('The task must have a scheduled run before its future expiry time.')
     }
   }
-  if (provider) return (await provider.create({ cron, prompt, recurring, agentId, timezone })).id
+  if (provider) return provider.create({ cron, prompt, recurring, agentId, timezone })
   // Short ID — 8 hex chars is plenty for MAX_JOBS=50, avoids slice/prefix
   // juggling between the tool layer (shows short IDs) and disk.
   const id = randomUUID().slice(0, 8)
@@ -267,13 +273,13 @@ export async function addCronTask(
     await updateScheduledCronTasks(getGlobalCronFilePath(), tasks => {
       tasks.push({ ...task, durable: true, ownerSessionId, desktopHostId, ...(agentId ? { agentId } : {}) })
     })
-    return id
+    return { id }
   }
   if (!durable) {
     addSessionCronTask({ ...task, ...(agentId ? { agentId } : {}) })
     // Also write to global file so apps can list all tasks
     await addCronTaskToGlobalFile(task)
-    return id
+    return { id, nextRunAt: nextCliCronRun(task) }
   }
   const root = getProjectRoot()
   const skipped: unknown[] = []
@@ -283,7 +289,7 @@ export async function addCronTask(
   await writeCronTasks(tasks, root, skipped)
   // Also write to global file so apps can list all tasks
   await addCronTaskToGlobalFile(task)
-  return id
+  return { id, nextRunAt: nextCliCronRun(task) }
 }
 
 /**
@@ -411,6 +417,12 @@ export function nextCronRunMs(cron: string, fromMs: number): number | null {
   if (!fields) return null
   const next = computeNextCronRun(fields, new Date(fromMs))
   return next ? next.getTime() : null
+}
+
+export function nextCliCronRun(task: CronTask, config?: CronJitterConfig): number | null {
+  return task.recurring
+    ? jitteredNextCronRunMs(task.cron, task.lastFiredAt ?? task.createdAt, task.id, config)
+    : oneShotJitteredNextCronRunMs(task.cron, task.createdAt, task.id, config)
 }
 
 /**
