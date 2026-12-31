@@ -69,6 +69,7 @@ import {
   createAssistantAPIErrorMessage,
   createUserMessage,
   ensureToolResultPairing,
+  getUserMessageText,
   normalizeContentFromAPI,
   normalizeMessagesForAPI,
   stripAdvisorBlocks,
@@ -173,6 +174,7 @@ import {
   extractDiscoveredToolNames,
   isDeferredToolsDeltaEnabled,
   isToolSearchEnabled,
+  mentionedNativeTools,
 } from 'src/utils/toolSearch.js'
 import { API_MAX_MEDIA_PER_REQUEST } from '../../constants/apiLimits.js'
 import { ADVISOR_BETA_HEADER } from '../../constants/betas.js'
@@ -1420,6 +1422,20 @@ async function* queryModelAttempt(
   // Must run BEFORE injecting synthetic messages (e.g. deferred tool names)
   // so the fingerprint reflects the actual user input.
   const fingerprint = computeFingerprintFromMessages(messagesForAPI)
+
+  if (useToolSearch) {
+    const last = messages.findLast(m => m.type === 'assistant' || (m.type === 'user' && !m.isMeta))
+    const text = last?.type === 'user' && !last.toolUseResult && getUserMessageText(last)
+    if (text) {
+      const names = mentionedNativeTools(text, tools, deferredToolNames, discoveredToolNames)
+      if (names.length) {
+        messagesForAPI.push(createUserMessage({
+          content: `<system-reminder>For the native desktop App named by the user, use ToolSearch with "select:${names.join(',')}" before acting. Do not substitute browser automation or shell scripts for that App.</system-reminder>`,
+          isMeta: true,
+        }))
+      }
+    }
+  }
 
   // When the delta attachment is enabled, deferred tools are announced
   // via persisted deferred_tools_delta attachments instead of this

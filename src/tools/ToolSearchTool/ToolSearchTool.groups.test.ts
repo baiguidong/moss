@@ -3,7 +3,7 @@ import { getEmptyToolPermissionContext, type Tool, type ToolUseContext } from '.
 import { fetchToolsForClient } from '../../services/mcp/client.js'
 import { buildMcpToolName } from '../../services/mcp/mcpStringUtils.js'
 import { filterToolsByDenyRules } from '../../tools.js'
-import { extractDiscoveredToolNames } from '../../utils/toolSearch.js'
+import { extractDiscoveredToolNames, mentionedNativeTools } from '../../utils/toolSearch.js'
 import { createAppContributionTools } from '../AppContributionTool/AppContributionTool.js'
 import { MossTools } from '../MossTool/MossTool.js'
 import { expandMatchesWithConfiguredGroups, ToolSearchTool } from './ToolSearchTool.js'
@@ -37,6 +37,36 @@ const appTools = createAppContributionTools([
   // A different App may have the same normalized prefix, so grouping must use its actual ID.
   { appId: 'example-catalog', id: 'example-catalog/import', name: 'import', title: 'Import', description: 'Upload a file' },
 ].map(tool => ({ ...tool, effect: 'read' as const, inputSchemaDocument: { type: 'object' } })))
+
+const desktop = createAppContributionTools([{
+  appId: 'example.control', id: 'example.control/computer_use', name: 'computer_use',
+  title: '电脑操控', appDisplayName: '电脑操控', hostPermissionManaged: true,
+  effect: 'write', description: 'Control native applications', inputSchemaDocument: { type: 'object' },
+}])
+
+describe('deferred native tool discovery', () => {
+  test.each(['computer_use browser', 'browser COMPUTER_USE', '+computer_use browser', '电脑操控'])(
+    'specific App query %s does not activate the browser group', async query => {
+      expect((await search([...browser, ...desktop], query, 5)).data.matches).toEqual(['computer_use'])
+    },
+  )
+  test('explicit names respect required terms and the available pool', async () => {
+    expect((await search([...desktop, ...browser], '+browser computer_use')).data.matches).toEqual(names(browser))
+    expect((await search(browser, 'computer_use browser')).data.matches).toEqual(names(browser))
+    expect((await search([...desktop, ...browser], 'computer_use browser_click', 2)).data.matches)
+      .toEqual(['computer_use', ...names(browser)])
+  })
+  test('only an explicit native App mention gets a lookup hint before discovery', () => {
+    const prompt = '使用电脑操控，打开计算器'
+    const deferred = new Set(['computer_use'])
+    expect(mentionedNativeTools(prompt, desktop, deferred, new Set())).toEqual(['computer_use'])
+    expect(mentionedNativeTools('打开计算器', desktop, deferred, new Set())).toEqual([])
+    expect(mentionedNativeTools(prompt, desktop, deferred, deferred)).toEqual([])
+    expect(mentionedNativeTools(prompt, desktop, new Set(), new Set())).toEqual([])
+    expect(mentionedNativeTools(prompt, [], deferred, new Set())).toEqual([])
+    expect(mentionedNativeTools(prompt, [{ ...desktop[0]!, requiresInteractiveMainSession: false }], deferred, new Set())).toEqual([])
+  })
+})
 
 describe('provider tool group activation', () => {
   test('select resolves exact MCP short names inside the permitted session pool', async () => {

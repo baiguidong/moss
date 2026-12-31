@@ -285,6 +285,10 @@ async function searchToolsWithKeywords(
   const allScoringTerms =
     requiredTerms.length > 0 ? [...requiredTerms, ...optionalTerms] : queryTerms
   const termPatterns = compileTermPatterns(allScoringTerms)
+  const matchesName = (tool: Tool, term: string) =>
+    tool.name.toLowerCase() === term ||
+    tool.mcpInfo?.toolName.toLowerCase() === term ||
+    tool.appInfo?.appDisplayName?.toLowerCase() === term
 
   // Pre-filter to tools matching ALL required terms in name or description
   let candidateTools = deferredTools
@@ -298,6 +302,7 @@ async function searchToolsWithKeywords(
         const matchesAll = requiredTerms.every(term => {
           const pattern = termPatterns.get(term)!
           return (
+            matchesName(tool, term) ||
             parsed.parts.includes(term) ||
             parsed.parts.some(part => part.includes(term)) ||
             pattern.test(descNormalized) ||
@@ -310,6 +315,15 @@ async function searchToolsWithKeywords(
     candidateTools = matches.filter((t): t is Tool => t !== null)
   }
 
+  // Keep explicit identifiers intact in mixed queries like "computer_use browser".
+  // Otherwise splitting on underscores can activate a whole unrelated group.
+  const identifiers = allScoringTerms.filter(term => term.includes('_'))
+  const named = candidateTools.filter(tool =>
+    identifiers.some(term => matchesName(tool, term)) ||
+    tool.appInfo?.appDisplayName?.toLowerCase() === queryLower,
+  )
+  if (named.length) return named.slice(0, maxResults).map(tool => tool.name)
+
   const scored = await Promise.all(
     candidateTools.map(async tool => {
       const parsed = parseToolName(tool)
@@ -320,6 +334,8 @@ async function searchToolsWithKeywords(
       let score = 0
       for (const term of allScoringTerms) {
         const pattern = termPatterns.get(term)!
+
+        if (tool.appInfo?.appDisplayName?.toLowerCase() === term) score += 16
 
         // Exact part match (high weight for MCP server names, tool name parts)
         if (parsed.parts.includes(term)) {
