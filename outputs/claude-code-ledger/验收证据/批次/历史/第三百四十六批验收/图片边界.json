@@ -1,0 +1,2248 @@
+{
+  "ids": [
+    "CC-299-d35d52b0b9"
+  ],
+  "platform": "macOS arm64",
+  "runtime": "Node 22.22.2",
+  "commit": "cfb57668e",
+  "traces": [
+    {
+      "version": "Claude Code 2.1.346",
+      "run": "upRatios",
+      "evidence_id": "ev_3752134d4a579b6b74c8d07b1888d39f8139bd2b2978243a4862c0aa3e8a4f7e",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "2000x1848",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1848
+          ]
+        },
+        {
+          "key": "2000x1849",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 2000x1849, displayed at 1999x1848. Multiply coordinates by 1.00 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1999,
+            1848
+          ]
+        },
+        {
+          "key": "2000x1850",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 2000x1850, displayed at 1998x1848. Multiply coordinates by 1.00 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1998,
+            1848
+          ]
+        },
+        {
+          "key": "2000x1876",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 2000x1876, displayed at 1988x1865. Multiply coordinates by 1.01 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1988,
+            1865
+          ]
+        },
+        {
+          "key": "2000x1877",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 2000x1877, displayed at 1988x1866. Multiply coordinates by 1.01 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1988,
+            1866
+          ]
+        },
+        {
+          "key": "2000x1899",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 2000x1899, displayed at 1976x1876. Multiply coordinates by 1.01 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1976,
+            1876
+          ]
+        },
+        {
+          "key": "2000x1900",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 2000x1900, displayed at 1975x1876. Multiply coordinates by 1.01 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1975,
+            1876
+          ]
+        },
+        {
+          "key": "2000x1920",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 2000x1920, displayed at 1960x1882. Multiply coordinates by 1.02 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1960,
+            1882
+          ]
+        },
+        {
+          "key": "1960x1904",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1960,
+            1904
+          ]
+        },
+        {
+          "key": "1960x1905",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 1960x1905, displayed at 1959x1904. Multiply coordinates by 1.00 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1959,
+            1904
+          ]
+        },
+        {
+          "key": "1933x1933",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 1933x1933, displayed at 1932x1932. Multiply coordinates by 1.00 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1932,
+            1932
+          ]
+        },
+        {
+          "key": "1962x1896",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 1962x1896, displayed at 1960x1894. Multiply coordinates by 1.00 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1960,
+            1894
+          ]
+        },
+        {
+          "key": "1920x1960",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 1920x1960, displayed at 1904x1944. Multiply coordinates by 1.01 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1904,
+            1944
+          ]
+        },
+        {
+          "key": "1933x1925",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 1933x1925, displayed at 1932x1924. Multiply coordinates by 1.00 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1932,
+            1924
+          ]
+        },
+        {
+          "key": "1934x1911",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 1934x1911, displayed at 1932x1909. Multiply coordinates by 1.00 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1932,
+            1909
+          ]
+        },
+        {
+          "key": "1971x1911",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 1971x1911, displayed at 1960x1900. Multiply coordinates by 1.01 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1960,
+            1900
+          ]
+        },
+        {
+          "key": "2734x2580",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 2734x2580, displayed at 1988x1876. Multiply coordinates by 1.38 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1988,
+            1876
+          ]
+        },
+        {
+          "key": "1996x1981",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 1996x1981, displayed at 1932x1917. Multiply coordinates by 1.03 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1932,
+            1917
+          ]
+        },
+        {
+          "key": "2000x1800",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1800
+          ]
+        },
+        {
+          "key": "2700x2698_opus-4-6",
+          "events": [
+            {
+              "model": "claude-opus-4-6",
+              "meta": []
+            },
+            {
+              "model": "claude-opus-4-6",
+              "meta": [
+                "[Image: original 2700x2698, displayed at 2000x1999. Multiply coordinates by 1.35 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1999
+          ]
+        },
+        {
+          "key": "2700x2698_opus-4-8",
+          "events": [
+            {
+              "model": "claude-opus-4-8",
+              "meta": []
+            },
+            {
+              "model": "claude-opus-4-8",
+              "meta": [
+                "[Image: original 2700x2698, displayed at 1932x1931. Multiply coordinates by 1.40 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1932,
+            1931
+          ]
+        },
+        {
+          "key": "2700x2698_sonnet-4-7",
+          "events": [
+            {
+              "model": "claude-sonnet-4-7",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-4-7",
+              "meta": [
+                "[Image: original 2700x2698, displayed at 2000x1999. Multiply coordinates by 1.35 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1999
+          ]
+        },
+        {
+          "key": "2700x2698_haiku-4-5",
+          "events": [
+            {
+              "model": "claude-haiku-4-5",
+              "meta": []
+            },
+            {
+              "model": "claude-haiku-4-5",
+              "meta": [
+                "[Image: original 2700x2698, displayed at 2000x1999. Multiply coordinates by 1.35 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1999
+          ]
+        },
+        {
+          "key": "2700x2698_opus-5-5",
+          "events": [
+            {
+              "model": "claude-opus-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-opus-5-5",
+              "meta": [
+                "[Image: original 2700x2698, displayed at 1932x1931. Multiply coordinates by 1.40 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1932,
+            1931
+          ]
+        },
+        {
+          "key": "2700x2698_sonnet-5",
+          "events": [
+            {
+              "model": "claude-sonnet-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5",
+              "meta": [
+                "[Image: original 2700x2698, displayed at 1932x1931. Multiply coordinates by 1.40 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1932,
+            1931
+          ]
+        },
+        {
+          "key": "2700x2698_sonnet-4-5",
+          "events": [
+            {
+              "model": "claude-sonnet-4-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-4-5",
+              "meta": [
+                "[Image: original 2700x2698, displayed at 2000x1999. Multiply coordinates by 1.35 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1999
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Moss 77edeed36",
+      "run": "oldRatios",
+      "evidence_id": "ev_bdeaa86b89782112b0688471f72b809b17367ea9b7940bf7f160b566d1cbc3af",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "2000x1848",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1848
+          ]
+        },
+        {
+          "key": "2000x1849",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1849
+          ]
+        },
+        {
+          "key": "2000x1850",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1850
+          ]
+        },
+        {
+          "key": "2000x1876",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1876
+          ]
+        },
+        {
+          "key": "2000x1877",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1877
+          ]
+        },
+        {
+          "key": "2000x1899",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1899
+          ]
+        },
+        {
+          "key": "2000x1900",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1900
+          ]
+        },
+        {
+          "key": "2000x1920",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1920
+          ]
+        },
+        {
+          "key": "1960x1904",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1960,
+            1904
+          ]
+        },
+        {
+          "key": "1960x1905",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1960,
+            1905
+          ]
+        },
+        {
+          "key": "1933x1933",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1933,
+            1933
+          ]
+        },
+        {
+          "key": "1962x1896",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1962,
+            1896
+          ]
+        },
+        {
+          "key": "1920x1960",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1920,
+            1960
+          ]
+        },
+        {
+          "key": "1933x1925",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1933,
+            1925
+          ]
+        },
+        {
+          "key": "1934x1911",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1934,
+            1911
+          ]
+        },
+        {
+          "key": "1971x1911",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1971,
+            1911
+          ]
+        },
+        {
+          "key": "2734x2580",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 2734x2580, displayed at 2000x1887. Multiply coordinates by 1.37 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1887
+          ]
+        },
+        {
+          "key": "1996x1981",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1996,
+            1981
+          ]
+        },
+        {
+          "key": "2000x1800",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1800
+          ]
+        },
+        {
+          "key": "2700x2698_opus-4-6",
+          "events": [
+            {
+              "model": "claude-opus-4-6",
+              "meta": []
+            },
+            {
+              "model": "claude-opus-4-6",
+              "meta": [
+                "[Image: original 2700x2698, displayed at 2000x1999. Multiply coordinates by 1.35 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1999
+          ]
+        },
+        {
+          "key": "2700x2698_opus-4-8",
+          "events": [
+            {
+              "model": "claude-opus-4-8",
+              "meta": []
+            },
+            {
+              "model": "claude-opus-4-8",
+              "meta": [
+                "[Image: original 2700x2698, displayed at 2000x1999. Multiply coordinates by 1.35 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1999
+          ]
+        },
+        {
+          "key": "2700x2698_sonnet-4-7",
+          "events": [
+            {
+              "model": "claude-sonnet-4-7",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-4-7",
+              "meta": [
+                "[Image: original 2700x2698, displayed at 2000x1999. Multiply coordinates by 1.35 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1999
+          ]
+        },
+        {
+          "key": "2700x2698_haiku-4-5",
+          "events": [
+            {
+              "model": "claude-haiku-4-5",
+              "meta": []
+            },
+            {
+              "model": "claude-haiku-4-5",
+              "meta": [
+                "[Image: original 2700x2698, displayed at 2000x1999. Multiply coordinates by 1.35 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1999
+          ]
+        },
+        {
+          "key": "2700x2698_opus-5-5",
+          "events": [
+            {
+              "model": "claude-opus-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-opus-5-5",
+              "meta": [
+                "[Image: original 2700x2698, displayed at 2000x1999. Multiply coordinates by 1.35 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1999
+          ]
+        },
+        {
+          "key": "2700x2698_sonnet-5",
+          "events": [
+            {
+              "model": "claude-sonnet-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5",
+              "meta": [
+                "[Image: original 2700x2698, displayed at 2000x1999. Multiply coordinates by 1.35 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1999
+          ]
+        },
+        {
+          "key": "2700x2698_sonnet-4-5",
+          "events": [
+            {
+              "model": "claude-sonnet-4-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-4-5",
+              "meta": [
+                "[Image: original 2700x2698, displayed at 2000x1999. Multiply coordinates by 1.35 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1999
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Moss cfb57668e",
+      "run": "finalRatios",
+      "evidence_id": "ev_2d9a364e670cd888a59323d2675a3727af4c8710c96fa77e3d8b03a962139a9e",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "2000x1848",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1848
+          ]
+        },
+        {
+          "key": "2000x1849",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 2000x1849, displayed at 1999x1848. Multiply coordinates by 1.00 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1999,
+            1848
+          ]
+        },
+        {
+          "key": "2000x1850",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 2000x1850, displayed at 1998x1848. Multiply coordinates by 1.00 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1998,
+            1848
+          ]
+        },
+        {
+          "key": "2000x1876",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 2000x1876, displayed at 1988x1865. Multiply coordinates by 1.01 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1988,
+            1865
+          ]
+        },
+        {
+          "key": "2000x1877",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 2000x1877, displayed at 1988x1866. Multiply coordinates by 1.01 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1988,
+            1866
+          ]
+        },
+        {
+          "key": "2000x1899",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 2000x1899, displayed at 1976x1876. Multiply coordinates by 1.01 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1976,
+            1876
+          ]
+        },
+        {
+          "key": "2000x1900",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 2000x1900, displayed at 1975x1876. Multiply coordinates by 1.01 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1975,
+            1876
+          ]
+        },
+        {
+          "key": "2000x1920",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 2000x1920, displayed at 1960x1882. Multiply coordinates by 1.02 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1960,
+            1882
+          ]
+        },
+        {
+          "key": "1960x1904",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1960,
+            1904
+          ]
+        },
+        {
+          "key": "1960x1905",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 1960x1905, displayed at 1959x1904. Multiply coordinates by 1.00 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1959,
+            1904
+          ]
+        },
+        {
+          "key": "1933x1933",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 1933x1933, displayed at 1932x1932. Multiply coordinates by 1.00 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1932,
+            1932
+          ]
+        },
+        {
+          "key": "1962x1896",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 1962x1896, displayed at 1960x1894. Multiply coordinates by 1.00 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1960,
+            1894
+          ]
+        },
+        {
+          "key": "1920x1960",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 1920x1960, displayed at 1904x1944. Multiply coordinates by 1.01 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1904,
+            1944
+          ]
+        },
+        {
+          "key": "1933x1925",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 1933x1925, displayed at 1932x1924. Multiply coordinates by 1.00 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1932,
+            1924
+          ]
+        },
+        {
+          "key": "1934x1911",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 1934x1911, displayed at 1932x1909. Multiply coordinates by 1.00 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1932,
+            1909
+          ]
+        },
+        {
+          "key": "1971x1911",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 1971x1911, displayed at 1960x1900. Multiply coordinates by 1.01 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1960,
+            1900
+          ]
+        },
+        {
+          "key": "2734x2580",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 2734x2580, displayed at 1988x1876. Multiply coordinates by 1.38 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1988,
+            1876
+          ]
+        },
+        {
+          "key": "1996x1981",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": [
+                "[Image: original 1996x1981, displayed at 1932x1917. Multiply coordinates by 1.03 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1932,
+            1917
+          ]
+        },
+        {
+          "key": "2000x1800",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "meta": []
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1800
+          ]
+        },
+        {
+          "key": "2700x2698_opus-4-6",
+          "events": [
+            {
+              "model": "claude-opus-4-6",
+              "meta": []
+            },
+            {
+              "model": "claude-opus-4-6",
+              "meta": [
+                "[Image: original 2700x2698, displayed at 2000x1999. Multiply coordinates by 1.35 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1999
+          ]
+        },
+        {
+          "key": "2700x2698_opus-4-8",
+          "events": [
+            {
+              "model": "claude-opus-4-8",
+              "meta": []
+            },
+            {
+              "model": "claude-opus-4-8",
+              "meta": [
+                "[Image: original 2700x2698, displayed at 1932x1931. Multiply coordinates by 1.40 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1932,
+            1931
+          ]
+        },
+        {
+          "key": "2700x2698_sonnet-4-7",
+          "events": [
+            {
+              "model": "claude-sonnet-4-7",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-4-7",
+              "meta": [
+                "[Image: original 2700x2698, displayed at 2000x1999. Multiply coordinates by 1.35 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1999
+          ]
+        },
+        {
+          "key": "2700x2698_haiku-4-5",
+          "events": [
+            {
+              "model": "claude-haiku-4-5",
+              "meta": []
+            },
+            {
+              "model": "claude-haiku-4-5",
+              "meta": [
+                "[Image: original 2700x2698, displayed at 2000x1999. Multiply coordinates by 1.35 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1999
+          ]
+        },
+        {
+          "key": "2700x2698_opus-5-5",
+          "events": [
+            {
+              "model": "claude-opus-5-5",
+              "meta": []
+            },
+            {
+              "model": "claude-opus-5-5",
+              "meta": [
+                "[Image: original 2700x2698, displayed at 1932x1931. Multiply coordinates by 1.40 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1932,
+            1931
+          ]
+        },
+        {
+          "key": "2700x2698_sonnet-5",
+          "events": [
+            {
+              "model": "claude-sonnet-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-5",
+              "meta": [
+                "[Image: original 2700x2698, displayed at 1932x1931. Multiply coordinates by 1.40 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            1932,
+            1931
+          ]
+        },
+        {
+          "key": "2700x2698_sonnet-4-5",
+          "events": [
+            {
+              "model": "claude-sonnet-4-5",
+              "meta": []
+            },
+            {
+              "model": "claude-sonnet-4-5",
+              "meta": [
+                "[Image: original 2700x2698, displayed at 2000x1999. Multiply coordinates by 1.35 to map to original image.]"
+              ]
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "COORD_DONE",
+              "servers": []
+            }
+          ],
+          "dim": [
+            2000,
+            1999
+          ]
+        }
+      ]
+    }
+  ]
+}

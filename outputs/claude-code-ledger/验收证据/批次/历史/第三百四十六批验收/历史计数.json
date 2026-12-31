@@ -1,0 +1,1354 @@
+{
+  "ids": [
+    "CC-296-69f75f4159"
+  ],
+  "platform": "macOS arm64",
+  "runtime": "Node 22.22.2",
+  "commit": "cba6c2c2a",
+  "traces": [
+    {
+      "version": "Claude Code 2.1.346",
+      "run": "upCount",
+      "evidence_id": "ev_bc52c7e28c79bee5a4e076a2aac0bbb1fb5eaa8231f9b3727351de7950d366e1",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "haiku-5-5",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-haiku-5-5",
+              "thinking": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "prior": false,
+              "max": 128000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [],
+          "adaptiveOnly": true,
+          "result": [
+            [
+              "success",
+              838
+            ]
+          ],
+          "totalCounts": 25
+        },
+        {
+          "key": "sonnet-5-5",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-sonnet-5-5",
+              "thinking": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "prior": false,
+              "max": 128000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [],
+          "adaptiveOnly": true,
+          "result": [
+            [
+              "success",
+              839
+            ]
+          ],
+          "totalCounts": 23
+        },
+        {
+          "key": "opus-4-7",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-opus-4-7",
+              "thinking": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "prior": false,
+              "max": 64000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [],
+          "adaptiveOnly": true,
+          "result": [
+            [
+              "success",
+              837
+            ]
+          ],
+          "totalCounts": 33
+        },
+        {
+          "key": "opus-4-6",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-opus-4-6",
+              "thinking": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "prior": false,
+              "max": 64000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [],
+          "adaptiveOnly": false,
+          "result": [
+            [
+              "success",
+              839
+            ]
+          ],
+          "totalCounts": 33
+        },
+        {
+          "key": "sonnet-4-6",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-sonnet-4-6",
+              "thinking": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "prior": false,
+              "max": 32000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [],
+          "adaptiveOnly": false,
+          "result": [
+            [
+              "success",
+              841
+            ]
+          ],
+          "totalCounts": 33
+        },
+        {
+          "key": "haiku-4-5",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-haiku-4-5",
+              "thinking": {
+                "budget_tokens": 3200,
+                "type": "enabled",
+                "display": "updates"
+              },
+              "prior": false,
+              "max": 32000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [],
+          "adaptiveOnly": false,
+          "result": [
+            [
+              "success",
+              803
+            ]
+          ],
+          "totalCounts": 33
+        },
+        {
+          "key": "plain",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-haiku-5-5",
+              "thinking": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "prior": false,
+              "max": 128000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [],
+          "adaptiveOnly": false,
+          "result": [
+            [
+              "success",
+              814
+            ]
+          ],
+          "totalCounts": 25
+        },
+        {
+          "key": "redacted",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-haiku-5-5",
+              "thinking": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "prior": false,
+              "max": 128000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [],
+          "adaptiveOnly": true,
+          "result": [
+            [
+              "success",
+              838
+            ]
+          ],
+          "totalCounts": 25
+        },
+        {
+          "key": "custom",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "local-5-5",
+              "thinking": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "prior": false,
+              "max": 32000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [],
+          "adaptiveOnly": false,
+          "result": [
+            [
+              "success",
+              831
+            ]
+          ],
+          "totalCounts": 23
+        }
+      ]
+    },
+    {
+      "version": "Moss 77edeed36",
+      "run": "oldCount",
+      "evidence_id": "ev_8abb0f312bd168db9a8c64193706ab66dd366ca358c91581ac1baacbfc60ed69",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "haiku-5-5",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-haiku-5-5",
+              "thinking": {
+                "budget_tokens": 3200,
+                "type": "enabled"
+              },
+              "prior": false,
+              "max": 32000
+            },
+            {
+              "phase": "context",
+              "model": "claude-haiku-4-5-20251001",
+              "thinking": {
+                "type": "enabled",
+                "budget_tokens": 1024
+              },
+              "prior": true,
+              "max": 2048
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [
+            {
+              "model": "claude-haiku-5-5",
+              "thinking": {
+                "type": "enabled",
+                "budget_tokens": 1024
+              },
+              "seen": true,
+              "blocked": true,
+              "tools": 0
+            }
+          ],
+          "adaptiveOnly": true,
+          "result": [
+            [
+              "success",
+              626
+            ]
+          ],
+          "totalCounts": 18
+        },
+        {
+          "key": "sonnet-5-5",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-sonnet-5-5",
+              "thinking": {
+                "budget_tokens": 3200,
+                "type": "enabled"
+              },
+              "prior": false,
+              "max": 32000
+            },
+            {
+              "phase": "context",
+              "model": "claude-haiku-4-5-20251001",
+              "thinking": {
+                "type": "enabled",
+                "budget_tokens": 1024
+              },
+              "prior": true,
+              "max": 2048
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [
+            {
+              "model": "claude-sonnet-5-5",
+              "thinking": {
+                "type": "enabled",
+                "budget_tokens": 1024
+              },
+              "seen": true,
+              "blocked": true,
+              "tools": 0
+            }
+          ],
+          "adaptiveOnly": true,
+          "result": [
+            [
+              "success",
+              627
+            ]
+          ],
+          "totalCounts": 18
+        },
+        {
+          "key": "opus-4-7",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-opus-4-7",
+              "thinking": {
+                "budget_tokens": 3200,
+                "type": "enabled"
+              },
+              "prior": false,
+              "max": 32000
+            },
+            {
+              "phase": "context",
+              "model": "claude-haiku-4-5-20251001",
+              "thinking": {
+                "type": "enabled",
+                "budget_tokens": 1024
+              },
+              "prior": true,
+              "max": 2048
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [
+            {
+              "model": "claude-opus-4-7",
+              "thinking": {
+                "type": "enabled",
+                "budget_tokens": 1024
+              },
+              "seen": true,
+              "blocked": true,
+              "tools": 0
+            }
+          ],
+          "adaptiveOnly": true,
+          "result": [
+            [
+              "success",
+              625
+            ]
+          ],
+          "totalCounts": 18
+        },
+        {
+          "key": "opus-4-6",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-opus-4-6",
+              "thinking": {
+                "budget_tokens": 3200,
+                "type": "enabled"
+              },
+              "prior": false,
+              "max": 64000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [
+            {
+              "model": "claude-opus-4-6",
+              "thinking": {
+                "type": "enabled",
+                "budget_tokens": 1024
+              },
+              "seen": true,
+              "blocked": false,
+              "tools": 0
+            }
+          ],
+          "adaptiveOnly": false,
+          "result": [
+            [
+              "success",
+              622
+            ]
+          ],
+          "totalCounts": 18
+        },
+        {
+          "key": "sonnet-4-6",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-sonnet-4-6",
+              "thinking": {
+                "budget_tokens": 3200,
+                "type": "enabled"
+              },
+              "prior": false,
+              "max": 32000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [
+            {
+              "model": "claude-sonnet-4-6",
+              "thinking": {
+                "type": "enabled",
+                "budget_tokens": 1024
+              },
+              "seen": true,
+              "blocked": false,
+              "tools": 0
+            }
+          ],
+          "adaptiveOnly": false,
+          "result": [
+            [
+              "success",
+              624
+            ]
+          ],
+          "totalCounts": 18
+        },
+        {
+          "key": "haiku-4-5",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-haiku-4-5",
+              "thinking": {
+                "budget_tokens": 3200,
+                "type": "enabled"
+              },
+              "prior": false,
+              "max": 32000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [
+            {
+              "model": "claude-haiku-4-5",
+              "thinking": {
+                "type": "enabled",
+                "budget_tokens": 1024
+              },
+              "seen": true,
+              "blocked": false,
+              "tools": 0
+            }
+          ],
+          "adaptiveOnly": false,
+          "result": [
+            [
+              "success",
+              623
+            ]
+          ],
+          "totalCounts": 18
+        },
+        {
+          "key": "plain",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-haiku-5-5",
+              "thinking": {
+                "budget_tokens": 3200,
+                "type": "enabled"
+              },
+              "prior": false,
+              "max": 32000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [],
+          "adaptiveOnly": false,
+          "result": [
+            [
+              "success",
+              623
+            ]
+          ],
+          "totalCounts": 18
+        },
+        {
+          "key": "redacted",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-haiku-5-5",
+              "thinking": {
+                "budget_tokens": 3200,
+                "type": "enabled"
+              },
+              "prior": false,
+              "max": 32000
+            },
+            {
+              "phase": "context",
+              "model": "claude-haiku-4-5-20251001",
+              "thinking": {
+                "type": "enabled",
+                "budget_tokens": 1024
+              },
+              "prior": true,
+              "max": 2048
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [
+            {
+              "model": "claude-haiku-5-5",
+              "thinking": {
+                "type": "enabled",
+                "budget_tokens": 1024
+              },
+              "seen": true,
+              "blocked": true,
+              "tools": 0
+            }
+          ],
+          "adaptiveOnly": true,
+          "result": [
+            [
+              "success",
+              626
+            ]
+          ],
+          "totalCounts": 18
+        },
+        {
+          "key": "custom",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "local-5-5",
+              "thinking": {
+                "budget_tokens": 3200,
+                "type": "enabled"
+              },
+              "prior": false,
+              "max": 32000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [
+            {
+              "model": "local-5-5",
+              "thinking": {
+                "type": "enabled",
+                "budget_tokens": 1024
+              },
+              "seen": true,
+              "blocked": false,
+              "tools": 0
+            }
+          ],
+          "adaptiveOnly": false,
+          "result": [
+            [
+              "success",
+              616
+            ]
+          ],
+          "totalCounts": 18
+        }
+      ]
+    },
+    {
+      "version": "Moss cba6c2c2a",
+      "run": "newCount",
+      "evidence_id": "ev_79294845d12abb678168d839d11f86f7f0873312d0543a802c8005d8a8f36e3f",
+      "exit": 0,
+      "samples": [
+        {
+          "key": "haiku-5-5",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-haiku-5-5",
+              "thinking": {
+                "budget_tokens": 3200,
+                "type": "enabled"
+              },
+              "prior": false,
+              "max": 32000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [
+            {
+              "model": "claude-haiku-5-5",
+              "thinking": {
+                "type": "adaptive"
+              },
+              "seen": true,
+              "blocked": false,
+              "tools": 0
+            }
+          ],
+          "adaptiveOnly": true,
+          "result": [
+            [
+              "success",
+              623
+            ]
+          ],
+          "totalCounts": 18
+        },
+        {
+          "key": "sonnet-5-5",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-sonnet-5-5",
+              "thinking": {
+                "budget_tokens": 3200,
+                "type": "enabled"
+              },
+              "prior": false,
+              "max": 32000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [
+            {
+              "model": "claude-sonnet-5-5",
+              "thinking": {
+                "type": "adaptive"
+              },
+              "seen": true,
+              "blocked": false,
+              "tools": 0
+            }
+          ],
+          "adaptiveOnly": true,
+          "result": [
+            [
+              "success",
+              624
+            ]
+          ],
+          "totalCounts": 18
+        },
+        {
+          "key": "opus-4-7",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-opus-4-7",
+              "thinking": {
+                "budget_tokens": 3200,
+                "type": "enabled"
+              },
+              "prior": false,
+              "max": 32000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [
+            {
+              "model": "claude-opus-4-7",
+              "thinking": {
+                "type": "adaptive"
+              },
+              "seen": true,
+              "blocked": false,
+              "tools": 0
+            }
+          ],
+          "adaptiveOnly": true,
+          "result": [
+            [
+              "success",
+              622
+            ]
+          ],
+          "totalCounts": 18
+        },
+        {
+          "key": "opus-4-6",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-opus-4-6",
+              "thinking": {
+                "budget_tokens": 3200,
+                "type": "enabled"
+              },
+              "prior": false,
+              "max": 64000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [
+            {
+              "model": "claude-opus-4-6",
+              "thinking": {
+                "type": "enabled",
+                "budget_tokens": 1024
+              },
+              "seen": true,
+              "blocked": false,
+              "tools": 0
+            }
+          ],
+          "adaptiveOnly": false,
+          "result": [
+            [
+              "success",
+              622
+            ]
+          ],
+          "totalCounts": 18
+        },
+        {
+          "key": "sonnet-4-6",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-sonnet-4-6",
+              "thinking": {
+                "budget_tokens": 3200,
+                "type": "enabled"
+              },
+              "prior": false,
+              "max": 32000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [
+            {
+              "model": "claude-sonnet-4-6",
+              "thinking": {
+                "type": "enabled",
+                "budget_tokens": 1024
+              },
+              "seen": true,
+              "blocked": false,
+              "tools": 0
+            }
+          ],
+          "adaptiveOnly": false,
+          "result": [
+            [
+              "success",
+              624
+            ]
+          ],
+          "totalCounts": 18
+        },
+        {
+          "key": "haiku-4-5",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-haiku-4-5",
+              "thinking": {
+                "budget_tokens": 3200,
+                "type": "enabled"
+              },
+              "prior": false,
+              "max": 32000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [
+            {
+              "model": "claude-haiku-4-5",
+              "thinking": {
+                "type": "enabled",
+                "budget_tokens": 1024
+              },
+              "seen": true,
+              "blocked": false,
+              "tools": 0
+            }
+          ],
+          "adaptiveOnly": false,
+          "result": [
+            [
+              "success",
+              623
+            ]
+          ],
+          "totalCounts": 18
+        },
+        {
+          "key": "plain",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-haiku-5-5",
+              "thinking": {
+                "budget_tokens": 3200,
+                "type": "enabled"
+              },
+              "prior": false,
+              "max": 32000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [],
+          "adaptiveOnly": false,
+          "result": [
+            [
+              "success",
+              623
+            ]
+          ],
+          "totalCounts": 18
+        },
+        {
+          "key": "redacted",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "claude-haiku-5-5",
+              "thinking": {
+                "budget_tokens": 3200,
+                "type": "enabled"
+              },
+              "prior": false,
+              "max": 32000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [
+            {
+              "model": "claude-haiku-5-5",
+              "thinking": {
+                "type": "adaptive"
+              },
+              "seen": true,
+              "blocked": false,
+              "tools": 0
+            }
+          ],
+          "adaptiveOnly": true,
+          "result": [
+            [
+              "success",
+              623
+            ]
+          ],
+          "totalCounts": 18
+        },
+        {
+          "key": "custom",
+          "events": [
+            {
+              "phase": "prime",
+              "model": "local-5-5",
+              "thinking": {
+                "budget_tokens": 3200,
+                "type": "enabled"
+              },
+              "prior": false,
+              "max": 32000
+            }
+          ],
+          "runs": [
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "answer": "PREVIOUS_BODY",
+              "servers": []
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "status": "success",
+              "error": false,
+              "servers": []
+            }
+          ],
+          "counts": [
+            {
+              "model": "local-5-5",
+              "thinking": {
+                "type": "enabled",
+                "budget_tokens": 1024
+              },
+              "seen": true,
+              "blocked": false,
+              "tools": 0
+            }
+          ],
+          "adaptiveOnly": false,
+          "result": [
+            [
+              "success",
+              616
+            ]
+          ],
+          "totalCounts": 18
+        }
+      ]
+    }
+  ]
+}
