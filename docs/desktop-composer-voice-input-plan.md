@@ -95,16 +95,20 @@ provider 的生命周期必须与当前 Composer 绑定。切换会话、关闭�
 Electron 桌面端使用平台原生 helper。实现时按以下顺序探测：
 
 1. macOS helper 使用 Apple Speech framework 和 AVFoundation
-2. Windows 点击后才启动 PowerShell，通过 `System.Speech` 查找与 `navigator.language` 匹配的已安装识别器，优先完整区域匹配，再尝试同一语言
+2. Windows 点击后启动 PowerShell，通过 `System.Speech` 查找与 `navigator.language` 匹配的已安装识别器，优先完整区域匹配，再尝试同一语言。浏览器未提供语言时使用 Windows 界面语言
 3. 桌面 WebUI 使用浏览器暴露的 `SpeechRecognition` 或 `webkitSpeechRecognition`
 
-Windows 的 `Win+H` 和 `System.Speech` 走不同的系统接口。要排查安装版，在 `Moss.exe` 所在目录打开 PowerShell，用新版脚本检查已安装的识别语言。此命令不会打开麦克风。
+Windows 的 `Win+H` 和 `System.Speech` 走不同的系统接口。Moss 的系统听写使用本地 Windows 桌面识别器。中文准确率取决于安装的识别器和录音质量。要排查安装版，在 `Moss.exe` 所在目录打开 PowerShell，检查已安装的识别语言。此命令不会打开麦克风。
 
 ```powershell
 powershell.exe -NoProfile -NonInteractive -File ".\resources\native-voice\windows\voice-input.ps1" -Probe
 ```
 
 探测默认按系统界面语言匹配。可在当前 PowerShell 会话中先执行 `$env:MOSS_VOICE_LANGUAGE = 'zh-CN'` 指定中文。返回的 `available` 表示有匹配的引擎，`win-language` 表示语言不匹配，`win-no-engine` 表示未找到识别器，`win-component` 表示语音组件无法加载或枚举。设备可用性和权限仍需点击麦克风验证。
+
+Windows 系统听写和 X-ASR 共用 Electron 的麦克风采集，向 Chromium 请求降噪、自动增益和回声消除。收到首帧就点亮麦克风。系统听写将 16 kHz 单声道采样转换为有符号 16 位小端 PCM，经标准输入连续送入 PowerShell。启动期间的语音也会进入识别器。停止时先送完剩余采样，再补 1.2 秒静音并关闭管道，等待最后一句。取消时立即结束进程。音频只在内存中流转。
+
+Windows 拒绝识别一段语音时，清除该段临时文字，保留已确认的内容。全程没有识别结果时，`win-no-speech` 提示检查默认输入设备和音量，`win-rejected` 提示靠近麦克风重试或选择 X-ASR。排查漏字时可以在同一台机器上比较两种引擎，分别测试连续说话、句中短暂停顿和说完立即停止。
 
 macOS 和 Windows 的原生 API 由独立 helper 负责，Electron 主进程只管理 helper 生命周期、权限错误和 IPC 事件。浏览器语音识别只用于 WebUI，不作为 Electron 桌面安装包的回退路径。默认 provider 应报告自己的可用性和错误原因，避免静默失败。
 

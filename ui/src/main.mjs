@@ -9597,8 +9597,9 @@ ipcMain.handle('voice-offline:manage', (event, { action } = {}) => {
   if (action === 'warm') return offlineVoiceInput.warm();
   return offlineVoiceInput.manage(action);
 });
-ipcMain.handle('voice-offline:audio', (event, payload = {}) => {
+ipcMain.handle('voice-native:audio', (event, payload = {}) => {
   if (!offlineVoiceInput || event.sender !== mainWindow?.webContents) throw new Error('语音输入请求来源无效。');
+  nativeVoiceInput.audio(payload);
   offlineVoiceInput.audio(payload);
 });
 ipcMain.handle('voice-native:start', async (event, payload = {}) => {
