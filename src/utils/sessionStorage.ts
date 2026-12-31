@@ -4531,6 +4531,7 @@ export function isLoggableMessage(m: Message): boolean {
     ) return true
     if (
       attachment.type === 'max_turns_reached' ||
+      attachment.type === 'nested_memory' ||
       attachment.type === 'deferred_tools_delta' ||
       attachment.type === 'mcp_instructions_delta' ||
       (attachment.type === 'skill_listing' && !!attachment.names && !!attachment.digests) ||
@@ -4594,6 +4595,11 @@ function transformMessagesForExternalTranscript(
   replIds: Set<string>,
 ): Transcript {
   return messages.flatMap(m => {
+    if (m.type === 'attachment' && m.attachment.type === 'nested_memory') {
+      // Persist the portion shown to the model, never the unfiltered file.
+      const { path, type, content } = m.attachment.content
+      return [{ ...m, attachment: { ...m.attachment, content: { path, type, content } } }]
+    }
     if (m.type === 'attachment' && m.attachment.type === 'hook_success') {
       // Keep the prompt context without the command or raw process streams.
       const { type, hookEvent, hookName, toolUseID, content } = m.attachment

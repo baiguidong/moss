@@ -79,6 +79,20 @@ function skill(name: string, description = 'original'): Command {
   return { type: 'prompt', name, description } as Command
 }
 
+it('persists nested instructions without raw file contents or stripped comments', async () => {
+  const { createAttachmentMessage } = await import('../attachments.js')
+  const path = 'nested/CLAUDE.md'
+  const message = createAttachmentMessage({
+    type: 'nested_memory', path, displayPath: path,
+    content: { path, type: 'Project', content: 'visible', rawContent: 'visible <!-- private -->' },
+  })
+  const saved = cleanMessagesForLogging([message])
+  expect(saved).toHaveLength(1)
+  expect(JSON.stringify(saved)).toContain('visible')
+  expect(JSON.stringify(saved)).not.toContain('private')
+  expect(JSON.stringify(message)).toContain('private')
+})
+
 it('persists only the visible SessionStart output after clear', async () => {
   const { createAttachmentMessage } = await import('../attachments.js')
   const hook = {

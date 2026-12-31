@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import type { ToolUseContext } from '../Tool.js'
-import { memoryFilesToAttachments, nestedMemoryCharLimit } from './attachments.js'
+import { createAttachmentMessage, memoryFilesToAttachments, nestedMemoryCharLimit } from './attachments.js'
 import { createFileStateCacheWithSizeLimit } from './fileStateCache.js'
 import { normalizeAttachmentForAPI } from './messages.js'
 
@@ -8,6 +8,21 @@ test('nested instruction limits follow the active context window', () => {
   expect(nestedMemoryCharLimit('fixture', 200_000)).toBe(40_000)
   expect(nestedMemoryCharLimit('fixture', 1_000_000)).toBe(150_000)
   expect(nestedMemoryCharLimit('claude-sonnet-4-6[1m]', 1_000_000)).toBe(200_000)
+})
+
+test('only the latest visible nested rule suppresses reattachment after resume', () => {
+  const path = 'nested/CLAUDE.md'
+  const file = { path, type: 'Project' as const, content: 'current' }
+  const saved = (content: string) => createAttachmentMessage({
+    type: 'nested_memory', path, displayPath: path, content: { ...file, content },
+  })
+  const restore = (messages: unknown[]) => memoryFilesToAttachments([file], {
+    readFileState: createFileStateCacheWithSizeLimit(10),
+    loadedNestedMemoryPaths: new Set<string>(), messages,
+  } as unknown as ToolUseContext)
+  expect(restore([saved('earlier'), saved('current')])).toHaveLength(0)
+  expect(restore([saved('current'), saved('edited')])).toHaveLength(1)
+  expect(restore([saved('current'), { type: 'system', subtype: 'compact_boundary' }])).toHaveLength(1)
 })
 
 test('nested instructions keep full disk state but only send the start and a continuation offset', () => {

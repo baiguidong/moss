@@ -1461,6 +1461,19 @@ export function memoryFilesToAttachments(
         ? nestedMemoryStart(content, memoryFile.path, limit)
         : undefined
       if (start !== undefined) toolUseContext.readFileState.markStartOnly(memoryFile.path)
+      // On resume the in-memory set is empty. Only the newest snapshot of
+      // this file in the active context can satisfy a fresh read.
+      const messages = toolUseContext.messages
+      const prior = messages?.findLast(message =>
+        (message.type === 'system' && message.subtype === 'compact_boundary') ||
+        (message.type === 'attachment' && message.attachment.type === 'nested_memory' &&
+          message.attachment.path === memoryFile.path),
+      )
+      if (prior?.type === 'attachment' && prior.attachment.type === 'nested_memory' &&
+          prior.attachment.content.content === (start ?? memoryFile.content)) {
+        toolUseContext.loadedNestedMemoryPaths?.add(memoryFile.path)
+        continue
+      }
       attachments.push({
         type: 'nested_memory',
         path: memoryFile.path,
