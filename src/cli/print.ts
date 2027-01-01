@@ -4359,6 +4359,12 @@ async function loadInitialMessages(
         undefined /* sessionId */,
         undefined /* file path */,
         runResumeHooks,
+        error => {
+          const code = (error as NodeJS.ErrnoException)?.code
+          process.stderr.write(
+            `Warning: Moss could not read the previous conversation${code ? ` (${code})` : ''}. Starting a new session. Check the permissions of your session directory.\n`,
+          )
+        },
       )
       if (result) {
         // Match coordinator mode to the resumed session's mode

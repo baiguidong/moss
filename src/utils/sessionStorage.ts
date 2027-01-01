@@ -2625,9 +2625,9 @@ async function trackSessionBranchingAnalytics(
   })
 }
 
-export async function fetchLogs(limit?: number): Promise<LogOption[]> {
+export async function fetchLogs(limit?: number, onReadError?: (error: unknown) => void): Promise<LogOption[]> {
   const projectDir = getProjectDir(getOriginalCwd())
-  const logs = await getSessionFilesLite(projectDir, limit, getOriginalCwd())
+  const logs = await getSessionFilesLite(projectDir, limit, getOriginalCwd(), onReadError)
 
   await trackSessionBranchingAnalytics(logs)
 
@@ -3026,7 +3026,7 @@ export function isLiteLog(log: LogOption): boolean {
  * Returns a new LogOption with populated messages array.
  * If the log is already full or loading fails, returns the original log.
  */
-export async function loadFullLog(log: LogOption): Promise<LogOption> {
+export async function loadFullLog(log: LogOption, onReadError?: (error: unknown) => void): Promise<LogOption> {
   // If already full, return as-is
   if (!isLiteLog(log)) {
     return log
@@ -3057,7 +3057,7 @@ export async function loadFullLog(log: LogOption): Promise<LogOption> {
       contentReplacements,
       leafUuids,
       preferredLeaf,
-    } = await loadTranscriptFile(sessionFile)
+    } = await loadTranscriptFile(sessionFile, { onReadError })
 
     if (messages.size === 0) {
       return log
@@ -3548,7 +3548,7 @@ function walkChainBeforeParse(buf: Buffer): Buffer {
  */
 export async function loadTranscriptFile(
   filePath: string,
-  opts?: { keepAllLeaves?: boolean },
+  opts?: { keepAllLeaves?: boolean; onReadError?: (error: unknown) => void },
 ): Promise<{
   messages: Map<UUID, TranscriptMessage>
   summaries: Map<UUID, string>
@@ -3841,8 +3841,8 @@ export async function loadTranscriptFile(
         }
       }
     }
-  } catch {
-    // File doesn't exist or can't be read
+  } catch (error) {
+    opts?.onReadError?.(error)
   }
 
   applyPreservedSegmentRelinks(messages)
@@ -4102,8 +4102,8 @@ export async function getLastSessionLog(
  * @param limit Optional limit on number of session files to load
  * @returns List of message logs sorted by date
  */
-export async function loadMessageLogs(limit?: number): Promise<LogOption[]> {
-  const sessionLogs = await fetchLogs(limit)
+export async function loadMessageLogs(limit?: number, onReadError?: (error: unknown) => void): Promise<LogOption[]> {
+  const sessionLogs = await fetchLogs(limit, onReadError)
   // fetchLogs returns lite (stat-only) logs — enrich them to get metadata.
   // enrichLogs already filters out sidechains, empty sessions, etc.
   const { logs: enriched } = await enrichLogs(
@@ -4747,6 +4747,7 @@ export async function findUnresolvedToolUse(
  */
 export async function getSessionFilesWithMtime(
   projectDir: string,
+  onReadError?: (error: unknown) => void,
 ): Promise<
   Map<string, { path: string; mtime: number; ctime: number; size: number }>
 > {
@@ -4758,8 +4759,8 @@ export async function getSessionFilesWithMtime(
   let dirents: Dirent[]
   try {
     dirents = await readdir(projectDir, { withFileTypes: true })
-  } catch {
-    // Directory doesn't exist - return empty map
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') onReadError?.(error)
     return sessionFilesMap
   }
 
@@ -4781,7 +4782,8 @@ export async function getSessionFilesWithMtime(
           ctime: st.birthtime.getTime(),
           size: st.size,
         })
-      } catch {
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== 'ENOENT') onReadError?.(error)
         logForDebugging(`Failed to stat session file: ${filePath}`)
       }
     }),
@@ -5198,8 +5200,9 @@ export async function getSessionFilesLite(
   projectDir: string,
   limit?: number,
   projectPath?: string,
+  onReadError?: (error: unknown) => void,
 ): Promise<LogOption[]> {
-  const sessionFilesMap = await getSessionFilesWithMtime(projectDir)
+  const sessionFilesMap = await getSessionFilesWithMtime(projectDir, onReadError)
 
   // Sort by mtime descending and apply limit
   let entries = [...sessionFilesMap.entries()].sort(

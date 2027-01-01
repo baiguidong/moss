@@ -478,6 +478,7 @@ export async function loadConversationForResume(
   source: string | LogOption | undefined,
   sourceJsonlFile: string | undefined,
   runResumeHooks?: (sessionId: UUID, fullPath?: string) => ReturnType<typeof processSessionStartHooks>,
+  onContinueReadError?: (error: unknown) => void,
 ): Promise<{
   incompleteHistory?: boolean
   messages: Message[]
@@ -513,8 +514,18 @@ export async function loadConversationForResume(
     } else if (source === undefined) {
       // An empty REPL can leave a mode-only file. Lite entries don't have
       // messages until loaded, so check each candidate before selecting it.
-      for (const candidate of await loadMessageLogs()) {
-        const full = await loadFullLog(candidate)
+      // An unreadable transcript is not evidence of an empty session.
+      // In print mode don't silently send a different conversation instead.
+      let readFailed = false
+      const report = onContinueReadError && ((error: unknown) => {
+        if (!readFailed) onContinueReadError(error)
+        readFailed = true
+      })
+      const candidates = await loadMessageLogs(undefined, report)
+      if (readFailed) return null
+      for (const candidate of candidates) {
+        const full = await loadFullLog(candidate, report)
+        if (readFailed) return null
         if (!full.messages.length) continue
         log = full
         break

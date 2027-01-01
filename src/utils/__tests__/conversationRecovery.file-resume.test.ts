@@ -44,7 +44,7 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
       enableConfigs();
       const { loadConversationForResume, deserializeMessages, deserializeMessagesWithInterruptDetection } = await import('./src/utils/conversationRecovery.ts');
       const { cleanMessagesForLogging, getLastSessionLog, getTranscriptPathForSession, loadMessageLogs } = await import('./src/utils/sessionStorage.ts');
-      const { mkdir, readFile, writeFile, utimes } = await import('node:fs/promises');
+      const { mkdir, readFile, writeFile, utimes, chmod } = await import('node:fs/promises');
       const { dirname } = await import('node:path');
       const id = crypto.randomUUID();
       const path = getTranscriptPathForSession(id);
@@ -63,6 +63,21 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
       const continued = await loadConversationForResume(undefined, undefined);
       if (continued?.sessionId !== id || !JSON.stringify(continued.messages).includes('example'))
         throw Error('newer mode-only session displaced conversation history');
+      if (process.platform !== 'win32' && process.getuid?.() !== 0) {
+        const warnings = [];
+        const resume = () => loadConversationForResume(undefined, undefined, undefined,
+          error => warnings.push(error.code));
+        for (const target of [emptyPath, dirname(path)]) {
+          await chmod(target, 0);
+          try {
+            if (await resume()) throw Error('silently fell back to an unrelated older conversation');
+            if (warnings.splice(0).join() !== 'EACCES') throw Error('expected a single continuation warning');
+          } finally {
+            await chmod(target, target === emptyPath ? 0o600 : 0o700);
+          }
+        }
+        if ((await resume())?.sessionId !== id || warnings.length) throw Error('could not resume after permissions restored');
+      }
       if ((await getLastSessionLog(id))?.agentName !== 'initial') throw Error('lost original name');
       const other = crypto.randomUUID();
       const foreignPath = getTranscriptPathForSession(other);
