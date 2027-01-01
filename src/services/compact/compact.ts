@@ -1197,6 +1197,9 @@ async function requestCompactSummary({
         forkLabel: 'compact',
         maxTurns: 1,
         skipCacheWrite: true,
+        // The source conversation is already persisted. Retrying the summary
+        // must not create another full copy of it under subagents/.
+        skipTranscript: true,
         // Pass the compact context's abortController so user Esc aborts the
         // fork — same signal the streaming fallback uses at
         // `signal: context.abortController.signal` below.

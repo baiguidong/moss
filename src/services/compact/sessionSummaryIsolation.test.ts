@@ -213,6 +213,7 @@ describe('full conversation compaction', () => {
       }
       const { compactionResult } = await autoCompactIfNeeded(messages, context, cache, 'sdk')
       expect(fork).toHaveBeenCalledTimes(2)
+      expect(fork.mock.calls.every(([options]) => options.skipTranscript)).toBe(true)
       const retry = fork.mock.calls[1]![0]
       expect(retry.cacheSafeParams.forkContextMessages).toEqual(messages)
       expect(JSON.stringify(retry.promptMessages)).not.toContain('unrelated answer')
@@ -247,6 +248,7 @@ describe('full conversation compaction', () => {
         }
 
         expect(fork).toHaveBeenCalledTimes(1)
+        expect(fork.mock.calls[0]![0].skipTranscript).toBe(true)
         expect(fork.mock.calls[0]![0].cacheSafeParams.forkContextMessages).toEqual(messages)
         expect(result?.boundaryMarker.subtype).toBe('compact_boundary')
         expect(result?.summaryMessages[0]?.message.content).toContain('Continue the migration and retain compatibility.')
