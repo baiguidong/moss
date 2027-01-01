@@ -68,6 +68,7 @@ describe('Agent Teams tool exposure', () => {
         tools: send ? [TeamCreateTool, SendMessageTool] : [TeamCreateTool],
         agents: [],
       })
+      if (!('description' in schema)) throw new Error('Expected a team description')
       expect(schema.description?.includes('SendMessage')).toBe(send)
       expect(schema.description).toContain('TaskUpdate')
     }
@@ -89,6 +90,9 @@ describe('Agent Teams tool exposure', () => {
 
     const disabled = await render('agent-schema-disabled', false)
     const enabled = await render('agent-schema-enabled', true)
+    if (!('input_schema' in disabled) || !('input_schema' in enabled)) {
+      throw new Error('Expected Agent tool input schemas')
+    }
     const disabledProperties = disabled.input_schema.properties ?? {}
     const enabledProperties = enabled.input_schema.properties ?? {}
 
