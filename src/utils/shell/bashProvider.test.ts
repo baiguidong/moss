@@ -27,13 +27,16 @@ test.skipIf(process.platform !== 'darwin' || !zsh)('zsh disables background reni
   }
 })
 
-test.skipIf(process.platform !== 'win32')('Git Bash defaults TMPDIR to the Windows temp directory only when unset', async () => {
+test('Bash uses the system temp directory outside the sandbox only when unset', async () => {
   const previous = process.env.TMPDIR
-  const provider = await createBashShellProvider('bash.exe', { skipSnapshot: true })
+  const provider = await createBashShellProvider(bash ?? 'bash.exe', { skipSnapshot: true })
   try {
     delete process.env.TMPDIR
+    await provider.buildExecCommand('echo ok', { id: 'inside', useSandbox: true, sandboxTmpDir: '/tmp/inside' })
+    expect((await provider.getEnvironmentOverrides('echo ok')).TMPDIR).toBe('/tmp/inside')
+    await provider.buildExecCommand('echo ok', { id: 'outside', useSandbox: false })
     const defaults = await provider.getEnvironmentOverrides('echo ok')
-    expect(defaults.TMPDIR).toBe(windowsPathToPosixPath(tmpdir()))
+    expect(defaults.TMPDIR).toBe(process.platform === 'win32' ? windowsPathToPosixPath(tmpdir()) : tmpdir())
     expect(defaults.CLAUDE_CODE_TMPDIR).toBeUndefined()
     expect(process.env.TMPDIR).toBeUndefined()
     process.env.TMPDIR = '/c/custom temporary directory'
