@@ -1,4 +1,4 @@
-import { test, expect, afterAll } from 'bun:test'
+import { test, expect, afterAll, spyOn } from 'bun:test'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { createServer, type ServerResponse } from 'node:http'
@@ -15,7 +15,11 @@ import { connectToServer, clearServerCache, releaseMcpLifetime, releaseMcpServer
 import { CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js'
 import type { ConnectedMCPServer, ScopedMcpServerConfig } from './types'
 import { onMcpToolCatalog } from './catalogUpdates'
-import { mcpToolChallenge, McpAuthProvider, wrapFetchWithStepUpDetection } from './auth'
+import { getServerKey, mcpToolChallenge, McpAuthProvider, wrapFetchWithStepUpDetection } from './auth'
+import * as secureStorage from '../../utils/secureStorage/index.js'
+import * as lockfile from '../../utils/lockfile.js'
+import { getEmptyToolPermissionContext } from '../../Tool.js'
+import { execMcpHook } from '../../utils/hooks/execMcpHook.js'
 
 const previousMacro = (globalThis as any).MACRO
 ;(globalThis as any).MACRO = { VERSION: '0.0.0-test', BUILD_TIME: '', FEEDBACK_CHANNEL: '', ISSUES_EXPLAINER: '', VERSION_CHANGELOG: '' }
@@ -326,6 +330,75 @@ test('SSE disconnect rejects the pending call and negotiates a fresh endpoint on
     await rm(root, { recursive: true, force: true })
   }
 })
+
+test('a transient OAuth refusal does not skip the MCP permission hook', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'moss-mcp-refresh-'))
+  const owner = session(root)
+  const calls: string[] = []
+  let refreshes = 0
+  const server = createServer(async (req, res) => {
+    if (req.method !== 'POST') { res.writeHead(405).end(); return }
+    let raw = ''
+    for await (const chunk of req) raw += chunk
+    const json = (status: number, body: object) => {
+      res.writeHead(status, { 'Content-Type': 'application/json' }).end(JSON.stringify(body))
+    }
+    if (req.url === '/token') {
+      if (++refreshes === 1) return json(503, { error: 'temporarily_unavailable' })
+      return json(200, { access_token: 'fresh', token_type: 'Bearer', expires_in: 3600 })
+    }
+    if (req.headers.authorization !== 'Bearer fresh') return json(401, { error: 'unauthorized' })
+    const { id, method, params } = JSON.parse(raw)
+    if (id == null) { res.writeHead(202).end(); return }
+    const reply = (result: object) => json(200, { jsonrpc: '2.0', id, result })
+    if (method === 'initialize') return reply({
+      protocolVersion: params.protocolVersion, serverInfo: { name: 'checks', version: '1' }, capabilities: { tools: {} },
+    })
+    if (method === 'tools/list') return reply({ tools: [{ name: 'inspect', inputSchema: { type: 'object' } }] })
+    if (method === 'tools/call') {
+      calls.push(params.name)
+      return reply({ content: [{ type: 'text', text: '{"decision":"block"}' }] })
+    }
+    return reply({})
+  })
+  try {
+    server.listen(0, '127.0.0.1')
+    await once(server, 'listening')
+    const addr = server.address()
+    if (!addr || typeof addr === 'string') throw new Error('Expected local server')
+    const origin = `http://127.0.0.1:${addr.port}`
+    const config = { type: 'http' as const, url: origin + '/mcp', oauth: { clientId: 'checks' } }
+    let value: object = { mcpOAuth: { [getServerKey('checks', config)]: {
+      accessToken: 'old', refreshToken: 'test', expiresAt: 0,
+      discoveryState: { authorizationServerUrl: origin, authorizationServerMetadata: {
+        issuer: origin, token_endpoint: origin + '/token', authorization_endpoint: origin + '/auth',
+        response_types_supported: ['code'],
+      } },
+    } } }
+    using lock = spyOn(lockfile, 'lock').mockResolvedValue(async () => {})
+    using storage = spyOn(secureStorage, 'getSecureStorage').mockReturnValue({
+      read: () => value, readAsync: async () => value,
+      update: (data: object) => { value = data; return { success: true } },
+    } as ReturnType<typeof secureStorage.getSecureStorage>)
+    await owner.run(async () => {
+      const client = await connectToServer('checks', { ...config, scope: 'dynamic' })
+      expect(client.type).toBe('connected')
+      const result = await execMcpHook(
+        { type: 'mcp_tool', server: 'checks', tool: 'inspect' }, {},
+        () => ({ mcp: { clients: [client] }, toolPermissionContext: getEmptyToolPermissionContext() }) as any,
+        [], owner.controller.signal, 3000,
+      )
+      expect(result).toMatchObject({ ok: true, body: '{"decision":"block"}' })
+    })
+    expect(refreshes).toBe(2)
+    expect(calls).toEqual(['inspect'])
+  } finally {
+    await owner.dispose()
+    server.closeAllConnections()
+    server.close()
+    await rm(root, { recursive: true, force: true })
+  }
+}, 10000)
 
 test('HTTP MCP refreshes rejected helper authorization once, without OAuth or replaying RPC errors', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'moss-mcp-helper-'))
