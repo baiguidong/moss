@@ -1311,6 +1311,11 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
 
       // Enhanced error handler with detailed logging
       client.onerror = (error: Error) => {
+        // The stdio transport closes after reporting the limit. Pending requests
+        // then receive only "Connection closed", without the original cause.
+        if (client && error.message === 'MCP stdout line exceeded 16 MiB') {
+          oversizedResponses.add(client)
+        }
         const uptime = Date.now() - connectionStartTime
         hasErrorOccurred = true
         const transportType = serverRef.type || 'stdio'
@@ -1587,6 +1592,11 @@ export async function clearServerCache(
  * @returns Connected MCP server client (same or reconnected)
  * @throws Error if server cannot be connected
  */
+const oversizedResponses = new WeakSet<Client>()
+export function hadOversizedMcpResponse(client: Client): boolean {
+  return oversizedResponses.has(client)
+}
+
 const liveCatalogs = new WeakMap<Client, LiveToolCatalog>()
 function liveCatalogFor(connection: ConnectedMCPServer, signal?: AbortSignal): LiveToolCatalog {
   let catalog = liveCatalogs.get(connection.client)

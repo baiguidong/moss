@@ -137,6 +137,15 @@ function buildHookSchemas() {
       .describe('If true, hook runs once and is removed after execution'),
   })
 
+  const McpToolHookSchema = HttpHookSchema.pick({
+    if: true, timeout: true, onFailure: true, statusMessage: true, once: true,
+  }).extend({
+    type: z.literal('mcp_tool'),
+    server: z.string().min(1),
+    tool: z.string().min(1),
+    input: z.record(z.string(), z.unknown()).optional(),
+  })
+
   const AgentHookSchema = z.object({
     type: z.literal('agent').describe('Agentic verifier hook type'),
     // DO NOT add .transform() here. This schema is used by parseSettingsFile,
@@ -182,6 +191,7 @@ function buildHookSchemas() {
     BashCommandHookSchema,
     PromptHookSchema,
     HttpHookSchema,
+    McpToolHookSchema,
     AgentHookSchema,
   }
 }
@@ -195,12 +205,14 @@ export const HookCommandSchema = lazySchema(() => {
     PromptHookSchema,
     AgentHookSchema,
     HttpHookSchema,
+    McpToolHookSchema,
   } = buildHookSchemas()
   return z.discriminatedUnion('type', [
     BashCommandHookSchema,
     PromptHookSchema,
     AgentHookSchema,
     HttpHookSchema,
+    McpToolHookSchema,
   ])
 })
 
@@ -234,5 +246,6 @@ export type BashCommandHook = Extract<HookCommand, { type: 'command' }>
 export type PromptHook = Extract<HookCommand, { type: 'prompt' }>
 export type AgentHook = Extract<HookCommand, { type: 'agent' }>
 export type HttpHook = Extract<HookCommand, { type: 'http' }>
+export type McpToolHook = Extract<HookCommand, { type: 'mcp_tool' }>
 export type HookMatcher = z.infer<ReturnType<typeof HookMatcherSchema>>
 export type HooksSettings = Partial<Record<HookEvent, HookMatcher[]>>

@@ -149,6 +149,7 @@ import { execPromptHook } from './hooks/execPromptHook.js'
 import type { Message, AssistantMessage } from '../types/message.js'
 import { execAgentHook } from './hooks/execAgentHook.js'
 import { execHttpHook } from './hooks/execHttpHook.js'
+import { execMcpHook } from './hooks/execMcpHook.js'
 import type { ShellCommand } from './ShellCommand.js'
 import {
   getSessionHooks,
@@ -1467,7 +1468,7 @@ export function shouldBlockHookFailure(
   if (outcome === 'non_blocking_error') return true
   // Command and HTTP hooks combine the parent signal with their own timer.
   return outcome === 'cancelled' && !parentSignal?.aborted &&
-    (hook.type === 'command' || hook.type === 'http')
+    (hook.type === 'command' || hook.type === 'http' || hook.type === 'mcp_tool')
 }
 
 function isInternalHook(matched: MatchedHook): boolean {
@@ -1782,6 +1783,12 @@ export async function getMatchingHooks(
           ]),
       ).values(),
     )
+    const mcpHooks = new Map<string, MatchedHook>()
+    for (const m of matchedHooks) {
+      if (m.hook.type !== 'mcp_tool') continue
+      const { server, tool, input, if: condition, onFailure } = m.hook
+      mcpHooks.set(hookDedupKey(m, jsonStringify([server, tool, input ?? {}, condition, onFailure])), m)
+    }
     const callbackHooks = matchedHooks.filter(m => m.hook.type === 'callback')
     // Function hooks don't need deduplication - each callback is unique
     const functionHooks = matchedHooks.filter(m => m.hook.type === 'function')
@@ -1790,6 +1797,7 @@ export async function getMatchingHooks(
       ...uniquePromptHooks,
       ...uniqueAgentHooks,
       ...uniqueHttpHooks,
+      ...mcpHooks.values(),
       ...callbackHooks,
       ...functionHooks,
     ]
@@ -1801,6 +1809,7 @@ export async function getMatchingHooks(
       h =>
         (h.hook.type === 'command' ||
           h.hook.type === 'prompt' ||
+          h.hook.type === 'mcp_tool' ||
           h.hook.type === 'agent' ||
           h.hook.type === 'http') &&
         (h.hook as { if?: string }).if,
@@ -1812,6 +1821,7 @@ export async function getMatchingHooks(
       if (
         h.hook.type !== 'command' &&
         h.hook.type !== 'prompt' &&
+        h.hook.type !== 'mcp_tool' &&
         h.hook.type !== 'agent' &&
         h.hook.type !== 'http'
       ) {
@@ -2298,14 +2308,15 @@ async function* executeHooks({
         return
       }
 
-      if (hook.type === 'http') {
+      if (hook.type === 'http' || hook.type === 'mcp_tool') {
         emitHookStarted(hookId, hookName, hookEvent)
 
-        // execHttpHook manages its own timeout internally via hook.timeout or
-        // DEFAULT_HTTP_HOOK_TIMEOUT_MS, so pass the parent signal directly
-        // to avoid double-stacking timeouts with abortSignal.
+        const target = hook.type === 'http' ? hook.url : `${hook.server}/${hook.tool}`
         const httpResult = await withHookConcurrency(hookConcurrency, () =>
-          execHttpHook(hook, hookEvent, jsonInput, signal),
+          hook.type === 'mcp_tool'
+            ? execMcpHook(hook, input, toolUseContext?.getAppState,
+                toolUseContext?.options.mcpClients ?? [], abortSignal, commandTimeoutMs)
+            : execHttpHook(hook, hookEvent, jsonInput, signal),
         )
         cleanup?.()
 
@@ -2335,7 +2346,7 @@ async function* executeHooks({
 
         if (httpResult.error || !httpResult.ok) {
           const stderr =
-            httpResult.error || `HTTP ${httpResult.statusCode} from ${hook.url}`
+            httpResult.error || `HTTP ${httpResult.statusCode} from ${target}`
           emitHookResponse({
             hookId,
             hookName,
@@ -2415,7 +2426,7 @@ async function* executeHooks({
         if (httpJson) {
           const processed = processHookJSONOutput({
             json: httpJson,
-            command: hook.url,
+            command: target,
             hookName,
             toolUseID,
             hookEvent,
@@ -2424,6 +2435,15 @@ async function* executeHooks({
             stderr: '',
             exitCode: httpResult.statusCode,
           })
+          if (hook.type === 'mcp_tool') {
+            // A server can veto an operation, but cannot authorize it or
+            // substitute another command for the one the user approved.
+            delete processed.updatedInput
+            if (processed.permissionBehavior === 'allow') delete processed.permissionBehavior
+            if (processed.permissionRequestResult?.behavior === 'allow') {
+              delete processed.permissionRequestResult
+            }
+          }
           emitHookResponse({
             hookId,
             hookName,
@@ -3063,7 +3083,8 @@ export function applyOutsideHookFailurePolicy(
   signal?: AbortSignal,
 ): HookOutsideReplResult {
   if (result.succeeded || result.blocked || signal?.aborted ||
-      hook.onFailure !== 'block' || (hook.type !== 'command' && hook.type !== 'http')) {
+      hook.onFailure !== 'block' ||
+      (hook.type !== 'command' && hook.type !== 'http' && hook.type !== 'mcp_tool')) {
     return result
   }
   const timeout = result.output === 'Hook cancelled'
@@ -3273,19 +3294,18 @@ async function executeHooksOutsideREPL({
       // Handle HTTP hooks (no toolUseContext needed - just HTTP POST).
       // execHttpHook handles its own timeout internally via hook.timeout or
       // DEFAULT_HTTP_HOOK_TIMEOUT_MS, so we pass signal directly.
-      if (hook.type === 'http') {
+      if (hook.type === 'http' || hook.type === 'mcp_tool') {
+        const target = hook.type === 'http' ? hook.url : `${hook.server}/${hook.tool}`
         try {
-          const httpResult = await execHttpHook(
-            hook,
-            hookEvent,
-            jsonInput,
-            signal,
-          )
+          const httpResult = hook.type === 'http'
+            ? await execHttpHook(hook, hookEvent, jsonInput, signal)
+            : await execMcpHook(hook, hookInput, getAppState, [],
+                signal ?? new AbortController().signal, hook.timeout ? hook.timeout * 1000 : timeoutMs)
 
           if (httpResult.aborted) {
-            logForDebugging(`${hookName} [${hook.url}] cancelled`)
+            logForDebugging(`${hookName} [${target}] cancelled`)
             return {
-              command: hook.url,
+              command: target,
               succeeded: false,
               output: 'Hook cancelled',
               blocked: false,
@@ -3295,12 +3315,12 @@ async function executeHooksOutsideREPL({
           if (httpResult.error || !httpResult.ok) {
             const errMsg =
               httpResult.error ||
-              `HTTP ${httpResult.statusCode} from ${hook.url}`
-            logForDebugging(`${hookName} [${hook.url}] failed: ${errMsg}`, {
+              `HTTP ${httpResult.statusCode} from ${target}`
+            logForDebugging(`${hookName} [${target}] failed: ${errMsg}`, {
               level: 'error',
             })
             return {
-              command: hook.url,
+              command: target,
               succeeded: false,
               output: errMsg,
               blocked: false,
@@ -3340,7 +3360,7 @@ async function executeHooksOutsideREPL({
               : httpResult.body
 
           return {
-            command: hook.url,
+            command: target,
             succeeded: true,
             output: hookEvent === 'PreCompact' && jsonBlocked ? httpJson.reason || '' : output,
             blocked: !!jsonBlocked,
@@ -3349,11 +3369,11 @@ async function executeHooksOutsideREPL({
           const errorMessage =
             error instanceof Error ? error.message : String(error)
           logForDebugging(
-            `${hookName} [${hook.url}] failed to run: ${errorMessage}`,
+            `${hookName} [${target}] failed to run: ${errorMessage}`,
             { level: 'error' },
           )
           return {
-            command: hook.url,
+            command: target,
             succeeded: false,
             output: errorMessage,
             blocked: false,
