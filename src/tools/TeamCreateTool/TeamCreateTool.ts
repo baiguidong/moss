@@ -29,6 +29,7 @@ import { assignTeammateColor } from '../../utils/swarm/teammateLayoutManager.js'
 import {
   ensureTasksDir,
   getTaskListIdForScope,
+  rememberTeamTaskList,
   resetTaskList,
   setSessionTaskScope,
   type TaskScope,
@@ -141,6 +142,7 @@ export const TeamCreateTool: Tool<InputSchema, Output> = buildTool({
       teamFilePath: string
     }
     let candidateName = team_name
+    const incarnationId = randomUUID()
     let createdTeam: CreatedTeam | undefined
     while (!createdTeam) {
       createdTeam = await withTeamNameLock(candidateName, async () => {
@@ -154,7 +156,7 @@ export const TeamCreateTool: Tool<InputSchema, Output> = buildTool({
           name: finalTeamName,
           description: _description,
           createdAt,
-          incarnationId: randomUUID(),
+          incarnationId,
           leadAgentId,
           leadSessionId: getSessionId(),
           members: [
@@ -195,6 +197,7 @@ export const TeamCreateTool: Tool<InputSchema, Output> = buildTool({
     // Register a session-scoped task scope for the leader. This avoids a
     // process-global team override leaking across embedded desktop sessions.
     setSessionTaskScope(teamTaskScope)
+    await rememberTeamTaskList(finalTeamName, incarnationId)
 
     // Update AppState with team context
     setAppState(prev => ({

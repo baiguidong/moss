@@ -329,6 +329,7 @@ import {
 import {
   isTeamLead,
   hasActiveInProcessTeammates,
+  hasOtherTeamMembers,
   hasWorkingInProcessTeammates,
   waitForTeammatesToBecomeIdle,
 } from '../utils/teammate.js'
@@ -2488,8 +2489,7 @@ function runHeadlessStreaming(
           const refreshedState = getAppState()
           const hasActiveTeammates =
             hasActiveInProcessTeammates(refreshedState) ||
-            (refreshedState.teamContext &&
-              Object.keys(refreshedState.teamContext.teammates).length > 0)
+            hasOtherTeamMembers(refreshedState.teamContext)
 
           if (!hasActiveTeammates) {
             logForDebugging(
@@ -2616,13 +2616,8 @@ function runHeadlessStreaming(
 
         // Re-fetch state after potential wait
         const refreshedAppState = getAppState()
-        const refreshedTeamContext = refreshedAppState.teamContext
-        const hasTeamMembersNotCleanedUp =
-          refreshedTeamContext &&
-          Object.keys(refreshedTeamContext.teammates).length > 0
-
         return (
-          hasTeamMembersNotCleanedUp ||
+          hasOtherTeamMembers(refreshedAppState.teamContext) ||
           hasActiveInProcessTeammates(refreshedAppState)
         )
       })()

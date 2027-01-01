@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
+import { existsSync, readFileSync } from 'node:fs'
 import { mkdir, open, readdir, readFile, realpath, rename, stat, unlink, writeFile } from 'fs/promises'
-import { join } from 'path'
+import { dirname, join } from 'path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { z } from 'zod/v4'
 import { getSessionId } from '../bootstrap/state.js'
@@ -80,6 +81,76 @@ export function getTaskListIdForSession(
     return getTaskListIdForScope(fallbackScope)
   }
   return sessionId
+}
+
+type TeamListBinding = { team: string; incarnation: string }
+
+function teamListFile(sessionId: string): string | undefined {
+  if (getSessionRuntimeContext() || getTaskScopeContext() ||
+      !/^[a-zA-Z0-9_-]{1,128}$/.test(sessionId)) return
+  return join(getMossConfigHomeDir(), 'tasks', '.team-sessions', sessionId + '.json')
+}
+
+// A team name may be reused. Only reconnect the leader to the same incarnation.
+function readTeamListBinding(sessionId: string): TeamListBinding | undefined {
+  const path = teamListFile(sessionId)
+  if (!path || !existsSync(path)) return
+  try {
+    const { team, incarnation } = jsonParse(readFileSync(path, 'utf8'))
+    if (typeof team === 'string' && team && team === sanitizeName(team) &&
+        typeof incarnation === 'string' && /^[a-zA-Z0-9_-]{8,120}$/.test(incarnation)) {
+      return { team, incarnation }
+    }
+  } catch {
+    // A missing or incomplete binding must fall back to the session's own list.
+  }
+}
+
+function restoredTeamList(binding: TeamListBinding): string | undefined {
+  const archive = 'interrupted_' + binding.incarnation
+  if (existsSync(getTasksDir(archive))) return archive
+  try {
+    const config = join(getTeamsDir(), binding.team, 'config.json')
+    const { incarnationId } = jsonParse(readFileSync(config, 'utf8'))
+    if (incarnationId === binding.incarnation) return binding.team
+  } catch {
+    // Explicit TeamDelete removes the team and its list.
+  }
+}
+
+export async function rememberTeamTaskList(teamName: string, incarnation: string): Promise<void> {
+  const file = teamListFile(getSessionId())
+  if (!file) return
+  const tmp = file + '.' + randomUUID()
+  try {
+    await mkdir(dirname(file), { recursive: true })
+    await writeFile(tmp, jsonStringify({ team: sanitizeName(teamName), incarnation }))
+    await rename(tmp, file)
+  } catch (error) {
+    await unlink(tmp).catch(() => {})
+    logError(error)
+  }
+}
+
+export async function carryTeamListAfterClear(oldSessionId: string): Promise<void> {
+  const binding = readTeamListBinding(oldSessionId)
+  if (binding && restoredTeamList(binding) === binding.team) {
+    await rememberTeamTaskList(binding.team, binding.incarnation)
+    // Returning to the pre-clear session must recheck the team incarnation.
+    discardSessionTaskScope(oldSessionId)
+    notifyTasksUpdated()
+  }
+}
+
+export async function preserveInterruptedTeamList(
+  sessionId: string,
+  team: string,
+  incarnation: string,
+): Promise<void> {
+  const binding = readTeamListBinding(sessionId)
+  if (binding?.team !== team || binding.incarnation !== incarnation) return
+  // Keep the allocator's high water mark as well as the tasks themselves.
+  await rename(getTasksDir(team), getTasksDir('interrupted_' + incarnation))
 }
 
 /**
@@ -223,8 +294,9 @@ export async function resetTaskList(taskListId: string): Promise<void> {
  * 2. Session override: set by TeamCreate/TeamDelete for this session only.
  * 3. AsyncLocalStorage task scope: provided by embedded ClaudeSession.
  * 4. Dynamic team context: process-based teammate compatibility.
- * 5. Explicit shared list for standalone CLI sessions.
- * 6. Session ID.
+ * 5. Persisted team list for a returning CLI leader.
+ * 6. Explicit shared list for standalone CLI sessions.
+ * 7. Session ID.
  */
 export function getTaskListId(): string {
   const teammateCtx = getTeammateContext()
@@ -250,6 +322,10 @@ export function getTaskListId(): string {
   if (teamName) {
     return getTaskListIdForScope({ kind: 'team', teamId: teamName })
   }
+
+  const binding = readTeamListBinding(sessionId)
+  const restored = binding && restoredTeamList(binding)
+  if (restored) return restored
 
   // Don't map invalid IDs onto another list via path sanitization.
   const shared = process.env.CLAUDE_CODE_TASK_LIST_ID

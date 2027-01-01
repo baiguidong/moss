@@ -7,6 +7,7 @@ import { randomUUID, type UUID } from 'crypto'
 import {
   getLastMainRequestId,
   getOriginalCwd,
+  getSessionId,
   regenerateSessionId,
   resetCostState,
 } from '../../bootstrap/state.js'
@@ -45,6 +46,7 @@ import {
   initTaskOutputAsSymlink,
 } from '../../utils/task/diskOutput.js'
 import { getCurrentWorktreeSession } from '../../utils/worktree.js'
+import { carryTeamListAfterClear } from '../../utils/tasks.js'
 import { clearSessionCaches } from './caches.js'
 
 export async function clearConversation({
@@ -211,7 +213,9 @@ export async function clearConversation({
     const { releaseSessionCronTasks } = await import('../../utils/cronTasks.js')
     await releaseSessionCronTasks()
   }
+  const oldSessionId = getSessionId()
   regenerateSessionId({ setCurrentAsParent: true })
+  await carryTeamListAfterClear(oldSessionId)
   await resetSessionFilePointer()
 
   // Preserved local_agent tasks had their TaskOutput symlink baked against the

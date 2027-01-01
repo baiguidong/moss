@@ -197,6 +197,12 @@ export function isTeamLead(
   return false
 }
 
+// TeamCreate also lists the lead. Waiting for the current process to
+// acknowledge its own shutdown would keep headless sessions alive forever.
+export function hasOtherTeamMembers(team: AppState['teamContext']): boolean {
+  return !!team && Object.keys(team.teammates).some(id => id !== team.leadAgentId)
+}
+
 /**
  * Checks if there are any active in-process teammates running.
  * Used by headless/print mode to determine if we should wait for teammates

@@ -12,7 +12,7 @@ import { gitExe } from '../git.js'
 import { lazySchema } from '../lazySchema.js'
 import type { PermissionMode } from '../permissions/PermissionMode.js'
 import { jsonParse, jsonStringify } from '../slowOperations.js'
-import { getTasksDir, listTasks, notifyTasksUpdated, type Task } from '../tasks.js'
+import { getTasksDir, listTasks, notifyTasksUpdated, preserveInterruptedTeamList, type Task } from '../tasks.js'
 import { getAgentName, getTeamName, isTeammate } from '../teammate.js'
 import * as lockfile from '../lockfile.js'
 import { type BackendType, isPaneBackend } from './backends/types.js'
@@ -769,6 +769,9 @@ async function cleanupTeamDirectoriesLocked(
   const temporaryPath = `${terminalPath}.${process.pid}.${randomUUID()}.tmp`
   await writeFile(temporaryPath, `${jsonStringify(receipt, null, 2)}\n`, 'utf8')
   await rename(temporaryPath, terminalPath)
+  if (receipt.reason === 'interrupted' && teamFile?.leadSessionId && tasks.length) {
+    await preserveInterruptedTeamList(teamFile.leadSessionId, sanitizedName, incarnationId)
+  }
   const worktreePaths: string[] = []
   if (teamFile) {
     for (const member of teamFile.members) {
