@@ -4538,7 +4538,7 @@ export function isLoggableMessage(m: Message): boolean {
       attachment.type === 'directory' ||
       (attachment.type === 'file' &&
         attachment.source === 'at-mention' &&
-        attachment.content.type === 'text')
+        (attachment.content.type === 'text' || attachment.content.type === 'image'))
     ) {
       return true
     }

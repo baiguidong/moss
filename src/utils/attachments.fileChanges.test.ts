@@ -79,6 +79,22 @@ test('history retains only the text selected by the user, not automatic compact 
   expect(cleanMessagesForLogging([createAttachmentMessage(compact)])).toEqual([])
 })
 
+test('history restores explicit image mentions without persisting automatic image reads', async () => {
+  const path = join(directory, 'selected.png')
+  const png = await sharp({ create: { width: 8, height: 8, channels: 3, background: 'red' } }).png().toBuffer()
+  const selected = {
+    type: 'file', source: 'at-mention', filename: path, displayPath: 'selected.png',
+    content: {
+      type: 'image',
+      file: { type: 'image/png', base64: png.toString('base64'), originalSize: png.length },
+    },
+  } as const
+  const snapshot = createAttachmentMessage(selected)
+  expect(cleanMessagesForLogging([snapshot])).toEqual([snapshot])
+  const automatic = createAttachmentMessage({ ...selected, source: undefined })
+  expect(cleanMessagesForLogging([automatic])).toEqual([])
+})
+
 test('history retains the directory listing without consulting the directory again', async () => {
   const listing = createAttachmentMessage({
     type: 'directory', path: directory, displayPath: '.', content: 'draft.txt',
