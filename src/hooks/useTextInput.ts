@@ -276,7 +276,7 @@ export function useTextInput({
 
     // If we can't move by wrapped lines and this is multiline input,
     // try to move by logical lines (to handle paragraph boundaries)
-    if (multiline) {
+    if (multiline && (!onHistoryUp || originalValue.lastIndexOf('\n', offset - 1) >= 0)) {
       const cursorUpLogical = cursor.upLogicalLine()
       if (!cursorUpLogical.equals(cursor)) {
         return cursorUpLogical
@@ -300,7 +300,7 @@ export function useTextInput({
 
     // If we can't move by wrapped lines and this is multiline input,
     // try to move by logical lines (to handle paragraph boundaries)
-    if (multiline) {
+    if (multiline && (!onHistoryDown || originalValue.includes('\n', offset))) {
       const cursorDownLogical = cursor.downLogicalLine()
       if (!cursorDownLogical.equals(cursor)) {
         return cursorDownLogical

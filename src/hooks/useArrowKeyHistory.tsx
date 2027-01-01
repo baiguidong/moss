@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react';
-import { getModeFromInput } from 'src/components/PromptInput/inputModes.js';
+import { getModeFromInput, prependModeCharacterToInput } from 'src/components/PromptInput/inputModes.js';
 import { useNotifications } from 'src/context/notifications.js';
 import { ConfigurableShortcutHint } from '../components/ConfigurableShortcutHint.js';
 import { FOOTER_TEMPORARY_STATUS_TIMEOUT } from '../components/PromptInput/Notifications.js';
@@ -62,6 +62,7 @@ async function loadHistoryEntries(minCount: number, modeFilter?: HistoryMode): P
 }
 export function useArrowKeyHistory(onSetInput: (value: string, mode: HistoryMode, pastedContents: Record<number, PastedContent>) => void, currentInput: string, pastedContents: Record<number, PastedContent>, setCursorOffset?: (offset: number) => void, currentMode?: HistoryMode): {
   historyIndex: number;
+  showingOriginal: boolean;
   setHistoryIndex: (index: number) => void;
   onHistoryUp: () => void;
   onHistoryDown: () => boolean;
@@ -80,6 +81,14 @@ export function useArrowKeyHistory(onSetInput: (value: string, mode: HistoryMode
 
   // Cache loaded history entries
   const historyCache = useRef<HistoryEntry[]>([]);
+  const edits = useRef(new Map<number, HistoryEntry>());
+  const rememberEdit = useCallback(() => {
+    if (historyIndex === 0 || historyIndex !== historyIndexRef.current) return;
+    edits.current.set(historyIndex, {
+      display: prependModeCharacterToInput(currentInput, currentMode ?? 'prompt'),
+      pastedContents
+    });
+  }, [currentInput, currentMode, historyIndex, pastedContents]);
   // Track which mode filter the cache was loaded with
   const historyCacheModeFilter = useRef<HistoryMode | undefined>(undefined);
 
@@ -101,15 +110,15 @@ export function useArrowKeyHistory(onSetInput: (value: string, mode: HistoryMode
   currentInputRef.current = currentInput;
   pastedContentsRef.current = pastedContents;
   currentModeRef.current = currentMode;
-  const setInputWithCursor = useCallback((value: string, mode: HistoryMode, contents: Record<number, PastedContent>, cursorToStart = false): void => {
+  const setInputWithCursor = useCallback((value: string, mode: HistoryMode, contents: Record<number, PastedContent>): void => {
     onSetInput(value, mode, contents);
-    setCursorOffset?.(cursorToStart ? 0 : value.length);
+    setCursorOffset?.(value.length);
   }, [onSetInput, setCursorOffset]);
-  const updateInput = useCallback((input: HistoryEntry | undefined, cursorToStart_0 = false): void => {
-    if (!input || !input.display) return;
+  const updateInput = useCallback((input: HistoryEntry | undefined): void => {
+    if (!input) return;
     const mode_0 = getModeFromInput(input.display);
     const value_0 = mode_0 === 'bash' ? input.display.slice(1) : input.display;
-    setInputWithCursor(value_0, mode_0, input.pastedContents ?? {}, cursorToStart_0);
+    setInputWithCursor(value_0, mode_0, input.pastedContents ?? {});
   }, [setInputWithCursor]);
   const showSearchHint = useCallback((): void => {
     addNotification({
@@ -124,6 +133,7 @@ export function useArrowKeyHistory(onSetInput: (value: string, mode: HistoryMode
   const onHistoryUp = useCallback((): void => {
     // Capture and increment synchronously to handle rapid keypresses
     const targetIndex = historyIndexRef.current;
+    rememberEdit();
     historyIndexRef.current++;
     const inputAtPress = currentInputRef.current;
     const pastedContentsAtPress = pastedContentsRef.current;
@@ -148,13 +158,15 @@ export function useArrowKeyHistory(onSetInput: (value: string, mode: HistoryMode
       if (historyCacheModeFilter.current !== modeFilter) {
         historyCache.current = [];
         historyCacheModeFilter.current = modeFilter;
-        historyIndexRef.current = 0;
+        edits.current.clear();
       }
 
       // Load more entries if needed
       if (historyCache.current.length < neededCount) {
         // Batches concurrent requests - rapid keypresses share a single disk read
         const entries = await loadHistoryEntries(neededCount, modeFilter);
+        // The user may have left history or changed modes during disk I/O.
+        if (historyIndexRef.current <= targetIndex || historyCacheModeFilter.current !== modeFilter) return;
         // Only update cache if we loaded more than currently cached
         // (handles race condition where multiple loads complete out of order)
         if (entries.length > historyCache.current.length) {
@@ -171,7 +183,7 @@ export function useArrowKeyHistory(onSetInput: (value: string, mode: HistoryMode
       }
       const newIndex = targetIndex + 1;
       setHistoryIndex(newIndex);
-      updateInput(historyCache.current[targetIndex]);
+      updateInput(edits.current.get(newIndex) ?? historyCache.current[targetIndex]);
 
       // Show hint once per session after navigating through 2 history entries
       if (newIndex >= 2 && !hasShownSearchHintRef.current) {
@@ -179,14 +191,15 @@ export function useArrowKeyHistory(onSetInput: (value: string, mode: HistoryMode
         showSearchHint();
       }
     })();
-  }, [updateInput, showSearchHint]);
+  }, [rememberEdit, updateInput, showSearchHint]);
   const onHistoryDown = useCallback((): boolean => {
     // Use the ref for consistent reads
     const currentIndex = historyIndexRef.current;
+    rememberEdit();
     if (currentIndex > 1) {
       historyIndexRef.current--;
       setHistoryIndex(currentIndex - 1);
-      updateInput(historyCache.current[currentIndex - 2]);
+      updateInput(edits.current.get(currentIndex - 1) ?? historyCache.current[currentIndex - 2]);
     } else if (currentIndex === 1) {
       historyIndexRef.current = 0;
       setHistoryIndex(0);
@@ -204,7 +217,7 @@ export function useArrowKeyHistory(onSetInput: (value: string, mode: HistoryMode
       }
     }
     return currentIndex <= 0;
-  }, [lastShownHistoryEntry, updateInput, setInputWithCursor]);
+  }, [lastShownHistoryEntry, rememberEdit, updateInput, setInputWithCursor]);
   const resetHistory = useCallback((): void => {
     setLastShownHistoryEntry(undefined);
     setHistoryIndex(0);
@@ -212,6 +225,7 @@ export function useArrowKeyHistory(onSetInput: (value: string, mode: HistoryMode
     initialModeFilterRef.current = undefined;
     removeNotification('search-history-hint');
     historyCache.current = [];
+    edits.current.clear();
     historyCacheModeFilter.current = undefined;
   }, [removeNotification]);
   const dismissSearchHint = useCallback((): void => {
@@ -219,6 +233,7 @@ export function useArrowKeyHistory(onSetInput: (value: string, mode: HistoryMode
   }, [removeNotification]);
   return {
     historyIndex,
+    showingOriginal: historyIndex > 0 && historyCache.current[historyIndex - 1]?.display === prependModeCharacterToInput(currentInput, currentMode ?? 'prompt'),
     setHistoryIndex,
     onHistoryUp,
     onHistoryDown,
