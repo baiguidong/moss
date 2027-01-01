@@ -1,6 +1,7 @@
 import { z } from 'zod/v4'
 import { buildTool, type ToolDef } from '../../Tool.js'
 import { lazySchema } from '../../utils/lazySchema.js'
+import type { MCPToolResult } from '../../utils/mcpValidation.js'
 import type { PermissionResult } from '../../utils/permissions/PermissionResult.js'
 import { isOutputLineTruncated } from '../../utils/terminal.js'
 import { DESCRIPTION, PROMPT } from './prompt.js'
@@ -14,8 +15,16 @@ import {
 export const inputSchema = lazySchema(() => z.object({}).passthrough())
 type InputSchema = ReturnType<typeof inputSchema>
 
+// The MCP client returns content blocks, while older transcripts can contain
+// a plain string. Check the fields read by the renderer without copying images.
 export const outputSchema = lazySchema(() =>
-  z.string().describe('MCP tool execution result'),
+  z.custom<NonNullable<MCPToolResult>>(value =>
+    typeof value === 'string' ||
+    (Array.isArray(value) && value.every(block =>
+      (block?.type === 'text' && typeof block.text === 'string') ||
+      (block?.type === 'image' && block.source != null && typeof block.source === 'object'),
+    )),
+  ).describe('MCP tool execution result'),
 )
 type OutputSchema = ReturnType<typeof outputSchema>
 
@@ -65,7 +74,10 @@ export const MCPTool = buildTool({
   renderToolUseProgressMessage,
   renderToolResultMessage,
   isResultTruncated(output: Output): boolean {
-    return isOutputLineTruncated(output)
+    if (typeof output === 'string') return isOutputLineTruncated(output)
+    return Array.isArray(output) && output.some(block =>
+      block?.type === 'text' && typeof block.text === 'string' && isOutputLineTruncated(block.text),
+    )
   },
   mapToolResultToToolResultBlockParam(content, toolUseID) {
     return {

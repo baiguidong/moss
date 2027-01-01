@@ -211,7 +211,7 @@ function MCPTextOutput(t0) {
         if ($[11] !== maxKeyWidth) {
           t3 = (t4, i) => {
             const [key, value] = t4;
-            return <Text key={i}><Text dimColor={true}>{key.padEnd(maxKeyWidth)}: </Text><Ansi>{linkifyUrlsInText(value)}</Ansi></Text>;
+            return <Text key={i}><Text dimColor={true}>{key}{' '.repeat(maxKeyWidth - stringWidth(key))}: </Text><Ansi>{linkifyUrlsInText(value)}</Ansi></Text>;
           };
           $[11] = maxKeyWidth;
           $[12] = t3;
