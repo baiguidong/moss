@@ -216,6 +216,28 @@ test('fast model title generation lets the endpoint choose reasoning and retains
   expect(requests[0]).toHaveProperty('output_config.format.type', 'json_schema')
 })
 
+test('disabled experimental betas omit helper formats and retain usable JSON replies', async () => {
+  process.env.CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS = '1'
+  const { generateSessionTitle } = await import('../../../utils/sessionTitle.js')
+  const { execPromptHook } = await import('../../../utils/hooks/execPromptHook.js')
+  const requests = captureHelperRequests('{"title":"Review documents","ok":false,"reason":"missing"}')
+  expect(await generateSessionTitle('Review', new AbortController().signal)).toBe('Review documents')
+  const result = await execPromptHook(
+    { type: 'prompt', prompt: 'Check review', model: 'fixture-model' },
+    'Review', 'PreToolUse', '{}', new AbortController().signal, {
+      options: { tools: [] },
+      getAppState: () => ({ toolPermissionContext: getEmptyToolPermissionContext() }),
+      setResponseLength: () => {},
+    } as unknown as Parameters<typeof execPromptHook>[5],
+  )
+  expect(result.preventContinuation).toBe(true)
+  expect(requests).toHaveLength(2)
+  for (const request of requests) {
+    expect(request).not.toHaveProperty('output_config.format')
+    expect(JSON.stringify(request.betas ?? [])).not.toContain('structured-outputs')
+  }
+})
+
 test('tool summaries never expose API errors as successful labels', async () => {
   const { generateToolUseSummary } = await import('../../toolUseSummary/toolUseSummaryGenerator.js')
   let calls = 0

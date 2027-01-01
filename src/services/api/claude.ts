@@ -1795,7 +1795,10 @@ async function* queryModelAttempt(
 
     // Merge outputFormat into extraBodyParams.output_config alongside effort
     // Requires structured-outputs beta header per SDK (see parse() in messages.mjs)
-    if (options.outputFormat && !('format' in outputConfig)) {
+    const skipHelperFormat =
+      (options.querySource === 'generate_session_title' || options.querySource === 'hook_prompt') &&
+      isEnvTruthy(process.env.CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS)
+    if (options.outputFormat && !skipHelperFormat && !('format' in outputConfig)) {
       outputConfig.format = options.outputFormat as BetaJSONOutputFormat
       // Add beta header if not already present and provider supports it
       if (
