@@ -1960,7 +1960,12 @@ export function normalizeMessagesForAPI(
   // Validate all images are within API size limits before sending
   validateImagesForAPI(sanitized)
 
-  return sanitized
+  return sanitized.map(message => {
+    const { content } = message.message
+    const repaired = repairHistoryText(content)
+    if (repaired === content) return message
+    return { ...message, message: { ...message.message, content: repaired } } as typeof message
+  })
 }
 
 export function mergeUserMessagesAndToolResults(
@@ -2212,6 +2217,21 @@ export function mergeUserContentBlocks(
   return [...a.slice(0, -1), smooshed, ...toolResults]
 }
 
+// Repair lone UTF-16 units in user and assistant text, including tool results.
+// Do not walk image payloads or change signed thinking blocks.
+function repairHistoryText(content: unknown): unknown {
+  if (typeof content === 'string') return content.replace(/[\uD800-\uDFFF]/gu, '\uFFFD')
+  if (!Array.isArray(content)) return content
+  let copy: unknown[] | undefined
+  for (const [index, block] of content.entries()) {
+    const field = block?.type === 'text' ? 'text' : block?.type === 'tool_result' ? 'content' : null
+    if (!field) continue
+    const value = repairHistoryText(block[field])
+    if (value !== block[field]) (copy ??= content.slice())[index] = { ...block, [field]: value }
+  }
+  return copy ?? content
+}
+
 // JSON parsers can reject unpaired surrogates even in object keys. Repair
 // only the history sent to the provider, leaving local tool inputs untouched.
 function repairHistoryKeys(value: unknown): unknown {
@@ -2258,7 +2278,8 @@ function boundedToolName(name: string): string {
 function normalizeToolUseName(original: string, tools: Tools): string {
   const name = boundedToolName(original)
   // Never dispatch an unknown tool as a registered prefix after truncation.
-  if (typeof name === 'string' && (name === original || !findToolByName(tools, name))) {
+  if (typeof name === 'string' && name.length > 0 && !/\s/.test(name) &&
+      (name === original || !findToolByName(tools, name))) {
     return name
   }
   let placeholder = 'tool_name_missing'
@@ -4677,7 +4698,8 @@ export function ensureToolResultPairing(
     const seenToolUseIds = new Set<string>()
     const finalContent = msg.message.content.filter(block => {
       if (block.type === 'tool_use') {
-        if (allSeenToolUseIds.has(block.id)) {
+        if (typeof block.id !== 'string' || !/^[a-zA-Z0-9_-]{1,128}$/.test(block.id) ||
+            allSeenToolUseIds.has(block.id)) {
           repaired = true
           return false
         }

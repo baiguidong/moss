@@ -177,9 +177,30 @@ const result = (id: string) => createUserMessage({
   content: [{ type: 'tool_result', tool_use_id: id, content: 'Filesystem ...' }],
 })
 
+test('replay discards invalid tool ids and their replies without losing parallel tools', () => {
+  for (const id of [undefined, null, 3, '', 'bad id', 'z'.repeat(129)]) {
+    const good = call('ok')
+    const original = assistant([{ ...call('bad'), id }, good], 'both')
+    const wire = ensureToolResultPairing(normalizeMessagesForAPI([
+      original, result(id as string), result('ok'),
+    ]))
+    expect(wire[0]!.message.content).toEqual([good])
+    expect(wire[1]!.message.content).toEqual(result('ok').message.content)
+    expect(original.message.content).toHaveLength(2)
+  }
+})
+
+test('replay repairs broken text without changing a valid pair or the saved source', () => {
+  const bad = 'sample\ud83d\ude00\ud800'
+  const original = createUserMessage({ content: bad })
+  const wire = normalizeMessagesForAPI([original])
+  expect(wire[0]!.message.content).toEqual('sample\ud83d\ude00\ufffd')
+  expect(original.message.content).toBe(bad)
+})
+
 test('replay repairs missing tool names without consuming a registered name or alias', () => {
   const tools = [{ name: 'tool_name_missing', aliases: ['tool_name_missing_1'] }]
-  for (const name of [undefined, null, 7, true, {}]) {
+  for (const name of [undefined, null, 7, true, {}, '', 'bad name']) {
     const bad = { ...call('bad'), name }
     const original = assistant([bad], 'stored')
     const history = [original, result('bad')]
