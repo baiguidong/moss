@@ -1,7 +1,7 @@
 import { c as _c } from "react/compiler-runtime";
 import { feature } from 'bun:bundle';
 import * as React from 'react';
-import { type ReactNode, useEffect, useMemo, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { type Notification, useNotifications } from 'src/context/notifications.js';
 import { logEvent } from 'src/services/analytics/index.js';
 import { useAppState } from 'src/state/AppState.js';
@@ -14,6 +14,7 @@ import { useVoiceEnabled } from '../../hooks/useVoiceEnabled.js';
 import { Box, Text } from '../../ink.js';
 import { useClaudeAiLimits } from '../../services/claudeAiLimitsHook.js';
 import { calculateTokenWarningState } from '../../services/compact/autoCompact.js';
+import { useCompactWarningSuppression } from '../../services/compact/compactWarningHook.js';
 import type { MCPServerConnection } from '../../services/mcp/types.js';
 import type { Message } from '../../types/message.js';
 import { getApiKeyHelperElapsedMs, getConfiguredApiKeyHelper } from '../../utils/auth.js';
@@ -27,8 +28,8 @@ import { ConfigurableShortcutHint } from '../ConfigurableShortcutHint.js';
 import { IdeStatusIndicator } from '../IdeStatusIndicator.js';
 import { MemoryUsageIndicator } from '../MemoryUsageIndicator.js';
 import { SentryErrorBoundary } from '../SentryErrorBoundary.js';
-import { TokenWarning } from '../TokenWarning.js';
 import { SandboxPromptFooterHint } from './SandboxPromptFooterHint.js';
+import { getContextLowNotificationTransition } from './contextLowNotification.js';
 
 /* eslint-disable @typescript-eslint/no-require-imports */
 const VoiceIndicator: typeof import('./VoiceIndicator.js').VoiceIndicator = feature('VOICE_MODE') ? require('./VoiceIndicator.js').VoiceIndicator : () => null;
@@ -88,6 +89,20 @@ export function Notifications(t0) {
     addNotification,
     removeNotification
   } = useNotifications();
+  const compactWarningSuppressed = useCompactWarningSuppression();
+  const contextWarningRef = useRef({
+    aboveThreshold: false,
+    notified: false
+  });
+  useEffect(() => {
+    const transition = getContextLowNotificationTransition(
+      contextWarningRef.current,
+      t4,
+      compactWarningSuppressed,
+    );
+    contextWarningRef.current = transition.state;
+    if (transition.notification) addNotification(transition.notification);
+  }, [addNotification, compactWarningSuppressed, isShowingCompactMessage, t4]);
   const claudeAiLimits = useClaudeAiLimits();
   let t5;
   let t6;
@@ -279,7 +294,6 @@ function NotificationContent({
             {tokenUsage} tokens
           </Text>
         </Box>}
-      <TokenWarning tokenUsage={tokenUsage} model={mainLoopModel} />
       {feature('VOICE_MODE') ? voiceEnabled && voiceError && <Box>
               <Text color="error" wrap="truncate">
                 {voiceError}
