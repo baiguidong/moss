@@ -8,7 +8,15 @@ import { getMossConfigHomeDir } from '../envUtils.js'
 import { getGlobalMossFile } from '../env.js'
 import { resetSettingsCache } from '../settings/settingsCache.js'
 import { getAllowedSettingSources, getOriginalCwd, setAllowedSettingSources } from '../../bootstrap/state.js'
-import { bareGitProtectedEntries, convertToSandboxRuntimeConfig, detectWorktreeMainRepoPath, expandSandboxDenyPaths, sandboxReadRulesForDisplay } from './sandbox-adapter.js'
+import { bareGitProtectedEntries, convertToSandboxRuntimeConfig, detectWorktreeMainRepoPath, expandSandboxDenyPaths, sandboxReadRulesForDisplay, shouldAutoAllowSandboxNetwork } from './sandbox-adapter.js'
+
+test('auto-allow and bypass modes approve sandbox network requests', () => {
+  expect(shouldAutoAllowSandboxNetwork('auto', false)).toBe(true)
+  expect(shouldAutoAllowSandboxNetwork('default', true)).toBe(true)
+  expect(shouldAutoAllowSandboxNetwork('bypassPermissions', false)).toBe(true)
+  expect(shouldAutoAllowSandboxNetwork('default', false)).toBe(false)
+  expect(shouldAutoAllowSandboxNetwork('acceptEdits', true)).toBe(false)
+})
 
 test('Bash prompt and sandbox config use the original read rules without scanning the home directory', () => {
   const filesystem = { denyRead: ['~/**/.env'], allowRead: ['~/safe/**/.env'] }

@@ -50,6 +50,7 @@ import {
   updateSettingsForSource,
 } from '../settings/settings.js'
 import type { SettingsJson } from '../settings/types.js'
+import type { PermissionMode } from '../../types/permissions.js'
 
 // ============================================================================
 // Settings Converter
@@ -513,6 +514,22 @@ function getSandboxEnabledSetting(): boolean {
 function isAutoAllowBashIfSandboxedEnabled(): boolean {
   const settings = getSettings_DEPRECATED()
   return settings?.sandbox?.autoAllowBashIfSandboxed ?? true
+}
+
+/**
+ * Network requests made by an automatically sandboxed command do not need a
+ * second interactive prompt. The managed-domain wrapper still gets the final
+ * veto before this callback is used.
+ */
+export function shouldAutoAllowSandboxNetwork(
+  mode: PermissionMode | 'auto',
+  autoAllowBashIfSandboxed: boolean,
+): boolean {
+  return (
+    mode === 'bypassPermissions' ||
+    (mode === 'default' && autoAllowBashIfSandboxed) ||
+    mode === 'auto'
+  )
 }
 
 function areUnsandboxedCommandsAllowed(): boolean {
