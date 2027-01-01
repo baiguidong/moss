@@ -16,6 +16,7 @@ const CLIPBOARD_CHECK_DEBOUNCE_MS = 50
 const PASTE_COMPLETION_TIMEOUT_MS = 100
 
 type PasteHandlerProps = {
+  focused: boolean
   onPaste?: (text: string) => void
   onInput: (input: string, key: Key) => void
   onImagePaste?: (
@@ -28,6 +29,7 @@ type PasteHandlerProps = {
 }
 
 export function usePasteHandler({
+  focused,
   onPaste,
   onInput,
   onImagePaste,
@@ -51,6 +53,12 @@ export function usePasteHandler({
   // reads stale pasteState.timeoutId (null) and takes the onInput path. If
   // that key is Enter, it submits the old input and the paste is lost.
   const pastePendingRef = React.useRef(false)
+  // Bracketed paste has an explicit end. A following Enter or cursor key
+  // belongs to the updated input, even when both arrive in one read.
+  const bracketed = React.useRef(false)
+  type FollowUp = { input: string; key: Key; pasted: boolean }
+  const following = React.useRef<FollowUp[]>([])
+  const [revision, advance] = React.useReducer((v: number) => v + 1, 0)
 
   const isMacOS = React.useMemo(() => getPlatform() === 'macos', [])
 
@@ -211,10 +219,7 @@ export function usePasteHandler({
   // Previously, we had a stdin.on('data') listener here which competed with
   // the 'readable' listener in App.tsx, causing dropped characters.
 
-  const wrappedOnInput = (input: string, key: Key, event: InputEvent): void => {
-    // Detect paste from the parsed keypress event.
-    // The keypress parser sets isPasted=true for content within bracketed paste.
-    const isFromPaste = event.keypress.isPasted
+  const processInput = (input: string, key: Key, isFromPaste: boolean): void => {
 
     // If this is pasted content, set isPasting state for UI feedback
     if (isFromPaste) {
@@ -237,6 +242,13 @@ export function usePasteHandler({
       .split(/ (?=\/|[A-Za-z]:\\)/)
       .flatMap(part => part.split('\n'))
       .some(line => isImageFilePath(line.trim()))
+
+    // Ink has already collected all chunks up to the closing paste marker.
+    if (isFromPaste && input && onPaste && !hasImageFilePath && !pastePendingRef.current) {
+      onPaste(input)
+      setIsPasting(false)
+      return
+    }
 
     // Handle empty paste (clipboard image on macOS)
     // When the user pastes an image with Cmd+V, the terminal sends an empty
@@ -278,6 +290,35 @@ export function usePasteHandler({
       setIsPasting(false)
     }
   }
+
+  const wrappedOnInput = (input: string, key: Key, event: InputEvent): void => {
+    const pasted = event.keypress.isPasted
+    if (bracketed.current) {
+      following.current.push({ input, key, pasted })
+      return
+    }
+    if (pasted && onPaste && input) {
+      bracketed.current = true
+      advance()
+    }
+    processInput(input, key, pasted)
+  }
+
+  React.useEffect(() => {
+    if (!focused) {
+      bracketed.current = false
+      following.current.length = 0
+      return
+    }
+    if (!bracketed.current || isPasting || pastePendingRef.current) return
+    const next = following.current.shift()
+    if (!next) {
+      bracketed.current = false
+      return
+    }
+    processInput(next.input, next.key, next.pasted)
+    advance()
+  }, [revision, focused, isPasting])
 
   return {
     wrappedOnInput,

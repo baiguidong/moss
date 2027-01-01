@@ -55,6 +55,7 @@ export function BaseTextInput(t0) {
     wrappedOnInput,
     isPasting: t3
   } = usePasteHandler({
+    focused: props.focus !== false,
     onPaste: props.onPaste,
     onInput: (input, key) => {
       if (isPasting && key.return) {
