@@ -31,6 +31,7 @@ import { setCwd } from '../utils/Shell.js'
 import { jsonStringify } from '../utils/slowOperations.js'
 import { getErrorParts } from '../utils/toolErrors.js'
 import { zodToJsonSchema } from '../utils/zodToJsonSchema.js'
+import { addStructuredContent } from './mcpResult.js'
 
 type ToolInput = Tool['inputSchema']
 type ToolOutput = NonNullable<Tool['outputSchema']>
@@ -180,14 +181,14 @@ export async function startMCPServer(
             'backgroundTaskId' in data && typeof data.backgroundTaskId === 'string') {
           data = { ...data, backgroundOutputPath: getTaskOutputPath(data.backgroundTaskId) }
         }
-        return {
+        return addStructuredContent({
           content: [
             {
               type: 'text' as const,
               text: typeof finalResult === 'string' ? finalResult : jsonStringify(data),
             },
           ],
-        }
+        }, typeof finalResult === 'string' ? undefined : data)
       } catch (error) {
         logError(error)
 
