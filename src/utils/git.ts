@@ -109,6 +109,45 @@ function createFindGitRoot(): {
 }
 
 /**
+ * Return the linked worktree name for a directory, if it is inside a
+ * worktree created by `git worktree add`. The main checkout and submodules
+ * intentionally return undefined.
+ */
+export function getGitWorktreeName(startPath: string = getCwd()): string | undefined {
+  const root = findGitRoot(startPath)
+  if (!root) return undefined
+
+  try {
+    const gitFile = readFileSync(join(root, '.git'), 'utf8').trim()
+    if (!gitFile.startsWith('gitdir:')) return undefined
+    const gitDir = resolve(root, gitFile.slice('gitdir:'.length).trim())
+    const parts = gitDir.split(/[\\/]+/)
+    const worktreesIndex = parts.lastIndexOf('worktrees')
+    if (
+      worktreesIndex < 1 ||
+      worktreesIndex !== parts.length - 2 ||
+      parts[worktreesIndex - 1] !== '.git'
+    ) {
+      return undefined
+    }
+
+    const name = parts[worktreesIndex + 1]
+    if (!name) return undefined
+
+    // Git writes a backlink for linked worktrees. Checking it avoids trusting
+    // an arbitrary .git file that merely resembles Git's worktree layout.
+    const backlink = readFileSync(join(gitDir, 'gitdir'), 'utf8').trim()
+    if (!backlink) return undefined
+    if (realpathSync(resolve(gitDir, backlink)) !== realpathSync(join(root, '.git'))) {
+      return undefined
+    }
+    return name
+  } catch {
+    return undefined
+  }
+}
+
+/**
  * Resolve a git root to the canonical main repository root.
  * For a regular repo this is a no-op. For a worktree, follows the
  * `.git` file → `gitdir:` → `commondir` chain to find the main repo's

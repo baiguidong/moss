@@ -499,6 +499,7 @@ export const SettingsSchema = lazySchema(() =>
           type: z.literal('command'),
           command: z.string(),
           padding: z.number().optional(),
+          refreshInterval: z.number().int().min(1).optional(),
         })
         .optional()
         .describe('Custom status line display configuration'),

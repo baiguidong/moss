@@ -19,6 +19,7 @@ import { calculateContextPercentages, getContextWindowForModel } from '../utils/
 import { getCwd } from '../utils/cwd.js';
 import { logForDebugging } from '../utils/debug.js';
 import { isFullscreenEnvEnabled } from '../utils/fullscreen.js';
+import { getGitWorktreeName } from '../utils/git.js';
 import { createBaseHookInput, executeStatusLineCommand } from '../utils/hooks.js';
 import { getLastAssistantMessage } from '../utils/messages.js';
 import { getRuntimeMainLoopModel, type ModelName, renderModelName } from '../utils/model/model.js';
@@ -43,6 +44,7 @@ function buildStatusLineCommandInput(permissionMode: PermissionMode, exceeds200k
   const contextPercentages = calculateContextPercentages(currentUsage, contextWindowSize);
   const sessionId = getSessionId();
   const sessionName = getCurrentSessionTitle(sessionId);
+  const gitWorktree = getGitWorktreeName();
   const rawUtil = getRawUtilization();
   const rateLimits: StatusLineCommandInput['rate_limits'] = {
     ...(rawUtil.five_hour && {
@@ -70,7 +72,8 @@ function buildStatusLineCommandInput(permissionMode: PermissionMode, exceeds200k
     workspace: {
       current_dir: getCwd(),
       project_dir: getOriginalCwd(),
-      added_dirs: addedDirs
+      added_dirs: addedDirs,
+      ...(gitWorktree && { git_worktree: gitWorktree })
     },
     version: MACRO.VERSION,
     output_style: {
@@ -298,6 +301,17 @@ function StatusLineInner({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     // biome-ignore lint/correctness/useExhaustiveDependencies: intentional
   }, []); // Only run once on mount, not when doUpdate changes
+
+  // Status lines may contain time or externally changing state. Re-run the
+  // command on the configured cadence in addition to event-driven updates.
+  useEffect(() => {
+    const seconds = settings?.statusLine?.refreshInterval;
+    if (!seconds || seconds < 1) return;
+    const timer = setInterval(() => {
+      void doUpdate();
+    }, seconds * 1000);
+    return () => clearInterval(timer);
+  }, [doUpdate, settings?.statusLine?.refreshInterval]);
 
   // Get padding from settings or default to 0
   const paddingX = settings?.statusLine?.padding ?? 0;
