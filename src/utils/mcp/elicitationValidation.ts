@@ -242,6 +242,22 @@ export function validateElicitationInput(
   }
 }
 
+export function validateElicitationTextField(
+  input: string,
+  schema: PrimitiveSchemaDefinition,
+  wasSet: boolean,
+): ValidationResult {
+  if (input.trim() !== '') return validateElicitationInput(input, schema)
+
+  // An untouched field is omitted. After editing, keep an explicit empty
+  // string only when the server's schema accepts it.
+  if (wasSet && schema.type === 'string' && !hasStringFormat(schema)) {
+    const empty = validateElicitationInput('', schema)
+    if (empty.isValid) return empty
+  }
+  return { isValid: true, value: undefined }
+}
+
 const hasStringFormat = (
   schema: PrimitiveSchemaDefinition,
 ): schema is StringSchema & { format: string } => {

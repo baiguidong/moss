@@ -10,7 +10,7 @@ import { Box, Text, useInput } from '../../ink.js';
 import { useKeybinding } from '../../keybindings/useKeybinding.js';
 import type { ElicitationRequestEvent } from '../../services/mcp/elicitationHandler.js';
 import { openBrowser } from '../../utils/browser.js';
-import { getEnumLabel, getEnumValues, getMultiSelectLabel, getMultiSelectValues, isDateTimeSchema, isEnumSchema, isMultiSelectEnumSchema, validateElicitationInput, validateElicitationInputAsync } from '../../utils/mcp/elicitationValidation.js';
+import { getEnumLabel, getEnumValues, getMultiSelectLabel, getMultiSelectValues, isDateTimeSchema, isEnumSchema, isMultiSelectEnumSchema, validateElicitationInput, validateElicitationInputAsync, validateElicitationTextField } from '../../utils/mcp/elicitationValidation.js';
 import { plural } from '../../utils/stringUtils.js';
 import { ConfigurableShortcutHint } from '../ConfigurableShortcutHint.js';
 import { Byline } from '../design-system/Byline.js';
@@ -363,21 +363,7 @@ function ElicitationFormDialog({
     setTextInputCursorOffset(0);
   }
   function commitTextField(fieldName_3: string, schema_1: PrimitiveSchemaDefinition, value_0: string) {
-    const trimmedValue = value_0.trim();
-
-    // Empty input for non-plain-string types means unset
-    if (trimmedValue === '' && (schema_1.type !== 'string' || 'format' in schema_1 && schema_1.format !== undefined)) {
-      unsetField(fieldName_3);
-      return;
-    }
-    if (trimmedValue === '') {
-      // Empty plain string — keep or unset depending on whether it was set
-      if (formValues[fieldName_3] !== undefined) {
-        setField(fieldName_3, '');
-      }
-      return;
-    }
-    const validation_0 = validateElicitationInput(value_0, schema_1);
+    const validation_0 = validateElicitationTextField(value_0, schema_1, formValues[fieldName_3] !== undefined);
     setField(fieldName_3, validation_0.isValid ? validation_0.value : value_0);
     updateValidationError(fieldName_3, validation_0.isValid ? undefined : validation_0.error);
   }

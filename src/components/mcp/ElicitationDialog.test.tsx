@@ -5,6 +5,20 @@ import { renderToScreen } from '../../ink/render-to-screen.js'
 import { cellAt } from '../../ink/screen.js'
 import { TerminalWriteProvider } from '../../ink/useTerminalNotification.js'
 import { ElicitationDialog } from './ElicitationDialog.js'
+import { validateElicitationTextField } from '../../utils/mcp/elicitationValidation.js'
+
+test('clearing an MCP field drops stale errors and preserves only valid explicit empty strings', () => {
+  const plain = { type: 'string' } as const
+  const limited = { ...plain, minLength: 3 }
+  const unset = { isValid: true, value: undefined }
+  expect(validateElicitationTextField('', plain, false)).toEqual(unset)
+  expect(validateElicitationTextField('', plain, true)).toEqual({ isValid: true, value: '' })
+  expect(validateElicitationTextField('', limited, true)).toEqual(unset)
+  expect(validateElicitationTextField('  ', limited, true)).toEqual(unset)
+  expect(validateElicitationTextField('', { type: 'integer' }, true)).toEqual(unset)
+  expect(validateElicitationTextField('a', limited, true).isValid).toBe(false)
+  expect(validateElicitationTextField('abc', limited, false)).toEqual({ isValid: true, value: 'abc' })
+})
 
 function prompt(url: string, columns = 45) {
   const event = {
