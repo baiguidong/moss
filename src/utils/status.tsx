@@ -96,17 +96,19 @@ export function buildMcpProperties(clients: MCPServerConnection[] = [], theme: T
   const byState = {
     connected: 0,
     pending: 0,
-    needsAuth: 0,
+    'needs-auth': 0,
+    disabled: 0,
     failed: 0
   };
   for (const s of servers) {
-    if (s.type === 'connected') byState.connected++;else if (s.type === 'pending') byState.pending++;else if (s.type === 'needs-auth') byState.needsAuth++;else byState.failed++;
+    byState[s.type]++;
   }
   const parts: string[] = [];
   if (byState.connected) parts.push(color('success', theme)(`${byState.connected} connected`));
-  if (byState.needsAuth) parts.push(color('warning', theme)(`${byState.needsAuth} need auth`));
+  if (byState['needs-auth']) parts.push(color('warning', theme)(`${byState['needs-auth']} need auth`));
   if (byState.pending) parts.push(color('inactive', theme)(`${byState.pending} pending`));
   if (byState.failed) parts.push(color('error', theme)(`${byState.failed} failed`));
+  if (byState.disabled) parts.push(color('inactive', theme)(`${byState.disabled} disabled`));
   return [{
     label: 'MCP servers',
     value: `${parts.join(', ')} ${color('inactive', theme)('· /mcp')}`
