@@ -24,6 +24,7 @@ import { asSystemPrompt } from '../systemPromptType.js'
 import {
   addArgumentsToPrompt,
   createStructuredOutputTool,
+  hookDecisionInstructions,
   hookResponseSchema,
   registerStructuredOutputEnforcement,
 } from './hookHelpers.js'
@@ -94,14 +95,13 @@ export async function execAgentHook(
       const { refreshTools } = toolUseContext.options
 
       const systemPrompt = asSystemPrompt([
-        `You are verifying a stop condition in Claude Code. Your task is to verify that the agent completed the given plan. The conversation transcript is available at: ${transcriptPath}\nYou can read this file to analyze the conversation history if needed.
+        `You are evaluating a hook in Moss. ${hookDecisionInstructions(hookEvent === 'Stop' || hookEvent === 'SubagentStop')}
+You can read the conversation transcript at ${transcriptPath} if needed.
 
 Use the available tools to inspect the codebase and verify the condition.
 Use as few steps as possible - be efficient and direct.
 
-When done, return your result using the ${SYNTHETIC_OUTPUT_TOOL_NAME} tool with:
-- ok: true if the condition is met
-- ok: false with reason if the condition is not met`,
+When done, return your decision and reason using the ${SYNTHETIC_OUTPUT_TOOL_NAME} tool.`,
       ])
 
       const model = hook.model ?? getSmallFastModel()

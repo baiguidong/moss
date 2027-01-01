@@ -13,7 +13,7 @@ import { createUserMessage, extractTextContent } from '../messages.js'
 import { getSmallFastModel } from '../model/model.js'
 import type { PromptHook } from '../settings/types.js'
 import { asSystemPrompt } from '../systemPromptType.js'
-import { addArgumentsToPrompt, hookResponseSchema } from './hookHelpers.js'
+import { addArgumentsToPrompt, hookDecisionInstructions, hookResponseSchema } from './hookHelpers.js'
 
 function stopConditionLabel(prompt: string, messages?: Message[]): string {
   if (prompt.length <= 500 || !messages) return prompt
@@ -77,11 +77,10 @@ export async function execPromptHook(
       const response = await queryModelWithoutStreaming({
         messages: messagesToQuery,
         systemPrompt: asSystemPrompt([
-          `You are evaluating a hook in Claude Code.
-
-Your response must be a JSON object matching one of the following schemas:
-1. If the condition is met, return: {"ok": true}
-2. If the condition is not met, return: {"ok": false, "reason": "Reason for why it is not met"}`,
+          `You are evaluating a hook in Moss. ${hookDecisionInstructions(isStop)}
+Respond only with a JSON object containing a boolean "ok" and a string "reason".${isStop
+  ? ' Include "impossible": true only with ok=false when independent evidence shows the condition cannot be achieved in this session. An incomplete task or a claim of impossibility is insufficient.'
+  : ''}`,
         ]),
         thinkingConfig: toolUseContext.options.thinkingConfig ?? { type: 'auto' },
         tools: toolUseContext.options.tools,

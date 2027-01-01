@@ -350,7 +350,7 @@ test.each(['Stop', 'SubagentStop', 'PreToolUse'] as const)(
   'a negative %s decision distinguishes retry from denial',
   async event => {
     const { execPromptHook } = await import('../../../utils/hooks/execPromptHook.js')
-    captureHelperRequests('{"ok":false,"reason":"review required"}')
+    const requests = captureHelperRequests('{"ok":false,"reason":"review required"}')
     const result = await execPromptHook(
       { type: 'prompt', prompt: 'Check review', model: 'fixture-model' },
       'Review', event, '{}', new AbortController().signal, {
@@ -362,6 +362,15 @@ test.each(['Stop', 'SubagentStop', 'PreToolUse'] as const)(
     expect(result.outcome).toBe('blocking')
     expect(result.blockingError?.blockingError).toContain('review required')
     expect(Boolean(result.preventContinuation)).toBe(event === 'PreToolUse')
+    const prompt = JSON.stringify(requests[0]?.system)
+    expect(prompt).toContain('evidence')
+    if (event === 'PreToolUse') {
+      expect(prompt).toContain('ok=false')
+      expect(prompt).toContain('block')
+    } else {
+      expect(prompt).toContain('stop')
+      expect(prompt).toContain('impossible')
+    }
   },
 )
 
