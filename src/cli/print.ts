@@ -475,6 +475,23 @@ export function isSdkModelSwitch(current: string | undefined, next: string): boo
   return parseUserSpecifiedModel(next) !== previous
 }
 
+// A switch takes effect immediately, but its local command must not split
+// an outstanding prompt from the reply that will become its parent on disk.
+export function createModelSwitchHistory<T>(messages: T[]) {
+  let pending: T[] | undefined
+  return {
+    beginTurn() { pending = [] },
+    append(entries: readonly T[]) {
+      const target = pending ?? messages
+      target.push(...entries)
+    },
+    finishTurn() {
+      if (pending) for (const entry of pending) messages.push(entry)
+      pending = undefined
+    },
+  }
+}
+
 // Each headless prompt creates a new engine. Preserve a foreground Bash cd
 // without changing the process directory or the workspace root.
 export async function getPrintTurnCwd(): Promise<string> {
@@ -1275,6 +1292,7 @@ function runHeadlessStreaming(
   // include Assistant, User, Attachment, and Progress messages.
   // TODO: Clean up this code to avoid passing around a mutable array.
   const mutableMessages: Message[] = initialMessages
+  const modelSwitchHistory = createModelSwitchHistory(mutableMessages)
 
   // Seed the readFileState cache from the transcript (content the model saw,
   // with message timestamps) so getChangedFiles can detect external edits.
@@ -1371,7 +1389,7 @@ function runHeadlessStreaming(
       modelArg,
       modelDisplayString(resolvedModel),
     )
-    mutableMessages.push(...breadcrumbs)
+    modelSwitchHistory.append(breadcrumbs)
     for (const crumb of breadcrumbs) {
       if (
         typeof crumb.message.content === 'string' &&
@@ -2108,6 +2126,7 @@ function runHeadlessStreaming(
           const cmd = command
           const deferredForTurn = pendingDeferredPermissions
           pendingDeferredPermissions = []
+          modelSwitchHistory.beginTurn()
           await runWithWorkload(cmd.workload ?? options.workload, async () => {
             for await (const message of ask({
               commands: uniqBy(
@@ -2214,7 +2233,7 @@ function runHeadlessStreaming(
                 output.enqueue(message)
               }
             }
-          }) // end runWithWorkload
+          }).finally(modelSwitchHistory.finishTurn)
 
           for (const uuid of batchUuids) {
             notifyCommandLifecycle(uuid, 'completed')

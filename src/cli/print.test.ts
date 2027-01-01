@@ -8,7 +8,22 @@ import { runWithCwdOverride } from '../utils/cwd.js'
 import { cleanupStaleAgentWorktrees, cleanupWorktree, copyWorktreeIncludeFiles, getCurrentWorktreeSession, keepWorktree, removeAgentWorktree, restoreWorktreeSession } from '../utils/worktree.js'
 import * as sessionRestore from '../utils/sessionRestore.js'
 import * as storage from '../utils/sessionStorage.js'
-import { canBatchWith, createTextResultWriter, getCanUseToolFn, getPrintTurnCwd, isDuplicatePrompt, isSdkModelSwitch, joinPromptValues, mergeSdkFlagSettings, restorePrintSessionMetadata } from './print.js'
+import { canBatchWith, createTextResultWriter, getCanUseToolFn, getPrintTurnCwd, isDuplicatePrompt, isSdkModelSwitch, joinPromptValues, mergeSdkFlagSettings, restorePrintSessionMetadata, createModelSwitchHistory } from './print.js'
+
+test('model switch history follows the in-flight answer in arrival order', () => {
+  const messages = ['question']
+  const history = createModelSwitchHistory(messages)
+  history.beginTurn()
+  history.append(['changed to B'])
+  history.append(['changed to C'])
+  expect(messages).toEqual(['question'])
+  messages.push('answer')
+  history.finishTurn()
+  history.finishTurn()
+  expect(messages).toEqual(['question', 'answer', 'changed to B', 'changed to C'])
+  history.append(['changed while idle'])
+  expect(messages.at(-1)).toBe('changed while idle')
+})
 
 test('an invalid SDK settings patch cannot partially change the session model', () => {
   const previous = { language: 'french', alwaysThinkingEnabled: false, model: 'haiku' }
