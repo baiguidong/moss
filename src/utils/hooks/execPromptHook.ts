@@ -112,6 +112,23 @@ Your response must be a JSON object matching one of the following schemas:
       toolUseContext.setResponseLength(length => length + content.length)
 
       const fullResponse = content.trim()
+      if (response.isApiErrorMessage) {
+        const reason = fullResponse || 'The hook evaluator request failed.'
+        logForDebugging(`Hooks: prompt evaluator API error: ${reason}`, { level: 'error' })
+        return {
+          hook,
+          outcome: 'non_blocking_error',
+          message: createAttachmentMessage({
+            type: 'hook_non_blocking_error',
+            hookName,
+            toolUseID: effectiveToolUseID,
+            hookEvent,
+            stderr: reason,
+            stdout: '',
+            exitCode: 1,
+          }),
+        }
+      }
       logForDebugging(`Hooks: Model response: ${fullResponse}`)
 
       const json = safeParseJSON(fullResponse)

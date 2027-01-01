@@ -301,6 +301,25 @@ test('prompt hooks preserve reasoning and still honor negative decisions', async
   expect(result.preventContinuation).toBeFalsy()
 })
 
+test.each(['Stop', 'SubagentStop'] as const)('reports %s evaluation API errors before parsing JSON', async event => {
+  const { execPromptHook } = await import('../../../utils/hooks/execPromptHook.js')
+  const requests = captureHelperRequests('', Response.json({
+    type: 'error', error: { type: 'permission_error', message: 'Evaluation denied' },
+  }, { status: 403 }))
+  const result = await execPromptHook(
+    { type: 'prompt', prompt: 'Check review', model: 'fixture-model' },
+    'Review', event, '{}', new AbortController().signal, {
+      options: { tools: [] },
+      getAppState: () => ({ toolPermissionContext: getEmptyToolPermissionContext() }),
+      setResponseLength: () => {},
+    } as unknown as Parameters<typeof execPromptHook>[5],
+  )
+  expect(requests).toHaveLength(1)
+  expect(result.outcome).toBe('non_blocking_error')
+  expect(result.message?.attachment.stderr).toContain('Evaluation denied')
+  expect(result.message?.attachment.stderr).not.toContain('JSON validation failed')
+})
+
 test.each(['Stop', 'SubagentStop', 'PreToolUse'] as const)(
   'a negative %s decision distinguishes retry from denial',
   async event => {
