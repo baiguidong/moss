@@ -12,7 +12,7 @@ import { feature } from 'bun:bundle'
 import { prepareMcpDirectoryLaunch } from '../../../packages/app-sdk/src/mcp/directories.mjs'
 import { prepareMcpPython } from '../../../packages/app-sdk/src/mcp/python-runtime.mjs'
 import { installMcpPathBindings, mcpLocalEnvironment } from '../../../packages/app-sdk/src/mcp/path-bindings.mjs'
-import { getSessionRoots } from './sessionRoots.js'
+import { getSessionRoots, withRegisteredRoots } from './sessionRoots.js'
 import { trackSessionRoots } from './rootChanges.js'
 import type {
   ContentBlockParam,
@@ -1057,10 +1057,13 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
 
       // Capture this session's roots before handling requests on transport callbacks.
       const roots = directoryLaunch?.roots ?? await getSessionRoots()
+      const cliSession = !directoryLaunch?.roots && !getSessionRuntimeContext()
+        ? getSessionId()
+        : null
       if (!directoryLaunch?.roots) trackSessionRoots(client, roots)
       client.setRequestHandler(ListRootsRequestSchema, async () => {
         logMCPDebug(name, `Received ListRoots request from server`)
-        return { roots }
+        return { roots: cliSession ? await withRegisteredRoots(roots, cliSession) : roots }
       })
 
       // Add a timeout to connection attempts to prevent tests from hanging indefinitely

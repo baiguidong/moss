@@ -9,6 +9,12 @@ export function trackSessionRoots(client: RootClient, roots: { uri: string }[]) 
   sessionRoots.set(client, roots)
 }
 
+export function notifyRegisteredRoots(clients: Iterable<RootClient>) {
+  for (const client of new Set(clients)) {
+    if (sessionRoots.has(client)) void client.sendRootsListChanged().catch(() => {})
+  }
+}
+
 export function updateSessionRoots({
   oldState, newState,
 }: { oldState: AppState; newState: AppState }) {

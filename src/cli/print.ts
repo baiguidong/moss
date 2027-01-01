@@ -126,6 +126,8 @@ import type { PermissionMode } from '@anthropic-ai/claude-agent-sdk'
 import type { PermissionMode as InternalPermissionMode } from 'src/types/permissions.js'
 import { cwd } from 'process'
 import { getCwd } from 'src/utils/cwd.js'
+import { startCliRootRegistration } from 'src/services/mcp/sessionRoots.js'
+import { notifyRegisteredRoots } from 'src/services/mcp/rootChanges.js'
 import omit from 'lodash-es/omit.js'
 import reject from 'lodash-es/reject.js'
 import { resolveAndPrepend } from 'src/cli/inboundAttachments.js'
@@ -1163,6 +1165,7 @@ function runHeadlessStreaming(
   let abortController: AbortController | undefined
   // Same queue sendRequest() enqueues to — one FIFO for everything.
   const output = structuredIO.outbound
+  const repoRoots = startCliRootRegistration()
 
   // Ctrl+C in -p mode: abort the in-flight query, then shut down gracefully.
   // gracefulShutdown persists session state and flushes analytics, with a
@@ -2950,6 +2953,17 @@ function runHeadlessStreaming(
             }
           }
           sendControlResponseSuccess(message)
+        } else if (message.request.subtype === 'register_repo_root') {
+          const result = structuredIO instanceof RemoteIO
+            ? { error: 'register_repo_root: local sessions only' }
+            : await repoRoots.register(message.request.directory)
+          if ('error' in result) {
+            sendControlResponseError(message, result.error)
+          } else {
+            const connections = [...getAppState().mcp.clients, ...dynamicMcpState.clients]
+            notifyRegisteredRoots(connections.flatMap(c => c.type === 'connected' ? [c.client] : []))
+            sendControlResponseSuccess(message, result)
+          }
         } else if (message.request.subtype === 'read_file') {
           const { readControlFile } = await import('./readControlFile.js')
           const result = structuredIO instanceof RemoteIO

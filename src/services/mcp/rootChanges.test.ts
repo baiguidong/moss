@@ -1,7 +1,16 @@
 import { expect, test } from 'bun:test'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { trackSessionRoots, updateSessionRoots } from './rootChanges.js'
+import { notifyRegisteredRoots, trackSessionRoots, updateSessionRoots } from './rootChanges.js'
+
+test('new SDK roots notify ordinary MCP clients once and leave fixed roots alone', () => {
+  const changed: string[] = []
+  const ordinary = { sendRootsListChanged: async () => { changed.push('ordinary') } }
+  const fixed = { sendRootsListChanged: async () => { changed.push('fixed') } }
+  trackSessionRoots(ordinary, [{ uri: 'file:///project' }])
+  notifyRegisteredRoots([fixed, ordinary, ordinary])
+  expect(changed).toEqual(['ordinary'])
+})
 
 test('only changed ordinary roots notify once and keep the workspace first', () => {
   const root = resolve('work')

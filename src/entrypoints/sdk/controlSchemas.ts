@@ -174,6 +174,10 @@ export const SDKControlReadFileRequestSchema = lazySchema(() =>
   }),
 )
 
+export const SDKControlRegisterRepoRootRequestSchema = lazySchema(() =>
+  z.object({ subtype: z.literal('register_repo_root'), directory: z.string() }),
+)
+
 export const SDKControlMcpStatusRequestSchema = lazySchema(() =>
   z
     .object({
@@ -548,6 +552,7 @@ export const SDKControlRequestInnerSchema = lazySchema(() =>
     SDKControlSetPermissionModeRequestSchema(),
     SDKControlSetModelRequestSchema(),
     SDKControlReadFileRequestSchema(),
+    SDKControlRegisterRepoRootRequestSchema(),
     SDKControlSetMaxThinkingTokensRequestSchema(),
     SDKControlMcpStatusRequestSchema(),
     SDKControlGetContextUsageRequestSchema(),
