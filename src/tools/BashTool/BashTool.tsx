@@ -20,6 +20,7 @@ import { getCwd } from '../../utils/cwd.js';
 import { isEnvTruthy } from '../../utils/envUtils.js';
 import { isENOENT, ShellError } from '../../utils/errors.js';
 import { detectFileEncoding, detectLineEndings, writeTextContent } from '../../utils/file.js';
+import { readFileSyncWithMetadata } from '../../utils/fileRead.js';
 import { fileHistoryEnabled, fileHistoryTrackEdit } from '../../utils/fileHistory.js';
 import { truncate } from '../../utils/format.js';
 import { getFsImplementation } from '../../utils/fsOperations.js';
@@ -352,6 +353,41 @@ type SimulatedSedEditResult = {
 type SimulatedSedEditContext = Pick<ToolUseContext, 'readFileState' | 'updateFileHistoryState'>;
 
 /**
+ * Make the two documented read-only Bash views available to Edit. The shell
+ * output itself is not a reliable full-file snapshot because the display path
+ * trims output, so `cat` reloads the file from disk with the same text
+ * normalization as Edit. `sed -n` keeps the emitted excerpt and marks it as
+ * outside the model context so Edit still requires a unique current match.
+ */
+export async function recordBashFileView(
+  command: string,
+  stdout: string,
+  toolUseContext: Pick<ToolUseContext, 'readFileState'>,
+): Promise<boolean> {
+  const file = singleFileView(command)
+  const program = command.trim().split(/\s+/, 1)[0]
+  if (!file || (program !== 'cat' && program !== 'sed')) return false
+  if (program === 'sed' && !/^sed\s+-n(?:\s|$)/.test(command.trim())) return false
+
+  const absoluteFilePath = expandPath(file)
+  try {
+    const metadata = readFileSyncWithMetadata(absoluteFilePath, 'edit')
+    const stats = await getFsImplementation().stat(absoluteFilePath)
+    toolUseContext.readFileState.set(absoluteFilePath, {
+      content: program === 'cat' ? metadata.content : stdout.replaceAll('\r\n', '\n'),
+      timestamp: Math.floor(stats.mtimeMs),
+      offset: undefined,
+      limit: undefined,
+      ...(program === 'sed' ? { contentNotInModelContext: true } : {}),
+    })
+    return true
+  } catch {
+    // A failed or non-text view must not make the next Edit look authorized.
+    return false
+  }
+}
+
+/**
  * Applies a simulated sed edit directly instead of running sed.
  * This is used by the permission dialog to ensure what the user previews
  * is exactly what gets written to the file.
@@ -668,6 +704,10 @@ export const BashTool = buildTool({
 
       // Interpret the command result using semantic rules
       interpretationResult = interpretCommandResult(input.command, result.code, result.stdout || '', '', result.exitSignal);
+
+      if (result.code === 0 && !result.interrupted) {
+        await recordBashFileView(input.command, result.stdout || '', toolUseContext);
+      }
 
       // Check for git index.lock error (stderr is in stdout now)
       if (result.stdout && result.stdout.includes(".git/index.lock': File exists")) {
