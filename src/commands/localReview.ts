@@ -15,6 +15,22 @@ type ReviewOptions = {
   canRead: (absolutePath: string) => boolean
 }
 
+function pullRequestScope(target: string): string | undefined {
+  const args = target.split(/\s+/)
+  const fix = args.includes('--fix')
+  const positional = args.filter(arg => arg !== '--fix')
+  if (positional.length !== 1) return
+  const ref = positional[0]!
+  const github = /^https:\/\/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)\/pull\/(\d+)\/?$/.exec(ref)
+  if (!/^(?:#?\d+|https:\/\/[^\s/]+\/[^\s/]+\/[^\s/]+\/pull\/\d+\/?)$/.test(ref)) return
+  const pr = github ? quote([github[2]!, '-R', github[1]!]) : quote([ref.replace(/^#/, '')])
+  const onFailure = fix
+    ? 'If that command fails or is refused, stop and tell the user the PR could not be read and nothing was reviewed.'
+    : 'If the command fails or is refused, explicitly tell the user the PR could not be read. Label any fallback review of the checked-out branch before giving findings.'
+  return 'Read the requested pull request first. Run this command by itself:\n' +
+    'gh pr diff ' + pr + '\nUse that diff for all findings. ' + onFailure
+}
+
 export async function localReviewPrompt(target: string, options: ReviewOptions) {
   const git = async (...args: string[]) => {
     const result = await execFileNoThrowWithCwd(options.git, ['--no-pager', '--literal-pathspecs', ...args], {
@@ -33,6 +49,7 @@ export async function localReviewPrompt(target: string, options: ReviewOptions) 
   }
   const base = await commit('refs/remotes/origin/HEAD')
   const diff = 'git diff --no-ext-diff --no-textconv'
+  const pullRequest = pullRequestScope(target)
   let range: string | undefined
   let scope: string
   if (!target) {
@@ -40,9 +57,8 @@ export async function localReviewPrompt(target: string, options: ReviewOptions) 
     scope = 'Review the checked-out branch. Run ' + diff + ' ' + (range ?? 'main...HEAD') +
       '. If the base is unavailable, use the local default branch or HEAD~1. Also run ' + diff +
       ' HEAD for staged and unstaged changes. In an unborn branch inspect the staged diff.'
-  } else if (/^(?:#?\d+|https:\/\/[^\s/]+\/[^\s/]+\/[^\s/]+\/pull\/\d+\/?)$/.test(target)) {
-    const pr = quote([target.replace(/^#/, '')])
-    scope = 'Review this pull request using gh pr view ' + pr + ' and gh pr diff ' + pr + '.'
+  } else if (pullRequest) {
+    scope = pullRequest
   } else {
     const bounds = /^([^\s:]*?)(\.\.\.?)([^\s:]*)$/.exec(target)
     if (bounds && !/^(?:-|\.\.?\/)/.test(target)) {

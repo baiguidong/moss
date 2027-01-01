@@ -63,6 +63,20 @@ test('path, branch and PR select root rules only', async () => {
   }
 })
 
+test('PR review scopes the diff to the requested PR, including --fix on either side', async () => {
+  for (const target of ['42 --fix', '--fix 42', '#42 --fix', '--fix https://github.com/a/b/pull/42/']) {
+    const text = await prompt(target)
+    expect(text).toContain('gh pr diff 42' + (target.includes('github.com') ? ' -R a/b' : ''))
+    expect(text).toContain('nothing was reviewed')
+    expect(text).not.toContain('literal path')
+    expect(text).toContain('Do not edit files')
+  }
+  expect(await prompt('42')).toContain('checked-out branch')
+  for (const target of ['dir/42 --fix', '42 notes', '42 --fix more', '--fix 42; echo']) {
+    expect(await prompt(target)).not.toContain('gh pr diff')
+  }
+})
+
 test('skips rules when disabled, restricted by Read, or missing a local base', async () => {
   expect(await prompt('', { skipRules: 'project instructions are disabled' })).not.toContain('git show')
   const text = await prompt('', { canRead: p => basename(p) !== 'REVIEW.md' })
