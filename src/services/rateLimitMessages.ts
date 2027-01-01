@@ -21,8 +21,8 @@ export const RATE_LIMIT_ERROR_PREFIXES = [
 /**
  * Check if a message is a rate limit error
  */
-export function isRateLimitErrorMessage(text: string): boolean {
-  return RATE_LIMIT_ERROR_PREFIXES.some(prefix => text.startsWith(prefix))
+export function isRateLimitErrorMessage(text: string, isApiErrorMessage: boolean): boolean {
+  return isApiErrorMessage && RATE_LIMIT_ERROR_PREFIXES.some(prefix => text.startsWith(prefix))
 }
 
 export type RateLimitMessage = {

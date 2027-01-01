@@ -58,7 +58,7 @@ export function AssistantTextMessage(t0) {
   if (isEmptyMessageText(text)) {
     return null;
   }
-  if (isRateLimitErrorMessage(text)) {
+  if (isRateLimitErrorMessage(text, t0.isApiErrorMessage === true)) {
     let t2;
     if ($[0] !== onOpenRateLimitOptions || $[1] !== text) {
       t2 = <RateLimitMessage text={text} onOpenRateLimitOptions={onOpenRateLimitOptions} />;

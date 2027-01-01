@@ -18,6 +18,7 @@ import { createAssistantAPIErrorMessage } from 'src/utils/messages.js'
 import { getModelStrings } from 'src/utils/model/modelStrings.js'
 import { getAPIProvider } from 'src/utils/model/providers.js'
 import { getIsNonInteractiveSession } from '../../bootstrap/state.js'
+import { getSessionMossBaseUrl } from '../../utils/sessionApiOverrides.js'
 import {
   API_PDF_MAX_PAGES,
   PDF_TARGET_RAW_SIZE,
@@ -40,6 +41,22 @@ export function startsWithApiErrorPrefix(text: string): boolean {
   return text.startsWith(API_ERROR_MESSAGE_PREFIX)
 }
 export const PROMPT_TOO_LONG_ERROR_MESSAGE = 'Prompt is too long'
+
+function inferenceService(): string {
+  switch (getAPIProvider()) {
+    case 'bedrock': return 'Amazon Bedrock'
+    case 'vertex': return 'Vertex AI'
+    case 'foundry': return 'Azure AI Foundry'
+  }
+  const endpoint = getSessionMossBaseUrl() || process.env.MOSS_MODEL_BASE_URL
+  if (endpoint && URL.canParse(endpoint)) {
+    const url = new URL(endpoint)
+    if (url.protocol === 'http:' || url.protocol === 'https:') {
+      return `your inference gateway (${url.host})`
+    }
+  }
+  return 'your inference gateway'
+}
 
 export function isPromptTooLongError(error: unknown): boolean {
   if (!(error instanceof Error)) return false
@@ -677,7 +694,8 @@ export function getAssistantMessageFromError(
   }
 
   if (error instanceof APIError && isUnavailableModel(error, model)) {
-    const guidance = getIsNonInteractiveSession() ? 'Select an available model to continue.' : 'Run /model to pick a different model.'
+    const option = getIsNonInteractiveSession() ? '--model' : '/model'
+    const guidance = `The selected model may not exist or you may not have access to it. Use ${option} to choose another model.`
     return createAssistantAPIErrorMessage({
       content: `${API_ERROR_MESSAGE_PREFIX}: ${formatAPIError(error)}\n${guidance}`,
       error: 'model_not_found',
@@ -710,8 +728,11 @@ export function getAssistantMessageFromError(
 
   if (error instanceof APIError) {
     const upstreamError = formatAPIError(error)
+    const guidance = error.status && error.status >= 500 && error.status < 600
+      ? `\nTry again in a moment. If the error persists, check ${inferenceService()}.`
+      : ''
     return createAssistantAPIErrorMessage({
-      content: `${API_ERROR_MESSAGE_PREFIX}: ${upstreamError}`,
+      content: `${API_ERROR_MESSAGE_PREFIX}: ${upstreamError}${guidance}`,
       error: finalRequestError(error),
       errorDetails: sanitizeAPIError(error) || upstreamError,
     })

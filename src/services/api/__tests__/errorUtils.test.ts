@@ -113,6 +113,24 @@ describe('model API error formatting', () => {
   })
 })
 
+test('server errors name only the gateway host and give an actionable retry hint', () => {
+  const old = process.env.MOSS_MODEL_BASE_URL
+  try {
+    process.env.MOSS_MODEL_BASE_URL = 'https://user:private@gateway.test:8081/private?key=secret'
+    const text = assistantText(getAssistantMessageFromError(providerError(500, 'Failure'), 'configured-model'))
+    expect(text).toContain('gateway.test:8081')
+    expect(text).not.toMatch(/user|private|secret/)
+    expect(text).toMatch(/try again/i)
+    const missing = assistantText(getAssistantMessageFromError(providerError(404, 'model: configured-model'), 'configured-model'))
+    expect(missing).toContain('configured-model')
+    expect(missing).toContain('access')
+    expect(missing).not.toContain('gateway.test')
+  } finally {
+    if (old === undefined) delete process.env.MOSS_MODEL_BASE_URL
+    else process.env.MOSS_MODEL_BASE_URL = old
+  }
+})
+
 test('marks only actionable final model failures for the desktop', () => {
   const reason = (status: number, text: string) =>
     getAssistantMessageFromError(providerError(status, text), 'configured-model').error
