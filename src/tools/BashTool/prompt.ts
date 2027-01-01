@@ -151,7 +151,7 @@ function getSimpleSandboxSection(): string {
   const fsReadConfig = SandboxManager.getFsReadConfig()
   const fsWriteConfig = SandboxManager.getFsWriteConfig()
   const networkRestrictionConfig = SandboxManager.getNetworkRestrictionConfig()
-  const allowUnixSockets = SandboxManager.getAllowUnixSockets()
+  const allowUnixSockets = process.platform === 'darwin' && SandboxManager.getAllowUnixSockets()
   const ignoreViolations = SandboxManager.getIgnoreViolations()
   const allowUnsandboxedCommands =
     SandboxManager.areUnsandboxedCommandsAllowed()
@@ -224,8 +224,7 @@ function getSimpleSandboxSection(): string {
           'Do not suggest adding sensitive paths like ~/.bashrc, ~/.zshrc, ~/.ssh/*, or credential files to the sandbox allowlist.',
         ]
       : [
-          'All commands MUST run in sandbox mode - the `dangerouslyDisableSandbox` parameter is disabled by policy.',
-          'Commands cannot run outside the sandbox under any circumstances.',
+          'Policy disables `dangerouslyDisableSandbox`. Only commands that match configured exclusions can run outside the sandbox.',
           'If a command fails due to sandbox restrictions, work with the user to adjust sandbox settings instead.',
         ]
 

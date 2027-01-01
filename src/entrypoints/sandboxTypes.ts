@@ -133,7 +133,9 @@ export const SandboxSettingsSchema = lazySchema(() =>
             'when using httpProxyPort with a MITM proxy and custom CA. ' +
             '**Reduces security** — opens a potential data exfiltration vector through the trustd service. Default: false',
         ),
-      excludedCommands: z.array(z.string()).optional(),
+      excludedCommands: z.array(z.string()).optional().describe(
+        'Run outside the sandbox only when every command matches an exclusion. Normal permission rules still apply.',
+      ),
       ripgrep: z
         .object({
           command: z.string(),
