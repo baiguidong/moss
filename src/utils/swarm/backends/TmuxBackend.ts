@@ -22,9 +22,6 @@ import type { CreatePaneResult, PaneBackend, PaneId } from './types.js'
 // Track whether the first pane has been used for external swarm session
 let firstPaneUsedForExternal = false
 
-// Cached leader window target (session:window format) to avoid repeated queries
-let cachedLeaderWindowTarget: string | null = null
-
 // Lock mechanism to prevent race conditions when spawning teammates in parallel
 let paneCreationLock: Promise<void> = Promise.resolve()
 
@@ -174,12 +171,13 @@ export class TmuxBackend implements PaneBackend {
     const tmuxColor = getTmuxColorName(color)
     const runTmux = useExternalSession ? runTmuxInSwarm : runTmuxInUserSession
 
-    // Set pane-specific border style using pane options (requires tmux 3.2+)
+    // select-pane -P also moves keyboard focus to the new shell.
     await runTmux([
-      'select-pane',
+      'set-option',
+      '-p',
       '-t',
       paneId,
-      '-P',
+      'window-style',
       `bg=default,fg=${tmuxColor}`,
     ])
 
@@ -391,25 +389,15 @@ export class TmuxBackend implements PaneBackend {
     return result.stdout.trim()
   }
 
-  /**
-   * Gets the leader's window target (session:window format).
-   * Uses the leader's pane ID to query for its window, ensuring we get the
-   * correct window even if the user has switched to a different window.
-   * Caches the result since the leader's window won't change.
-   */
+  // Indices can be reused after renumbering, and a pane can move to another window.
   private async getCurrentWindowTarget(): Promise<string | null> {
-    // Return cached value if available
-    if (cachedLeaderWindowTarget) {
-      return cachedLeaderWindowTarget
-    }
-
     // Build the command - use -t to target the leader's pane specifically
     const leaderPane = getLeaderPaneId()
     const args = ['display-message']
     if (leaderPane) {
       args.push('-t', leaderPane)
     }
-    args.push('-p', '#{session_name}:#{window_index}')
+    args.push('-p', '#{window_id}')
 
     const result = await execFileNoThrow(TMUX_COMMAND, args)
 
@@ -420,8 +408,7 @@ export class TmuxBackend implements PaneBackend {
       return null
     }
 
-    cachedLeaderWindowTarget = result.stdout.trim()
-    return cachedLeaderWindowTarget
+    return result.stdout.trim() || null
   }
 
   /**
@@ -570,6 +557,7 @@ export class TmuxBackend implements PaneBackend {
       // First teammate: split horizontally from the leader pane
       splitResult = await execFileNoThrow(TMUX_COMMAND, [
         'split-window',
+        '-d',
         '-t',
         currentPaneId,
         '-h',
@@ -601,6 +589,7 @@ export class TmuxBackend implements PaneBackend {
 
       splitResult = await execFileNoThrow(TMUX_COMMAND, [
         'split-window',
+        '-d',
         '-t',
         targetPane!,
         splitVertically ? '-v' : '-h',
