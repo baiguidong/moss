@@ -60,6 +60,21 @@ describe('model context declarations', () => {
     })
   })
 
+  test('uses the full context window when compaction is disabled', () => {
+    const previous = process.env.DISABLE_COMPACT
+    process.env.DISABLE_COMPACT = '1'
+    try {
+      runWithSessionApiOverrides({
+        declaredContextWindows: { 'gpt-6.1-sol': 1_000_000 },
+      }, () => {
+        expect(getEffectiveContextWindowSize('gpt-6.1-sol')).toBe(1_000_000)
+      })
+    } finally {
+      if (previous === undefined) delete process.env.DISABLE_COMPACT
+      else process.env.DISABLE_COMPACT = previous
+    }
+  })
+
   test('provider metadata does not change a saved context or the 200k fallback', async () => {
     await withCatalog(() => Response.json({ data: [
       { id: 'large-model', context_window: 1_050_000, max_input_tokens: 922_000, max_tokens: 128_000 },

@@ -28,11 +28,16 @@ const MAX_OUTPUT_TOKENS_FOR_SUMMARY = 20_000
 
 export function getEffectiveContextWindowSize(model: string): number {
   const context = resolveContextWindowForModel(model)
-  const reservedTokensForSummary = Math.min(
-    getMaxOutputTokensForModel(model),
-    MAX_OUTPUT_TOKENS_FOR_SUMMARY,
-    Math.floor(context.contextWindow / 2),
-  )
+  // When compaction is disabled there is no summary request to reserve room
+  // for. Keeping the reservation here silently lowers the usable context
+  // limit even though DISABLE_COMPACT promises the full model window.
+  const reservedTokensForSummary = isEnvTruthy(process.env.DISABLE_COMPACT)
+    ? 0
+    : Math.min(
+        getMaxOutputTokensForModel(model),
+        MAX_OUTPUT_TOKENS_FOR_SUMMARY,
+        Math.floor(context.contextWindow / 2),
+      )
   return context.contextWindow - reservedTokensForSummary
 }
 
