@@ -1,4 +1,7 @@
 import { expect, test } from 'bun:test'
+import { mkdirSync, mkdtempSync, realpathSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { tryParseShellCommand } from '../bash/shellQuote.js'
 import {
   cleanupBwrapMountPoints,
@@ -12,6 +15,43 @@ function lastArgument(command: string) {
   if (typeof last !== 'string') throw new Error('Missing script argument')
   return last
 }
+
+test.skipIf(process.platform === 'win32')('Linux sandbox keeps nested write denies from exposing hidden files', async () => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'linux-mounts-')))
+  const hidden = join(root, 'hidden')
+  const child = join(hidden, 'child')
+  const missing = join(root, 'missing')
+  mkdirSync(child, { recursive: true })
+  try {
+    for (const [readonly, grant] of [[root, root], [child, root], [child, hidden]] as const) {
+      const wrapper = await wrapCommandWithSandboxLinux({
+        command: 'true',
+        binShell: 'sh',
+        needsNetworkRestriction: false,
+        allowAllUnixSockets: true,
+        readConfig: { denyOnly: [hidden], allowWithinDeny: [] },
+        writeConfig: { allowOnly: [root, grant], denyWithinAllow: [missing, readonly] },
+      })
+      try {
+        const args = tryParseShellCommand(wrapper)
+        if (!args.success) throw new Error(args.error)
+        const mask = args.tokens.indexOf('--tmpfs')
+        expect(mask).toBeGreaterThan(0)
+        if (grant === hidden) {
+          expect(args.tokens.slice(mask)).toContain(child)
+          expect(args.tokens.lastIndexOf(child)).toBeGreaterThan(args.tokens.lastIndexOf(hidden))
+        } else {
+          expect(args.tokens.slice(mask)).not.toContain(child)
+        }
+        if (readonly === root) expect(args.tokens).not.toContain(missing)
+      } finally {
+        cleanupBwrapMountPoints()
+      }
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
 
 for (const binShell of ['zsh', 'bash']) {
   test.skipIf(!Bun.which(binShell) || process.platform === 'win32')(

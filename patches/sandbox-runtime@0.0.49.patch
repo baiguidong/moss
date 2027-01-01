@@ -52,3 +52,53 @@ diff --git a/dist/sandbox/linux-sandbox-utils.js b/dist/sandbox/linux-sandbox-ut
 @@ -475,1 +475,1 @@
 -        'trap "kill %1 %2 2>/dev/null; exit" EXIT',
 +        'trap \'command_status=$?; kill %1 %2 2>/dev/null; exit "$command_status"\' EXIT',
+@@ -502,1 +502,3 @@
+-    const denyWriteArgs = [];
++    const denyWriteArgs = [];
++    const readOnlyDirs = [];
++    const within = (name, dir) => name === dir || name.startsWith(dir === '/' ? '/' : dir + '/');
+@@ -553,2 +555,5 @@
+-        for (const pathPattern of denyPaths) {
+-            const normalizedPath = normalizePathForSandbox(pathPattern);
++        // Apply read-only parents first. Creating a placeholder below one
++        // fails on bwrap and is unnecessary once the parent is read-only.
++        for (const normalizedPath of denyPaths.map(p => normalizePathForSandbox(p)).sort((a, b) => a.length - b.length)) {
++            if (readOnlyDirs.some(dir => within(normalizedPath, dir)))
++                continue;
+@@ -628,1 +633,9 @@
+-                denyWriteArgs.push('--ro-bind', normalizedPath, normalizedPath);
++                // Apply directory restrictions before the read masks so a
++                // read-only bind cannot bring a hidden child back into view.
++                if (fs.statSync(normalizedPath).isDirectory()) {
++                    readOnlyDirs.push(normalizedPath);
++                    args.push('--ro-bind', normalizedPath, normalizedPath);
++                }
++                else {
++                    denyWriteArgs.push('--ro-bind', normalizedPath, normalizedPath);
++                }
+@@ -645,1 +658,2 @@
+-    const maskedFiles = new Set();
++    const maskedFiles = new Set();
++    const maskedDirs = [];
+@@ -683,1 +697,2 @@
+-            args.push('--tmpfs', normalizedPath);
++            maskedDirs.push(normalizedPath);
++            args.push('--tmpfs', normalizedPath);
+@@ -687,1 +702,8 @@
+-                    args.push('--bind', writePath, writePath);
++                    const mode = readOnlyDirs.some(dir => within(writePath, dir)) ? '--ro-bind' : '--bind';
++                    args.push(mode, writePath, writePath);
++                    if (mode === '--bind') {
++                        for (const child of readOnlyDirs) {
++                            if (within(child, writePath))
++                                args.push('--ro-bind', child, child);
++                        }
++                    }
+@@ -735,2 +757,5 @@
+-        if (maskedFiles.has(dest))
+-            continue;
++        if (maskedFiles.has(dest))
++            continue;
++        if (maskedDirs.some(dir => within(dest, dir) &&
++            ![...readAllowPaths, ...allowedWritePaths].some(p => within(p, dir) && within(dest, p))))
++            continue;
