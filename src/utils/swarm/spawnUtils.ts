@@ -3,6 +3,7 @@
  */
 
 import {
+  getAllowedSettingSources,
   getChromeFlagOverride,
   getFlagSettingsPath,
   getMainLoopModelOverride,
@@ -10,6 +11,7 @@ import {
 } from '../../bootstrap/state.js'
 import { quote } from '../bash/shellQuote.js'
 import { isInBundledMode } from '../bundledMode.js'
+import type { EffortValue } from '../effort.js'
 import type { PermissionMode } from '../permissions/PermissionMode.js'
 import { getTeammateModeFromSnapshot } from './backends/teammateModeSnapshot.js'
 import { TEAMMATE_COMMAND_ENV_VAR } from './constants.js'
@@ -37,6 +39,8 @@ export function getTeammateCommand(): string {
 export function buildInheritedCliFlags(options?: {
   planModeRequired?: boolean
   permissionMode?: PermissionMode
+  model?: string
+  effort?: EffortValue
 }): string {
   const flags: string[] = []
   const { planModeRequired, permissionMode } = options || {}
@@ -50,12 +54,23 @@ export function buildInheritedCliFlags(options?: {
     getSessionBypassPermissionsMode()
   ) {
     flags.push('--dangerously-skip-permissions')
-  } else if (permissionMode === 'acceptEdits') {
-    flags.push('--permission-mode acceptEdits')
+  } else if (permissionMode === 'acceptEdits' || permissionMode === 'default' || permissionMode === 'dontAsk') {
+    flags.push(`--permission-mode ${permissionMode}`)
   }
 
-  // Propagate --model if explicitly set via CLI
-  const modelOverride = getMainLoopModelOverride()
+  if (typeof options?.effort === 'string') flags.push(`--effort ${quote([options.effort])}`)
+  const allowed = getAllowedSettingSources()
+  const sources = allowed.flatMap(source => {
+    switch (source) {
+      case 'userSettings': return ['user']
+      case 'projectSettings': return ['project']
+      case 'localSettings': return ['local']
+      default: return []
+    }
+  })
+  if (new Set(sources).size < 3) flags.push(`--setting-sources=${sources.join(',')}`)
+
+  const modelOverride = options?.model ?? getMainLoopModelOverride()
   if (modelOverride) {
     flags.push(`--model ${quote([modelOverride])}`)
   }
