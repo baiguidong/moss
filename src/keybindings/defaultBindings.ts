@@ -139,7 +139,7 @@ export const DEFAULT_BINDINGS: KeybindingBlock[] = [
       // Toggle permission explanation in permission dialogs
       'ctrl+e': 'confirm:toggleExplanation',
       // Toggle permission debug info
-      'ctrl+d': 'permission:toggleDebug',
+      'meta+d': 'permission:toggleDebug',
     },
   },
   {

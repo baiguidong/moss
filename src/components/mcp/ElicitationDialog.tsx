@@ -13,6 +13,7 @@ import { openBrowser } from '../../utils/browser.js';
 import { getEnumLabel, getEnumValues, getMultiSelectLabel, getMultiSelectValues, getSelectionError, isDateTimeSchema, isEnumSchema, isMultiSelectEnumSchema, validateElicitationInput, validateElicitationInputAsync, validateElicitationTextField } from '../../utils/mcp/elicitationValidation.js';
 import { ConfigurableShortcutHint } from '../ConfigurableShortcutHint.js';
 import { Byline } from '../design-system/Byline.js';
+import { ConfirmationCancelKeys } from '../design-system/ConfirmationCancelKeys.js';
 import { Dialog } from '../design-system/Dialog.js';
 import { KeyboardShortcutHint } from '../design-system/KeyboardShortcutHint.js';
 import TextInput from '../TextInput.js';
@@ -935,6 +936,12 @@ function ElicitationFormDialog({
             {currentField && isMultiSelectEnumSchema(currentField.schema) && (expandedAccordion ? <KeyboardShortcutHint shortcut="Space" action="toggle" /> : <KeyboardShortcutHint shortcut="→" action="expand" />)}
           </Byline>}>
       <Box flexDirection="column">
+        <ConfirmationCancelKeys form onCancel={() => onResponse('cancel')}
+          editingText={isEditingTextField && textInputValue.length > 0}
+          onClearText={() => {
+            handleTextInputChange('');
+            setTextInputCursorOffset(0);
+          }} />
         {renderFormFields()}
         <Box>
           <Text color="success">

@@ -1,5 +1,7 @@
 import { c as _c } from "react/compiler-runtime";
 import * as React from 'react';
+import { useRegisterOverlay } from '../../context/overlayContext.js';
+import { ConfirmationCancelKeys } from '../design-system/ConfirmationCancelKeys.js';
 import { EnterPlanModeTool } from 'src/tools/EnterPlanModeTool/EnterPlanModeTool.js';
 import { ExitPlanModeV2Tool } from 'src/tools/ExitPlanModeTool/ExitPlanModeV2Tool.js';
 import { useNotifyAfterTimeout } from '../../hooks/useNotifyAfterTimeout.js';
@@ -151,6 +153,7 @@ export function PermissionRequest(t0) {
   } else {
     t2 = $[4];
   }
+  useRegisterOverlay('permission-confirmation');
   useKeybinding("app:interrupt", t1, t2);
   let t3;
   if ($[5] !== toolUseConfirm) {
@@ -186,5 +189,8 @@ export function PermissionRequest(t0) {
   } else {
     t5 = $[17];
   }
-  return t5;
+  return <>
+    <ConfirmationCancelKeys onCancel={t1} />
+    {t5}
+  </>;
 }
