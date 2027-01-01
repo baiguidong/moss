@@ -28,6 +28,8 @@ import {
   filterOrphanedThinkingOnlyMessages,
   filterUnresolvedToolUses,
   filterWhitespaceOnlyAssistantMessages,
+  INTERRUPT_MESSAGE,
+  INTERRUPT_MESSAGE_FOR_TOOL_USE,
   isToolUseResultMessage,
   NO_RESPONSE_REQUESTED,
   normalizeMessages,
@@ -351,16 +353,10 @@ function detectTurnInterruption(
     return { kind: 'none' }
   }
 
-  // Find the last turn-relevant message, skipping system/progress and
-  // synthetic API error assistants. Error assistants are already filtered
-  // before API send (normalizeMessagesForAPI) — skipping them here lets
-  // auto-resume fire after retry exhaustion instead of reading the error as
-  // a completed turn.
+  // A recorded API failure ends that request. Replaying its prompt on
+  // restart could run it again ahead of newer input.
   const lastMessageIdx = messages.findLastIndex(
-    m =>
-      m.type !== 'system' &&
-      m.type !== 'progress' &&
-      !(m.type === 'assistant' && m.isApiErrorMessage),
+    m => m.type !== 'system' && m.type !== 'progress',
   )
   const lastMessage =
     lastMessageIdx !== -1 ? messages[lastMessageIdx] : undefined
@@ -380,6 +376,12 @@ function detectTurnInterruption(
 
   if (lastMessage.type === 'user') {
     if (lastMessage.isMeta || lastMessage.isCompactSummary) {
+      return { kind: 'none' }
+    }
+    const content = lastMessage.message.content
+    const text = typeof content === 'string' ? content
+      : content.length === 1 && content[0]?.type === 'text' ? content[0].text : undefined
+    if (text === INTERRUPT_MESSAGE || text === INTERRUPT_MESSAGE_FOR_TOOL_USE) {
       return { kind: 'none' }
     }
     if (isToolUseResultMessage(lastMessage)) {

@@ -100,9 +100,7 @@ export function prepareLoadedSessionResume(
     cwd,
     fullPath: result.fullPath,
     messages,
-    turnInterruptionState: sanitized.removedApiError
-      ? { kind: 'none' }
-      : result.turnInterruptionState,
+    turnInterruptionState: result.turnInterruptionState,
     fileHistorySnapshots: result.fileHistorySnapshots,
     attributionSnapshots: result.attributionSnapshots,
     contentReplacements: result.contentReplacements,

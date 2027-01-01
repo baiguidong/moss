@@ -3709,7 +3709,7 @@ function runHeadlessStreaming(
         if (isDuplicatePrompt(message.uuid, existsInSession, receivedMessageUuids, retryableUuid)) {
           // A client may implicitly initialize by resending the prompt that
           // auto-resume has already queued. Drain it once, without re-enqueuing.
-          if (resumeInterruptedTurnEnv && message.uuid === unansweredUuid &&
+          if (resumeInterruptedTurn && message.uuid === unansweredUuid &&
               peek(cmd => cmd.uuid === message.uuid)) {
             void run()
             continue

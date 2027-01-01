@@ -15,6 +15,24 @@ const {
 } = await import('../sessionResumeSanitizer.js')
 
 describe('sanitizeMessagesForResume', () => {
+  it('resumes only the unanswered prompt after a failure and respects explicit interruptions', async () => {
+    const { createUserMessage, createUserInterruptionMessage, createAssistantMessage } = await import('../messages.js')
+    const { deserializeMessagesWithInterruptDetection } = await import('../conversationRecovery.js')
+    const { prepareLoadedSessionResume } = await import('../sessionResumeCore.js')
+    const question = createUserMessage({ content: 'first request' })
+    const failed = { ...createAssistantMessage({ content: 'API error' }), isApiErrorMessage: true }
+    const next = createUserMessage({ content: 'another request' })
+    const load = (...messages: Message[]) => deserializeMessagesWithInterruptDetection(messages)
+    expect(load(question, failed).turnInterruptionState.kind).toBe('none')
+    for (const toolUse of [false, true]) {
+      expect(load(question, createUserInterruptionMessage({ toolUse })).turnInterruptionState.kind).toBe('none')
+    }
+    const restored = load(question, failed, next)
+    expect(restored.turnInterruptionState).toMatchObject({ kind: 'interrupted_prompt', message: { uuid: next.uuid } })
+    expect(prepareLoadedSessionResume({ sessionId: 'test', ...restored })?.turnInterruptionState)
+      .toMatchObject({ kind: 'interrupted_prompt', message: { uuid: next.uuid } })
+  })
+
   it('drops resume-unsafe Moss image preview payloads and synthetic API errors', () => {
     const mossImageResult = {
       ok: true,
