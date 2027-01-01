@@ -35,6 +35,7 @@ import {
   STOPPED_DISPLAY_MS,
 } from '../task/framework.js'
 import { createTeammateContext } from '../teammateContext.js'
+import type { PermissionMode } from '../permissions/PermissionMode.js'
 import { removeMemberByAgentId } from './teamHelpers.js'
 
 type SetAppStateFn = (updater: (prev: AppState) => AppState) => void
@@ -66,6 +67,8 @@ export type InProcessSpawnConfig = {
   planModeRequired: boolean
   /** Optional model override for this teammate */
   model?: string
+  /** Permission mode inherited from the leader, unless plan mode is required. */
+  permissionMode?: PermissionMode
 }
 
 /**
@@ -102,7 +105,15 @@ export async function spawnInProcessTeammate(
   config: InProcessSpawnConfig,
   context: SpawnContext,
 ): Promise<InProcessSpawnOutput> {
-  const { name, teamName, prompt, color, planModeRequired, model } = config
+  const {
+    name,
+    teamName,
+    prompt,
+    color,
+    planModeRequired,
+    model,
+    permissionMode,
+  } = config
   const { setAppState } = context
 
   // Generate deterministic agent ID
@@ -162,7 +173,7 @@ export async function spawnInProcessTeammate(
       awaitingPlanApproval: false,
       spinnerVerb: sample(getSpinnerVerbs()),
       pastTenseVerb: sample(TURN_COMPLETION_VERBS),
-      permissionMode: planModeRequired ? 'plan' : 'default',
+      permissionMode: permissionMode ?? (planModeRequired ? 'plan' : 'default'),
       isIdle: false,
       shutdownRequested: false,
       lastReportedToolCount: 0,

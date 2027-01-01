@@ -102,6 +102,20 @@ export function buildInheritedCliFlags(options?: {
 }
 
 /**
+ * Resolve the permission mode for a teammate created in the current process.
+ * Plan mode is an explicit safety override. The internal bubble mode is a
+ * parent-dialog transport detail and should remain the ordinary teammate mode.
+ */
+export function getInheritedTeammatePermissionMode(
+  permissionMode: PermissionMode | undefined,
+  planModeRequired = false,
+): PermissionMode {
+  if (planModeRequired) return 'plan'
+  if (!permissionMode || permissionMode === 'bubble') return 'default'
+  return permissionMode
+}
+
+/**
  * Environment variables that must be explicitly forwarded to tmux-spawned
  * teammates. Tmux may start a new login shell that doesn't inherit the
  * parent's env, so we forward any that are set in the current process.

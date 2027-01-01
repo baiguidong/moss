@@ -43,7 +43,11 @@ import {
   type InProcessSpawnConfig,
   spawnInProcessTeammate,
 } from '../../utils/swarm/spawnInProcess.js'
-import { buildInheritedCliFlags, buildInheritedEnvVars } from '../../utils/swarm/spawnUtils.js'
+import {
+  buildInheritedCliFlags,
+  buildInheritedEnvVars,
+  getInheritedTeammatePermissionMode,
+} from '../../utils/swarm/spawnUtils.js'
 import {
   readTeamFileAsync,
   sanitizeAgentName,
@@ -865,6 +869,10 @@ async function handleSpawnInProcess(
     color: teammateColor,
     planModeRequired: plan_mode_required ?? false,
     model,
+    permissionMode: getInheritedTeammatePermissionMode(
+      appState.toolPermissionContext.mode,
+      plan_mode_required,
+    ),
   }
 
   const result = await spawnInProcessTeammate(config, context)
@@ -972,6 +980,10 @@ async function handleSpawnInProcess(
       // The teammate builds and owns its conversation history.
       toolUseContext: { ...context, messages: [] },
       abortController: result.abortController,
+      permissionMode: getInheritedTeammatePermissionMode(
+        appState.toolPermissionContext.mode,
+        plan_mode_required,
+      ),
       invokingRequestId: input.invokingRequestId,
     })
     logForDebugging(

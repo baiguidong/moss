@@ -1,7 +1,10 @@
 import { expect, test } from 'bun:test'
 import { execFileSync } from 'node:child_process'
 import { getAllowedSettingSources, setAllowedSettingSources } from '../../bootstrap/state.js'
-import { buildInheritedCliFlags } from './spawnUtils.js'
+import {
+  buildInheritedCliFlags,
+  getInheritedTeammatePermissionMode,
+} from './spawnUtils.js'
 
 test('pane arguments preserve the active settings subset, effort, and manual mode', () => {
   const before = getAllowedSettingSources()
@@ -27,6 +30,14 @@ test('planned panes do not inherit auto-approval and unset effort remains unset'
   expect(flags).not.toContain('--dangerously-skip-permissions')
   expect(flags).not.toContain('--permission-mode')
   expect(flags).not.toContain('--effort')
+})
+
+test('in-process teammates inherit the leader permission mode', () => {
+  expect(getInheritedTeammatePermissionMode('bypassPermissions')).toBe('bypassPermissions')
+  expect(getInheritedTeammatePermissionMode('acceptEdits')).toBe('acceptEdits')
+  expect(getInheritedTeammatePermissionMode('bypassPermissions', true)).toBe('plan')
+  expect(getInheritedTeammatePermissionMode('bubble')).toBe('default')
+  expect(getInheritedTeammatePermissionMode(undefined)).toBe('default')
 })
 
 test.skipIf(process.platform === 'win32')('pane launch preserves excluded tools and argument boundaries', () => {

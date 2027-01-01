@@ -15,6 +15,7 @@ import {
   killInProcessTeammate,
   spawnInProcessTeammate,
 } from '../spawnInProcess.js'
+import { getInheritedTeammatePermissionMode } from '../spawnUtils.js'
 import type {
   TeammateExecutor,
   TeammateMessage,
@@ -91,6 +92,10 @@ export class InProcessBackend implements TeammateExecutor {
         prompt: config.prompt,
         color: config.color,
         planModeRequired: config.planModeRequired ?? false,
+        permissionMode: getInheritedTeammatePermissionMode(
+          config.permissionMode ?? this.context.getAppState().toolPermissionContext.mode,
+          config.planModeRequired,
+        ),
       },
       this.context,
     )
@@ -122,6 +127,10 @@ export class InProcessBackend implements TeammateExecutor {
         toolUseContext: { ...this.context, messages: [] },
         abortController: result.abortController,
         model: config.model,
+        permissionMode: getInheritedTeammatePermissionMode(
+          config.permissionMode ?? this.context.getAppState().toolPermissionContext.mode,
+          config.planModeRequired,
+        ),
         systemPrompt: config.systemPrompt,
         systemPromptMode: config.systemPromptMode,
         allowedTools: config.permissions,

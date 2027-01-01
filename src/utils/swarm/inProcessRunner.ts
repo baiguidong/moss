@@ -502,6 +502,8 @@ export type InProcessRunnerConfig = {
   abortController: AbortController
   /** Optional model override for this teammate */
   model?: string
+  /** Permission mode inherited from the leader. */
+  permissionMode?: import('../permissions/PermissionMode.js').PermissionMode
   /** Optional system prompt override for this teammate */
   systemPrompt?: string
   /** How to apply the system prompt: 'replace' or 'append' to default */
@@ -932,6 +934,7 @@ export async function runInProcessTeammate(
     toolUseContext,
     abortController,
     model,
+    permissionMode,
     systemPrompt,
     systemPromptMode,
     allowedTools,
@@ -1003,9 +1006,9 @@ export async function runInProcessTeammate(
     teammateSystemPrompt = systemPromptParts.join('\n')
   }
 
-  // Resolve agent definition - use full system prompt with teammate addendum
-  // IMPORTANT: Set permissionMode to 'default' so teammates always get full tool
-  // access regardless of the leader's permission mode.
+  // Resolve agent definition - use full system prompt with teammate addendum.
+  // The inherited mode is carried by the task and can later be changed by the
+  // team lead through the teammate mode controls.
   const resolvedAgentDefinition: CustomAgentDefinition = {
     agentType: identity.agentName,
     whenToUse: `In-process teammate: ${identity.agentName}`,
@@ -1028,7 +1031,7 @@ export async function runInProcessTeammate(
         ]
       : ['*'],
     source: 'projectSettings',
-    permissionMode: 'default',
+    permissionMode: permissionMode ?? 'default',
     // Propagate model from custom agent definition so getAgentModel()
     // can use it as a fallback when no tool-level model is specified
     ...(agentDefinition?.model ? { model: agentDefinition.model } : {}),

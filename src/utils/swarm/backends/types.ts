@@ -1,4 +1,5 @@
 import type { AgentColorName } from '../../../tools/AgentTool/agentColorManager.js'
+import type { PermissionMode } from '../../../utils/permissions/PermissionMode.js'
 
 /**
  * Types of backends available for teammate execution.
@@ -209,6 +210,8 @@ export type TeammateSpawnConfig = TeammateIdentity & {
   cwd: string
   /** Model to use for this teammate */
   model?: string
+  /** Permission mode inherited from the leader for in-process teammates. */
+  permissionMode?: PermissionMode
   /** System prompt for this teammate (resolved from workflow config) */
   systemPrompt?: string
   /** How to apply the system prompt: 'replace' or 'append' to default */
