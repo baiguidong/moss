@@ -101,6 +101,7 @@ import { PromptInputModeIndicator } from './PromptInputModeIndicator.js';
 import { PromptInputQueuedCommands } from './PromptInputQueuedCommands.js';
 import { PromptInputStashNotice } from './PromptInputStashNotice.js';
 import { useMaybeTruncateInput } from './useMaybeTruncateInput.js';
+import { expandRepeatedPaste } from './inputPaste.js';
 import { usePromptInputPlaceholder } from './usePromptInputPlaceholder.js';
 import { useSwarmBanner } from './useSwarmBanner.js';
 import { isNonSpacePrintable, isVimModeEnabled } from './utils.js';
@@ -1068,16 +1069,33 @@ function PromptInput({
       return next;
     });
   }, [input, setPastedContents]);
+  const lastLongPaste = useRef<{ paste: PastedContent; prefix: string } | null>(null);
   function onTextPaste(rawText: string) {
     pendingSpaceAfterPillRef.current = false;
     // Clean up pasted text - strip ANSI escape codes and normalize line endings and tabs
     let text = normalizeInputLineEndings(stripAnsi(rawText)).replaceAll('\t', '    ');
 
+    const last = lastLongPaste.current;
+    lastLongPaste.current = null;
+    if (last && pastedContents[last.paste.id] === last.paste && text.startsWith(last.prefix)) {
+      const expanded = expandRepeatedPaste(input, last.paste, text.slice(last.prefix.length));
+      if (expanded) {
+        pushToBuffer(input, cursorOffset, pastedContents);
+        const next = { ...pastedContents };
+        delete next[last.paste.id];
+        setPastedContents(next);
+        trackAndSetInput(expanded.text);
+        setCursorOffset(expanded.offset);
+        return;
+      }
+    }
+    let prefix = '';
     // Match typed/auto-suggest: `!cmd` pasted into empty input enters bash mode.
     if (input.length === 0) {
       const pastedMode = getModeFromInput(text);
       if (pastedMode !== 'prompt') {
         onModeChange(pastedMode);
+        prefix = text.slice(0, 1);
         text = getValueFromInput(text);
       }
     }
@@ -1098,6 +1116,7 @@ function PromptInput({
         type: 'text',
         content: text
       };
+      lastLongPaste.current = { paste: newContent, prefix };
       setPastedContents(prev => ({
         ...prev,
         [pasteId]: newContent

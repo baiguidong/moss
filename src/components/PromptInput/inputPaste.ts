@@ -1,8 +1,25 @@
-import { getPastedTextRefNumLines } from 'src/history.js'
+import { getPastedTextRefNumLines, parseReferences } from 'src/history.js'
 import type { PastedContent } from 'src/utils/config.js'
 
 const TRUNCATION_THRESHOLD = 10000 // Characters before we truncate
 const PREVIEW_LENGTH = 1000 // Characters to show at start and end
+
+export function expandRepeatedPaste(
+  input: string,
+  paste: PastedContent | undefined,
+  text: string,
+): { text: string; offset: number } | undefined {
+  if (paste?.type !== 'text' || paste.content.normalize() !== text.normalize()) return
+  const ref = parseReferences(input).find(
+    r => r.id === paste.id && r.match.startsWith('[Pasted text'),
+  )
+  if (!ref) return
+  const content = paste.content.normalize()
+  return {
+    text: input.slice(0, ref.index) + content + input.slice(ref.index + ref.match.length),
+    offset: ref.index + content.length,
+  }
+}
 
 type TruncatedMessage = {
   truncatedText: string
@@ -62,6 +79,11 @@ export function maybeTruncateInput(
   input: string,
   pastedContents: Record<number, PastedContent>,
 ): { newInput: string; newPastedContents: Record<number, PastedContent> } {
+  // Expansion is intentionally single-pass. Hiding a reference in the
+  // middle of a second placeholder would leave its literal label in the prompt.
+  if (parseReferences(input).some(ref => pastedContents[ref.id])) {
+    return { newInput: input, newPastedContents: pastedContents }
+  }
   // Get the next available ID for the truncated content
   const existingIds = Object.keys(pastedContents).map(Number)
   const nextPasteId = existingIds.length > 0 ? Math.max(...existingIds) + 1 : 1

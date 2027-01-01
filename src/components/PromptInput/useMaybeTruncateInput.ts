@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { PastedContent } from 'src/utils/config.js'
+import { isFullscreenEnvEnabled } from '../../utils/fullscreen.js'
 import { maybeTruncateInput } from './inputPaste.js'
 
 type Props = {
@@ -27,7 +28,7 @@ export function useMaybeTruncateInput({
       return
     }
 
-    if (input.length <= 10_000) {
+    if (input.length <= 10_000 || isFullscreenEnvEnabled()) {
       return
     }
 
@@ -36,6 +37,7 @@ export function useMaybeTruncateInput({
       pastedContents,
     )
 
+    if (input === newInput) return
     onInputChange(newInput)
     setCursorOffset(newInput.length)
     setPastedContents(newPastedContents)
