@@ -124,6 +124,10 @@ export const useSelectInput = <T>({
         state.focusNextOption()
       }
       handlers['select:previous'] = () => {
+        if (onUpFromFirstItem && options.length === 0) {
+          onUpFromFirstItem()
+          return
+        }
         if (onUpFromFirstItem && state.visibleFromIndex === 0) {
           const firstOption = options[0]
           if (firstOption && state.focusedValue === firstOption.value) {

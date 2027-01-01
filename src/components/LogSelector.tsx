@@ -655,6 +655,24 @@ export function LogSelector(t0) {
   }
   const flatOptions = t30;
   const focusedLog = focusedNode?.value.log ?? null;
+  React.useEffect(() => {
+    if (displayedLogs.length === 0) {
+      setFocusedNode(null);
+      setFocusedIndex(0);
+      return;
+    }
+    if (focusedLog && displayedLogs.includes(focusedLog)) return;
+    const nextIndex = Math.min(Math.max(focusedIndex - 1, 0), displayedLogs.length - 1);
+    const nextLog = displayedLogs[nextIndex];
+    if (!nextLog) return;
+    prevFocusedIdRef.current = null;
+    setFocusedNode({
+      id: nextIndex.toString(),
+      value: { log: nextLog, indexInFiltered: nextIndex },
+      label: ""
+    });
+    setFocusedIndex(nextIndex + 1);
+  }, [displayedLogs, focusedLog, focusedIndex]);
   let t31;
   if ($[84] !== displayedLogs || $[85] !== expandedGroupSessionIds || $[86] !== focusedLog) {
     t31 = () => {
