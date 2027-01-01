@@ -18,6 +18,7 @@ import { formatImageRef, formatPastedTextRef, getPastedTextRefNumLines, parseRef
 import type { VerificationStatus } from '../../hooks/useApiKeyVerification.js';
 import { type HistoryMode, useArrowKeyHistory } from '../../hooks/useArrowKeyHistory.js';
 import { useDoublePress } from '../../hooks/useDoublePress.js';
+import { createRewindEscapeGuard } from './rewindEscape.js';
 import { useHistorySearch } from '../../hooks/useHistorySearch.js';
 import type { IDESelection } from '../../hooks/useIdeSelection.js';
 import { useInputBuffer } from '../../hooks/useInputBuffer.js';
@@ -1103,6 +1104,7 @@ function PromptInput({
     trackAndSetInput(newInput);
     setCursorOffset(cursorOffset + text.length);
   }
+  const [rewindEscape] = useState(createRewindEscapeGuard);
   const doublePressEscFromEmpty = useDoublePress(() => {}, () => onShowMessageSelector());
 
   // Function to get the queued command for editing. Returns true if commands were popped.
@@ -1626,7 +1628,7 @@ function PromptInput({
         void popAllCommandsFromQueue();
         return;
       }
-      if (messages.length > 0 && !input && !isLoading) {
+      if (messages.length > 0 && !input && !isLoading && !rewindEscape.isRepeat(performance.now())) {
         doublePressEscFromEmpty();
       }
     }
@@ -1799,6 +1801,9 @@ function PromptInput({
     onHistoryUp: handleHistoryUp,
     onHistoryDown: handleHistoryDown,
     onHistoryReset: resetHistory,
+    onClearInput: () => {
+      if (input) rewindEscape.cleared(performance.now());
+    },
     placeholder,
     onExit,
     onExitMessage: (show, key) => setExitMessage({
