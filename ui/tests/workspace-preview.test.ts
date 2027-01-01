@@ -22,6 +22,8 @@ describe('workspace preview contract', () => {
     expect(getWorkspaceFilePreviewInfo('/tmp/data.tsv')).toMatchObject({ contentType: 'excel' });
     expect(getWorkspaceFilePreviewInfo('/tmp/deck.ppsx')).toMatchObject({ contentType: 'ppt' });
     expect(getWorkspaceFilePreviewInfo('/tmp/source.tsx')).toMatchObject({ contentType: 'code', language: 'tsx' });
+    expect(getWorkspaceFilePreviewInfo('/tmp/policy.cedar')).toMatchObject({ contentType: 'code', language: 'cedar' });
+    expect(getWorkspaceFilePreviewInfo('/tmp/policy.cedarpolicy')).toMatchObject({ contentType: 'code', language: 'cedarpolicy' });
   });
 
   it('routes OFV-only formats with an honest capability level', () => {

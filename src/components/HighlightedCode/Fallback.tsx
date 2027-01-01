@@ -18,6 +18,13 @@ type Props = {
 // of code+language to avoid retaining full source strings (#24180 RSS fix).
 const HL_CACHE_MAX = 500;
 const hlCache = new Map<string, string>();
+const HIGHLIGHT_LANGUAGE_ALIASES = {
+  cedar: "rust",
+  cedarpolicy: "rust"
+};
+export function normalizeHighlightLanguage(language: string): string {
+  return HIGHLIGHT_LANGUAGE_ALIASES[language.toLowerCase()] ?? language;
+}
 function cachedHighlight(hl: NonNullable<Awaited<ReturnType<typeof getCliHighlightPromise>>>, code: string, language: string): string {
   const key = hashPair(language, code);
   const hit = hlCache.get(key);
@@ -144,10 +151,11 @@ function Highlighted(t0) {
       }
       let highlightLang = "markdown";
       if (language) {
-        if (hl.supportsLanguage(language)) {
-          highlightLang = language;
+        const requestedLanguage = normalizeHighlightLanguage(language);
+        if (hl.supportsLanguage(requestedLanguage)) {
+          highlightLang = requestedLanguage;
         } else {
-          logForDebugging(`Language not supported while highlighting code, falling back to markdown: ${language}`);
+          logForDebugging(`Language not supported while highlighting code, falling back to markdown: ${requestedLanguage}`);
         }
       }
       ;

@@ -89,11 +89,15 @@ export function formatToken(
       }
       let language = 'plaintext'
       if (token.lang) {
-        if (highlight.supportsLanguage(token.lang)) {
-          language = token.lang
+        const requestedLanguage =
+          token.lang.toLowerCase() === 'cedar' || token.lang.toLowerCase() === 'cedarpolicy'
+            ? 'rust'
+            : token.lang
+        if (highlight.supportsLanguage(requestedLanguage)) {
+          language = requestedLanguage
         } else {
           logForDebugging(
-            `Language not supported while highlighting code, falling back to plaintext: ${token.lang}`,
+            `Language not supported while highlighting code, falling back to plaintext: ${requestedLanguage}`,
           )
         }
       }
