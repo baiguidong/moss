@@ -32,6 +32,8 @@ import {
   getOriginalCwd,
 } from '../../bootstrap/state.js'
 import { getCwd } from '../cwd.js'
+import { getGlobalMossFile } from '../env.js'
+import { getMossConfigHomeDir } from '../envUtils.js'
 import { getFsImplementation, resolveDeepestExistingAncestorSync } from '../fsOperations.js'
 import { logForDebugging } from '../debug.js'
 import { expandPath } from '../path.js'
@@ -214,7 +216,8 @@ export function convertToSandboxRuntimeConfig(
   // The temp directory is needed for Shell.ts cwd tracking files
   const allowWrite: string[] = ['.', getClaudeTempDir()]
   const denyWrite: string[] = []
-  const denyRead: string[] = []
+  const configHome = getMossConfigHomeDir()
+  const denyRead: string[] = [join(configHome, 'file-history')]
   const allowRead: string[] = []
 
   // Always deny writes to settings.json files to prevent sandbox escape
@@ -223,7 +226,7 @@ export function convertToSandboxRuntimeConfig(
     getSettingsFilePathForSource(source),
   ).filter((p): p is string => p !== undefined)
   denyWrite.push(...settingsPaths, ...getFlagAgentsFilePaths(), ...getFlagMcpFilePaths())
-  denyWrite.push(getManagedSettingsDropInDir())
+  denyWrite.push(getManagedSettingsDropInDir(), getGlobalMossFile())
 
   // Also block settings files in the current working directory if it differs from original
   // This handles the case where the user has cd'd to a different directory
@@ -234,14 +237,12 @@ export function convertToSandboxRuntimeConfig(
     denyWrite.push(resolve(cwd, '.moss', 'settings.local.json'))
   }
 
-  // Block writes to .moss/skills in both original and current working directories.
-  // The sandbox-runtime's getDangerousDirectories() protects .moss/commands and
-  // .moss/agents but not .moss/skills. Skills have the same privilege level
-  // (auto-discovered, auto-loaded, full Claude capabilities) so they need the
-  // same OS-level sandbox protection.
-  denyWrite.push(resolve(originalCwd, '.moss', 'skills'))
-  if (cwd !== originalCwd) {
-    denyWrite.push(resolve(cwd, '.moss', 'skills'))
+  // Keep auto-loaded code protected even when the user adds the config
+  // directory as a writable root or links a subdirectory after startup.
+  for (const root of new Set([configHome, resolve(originalCwd, '.moss'), resolve(cwd, '.moss')])) {
+    for (const subdir of ['hooks', 'skills', 'commands', 'agents']) {
+      denyWrite.push(join(root, subdir))
+    }
   }
 
   // SECURITY: Git's is_git_directory() treats cwd as a bare repo if it has

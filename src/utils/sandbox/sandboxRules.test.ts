@@ -4,9 +4,25 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { parsePermissionRuleWithWildcard, permissionRuleValueFromString } from '../permissions/permissionRuleParser.js'
 import { getInitialSettings } from '../settings/settings.js'
+import { getMossConfigHomeDir } from '../envUtils.js'
+import { getGlobalMossFile } from '../env.js'
 import { resetSettingsCache } from '../settings/settingsCache.js'
-import { getAllowedSettingSources, setAllowedSettingSources } from '../../bootstrap/state.js'
+import { getAllowedSettingSources, getOriginalCwd, setAllowedSettingSources } from '../../bootstrap/state.js'
 import { bareGitProtectedEntries, convertToSandboxRuntimeConfig, detectWorktreeMainRepoPath, expandSandboxDenyPaths } from './sandbox-adapter.js'
+
+test('sandbox protects file checkpoints and privileged config paths independently of write grants', () => {
+  const { filesystem } = convertToSandboxRuntimeConfig({})
+  const home = getMossConfigHomeDir()
+  expect(filesystem.denyRead).toContain(join(home, 'file-history'))
+  expect(filesystem.denyRead).not.toContain(home)
+  expect(filesystem.denyWrite).toContain(getGlobalMossFile())
+  for (const root of [home, join(getOriginalCwd(), '.moss')]) {
+    for (const dir of ['hooks', 'commands', 'agents', 'skills']) {
+      expect(filesystem.denyWrite).toContain(join(root, dir))
+    }
+    expect(filesystem.denyWrite).not.toContain(root)
+  }
+})
 
 test('a shared Git directory must point back to the linked checkout', async () => {
   const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-linked-repo-')))
