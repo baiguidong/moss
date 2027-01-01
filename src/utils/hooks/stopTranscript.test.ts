@@ -51,7 +51,7 @@ test('stop hooks never reuse text from an earlier turn after an empty response',
     hasHookForEvent: () => true,
     getSessionRuntimeContext: () => ({}),
     createBaseHookInput: () => ({}),
-    getLastAssistantMessage: (items: any[]) => items.findLast(x => x.type === 'assistant'),
+    getLastAssistantMessage: (items: any[]) => [...items].reverse().find(x => x.type === 'assistant'),
     extractTextContent: (content: string) => content,
     randomUUID: () => 'tool',
     executeHooks: async function* ({ hookInput }: any) {
