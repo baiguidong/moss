@@ -6,7 +6,7 @@ import { parseTokenBudget } from '../utils/tokenBudget.js';
 import { count } from '../utils/array.js';
 import { dirname, join } from 'path';
 import { tmpdir } from 'os';
-import figures from 'figures';
+import { transcriptHelpLines } from '../components/transcriptHelp.js';
 // eslint-disable-next-line custom-rules/prefer-use-keybindings -- / n N Esc [ v are bare letters in transcript modal context, same class as g/G/j/k in ScrollKeybindingHandler
 import { useInput } from '../ink.js';
 import { useSearchInput } from '../hooks/useSearchInput.js';
@@ -244,6 +244,13 @@ const RECENT_SCROLL_REPIN_WINDOW_MS = 3000;
  * Small component to display transcript mode footer with dynamic keybinding.
  * Must be rendered inside KeybindingSetup to access keybinding context.
  */
+function TranscriptHelp() {
+  const { rows, columns } = useTerminalSize();
+  const toggle = useShortcutDisplay('app:toggleTranscript', 'Global', 'ctrl+o');
+  return <Box flexDirection="column" paddingX={2} borderStyle="single" borderLeft={false} borderRight={false} borderBottom={false} borderColor="subtle">
+    {transcriptHelpLines(rows, columns, toggle).map(line => <Text key={line} dimColor wrap="truncate-end">{line}</Text>)}
+  </Box>;
+}
 function TranscriptModeFooter(t0) {
   const $ = _c(9);
   const {
@@ -256,7 +263,13 @@ function TranscriptModeFooter(t0) {
   const suppressShowAll = t1 === undefined ? false : t1;
   const toggleShortcut = useShortcutDisplay("app:toggleTranscript", "Global", "ctrl+o");
   const showAllShortcut = useShortcutDisplay("transcript:toggleShowAll", "Transcript", "ctrl+e");
-  const t2 = searchBadge ? " \xB7 n/N to navigate" : virtualScroll ? ` · ${figures.arrowUp}${figures.arrowDown} scroll · home/end top/bottom` : suppressShowAll ? "" : ` · ${showAllShortcut} to ${showAllInTranscript ? "collapse" : "show all"}`;
+  const compact = useTerminalSize().columns < 65 && virtualScroll;
+  if (compact) {
+    return <Box borderStyle="single" borderBottom={false} borderLeft={false} borderRight={false} paddingLeft={2}>
+      <Text dimColor wrap="truncate-end">q to exit · {status || (searchBadge ? `n/N ${searchBadge.current}/${searchBadge.count}` : '? for shortcuts')}</Text>
+    </Box>;
+  }
+  const t2 = searchBadge ? " \xB7 n/N to navigate" : virtualScroll ? " · ? for shortcuts" : suppressShowAll ? "" : ` · ${showAllShortcut} to ${showAllInTranscript ? "collapse" : "show all"}`;
   let t3;
   if ($[0] !== t2 || $[1] !== toggleShortcut) {
     t3 = <Text dimColor={true}>Showing detailed transcript · {toggleShortcut} to toggle{t2}</Text>;
@@ -3614,6 +3627,7 @@ export function REPL({
   // working after Enter dismisses the bar (less semantics).
   const jumpRef = useRef<JumpHandle | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [transcriptHelpOpen, setTranscriptHelpOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchCount, setSearchCount] = useState(0);
   const [searchCurrent, setSearchCurrent] = useState(0);
@@ -3626,7 +3640,13 @@ export function REPL({
     // No Esc handling here — less has no navigating mode. Search state
     // (highlights, n/N) is just state. Esc/q/ctrl+c → transcript:exit
     // (ungated). Highlights clear on exit via the screen-change effect.
+    if (input === '?') {
+      setTranscriptHelpOpen(open => !open);
+      event.stopImmediatePropagation();
+      return;
+    }
     if (input === '/') {
+      setTranscriptHelpOpen(false);
       // Capture scrollTop NOW — typing is a preview, 0-matches snaps
       // back here. Synchronous ref write, fires before the bar's
       // mount-effect calls setSearchQuery.
@@ -3754,6 +3774,7 @@ export function REPL({
   const inTranscript = screen === 'transcript' && virtualScrollActive;
   useEffect(() => {
     if (!inTranscript) {
+      setTranscriptHelpOpen(false);
       setSearchQuery('');
       setSearchCount(0);
       setSearchCurrent(0);
@@ -3873,7 +3894,7 @@ export function REPL({
         jumpRef.current?.setSearchQuery('');
         jumpRef.current?.setSearchQuery(searchQuery);
         setHighlight(searchQuery);
-      }} setHighlight={setHighlight} /> : <TranscriptModeFooter showAllInTranscript={showAllInTranscript} virtualScroll={true} status={editorStatus || undefined} searchBadge={searchQuery && searchCount > 0 ? {
+      }} setHighlight={setHighlight} /> : transcriptHelpOpen ? <TranscriptHelp /> : <TranscriptModeFooter showAllInTranscript={showAllInTranscript} virtualScroll={true} status={editorStatus || undefined} searchBadge={searchQuery && searchCount > 0 ? {
         current: searchCurrent,
         count: searchCount
       } : undefined} />} /> : <>
