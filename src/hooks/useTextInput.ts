@@ -141,11 +141,7 @@ export function useTextInput({
       removeNotification('escape-again-to-clear')
       onClearInput?.()
       if (originalValue) {
-        // Track double-escape usage for feature discovery
-        // Save to history before clearing
-        if (originalValue.trim() !== '') {
-          addToHistory(originalValue)
-        }
+        if (!onClearInput && originalValue.trim() !== '') addToHistory(originalValue)
         onChange('')
         setOffset(0)
         onHistoryReset?.()

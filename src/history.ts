@@ -263,6 +263,17 @@ async function resolveStoredPastedContent(
  * Convert LogEntry to HistoryEntry by resolving paste store references.
  */
 async function logEntryToHistoryEntry(entry: LogEntry): Promise<HistoryEntry> {
+  const draft = clearedDraft
+  if (
+    draft &&
+    entry.sessionId === getSessionId() &&
+    entry.sessionId === draft.entry.sessionId &&
+    entry.project === draft.entry.project &&
+    entry.timestamp === draft.entry.timestamp &&
+    entry.display === draft.entry.display
+  ) {
+    return { display: entry.display, pastedContents: draft.pastes }
+  }
   const pastedContents: Record<number, PastedContent> = {}
 
   for (const [id, stored] of Object.entries(entry.pastedContents || {})) {
@@ -283,6 +294,9 @@ let writingEntries: Set<LogEntry> | undefined
 let currentFlushPromise: Promise<void> | null = null
 let cleanupRegistered = false
 let lastAddedEntry: LogEntry | null = null
+// Esc Esc saves the display text only. Keep the latest cleared attachments
+// in memory so Up can recover them without writing unsent data to disk.
+let clearedDraft: { entry: LogEntry; pastes: HistoryEntry['pastedContents'] } | undefined
 // Timestamps of entries already flushed to disk that should be skipped when
 // reading. Used by removeLastFromHistory when the entry has raced past the
 // pending buffer. Session-scoped (module state resets on process restart).
@@ -350,6 +364,7 @@ async function flushPromptHistory(): Promise<void> {
 
 async function addToPromptHistory(
   command: HistoryEntry | string,
+  draftPastes?: HistoryEntry['pastedContents'],
 ): Promise<void> {
   const entry =
     typeof command === 'string'
@@ -393,17 +408,22 @@ async function addToPromptHistory(
   const logEntry: LogEntry = {
     ...entry,
     pastedContents: storedPastedContents,
-    timestamp: Date.now(),
+    // History uses the timestamp to identify undo and draft entries.
+    timestamp: Math.max(Date.now(), (lastAddedEntry?.timestamp ?? 0) + 1),
     project: getProjectRoot(),
     sessionId: getSessionId(),
   }
 
   pendingEntries.push(logEntry)
+  if (draftPastes) clearedDraft = { entry: logEntry, pastes: draftPastes }
   lastAddedEntry = logEntry
   currentFlushPromise ??= flushPromptHistory()
 }
 
-export function addToHistory(command: HistoryEntry | string): void {
+export function addToHistory(
+  command: HistoryEntry | string,
+  draftPastes?: HistoryEntry['pastedContents'],
+): void {
   // Skip history for isolated sessions that opt out of prompt persistence.
   if (isEnvTruthy(process.env.CLAUDE_CODE_SKIP_PROMPT_HISTORY)) {
     return
@@ -424,10 +444,11 @@ export function addToHistory(command: HistoryEntry | string): void {
     })
   }
 
-  void addToPromptHistory(command)
+  void addToPromptHistory(command, draftPastes)
 }
 
 export function clearPendingHistoryEntries(): void {
+  clearedDraft = undefined
   pendingEntries = []
   lastAddedEntry = null
   skippedTimestamps.clear()

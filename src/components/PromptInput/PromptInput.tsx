@@ -15,7 +15,7 @@ import { normalizeInputLineEndings } from '../../utils/inputLineEndings.js';
 import { getNativeCSIuTerminalDisplayName } from '../../commands/terminalSetup/terminalSetup.js';
 import { type Command, hasCommand } from '../../commands.js';
 import { useIsModalOverlayActive } from '../../context/overlayContext.js';
-import { formatImageRef, formatPastedTextRef, getPastedTextRefNumLines, parseReferences } from '../../history.js';
+import { addToHistory, formatImageRef, formatPastedTextRef, getPastedTextRefNumLines, parseReferences } from '../../history.js';
 import type { VerificationStatus } from '../../hooks/useApiKeyVerification.js';
 import { type HistoryMode, useArrowKeyHistory } from '../../hooks/useArrowKeyHistory.js';
 import { useDoublePress } from '../../hooks/useDoublePress.js';
@@ -1803,6 +1803,7 @@ function PromptInput({
     onHistoryDown: handleHistoryDown,
     onHistoryReset: resetHistory,
     onClearInput: () => {
+      if (input.trim()) addToHistory(input, pastedContents);
       if (input) rewindEscape.cleared(performance.now());
     },
     placeholder,

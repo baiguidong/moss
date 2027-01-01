@@ -171,7 +171,7 @@ export function useArrowKeyHistory(onSetInput: (value: string, mode: HistoryMode
       }
       const newIndex = targetIndex + 1;
       setHistoryIndex(newIndex);
-      updateInput(historyCache.current[targetIndex], true);
+      updateInput(historyCache.current[targetIndex]);
 
       // Show hint once per session after navigating through 2 history entries
       if (newIndex >= 2 && !hasShownSearchHintRef.current) {
