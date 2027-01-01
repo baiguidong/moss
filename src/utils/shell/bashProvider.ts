@@ -32,11 +32,13 @@ import type { ShellProvider } from './shellProvider.js'
  *
  * When no shell prefix is set, we use the appropriate command for the detected shell.
  */
-function getShellOptionsCommand(shellPath: string): string | null {
+function getShellOptionsCommand(shellPath: string, useSandbox: boolean): string | null {
   const bash = shellPath.includes('bash')
   const zsh = shellPath.includes('zsh')
   const bashOptions = '\\builtin shopt -u extglob'
-  const zshOptions = '\\builtin setopt NO_EXTENDED_GLOB NO_EQUALS'
+  // Seatbelt denies the priority change zsh normally makes for each background job.
+  const noBgNice = useSandbox && getPlatform() === 'macos' ? ' NO_BG_NICE' : ''
+  const zshOptions = '\\builtin setopt NO_EXTENDED_GLOB NO_EQUALS' + noBgNice
   // When CLAUDE_CODE_SHELL_PREFIX is set, the wrapper may use a different shell
   // than shellPath, so we include both bash and zsh commands
   if (process.env.CLAUDE_CODE_SHELL_PREFIX || (bash && zsh)) {
@@ -172,7 +174,7 @@ export async function createBashShellProvider(
       const envPrefix = sessionEnvScript ? `${sessionEnvScript}\n` : ''
 
       // Disable extended glob patterns for security (after sourcing user config to override)
-      const shellOptions = getShellOptionsCommand(shellPath)
+      const shellOptions = getShellOptionsCommand(shellPath, opts.useSandbox)
       if (shellOptions) {
         commandParts.push(envPrefix + shellOptions)
       }

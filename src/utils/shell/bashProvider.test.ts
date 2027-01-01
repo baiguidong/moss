@@ -15,6 +15,18 @@ const zsh = Bun.which('zsh')
 const bash = Bun.which('bash') ?? process.env.CLAUDE_CODE_GIT_BASH_PATH
 const printCwd = process.platform === 'win32' ? 'pwd -W' : 'pwd'
 
+test.skipIf(process.platform !== 'darwin' || !zsh)('zsh disables background renicing only inside the macOS sandbox', async () => {
+  const provider = await createBashShellProvider(zsh!, { skipSnapshot: true })
+  for (const useSandbox of [false, true, false]) {
+    const { commandString } = await provider.buildExecCommand('echo one & wait', {
+      id: randomUUID(),
+      useSandbox,
+      sandboxTmpDir: useSandbox ? tmpdir() : undefined,
+    })
+    expect(commandString.includes('NO_BG_NICE')).toBe(useSandbox)
+  }
+})
+
 test.skipIf(process.platform !== 'win32')('Git Bash defaults TMPDIR to the Windows temp directory only when unset', async () => {
   const previous = process.env.TMPDIR
   const provider = await createBashShellProvider('bash.exe', { skipSnapshot: true })
