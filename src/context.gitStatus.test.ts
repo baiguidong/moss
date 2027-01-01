@@ -1,11 +1,64 @@
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { getAgentSystemContext, getGitStatus, getSystemContext } from './context.js'
 import { runWithCwdOverride } from './utils/cwd.js'
+import { execFileNoThrow } from './utils/execFileNoThrow.js'
+
+test('only a real process timeout is reported when discarding Git output', async () => {
+  const options = { preserveOutputOnError: false, useCwd: true }
+  const failure = await execFileNoThrow(process.execPath, ['-e', 'process.exit(1)'], options)
+  assert.ok(!failure.timedOut)
+  const timeout = await execFileNoThrow(process.execPath, ['-e', 'setTimeout(() => {}, 5000)'], {
+    ...options, timeout: 100,
+  })
+  assert.equal(timeout.timedOut, true)
+  assert.notEqual(timeout.code, 0)
+  assert.equal(timeout.stdout, '')
+})
+
+test('repeated status queries use a shorter timeout only in the affected directory and recover', () => {
+  const child = spawnSync(process.execPath, ['-e', `
+    import { mock } from 'bun:test'
+    const budgets = []
+    const results = [{code:1}, {code:1, timedOut:true}, {code:0}, {code:1, timedOut:true}, {code:0}, {code:0}]
+    const git = await import('./src/utils/git.ts')
+    mock.module('./src/utils/git.ts', () => ({ ...git, getIsGit: async () => true, gitExe: () => 'git' }))
+    const execModule = await import('./src/utils/execFileNoThrow.ts')
+    mock.module('./src/utils/execFileNoThrow.ts', () => ({
+      ...execModule,
+      execFileNoThrow: async (cmd, args, opts) => {
+        if (!args.includes('status')) return { code: 0, stdout: '' }
+        budgets.push(opts.timeout)
+        return { ...results.shift(), stdout: '?? fresh' }
+      },
+    }))
+    const { getGitStatus } = await import('./src/context.ts')
+    const { runWithCwdOverride } = await import('./src/utils/cwd.ts')
+    const labels = []
+    for (const cwd of ['a','a','b','a','a','a']) {
+      await runWithCwdOverride(cwd, async () => {
+        getGitStatus.cache.clear()
+        const status = await getGitStatus()
+        labels.push(status?.includes('?? fresh'))
+      })
+    }
+    console.log(JSON.stringify({budgets, labels}))
+  `], {
+    cwd: new URL('../', import.meta.url),
+    env: { ...process.env, NODE_ENV: 'development' },
+    encoding: 'utf8',
+    timeout: 10000,
+  })
+  assert.equal(child.status, 0, child.stderr)
+  assert.deepEqual(JSON.parse(child.stdout), {
+    budgets: [30000, 30000, 30000, 5000, 5000, 30000],
+    labels: [false, false, true, false, true, true],
+  })
+})
 
 test('read-only agents skip Git context without dropping other overrides', async () => {
   const cwd = await mkdtemp(join(tmpdir(), 'moss-agent-status-'))

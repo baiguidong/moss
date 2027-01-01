@@ -1,4 +1,5 @@
 import memoize from 'lodash-es/memoize.js'
+import { LRUCache } from 'lru-cache'
 import { getSessionRuntimeContext } from './utils/sessionIdContext.js'
 import { getAdditionalDirectoriesForMossMd } from './bootstrap/state.js'
 import { getLocalISODate } from './constants/common.js'
@@ -17,6 +18,10 @@ import { logError } from './utils/log.js'
 
 const MAX_STATUS_CHARS = 2000
 const GIT_STATUS_TIMEOUT_MS = 30_000
+const SLOW_GIT_STATUS_TIMEOUT_MS = 5_000
+// Keep only a timeout hint across /clear. Each new conversation still reads
+// its own snapshot, and a successful status restores the normal timeout.
+const slowStatusDirectories = new LRUCache<string, true>({ max: 128 })
 
 export const getGitStatus = memoize(async (): Promise<string | null> => {
   if (process.env.NODE_ENV === 'test') {
@@ -42,6 +47,7 @@ export const getGitStatus = memoize(async (): Promise<string | null> => {
   }
 
   try {
+    const cwd = getCwd()
     const gitCmdsStart = Date.now()
     // Branch and default branch are resolved with direct git commands (which
     // run in the ALS cwd) instead of getBranch()/getDefaultBranch(): those go
@@ -85,7 +91,9 @@ export const getGitStatus = memoize(async (): Promise<string | null> => {
         return 'main'
       })(),
       execFileNoThrow(gitExe(), ['--no-optional-locks', '-c', 'color.status=false', 'status', '--short'], {
-        timeout: GIT_STATUS_TIMEOUT_MS,
+        timeout: slowStatusDirectories.has(cwd)
+          ? SLOW_GIT_STATUS_TIMEOUT_MS
+          : GIT_STATUS_TIMEOUT_MS,
         preserveOutputOnError: false,
         useCwd: true,
       }),
@@ -102,6 +110,9 @@ export const getGitStatus = memoize(async (): Promise<string | null> => {
         useCwd: true,
       }).then(({ stdout }) => stdout.trim()),
     ])
+
+    if (statusResult.timedOut) slowStatusDirectories.set(cwd, true)
+    else if (statusResult.code === 0) slowStatusDirectories.delete(cwd)
 
     // A timeout or failed status is not evidence of a clean working tree.
     if (statusResult.code !== 0) {

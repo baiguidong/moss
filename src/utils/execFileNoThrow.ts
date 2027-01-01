@@ -11,6 +11,14 @@ export { execSyncWithDefaults_DEPRECATED } from './execFileNoThrowPortable.js'
 const MS_IN_SECOND = 1000
 const SECONDS_IN_MINUTE = 60
 
+type ExecFileResult = {
+  stdout: string
+  stderr: string
+  code: number
+  error?: string
+  timedOut?: boolean
+}
+
 type ExecFileOptions = {
   abortSignal?: AbortSignal
   timeout?: number
@@ -31,7 +39,7 @@ export function execFileNoThrow(
     preserveOutputOnError: true,
     useCwd: true,
   },
-): Promise<{ stdout: string; stderr: string; code: number; error?: string }> {
+): Promise<ExecFileResult> {
   return execFileNoThrowWithCwd(file, args, {
     abortSignal: options.abortSignal,
     timeout: options.timeout,
@@ -106,7 +114,7 @@ export function execFileNoThrowWithCwd(
     preserveOutputOnError: true,
     maxBuffer: 1_000_000,
   },
-): Promise<{ stdout: string; stderr: string; code: number; error?: string }> {
+): Promise<ExecFileResult> {
   return new Promise(resolve => {
     // Use execa for cross-platform .bat/.cmd compatibility on Windows
     execa(file, args, {
@@ -123,19 +131,21 @@ export function execFileNoThrowWithCwd(
     })
       .then(result => {
         if (result.failed) {
+          const timeoutInfo = result.timedOut ? { timedOut: true } : {}
           if (finalPreserveOutput) {
             const errorCode = result.exitCode ?? 1
             void resolve({
               stdout: result.stdout || '',
               stderr: result.stderr || '',
               code: errorCode,
+              ...timeoutInfo,
               error: getErrorMessage(
                 result as unknown as ExecaResultWithError,
                 errorCode,
               ),
             })
           } else {
-            void resolve({ stdout: '', stderr: '', code: result.exitCode ?? 1 })
+            void resolve({ stdout: '', stderr: '', code: result.exitCode ?? 1, ...timeoutInfo })
           }
         } else {
           void resolve({
