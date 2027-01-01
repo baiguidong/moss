@@ -1,5 +1,5 @@
 import { feature } from 'bun:bundle'
-import { useEffect, useRef } from 'react'
+import { type RefObject, useEffect, useRef } from 'react'
 import {
   getTerminalFocusState,
   subscribeTerminalFocus,
@@ -13,19 +13,23 @@ const BLUR_DELAY_MS = 5 * 60_000
 
 type SetMessages = (updater: (prev: Message[]) => Message[]) => void
 
-function hasSummarySinceLastUserTurn(messages: readonly Message[]): boolean {
+export function canGenerateAwaySummary(
+  messages: readonly Message[],
+  draft: string,
+): boolean {
+  if (draft.length > 0 || messages.length === 0) return false
   for (let i = messages.length - 1; i >= 0; i--) {
     const m = messages[i]!
-    if (m.type === 'user' && !m.isMeta && !m.isCompactSummary) return false
-    if (m.type === 'system' && m.subtype === 'away_summary') return true
+    if (m.type === 'user' && !m.isMeta && !m.isCompactSummary) return true
+    if (m.type === 'system' && m.subtype === 'away_summary') return false
   }
-  return false
+  return true
 }
 
 /**
  * Appends a "while you were away" summary message after the terminal has been
  * blurred for 5 minutes. Fires only when (a) 5min since blur, (b) no turn in
- * progress, and (c) no existing away_summary since the last user message.
+ * progress, (c) no draft, and (d) no summary since the last user message.
  *
  * Focus state 'unknown' (terminal doesn't support DECSET 1004) is a no-op.
  */
@@ -33,6 +37,7 @@ export function useAwaySummary(
   messages: readonly Message[],
   setMessages: SetMessages,
   isLoading: boolean,
+  draftRef: RefObject<string>,
 ): void {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const abortRef = useRef<AbortController | null>(null)
@@ -68,7 +73,7 @@ export function useAwaySummary(
 
     async function generate(): Promise<void> {
       pendingRef.current = false
-      if (hasSummarySinceLastUserTurn(messagesRef.current)) return
+      if (!canGenerateAwaySummary(messagesRef.current, draftRef.current)) return
       abortInFlight()
       const controller = new AbortController()
       abortRef.current = controller
@@ -77,6 +82,7 @@ export function useAwaySummary(
         controller.signal,
       )
       if (controller.signal.aborted || text === null) return
+      if (!canGenerateAwaySummary(messagesRef.current, draftRef.current)) return
       setMessages(prev => [...prev, createAwaySummaryMessage(text)])
     }
 
@@ -113,7 +119,7 @@ export function useAwaySummary(
       abortInFlight()
       generateRef.current = null
     }
-  }, [featureFlagEnabled, setMessages])
+  }, [featureFlagEnabled, setMessages, draftRef])
 
   // Timer fired mid-turn → fire when turn ends (if still blurred)
   useEffect(() => {
