@@ -26,6 +26,7 @@ import { Spinner } from './Spinner.js';
 function formatPeakDay(dateStr: string): string {
   const date = new Date(dateStr);
   return date.toLocaleDateString('en-US', {
+    timeZone: 'UTC',
     month: 'short',
     day: 'numeric'
   });
@@ -271,7 +272,7 @@ function StatsContent(t0) {
   }
   let t8;
   if ($[22] !== dateRange || $[23] !== displayStats || $[24] !== isLoadingFiltered) {
-    t8 = <Tab title="Models"><ModelsTab stats={displayStats} dateRange={dateRange} isLoading={isLoadingFiltered} /></Tab>;
+    t8 = <Tab title="Models"><ModelsTab key={dateRange} stats={displayStats} dateRange={dateRange} isLoading={isLoadingFiltered} /></Tab>;
     $[22] = dateRange;
     $[23] = displayStats;
     $[24] = isLoadingFiltered;
@@ -619,11 +620,12 @@ function ModelsTab(t0) {
     headerFocused,
     focusHeader
   } = useTabHeaderFocus();
-  const [scrollOffset, setScrollOffset] = useState(0);
+  const [requestedOffset, setScrollOffset] = useState(0);
   const {
     columns: terminalWidth
   } = useTerminalSize();
   const modelEntries = Object.entries(stats.modelUsage).sort(_temp7);
+  const scrollOffset = Math.min(requestedOffset, Math.max(0, modelEntries.length - 4));
   const t1 = !headerFocused;
   let t2;
   if ($[0] !== t1) {
@@ -925,11 +927,7 @@ function generateXAxisLabels(data: DailyModelTokens[], _chartWidth: number, yAxi
   }[] = [];
   for (let i = 0; i < numLabels; i++) {
     const idx = Math.min(i * step, data.length - 1);
-    const date = new Date(data[idx]!.date);
-    const label = date.toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric'
-    });
+    const label = formatPeakDay(data[idx]!.date);
     labelPositions.push({
       pos: idx,
       label

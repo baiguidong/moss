@@ -3,6 +3,7 @@ import type { DailyActivity } from './stats.js'
 import { toDateString } from './statsCache.js'
 
 export type HeatmapOptions = {
+  today?: Date
   terminalWidth?: number // Terminal width in characters
   showMonthLabels?: boolean
 }
@@ -58,8 +59,9 @@ export function generateHeatmap(
   const percentiles = calculatePercentiles(dailyActivity)
 
   // Calculate date range - end at today, go back N weeks
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
+  const today = new Date(options.today ?? Date.now())
+  // Some timezones skip midnight. Keep all calendar days at the same local hour.
+  today.setHours(12, 0, 0, 0)
 
   // Find the Sunday of the current week (start of the week containing today)
   const currentWeekStart = new Date(today)

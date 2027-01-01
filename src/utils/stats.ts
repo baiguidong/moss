@@ -10,6 +10,7 @@ import { SYNTHETIC_MODEL } from './messages.js'
 import { getProjectsDir, isTranscriptMessage } from './sessionStorage.js'
 import { jsonParse } from './slowOperations.js'
 import {
+  activityDayCount,
   getTodayDateString,
   getYesterdayDateString,
   isDateBefore,
@@ -210,8 +211,7 @@ async function processSessionFiles(
 
       // Skip sessions with malformed timestamps — some transcripts on disk
       // have entries missing the timestamp field (e.g. partial/remote writes).
-      // new Date(undefined) produces an Invalid Date, and toDateString() would
-      // throw RangeError: Invalid Date on .toISOString().
+      // Invalid dates cannot be used as calendar keys.
       if (isNaN(firstTimestamp.getTime()) || isNaN(lastTimestamp.getTime())) {
         logForDebugging(
           `Skipping session with invalid timestamp: ${sessionFile}`,
@@ -541,14 +541,7 @@ function cacheToStats(
         )[0]
       : null
 
-  const totalDays =
-    firstSessionDate && lastSessionDate
-      ? Math.ceil(
-          (new Date(lastSessionDate).getTime() -
-            new Date(firstSessionDate).getTime()) /
-            (1000 * 60 * 60 * 24),
-        ) + 1
-      : 0
+  const totalDays = activityDayCount(dailyActivityArray)
 
   const totalSpeculationTimeSavedMs =
     cache.totalSpeculationTimeSavedMs +
@@ -741,14 +734,7 @@ function processedStatsToClaudeCodeStats(
       : null
 
   // Total days in range
-  const totalDays =
-    firstSessionDate && lastSessionDate
-      ? Math.ceil(
-          (new Date(lastSessionDate).getTime() -
-            new Date(firstSessionDate).getTime()) /
-            (1000 * 60 * 60 * 24),
-        ) + 1
-      : 0
+  const totalDays = activityDayCount(dailyActivitySorted)
 
   const result: ClaudeCodeStats = {
     totalSessions: stats.sessionStats.length,
@@ -775,8 +761,8 @@ function processedStatsToClaudeCodeStats(
  */
 function getNextDay(dateStr: string): string {
   const date = new Date(dateStr)
-  date.setDate(date.getDate() + 1)
-  return toDateString(date)
+  date.setUTCDate(date.getUTCDate() + 1)
+  return date.toISOString().slice(0, 10)
 }
 
 function calculateStreaks(dailyActivity: DailyActivity[]): StreakInfo {

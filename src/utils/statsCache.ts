@@ -365,12 +365,18 @@ export function mergeCacheWithNewStats(
  * Extract the date portion (YYYY-MM-DD) from a Date object.
  */
 export function toDateString(date: Date): string {
-  const parts = date.toISOString().split('T')
-  const dateStr = parts[0]
-  if (!dateStr) {
-    throw new Error('Invalid ISO date string')
-  }
-  return dateStr
+  if (!Number.isFinite(date.getTime())) throw new RangeError('Invalid time value')
+  const year = String(date.getFullYear()).padStart(4, '0')
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  return year + '-' + month + '-' + String(date.getDate()).padStart(2, '0')
+}
+
+// Calendar keys have no timezone. Count inclusive days without DST offsets.
+export function activityDayCount(sorted: readonly { date: string }[]): number {
+  if (!sorted.length) return 0
+  const first = Date.parse(sorted[0]!.date)
+  const last = Date.parse(sorted.at(-1)!.date)
+  return (last - first) / 86_400_000 + 1
 }
 
 /**
