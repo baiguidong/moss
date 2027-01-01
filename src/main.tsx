@@ -78,7 +78,7 @@ import { getActiveAgentsFromList, getAgentDefinitionsWithOverrides, isBuiltInAge
 import { parseAgentsFlag } from './tools/AgentTool/agentsFlag.js';
 import { mainAgentMcpConfigs } from './tools/AgentTool/agentMcp.js';
 import { isAgentOriginTrusted } from './tools/AgentTool/agentTrust.js';
-import { setStrictMcpConfig } from './bootstrap/state.js';
+import { setFlagMcpFilePaths, setStrictMcpConfig } from './bootstrap/state.js';
 import type { LogOption } from './types/logs.js';
 import type { Message as MessageType } from './types/message.js';
 import { loadConversationForResume } from './utils/conversationRecovery.js';
@@ -911,9 +911,11 @@ async function run(): Promise<CommanderCommand> {
     // Parse the MCP config files/strings if provided
     let dynamicMcpConfig: Record<string, ScopedMcpServerConfig> = {};
     const mcpServerErrors: Array<{ name: string; type: string; message: string }> = [];
+    setFlagMcpFilePaths([]);
     if (mcpConfig && mcpConfig.length > 0) {
       // Process mcpConfig array
       const processedConfigs = mcpConfig.map(config => config.trim()).filter(config => config.length > 0);
+      const launchPaths: string[] = [];
       let allConfigs: Record<string, McpServerConfig> = {};
       const allErrors: ValidationError[] = [];
       for (const configItem of processedConfigs) {
@@ -937,6 +939,7 @@ async function run(): Promise<CommanderCommand> {
         } else {
           // Try as file path
           const configPath = resolve(configItem);
+          launchPaths.push(configPath, safeResolvePath(getFsImplementation(), configPath).resolvedPath);
           const result = parseMcpConfigFromFilePath({
             filePath: configPath,
             skipInvalidServers: true,
@@ -964,6 +967,7 @@ async function run(): Promise<CommanderCommand> {
           };
         }
       }
+      setFlagMcpFilePaths(launchPaths);
       if (allErrors.length > 0) {
         const formattedErrors = allErrors.map(err => `${err.path ? err.path + ': ' : ''}${err.message}`).join('\n');
         logForDebugging(`--mcp-config validation failed (${allErrors.length} errors): ${formattedErrors}`, {

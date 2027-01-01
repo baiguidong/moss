@@ -3,7 +3,12 @@ import { mkdtemp, realpath, rm, symlink, truncate, writeFile } from 'node:fs/pro
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { parseAgentsFlag } from './agentsFlag.js'
-import { getFlagAgentsFilePaths, setFlagAgentsFilePaths } from '../../bootstrap/state.js'
+import {
+  getFlagAgentsFilePaths,
+  getFlagMcpFilePaths,
+  setFlagAgentsFilePaths,
+  setFlagMcpFilePaths,
+} from '../../bootstrap/state.js'
 import { checkPathSafetyForAutoEdit } from '../../utils/permissions/filesystem.js'
 import { convertToSandboxRuntimeConfig } from '../../utils/sandbox/sandbox-adapter.js'
 import { parseAgentsFromJson, validateAgentsFlag } from './loadAgentsDir.js'
@@ -53,6 +58,29 @@ test('agent files require print mode, preserve BOM JSON and validate on resume',
     await expect(parseAgentsFlag(path, options)).rejects.toThrow('larger than 256 MiB')
   } finally {
     setFlagAgentsFilePaths(previous)
+    await rm(dir, { recursive: true, force: true })
+  }
+})
+
+test('all MCP launch files remain protected alongside the agent launch file', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'mcp-path-'))
+  const previous = getFlagMcpFilePaths()
+  const agents = getFlagAgentsFilePaths()
+  try {
+    const paths = [join(dir, 'mcp.json'), join(dir, 'other.json')]
+    const agent = join(dir, 'agents.json')
+    setFlagMcpFilePaths([...paths, paths[0]!])
+    setFlagAgentsFilePaths([agent])
+    expect(getFlagMcpFilePaths()).toEqual(paths)
+    const blocked = convertToSandboxRuntimeConfig({}).filesystem.denyWrite
+    for (const item of [...paths, agent]) {
+      expect(checkPathSafetyForAutoEdit(item).safe).toBe(false)
+      expect(blocked).toContain(item)
+    }
+    expect(checkPathSafetyForAutoEdit(join(dir, 'copy.json')).safe).toBe(true)
+  } finally {
+    setFlagMcpFilePaths(previous)
+    setFlagAgentsFilePaths(agents)
     await rm(dir, { recursive: true, force: true })
   }
 })

@@ -101,6 +101,7 @@ type State = {
   questionPreviewFormat: 'markdown' | 'html' | undefined
   flagSettingsPath: string | undefined
   flagAgentsFilePaths: readonly string[]
+  flagMcpFilePaths: readonly string[]
   flagSettingsInline: Record<string, unknown> | null
   allowedSettingSources: SettingSource[]
   sessionIngressToken: string | null | undefined
@@ -282,6 +283,7 @@ function getInitialState(): State {
     apiKeyFromFd: undefined,
     flagSettingsPath: undefined,
     flagAgentsFilePaths: [],
+    flagMcpFilePaths: [],
     flagSettingsInline: null,
     allowedSettingSources: [
       'userSettings',
@@ -1206,6 +1208,14 @@ export function getFlagAgentsFilePaths(): readonly string[] {
 
 export function setFlagAgentsFilePaths(paths: readonly string[]): void {
   STATE.flagAgentsFilePaths = [...new Set(paths)]
+}
+
+export function getFlagMcpFilePaths(): readonly string[] {
+  return STATE.flagMcpFilePaths
+}
+
+export function setFlagMcpFilePaths(paths: readonly string[]): void {
+  STATE.flagMcpFilePaths = [...new Set(paths)]
 }
 
 export function getFlagSettingsInline(): Record<string, unknown> | null {
