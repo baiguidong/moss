@@ -245,7 +245,7 @@ test('input stopped before prompt checks complete cannot leak into the next turn
       abortController, canUseTool: async (_, input) => ({ behavior: 'allow', updatedInput: input }),
       getAppState: store.getState, setAppState: store.setState, readFileCache: new Map() as any,
       userSpecifiedModel: 'gpt-6-sol', customSystemPrompt: 'Fixture system prompt', thinkingConfig: { type: 'disabled' } })
-    fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async () => responseStream())
+    fetchSpy = spyOn(globalThis, 'fetch').mockResolvedValue(await responseStream())
     const recorded = mock(() => {})
     let result
     abortController.abort()
