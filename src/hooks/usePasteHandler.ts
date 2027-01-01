@@ -3,6 +3,7 @@ import React from 'react'
 import { logError } from 'src/utils/log.js'
 import { useDebounceCallback } from 'usehooks-ts'
 import type { InputEvent, Key } from '../ink.js'
+import { AppStoreContext } from '../state/AppState.js'
 import {
   getImageFromClipboard,
   getPastedImagePaths,
@@ -47,6 +48,7 @@ export function usePasteHandler({
   }>({ chunks: [], timeoutId: null })
   const [isPasting, setIsPasting] = React.useState(false)
   const isMountedRef = React.useRef(true)
+  const store = React.useContext(AppStoreContext)
   // Mirrors pasteState.timeoutId but updated synchronously. When paste + a
   // keystroke arrive in the same stdin chunk, both wrappedOnInput calls run
   // in the same discreteUpdates batch before React commits — the second call
@@ -141,7 +143,10 @@ export function usePasteHandler({
 
               // Process all image paths
               void Promise.all(
-                imagePaths.map(imagePath => tryReadImageFromPath(imagePath)),
+                imagePaths.map(imagePath => tryReadImageFromPath(
+                  imagePath,
+                  store?.getState().toolPermissionContext,
+                )),
               ).then(results => {
                 const validImages = results.filter(
                   (r): r is NonNullable<typeof r> => r !== null,
@@ -199,7 +204,7 @@ export function usePasteHandler({
         pastePendingRef,
       )
     },
-    [checkClipboardForImage, isMacOS, onImagePaste, onPaste],
+    [checkClipboardForImage, isMacOS, onImagePaste, onPaste, store],
   )
 
   // Paste detection is now done via the InputEvent's keypress.isPasted flag,

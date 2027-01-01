@@ -2,6 +2,7 @@ import { feature } from 'bun:bundle'
 import { randomBytes } from 'crypto'
 import { execa } from 'execa'
 import { basename, extname, isAbsolute, join } from 'path'
+import type { ToolPermissionContext } from '../Tool.js'
 import {
   IMAGE_MAX_HEIGHT,
   IMAGE_MAX_WIDTH,
@@ -11,7 +12,7 @@ import { getFeatureValue_CACHED_MAY_BE_STALE } from '../services/analytics/featu
 import { getImageProcessor } from '../tools/FileReadTool/imageProcessor.js'
 import { logForDebugging } from './debug.js'
 import { execFileNoThrowWithCwd } from './execFileNoThrow.js'
-import { getFsImplementation } from './fsOperations.js'
+import { getFsImplementation, getPathsForPermissionCheck, safeResolvePath } from './fsOperations.js'
 import {
   detectImageFormatFromBase64,
   type ImageDimensions,
@@ -359,6 +360,7 @@ export function asImageFilePath(text: string): string | null {
  */
 export async function tryReadImageFromPath(
   text: string,
+  permissions?: ToolPermissionContext,
 ): Promise<(ImageWithDimensions & { path: string }) | null> {
   // Strip terminal added spaces or quotes to dragged in paths
   const cleanedPath = asImageFilePath(text)
@@ -371,17 +373,26 @@ export async function tryReadImageFromPath(
   let imageBuffer
 
   try {
-    if (isAbsolute(imagePath)) {
-      imageBuffer = getFsImplementation().readFileBytesSync(imagePath)
-    } else {
+    let file = imagePath
+    if (!isAbsolute(imagePath)) {
       // VSCode Terminal just grabs the text content which is the filename
       // instead of getting the full path of the file pasted with cmd-v. So
       // we check if it matches the filename of the image in the clipboard.
       const clipboardPath = await getImagePathFromClipboard()
-      if (clipboardPath && imagePath === basename(clipboardPath)) {
-        imageBuffer = getFsImplementation().readFileBytesSync(clipboardPath)
+      if (!clipboardPath || imagePath !== basename(clipboardPath)) return null
+      file = clipboardPath
+    }
+    const fs = getFsImplementation()
+    const { resolvedPath, isCanonical } = safeResolvePath(fs, file)
+    if (!isCanonical) return null
+    if (permissions) {
+      const { matchingRuleForInput } = await import('./permissions/filesystem.js')
+      const paths = new Set([...getPathsForPermissionCheck(file), resolvedPath])
+      for (const target of paths) {
+        if (matchingRuleForInput(target, permissions, 'read', 'deny')) return null
       }
     }
+    imageBuffer = fs.readFileBytesSync(resolvedPath)
   } catch (e) {
     logError(e as Error)
     return null

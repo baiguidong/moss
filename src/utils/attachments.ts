@@ -110,7 +110,7 @@ import {
   formatAgentLine,
   shouldInjectAgentListInMessages,
 } from '../tools/AgentTool/prompt.js'
-import { filterDeniedAgents } from './permissions/permissions.js'
+import { filterDeniedAgents, getDenyRules } from './permissions/permissions.js'
 import { getMcpToolInfo } from '../services/mcp/mcpStringUtils.js'
 import {
   matchingRuleForInput,
@@ -1686,7 +1686,9 @@ async function processAtMentionedFiles(
         const absoluteFilename = expandPath(filename)
 
         if (
-          isFileReadDenied(absoluteFilename, appState.toolPermissionContext)
+          getPathsForPermissionCheck(absoluteFilename).some(path =>
+            isFileReadDenied(path, appState.toolPermissionContext),
+          )
         ) {
           return null
         }
@@ -1700,11 +1702,22 @@ async function processAtMentionedFiles(
                 withFileTypes: true,
               })
               const MAX_DIR_ENTRIES = 1000
-              const truncated = entries.length > MAX_DIR_ENTRIES
-              const names = entries.slice(0, MAX_DIR_ENTRIES).map(e => e.name)
+              const checkNames = getDenyRules(appState.toolPermissionContext).some(
+                rule => rule.ruleValue.toolName === FILE_READ_TOOL_NAME,
+              )
+              const visible = checkNames
+                ? entries.filter(entry => {
+                    const file = resolve(absoluteFilename, entry.name)
+                    return !getPathsForPermissionCheck(file).some(path =>
+                      isFileReadDenied(path, appState.toolPermissionContext),
+                    )
+                  })
+                : entries
+              const truncated = visible.length > MAX_DIR_ENTRIES
+              const names = visible.slice(0, MAX_DIR_ENTRIES).map(e => e.name)
               if (truncated) {
                 names.push(
-                  `\u2026 and ${entries.length - MAX_DIR_ENTRIES} more entries`,
+                  `\u2026 and ${visible.length - MAX_DIR_ENTRIES} more entries`,
                 )
               }
               const stdout = names.join('\n')
