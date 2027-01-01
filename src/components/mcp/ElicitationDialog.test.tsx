@@ -5,7 +5,20 @@ import { renderToScreen } from '../../ink/render-to-screen.js'
 import { cellAt } from '../../ink/screen.js'
 import { TerminalWriteProvider } from '../../ink/useTerminalNotification.js'
 import { ElicitationDialog } from './ElicitationDialog.js'
-import { validateElicitationTextField } from '../../utils/mcp/elicitationValidation.js'
+import { getSelectionError, validateElicitationTextField } from '../../utils/mcp/elicitationValidation.js'
+
+test('MCP selections enforce both limits and allow an optional answer to be unset', () => {
+  const schema = {
+    type: 'array' as const,
+    items: { type: 'string' as const, enum: ['Red', 'Blue'] },
+    minItems: 1,
+    maxItems: 1,
+  }
+  expect(getSelectionError(schema, [], true)).toBe('Select at least 1 item')
+  expect(getSelectionError(schema, [], false)).toBeUndefined()
+  expect(getSelectionError(schema, ['Blue'], true)).toBeUndefined()
+  expect(getSelectionError(schema, ['Blue', 'Red'], false)).toBe('Select at most 1 item')
+})
 
 test('clearing an MCP field drops stale errors and preserves only valid explicit empty strings', () => {
   const plain = { type: 'string' } as const

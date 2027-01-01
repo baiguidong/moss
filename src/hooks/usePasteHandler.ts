@@ -268,7 +268,9 @@ export function usePasteHandler({
       return
     }
     onInput(input, key)
-    if (input.length > 10) {
+    if (isFromPaste || input.length > 10) {
+      // Inputs without an onPaste handler consumed this paste synchronously.
+      // Even a short paste must release Enter for the next keypress.
       // Ensure that setIsPasting is turned off on any other multicharacter
       // input, because the stdin buffer may chunk at arbitrary points and split
       // the closing escape sequence if the input length is too long for the

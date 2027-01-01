@@ -74,6 +74,21 @@ export function getMultiSelectValues(schema: MultiSelectEnumSchema): string[] {
   return []
 }
 
+export function getSelectionError(
+  schema: MultiSelectEnumSchema,
+  selected: readonly string[],
+  required: boolean,
+): string | undefined {
+  const { minItems, maxItems } = schema
+  if (!required && selected.length === 0) return
+  if (minItems !== undefined && selected.length < minItems) {
+    return `Select at least ${minItems} ${plural(minItems, 'item')}`
+  }
+  if (maxItems !== undefined && selected.length > maxItems) {
+    return `Select at most ${maxItems} ${plural(maxItems, 'item')}`
+  }
+}
+
 /**
  * Get display labels from a multi-select enum schema
  */
