@@ -254,9 +254,8 @@ export function convertToSandboxRuntimeConfig(
   // it post-command in scrubBareGitRepoFiles() — planted files are gone before
   // unsandboxed git runs; inside the command, git is itself sandboxed.
   bareGitRepoScrubPaths.length = 0
-  const bareGitRepoFiles = ['HEAD', 'objects', 'refs', 'hooks', 'config']
   for (const dir of cwd === originalCwd ? [originalCwd] : [originalCwd, cwd]) {
-    for (const gitFile of bareGitRepoFiles) {
+    for (const gitFile of bareGitProtectedEntries(dir)) {
       const p = resolve(dir, gitFile)
       try {
         // eslint-disable-next-line custom-rules/no-sync-fs -- refreshConfig() must be sync
@@ -386,6 +385,21 @@ let worktreeMainRepoPath: string | null | undefined
 // Bare-repo files at cwd that didn't exist at config time and should be
 // scrubbed if they appear after a sandboxed command. See anthropics/claude-code#29316.
 const bareGitRepoScrubPaths: string[] = []
+
+export function bareGitProtectedEntries(dir: string): string[] {
+  // Protect the markers that could turn an ordinary project into a bare repo.
+  // Its ordinary hooks/ and config/ must survive command cleanup.
+  const markers = ['HEAD', 'objects', 'refs']
+  const mayBeGitDir = dir.split(sep).includes('.git') || markers.every(name => {
+    try {
+      statSync(join(dir, name))
+      return true
+    } catch (error) {
+      return (error as NodeJS.ErrnoException).code !== 'ENOENT'
+    }
+  })
+  return mayBeGitDir ? [...markers, 'hooks', 'config'] : markers
+}
 
 export function createReadOnlyWorkspaceSandboxConfig(
   workspace: string,

@@ -6,7 +6,22 @@ import { parsePermissionRuleWithWildcard, permissionRuleValueFromString } from '
 import { getInitialSettings } from '../settings/settings.js'
 import { resetSettingsCache } from '../settings/settingsCache.js'
 import { getAllowedSettingSources, setAllowedSettingSources } from '../../bootstrap/state.js'
-import { convertToSandboxRuntimeConfig, expandSandboxDenyPaths } from './sandbox-adapter.js'
+import { bareGitProtectedEntries, convertToSandboxRuntimeConfig, expandSandboxDenyPaths } from './sandbox-adapter.js'
+
+test('ordinary hooks and config are never scheduled for bare repo cleanup', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'moss-bare-git-'))
+  try {
+    expect(bareGitProtectedEntries(root)).toEqual(['HEAD', 'objects', 'refs'])
+    for (const name of ['hooks', 'config', 'objects', 'refs']) await mkdir(join(root, name))
+    expect(bareGitProtectedEntries(root)).not.toContain('hooks')
+    await writeFile(join(root, 'HEAD'), 'ref: refs/heads/main')
+    expect(bareGitProtectedEntries(root)).toContain('hooks')
+    expect(bareGitProtectedEntries(root)).toContain('config')
+    expect(bareGitProtectedEntries(join(root, '.git'))).toContain('config')
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})
 
 test('macOS sandbox denies follow the current linked parent and retain the glob', async () => {
   const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-deny-target-')))
