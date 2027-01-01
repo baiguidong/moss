@@ -1134,11 +1134,13 @@ function PromptInput({
     return input;
   }, []);
   function insertTextAtCursor(text: string) {
-    // Push current state to buffer before inserting
-    pushToBuffer(input, cursorOffset, pastedContents);
-    const newInput = input.slice(0, cursorOffset) + text + input.slice(cursorOffset);
+    // A multi-file drop can insert more than once before React renders.
+    const current = lastInternalInputRef.current;
+    const offset = cursorOffset + current.length - input.length;
+    if (current === input) pushToBuffer(input, cursorOffset, pastedContents);
+    const newInput = current.slice(0, offset) + text + current.slice(offset);
     trackAndSetInput(newInput);
-    setCursorOffset(cursorOffset + text.length);
+    setCursorOffset(offset + text.length);
   }
   const [rewindEscape] = useState(createRewindEscapeGuard);
   const doublePressEscFromEmpty = useDoublePress(() => {}, () => onShowMessageSelector());

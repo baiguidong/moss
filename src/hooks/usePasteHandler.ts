@@ -48,6 +48,8 @@ export function usePasteHandler({
   }>({ chunks: [], timeoutId: null })
   const [isPasting, setIsPasting] = React.useState(false)
   const isMountedRef = React.useRef(true)
+  const focusedRef = React.useRef(focused)
+  focusedRef.current = focused
   const store = React.useContext(AppStoreContext)
   // Mirrors pasteState.timeoutId but updated synchronously. When paste + a
   // keystroke arrive in the same stdin chunk, both wrappedOnInput calls run
@@ -148,6 +150,10 @@ export function usePasteHandler({
                   store?.getState().toolPermissionContext,
                 )),
               ).then(results => {
+                if (!isMountedRef.current || !focusedRef.current) {
+                  if (isMountedRef.current) setIsPasting(false)
+                  return
+                }
                 const validImages = results.filter(
                   (r): r is NonNullable<typeof r> => r !== null,
                 )
@@ -164,6 +170,8 @@ export function usePasteHandler({
                       imageData.path,
                     )
                   }
+                  const unread = imagePaths.filter((_, i) => !results[i])
+                  if (unread.length) onPaste?.(unread.join('\n'))
                   setIsPasting(false)
                 } else if (isTempScreenshot && isMacOS) {
                   // For temporary screenshot files that no longer exist, try clipboard
@@ -174,6 +182,9 @@ export function usePasteHandler({
                   }
                   setIsPasting(false)
                 }
+              }).catch(error => {
+                logError(error as Error)
+                if (isMountedRef.current) setIsPasting(false)
               })
               return { chunks: [], timeoutId: null }
             }

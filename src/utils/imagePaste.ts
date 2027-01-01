@@ -276,6 +276,9 @@ export const IMAGE_EXTENSION_REGEX = /\.(png|jpe?g|gif|webp)$/i
  * @returns Text without outer quotes
  */
 function removeOuterQuotes(text: string): string {
+  if (process.platform !== 'win32' && text.startsWith("'") && text.endsWith("'")) {
+    return text.slice(1, -1).replaceAll("'\\''", "'")
+  }
   if (
     (text.startsWith('"') && text.endsWith('"')) ||
     (text.startsWith("'") && text.endsWith("'"))
@@ -405,6 +408,15 @@ export async function tryReadImageFromPath(
     return null
   }
 
+  try {
+    return await prepareDroppedImage(imagePath, imageBuffer)
+  } catch (error) {
+    logError(error as Error)
+    return null
+  }
+}
+
+async function prepareDroppedImage(imagePath: string, imageBuffer: Buffer) {
   // BMP is not supported by the API — convert to PNG via Sharp.
   if (
     imageBuffer.length >= 2 &&
@@ -423,6 +435,7 @@ export async function tryReadImageFromPath(
     imageBuffer.length,
     ext,
   )
+  if (!resized.dimensions) return null
   const base64Image = resized.buffer.toString('base64')
 
   // Detect format from the actual file contents using magic bytes
