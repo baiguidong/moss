@@ -915,6 +915,18 @@ async function checkPermissionsAndCallTool(
         return resultingMessages
     }
   }
+  // A halt applies after this call, regardless of its permission or exit status.
+  const haltMessages = shouldPreventContinuation
+    ? [{
+        message: createAttachmentMessage({
+          type: 'hook_stopped_continuation',
+          message: stopReason || 'Execution stopped by hook',
+          hookName: `PreToolUse:${tool.name}`,
+          toolUseID,
+          hookEvent: 'PreToolUse',
+        }),
+      }]
+    : []
   const preToolHookDurationMs = Date.now() - preToolHookStart
   getStatsStore()?.observe('pre_tool_hook_duration_ms', preToolHookDurationMs)
   if (preToolHookDurationMs >= SLOW_PHASE_LOG_THRESHOLD_MS) {
@@ -1212,7 +1224,7 @@ async function checkPermissionsAndCallTool(
       }),
     })
 
-    resultingMessages.push(...permissionDeniedHookMessages)
+    resultingMessages.push(...permissionDeniedHookMessages, ...haltMessages)
     return resultingMessages
   }
   logEvent('tengu_tool_use_can_use_tool_allowed', {
@@ -1601,18 +1613,7 @@ async function checkPermissionsAndCallTool(
         resultingMessages.push({ message })
       }
     }
-    // If hook indicated to prevent continuation after successful execution, yield a stop reason message
-    if (shouldPreventContinuation) {
-      resultingMessages.push({
-        message: createAttachmentMessage({
-          type: 'hook_stopped_continuation',
-          message: stopReason || 'Execution stopped by hook',
-          hookName: `PreToolUse:${tool.name}`,
-          toolUseID: toolUseID,
-          hookEvent: 'PreToolUse',
-        }),
-      })
-    }
+    resultingMessages.push(...haltMessages)
 
     // Yield the remaining hook results after the other messages are sent
     if (mcp) resultingMessages.push(...hookResults)
@@ -1751,6 +1752,7 @@ async function checkPermissionsAndCallTool(
         }),
       },
       ...hookMessages,
+      ...haltMessages,
     ]
   } finally {
     stopSessionActivity('tool_exec')

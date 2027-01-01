@@ -571,6 +571,19 @@ async function* queryLoop(
 
     const assistantMessages: AssistantMessage[] = []
     const toolResults: (UserMessage | AttachmentMessage)[] = []
+    let shouldPreventContinuation = false
+    const recordToolResult = (message: Message) => {
+      if (
+        message.type === 'attachment' &&
+        message.attachment.type === 'hook_stopped_continuation'
+      ) {
+        shouldPreventContinuation = true
+      }
+      toolResults.push(
+        ...normalizeMessagesForAPI([message], toolUseContext.options.tools)
+          .filter(item => item.type === 'user'),
+      )
+    }
     // Note: stop_reason === 'tool_use' is unreliable -- it's not always set correctly.
     // Set during streaming whenever a tool_use block arrives — the sole
     // loop-exit signal. If false after streaming, we're done (modulo stop-hook retry).
@@ -758,6 +771,7 @@ async function* queryLoop(
 
               assistantMessages.length = 0
               toolResults.length = 0
+              shouldPreventContinuation = false
               toolUseBlocks.length = 0
               needsFollowUp = false
 
@@ -875,12 +889,7 @@ async function* queryLoop(
               for (const result of streamingToolExecutor.getCompletedResults()) {
                 if (result.message) {
                   yield result.message
-                  toolResults.push(
-                    ...normalizeMessagesForAPI(
-                      [result.message],
-                      toolUseContext.options.tools,
-                    ).filter(_ => _.type === 'user'),
-                  )
+                  recordToolResult(result.message)
                 }
               }
             }
@@ -927,6 +936,7 @@ async function* queryLoop(
             )
             assistantMessages.length = 0
             toolResults.length = 0
+            shouldPreventContinuation = false
             toolUseBlocks.length = 0
             needsFollowUp = false
 
@@ -1498,7 +1508,6 @@ async function* queryLoop(
       return { reason: 'completed' }
     }
 
-    let shouldPreventContinuation = false
     let updatedToolUseContext = toolUseContext
 
     queryCheckpoint('query_tool_execution_start')
@@ -1526,19 +1535,7 @@ async function* queryLoop(
       if (update.message) {
         yield update.message
 
-        if (
-          update.message.type === 'attachment' &&
-          update.message.attachment.type === 'hook_stopped_continuation'
-        ) {
-          shouldPreventContinuation = true
-        }
-
-        toolResults.push(
-          ...normalizeMessagesForAPI(
-            [update.message],
-            toolUseContext.options.tools,
-          ).filter(_ => _.type === 'user'),
-        )
+        recordToolResult(update.message)
       }
       if (update.newContext) {
         updatedToolUseContext = {
