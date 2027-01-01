@@ -3,7 +3,7 @@ import { TurnInputQueue, type TurnInputState } from './utils/turnInputQueue.js'
 import { attachToolSources } from './utils/toolSources.js'
 import { stripMemoryTags } from './utils/displayTags.js'
 import { toolSourceMetadata } from '../shared/tool-source.mjs'
-import { createUserMessage, getMessagesAfterCompactBoundary, isSyntheticMessage, isUserPrompt } from './utils/messages.js'
+import { createUserInterruptionMessage, createUserMessage, getMessagesAfterCompactBoundary, isSyntheticMessage, isUserPrompt } from './utils/messages.js'
 import type { CacheSafeParams } from './utils/forkedAgent.js'
 import { runIsolatedContextQuery, runSideQuestion } from './utils/sideQuestion.js'
 import { feature } from 'bun:bundle'
@@ -663,6 +663,34 @@ export class QueryEngine {
       should_query: shouldQuery,
       allowed_tool_count: allowedTools?.length ?? 0,
     })
+
+    // An interrupted submit hook may return without a blocking error. Never
+    // accept unchecked input into the history used by the next SDK turn.
+    if (shouldQuery && this.abortController.signal.aborted) {
+      this.mutableMessages.push(createUserInterruptionMessage({}))
+      if (persistSession) {
+        await recordTranscript(this.mutableMessages)
+        await flushSessionStorage()
+      }
+      yield {
+        type: 'result',
+        subtype: 'error_during_execution',
+        duration_ms: Date.now() - startTime,
+        duration_api_ms: getTotalAPIDuration(),
+        is_error: true,
+        num_turns: 0,
+        stop_reason: null,
+        session_id: getSessionId(),
+        total_cost_usd: getTotalCost(),
+        usage: this.totalUsage,
+        modelUsage: getModelUsage(),
+        permission_denials: this.permissionDenials,
+        fast_mode_state: getFastModeState(initialMainLoopModel, initialAppState.fastMode),
+        uuid: randomUUID(),
+        errors: ['prompt_check: the turn was stopped before its prompt was checked'],
+      }
+      return
+    }
 
     // Keep the snapshot in the actual conversation so retries, rewind and resume
     // use the same delivery state as the model. A lost snapshot is sent again.

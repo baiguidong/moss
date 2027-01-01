@@ -236,6 +236,33 @@ test('a prompt queued during the last tool turn stays available for the next sub
   }
 })
 
+test('input stopped before prompt checks complete cannot leak into the next turn', async () => {
+  const sessionId = asSessionId(randomUUID())
+  await runWithSessionIdContext(sessionId, root, async () => {
+    const store = createStore(getDefaultAppState())
+    const abortController = new AbortController()
+    const engine = new QueryEngine({ cwd: root, tools: [], commands: [], mcpClients: [], agents: [],
+      abortController, canUseTool: async (_, input) => ({ behavior: 'allow', updatedInput: input }),
+      getAppState: store.getState, setAppState: store.setState, readFileCache: new Map() as any,
+      userSpecifiedModel: 'gpt-6-sol', customSystemPrompt: 'Fixture system prompt', thinkingConfig: { type: 'disabled' } })
+    fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async () => responseStream())
+    const recorded = mock(() => {})
+    let result
+    abortController.abort()
+    for await (const event of engine.submitMessage('unchecked fixture', { onInputRecorded: recorded })) {
+      if (event.type === 'result') result = event
+    }
+    expect(result).toMatchObject({ subtype: 'error_during_execution', num_turns: 0,
+      errors: ['prompt_check: the turn was stopped before its prompt was checked'] })
+    expect(fetchSpy).not.toHaveBeenCalled()
+    expect(recorded).not.toHaveBeenCalled()
+    expect(JSON.stringify(engine.getMessages())).not.toContain('unchecked fixture')
+    const disk = await readFile(join(root, `${sessionId}.jsonl`), 'utf8')
+    expect(disk).not.toContain('unchecked fixture')
+    expect(disk).toContain('[Request interrupted by user]')
+  })
+})
+
 test('recaps respect word boundaries and the 400 character limit', () => {
   const prefix = 'word '.repeat(78)
   expect(truncateRecap(prefix + 'BoundaryMarkerAfterLimit')).toBe(prefix.trimEnd() + '…')
