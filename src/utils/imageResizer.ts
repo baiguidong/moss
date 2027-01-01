@@ -20,6 +20,7 @@ import { formatFileSize } from './format.js'
 import { logError } from './log.js'
 import { getMainLoopModel } from './model/model.js'
 import { getSessionMossModel } from './sessionApiOverrides.js'
+import { getDefaultFileReadingLimits } from '../tools/FileReadTool/limits.js'
 
 type ImageMediaType = 'image/png' | 'image/jpeg' | 'image/gif' | 'image/webp'
 export const MAX_IMAGE_INPUT_PIXELS = 64_000_000
@@ -453,7 +454,7 @@ export interface ImageBlockWithDimensions {
  */
 export async function maybeResizeAndDownsampleImageBlock(
   imageBlock: ImageBlockParam,
-  options?: { validateFallback?: boolean },
+  options?: { validateFallback?: boolean; maxTokens?: number },
 ): Promise<ImageBlockWithDimensions> {
   // Only process base64 images
   if (imageBlock.source.type !== 'base64') {
@@ -468,7 +469,7 @@ export async function maybeResizeAndDownsampleImageBlock(
 export async function resizeImageBlockFromBuffer(
   imageBuffer: Buffer,
   mediaType: string | undefined,
-  options?: { validateFallback?: boolean },
+  options?: { validateFallback?: boolean; maxTokens?: number },
 ): Promise<ImageBlockWithDimensions> {
   const ext = mediaType?.split('/')[1] || 'png'
 
@@ -488,7 +489,22 @@ export async function resizeImageBlockFromBuffer(
     }
   }
 
-  // Return resized image block with dimension info
+  const maxTokens = options?.maxTokens ?? getDefaultFileReadingLimits().maxTokens
+  const estimatedTokens = Math.ceil(resized.buffer.toString('base64').length * 0.125)
+  if (estimatedTokens > maxTokens) {
+    const compressed = await compressImageBufferWithTokenLimit(
+      resized.buffer,
+      maxTokens,
+      `image/${resized.mediaType}`,
+    )
+    resized.buffer = Buffer.from(compressed.base64, 'base64')
+    resized.mediaType = compressed.mediaType.slice('image/'.length)
+    if (resized.dimensions) {
+      resized.dimensions = await encodedImageDimensions(resized.buffer, resized.dimensions)
+    }
+  }
+
+  // Return resized and token-budgeted image block with dimension info
   return {
     block: {
       type: 'image',
