@@ -31,6 +31,7 @@ import {
   getOriginalCwd,
 } from '../../bootstrap/state.js'
 import { getCwd } from '../cwd.js'
+import { getFsImplementation, resolveDeepestExistingAncestorSync } from '../fsOperations.js'
 import { logForDebugging } from '../debug.js'
 import { expandPath } from '../path.js'
 import { getPlatform, type Platform } from '../platform.js'
@@ -717,9 +718,20 @@ function getExcludedCommands(): string[] {
   return settings?.sandbox?.excludedCommands ?? []
 }
 
-/**
- * Wrap command with sandbox, optionally specifying the shell to use
- */
+// Seatbelt checks the resolved location. Preserve the declared pattern as
+// well, and resolve again on each invocation in case a link has changed.
+export function expandSandboxDenyPaths(paths: string[]): string[] {
+  const expanded = new Set(paths)
+  const fs = getFsImplementation()
+  for (const pattern of paths) {
+    if (pattern === '*') continue
+    const absolute = expandPath(pattern, getCwd())
+    const resolved = resolveDeepestExistingAncestorSync(fs, absolute)
+    if (resolved) expanded.add(resolved)
+  }
+  return [...expanded]
+}
+
 async function wrapWithSandbox(
   command: string,
   binShell?: string,
@@ -735,6 +747,19 @@ async function wrapWithSandbox(
     }
   }
 
+  if (getPlatform() === 'macos') {
+    const filesystem = customConfig?.filesystem ?? BaseSandboxManager.getConfig()?.filesystem
+    if (filesystem) {
+      customConfig = {
+        ...customConfig,
+        filesystem: {
+          ...filesystem,
+          denyRead: expandSandboxDenyPaths(filesystem.denyRead),
+          denyWrite: expandSandboxDenyPaths(filesystem.denyWrite),
+        },
+      }
+    }
+  }
   return BaseSandboxManager.wrapWithSandbox(
     command,
     binShell,

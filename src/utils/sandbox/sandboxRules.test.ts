@@ -1,12 +1,30 @@
 import { expect, test } from 'bun:test'
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, realpath, rm, symlink, unlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { parsePermissionRuleWithWildcard, permissionRuleValueFromString } from '../permissions/permissionRuleParser.js'
 import { getInitialSettings } from '../settings/settings.js'
 import { resetSettingsCache } from '../settings/settingsCache.js'
 import { getAllowedSettingSources, setAllowedSettingSources } from '../../bootstrap/state.js'
-import { convertToSandboxRuntimeConfig } from './sandbox-adapter.js'
+import { convertToSandboxRuntimeConfig, expandSandboxDenyPaths } from './sandbox-adapter.js'
+
+test('macOS sandbox denies follow the current linked parent and retain the glob', async () => {
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-deny-target-')))
+  try {
+    const link = join(root, 'link')
+    const rules = [join(link, 'missing', '*.json'), join(link, 'secret'), 'unchanged*']
+    for (const dir of ['first', 'second']) {
+      const target = join(root, dir)
+      await mkdir(target)
+      await symlink(target, link)
+      const paths = expandSandboxDenyPaths(rules)
+      expect(paths).toEqual([...rules, join(target, 'missing', '*.json'), join(target, 'secret')])
+      await unlink(link)
+    }
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})
 
 test('sandbox domain rules normalize a final DNS dot without broadening matches', () => {
   const { network } = convertToSandboxRuntimeConfig({
