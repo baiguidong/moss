@@ -15,6 +15,16 @@ function assistant(id: string, input: number, output: number) {
 }
 
 describe('Claude-compatible context usage', () => {
+  test('idle hints use the current context including cached and output tokens', () => {
+    const old = assistant('old', 19_000, 40)
+    const current = assistant('latest', 12_000, 6500)
+    expect(tokenCountWithEstimation([old, current])).toBe(18_500)
+    current.message.usage.cache_read_input_tokens = 7000
+    current.message.usage.cache_creation_input_tokens = 3000
+    expect(tokenCountWithEstimation([old, current])).toBe(28_500)
+    expect(tokenCountWithEstimation([old, current, createCompactBoundaryMessage('auto', 28_500)])).toBe(0)
+  })
+
   test('uses the final valid iteration instead of cumulative billed token counts', () => {
     const message = assistant('iterated', 500_000, 5000)
     message.message.usage.iterations = [
