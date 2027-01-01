@@ -1,7 +1,44 @@
 import { describe, expect, it } from 'bun:test'
 import type * as undici from 'undici'
 import { makeUndiciDispatcherFetchCompatible } from '../mtls.js'
-import { getModelFetchOptions, getProxyFetchOptions, getProxyUrl, modelTransportTimeouts } from '../proxy.js'
+import { getModelFetchOptions, getProxyAgent, getProxyFetchOptions, getProxyUrl, modelTransportTimeouts, shouldBypassProxy } from '../proxy.js'
+
+it('uses the latest proxy exclusions for Bun requests and Node dispatchers', async () => {
+  const previous = new Map(['NO_PROXY', 'no_proxy', 'HTTPS_PROXY', 'https_proxy', 'HTTP_PROXY', 'http_proxy'].map(key => [key, process.env[key]]))
+  let hits = 0
+  const proxy = Bun.serve({ hostname: '127.0.0.1', port: 0, fetch: () => {
+    hits++
+    return new Response('proxy')
+  } })
+  const target = Bun.serve({ hostname: '127.0.0.1', port: 0, fetch: () => new Response('direct') })
+  try {
+    for (const key of previous.keys()) delete process.env[key]
+    const address = proxy.url.origin
+    process.env.HTTPS_PROXY = address
+    const url = target.url.href
+    const request = async () => (await fetch(url, getProxyFetchOptions(url))).text()
+    process.env.NO_PROXY = 'example.invalid'
+    const dispatcher = getProxyAgent(address)
+    expect(await request()).toBe('proxy')
+    process.env.NO_PROXY = '127.0.0.1'
+    expect(await request()).toBe('direct')
+    expect(getProxyAgent(address)).not.toBe(dispatcher)
+    delete process.env.NO_PROXY
+    process.env.no_proxy = '127.0.0.1'
+    expect(await request()).toBe('direct')
+    expect(hits).toBe(1)
+    expect(shouldBypassProxy('wss://localhost/ws', 'localhost:443')).toBe(true)
+    expect(shouldBypassProxy('https://[::1]/', '[::1]')).toBe(true)
+    expect(shouldBypassProxy('https://outside.invalid/', 'localhost')).toBe(false)
+  } finally {
+    target.stop(true)
+    proxy.stop(true)
+    for (const [key, value] of previous) {
+      if (value === undefined) delete process.env[key]
+      else process.env[key] = value
+    }
+  }
+})
 
 it('accepts bare HTTPS proxy hosts in non-terminal processes without changing other URLs', () => {
   for (const address of ['127.0.0.1:3128', '[::1]:8080', 'proxy.local:80']) {

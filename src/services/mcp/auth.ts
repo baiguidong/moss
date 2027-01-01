@@ -28,6 +28,7 @@ import {
 } from '@modelcontextprotocol/sdk/shared/auth.js'
 import { SUPPORTED_PROTOCOL_VERSIONS } from '@modelcontextprotocol/sdk/types.js'
 import type { FetchLike } from '@modelcontextprotocol/sdk/shared/transport.js'
+import { getProxyFetchOptions } from '../../utils/proxy.js'
 import axios from 'axios'
 import { createHash, randomBytes, randomUUID } from 'crypto'
 import { mkdir } from 'fs/promises'
@@ -209,7 +210,7 @@ function createAuthFetch(): FetchLike {
     // No existing signal - just use timeout
     if (!init?.signal) {
       // eslint-disable-next-line eslint-plugin-n/no-unsupported-features/node-builtins
-      const response = await fetch(url, { ...init, signal: timeoutSignal })
+      const response = await fetch(url, { ...init, ...getProxyFetchOptions(url), signal: timeoutSignal })
       return isPost ? normalizeOAuthErrorBody(response) : response
     }
 
@@ -232,7 +233,7 @@ function createAuthFetch(): FetchLike {
 
     try {
       // eslint-disable-next-line eslint-plugin-n/no-unsupported-features/node-builtins
-      const response = await fetch(url, { ...init, signal: controller.signal })
+      const response = await fetch(url, { ...init, ...getProxyFetchOptions(url), signal: controller.signal })
       cleanup()
       return isPost ? normalizeOAuthErrorBody(response) : response
     } catch (error) {
@@ -309,7 +310,7 @@ async function fetchAuthServerMetadata(
   serverName: string,
   serverUrl: string,
   configuredMetadataUrl: string | undefined,
-  fetchFn?: FetchLike,
+  fetchFn: FetchLike = createAuthFetch(),
   resourceMetadataUrl?: URL,
 ): Promise<Awaited<ReturnType<typeof discoverAuthorizationServerMetadata>>> {
   if (configuredMetadataUrl) {
@@ -318,8 +319,7 @@ async function fetchAuthServerMetadata(
         `authServerMetadataUrl must use https:// (got: ${configuredMetadataUrl})`,
       )
     }
-    const authFetch = fetchFn ?? createAuthFetch()
-    const response = await authFetch(configuredMetadataUrl, {
+    const response = await fetchFn(configuredMetadataUrl, {
       headers: { Accept: 'application/json' },
     })
     if (response.ok) {
@@ -334,7 +334,7 @@ async function fetchAuthServerMetadata(
     const { authorizationServerMetadata } = await discoverOAuthServerInfo(
       serverUrl,
       {
-        ...(fetchFn && { fetchFn }),
+        fetchFn,
         ...(resourceMetadataUrl && { resourceMetadataUrl }),
       },
     )
@@ -358,7 +358,7 @@ async function fetchAuthServerMetadata(
     return undefined
   }
   return discoverAuthorizationServerMetadata(url, {
-    ...(fetchFn && { fetchFn }),
+    fetchFn,
   })
 }
 

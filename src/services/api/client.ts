@@ -17,7 +17,7 @@ import {
   getAPIProvider,
   isFirstPartyModelBaseUrl,
 } from 'src/utils/model/providers.js'
-import { getModelFetchOptions } from 'src/utils/proxy.js'
+import { getModelFetchOptions, getProxyFetchOptions } from 'src/utils/proxy.js'
 import {
   getIsNonInteractiveSession,
   getSessionId,
@@ -394,7 +394,12 @@ function buildFetch(
     }
     return withTraceScope(
       getSessionEnvironmentContext()?.MOSS_TRACE_SCOPE ?? getMossConfigHomeDir(),
-      () => inner(input, { ...init, headers }),
+      () => inner(input, {
+        ...init,
+        // Bun's explicit proxy overrides NO_PROXY. Resolve it for this request.
+        ...(typeof Bun !== 'undefined' && getProxyFetchOptions(input instanceof Request ? input.url : String(input))),
+        headers,
+      }),
     )
   }
 }

@@ -692,7 +692,10 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         }
         lastEventStreamOpen = performance.now()
       }
-      const response = await fetch(url, init)
+      const response = await fetch(url, {
+        ...init,
+        ...(typeof Bun !== 'undefined' && getProxyFetchOptions(url)),
+      })
       if (
         authorizationSource === 'helper' && (response.status === 401 || response.status === 403) &&
         init?.method === 'POST' && typeof init.body === 'string' &&
@@ -772,7 +775,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
               authHeaders.Authorization = `Bearer ${tokens.access_token}`
             }
 
-            const proxyOptions = getProxyFetchOptions()
+            const proxyOptions = getProxyFetchOptions(url)
             // eslint-disable-next-line eslint-plugin-n/no-unsupported-features/node-builtins
             return limitMcpResponse(await fetchRemote(url, {
               ...init,
@@ -801,16 +804,16 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         logMCPDebug(name, `Setting up SSE-IDE transport to ${serverOrigin}`)
         // IDE servers don't need authentication
         // TODO: Use the auth token provided in the lockfile
-        const proxyOptions = getProxyFetchOptions()
+        const proxyOptions = getProxyFetchOptions(serverRef.url)
         const transportOptions: SSEClientTransportOptions =
-          proxyOptions.dispatcher
+          proxyOptions.dispatcher || typeof Bun !== 'undefined'
             ? {
                 eventSourceInit: {
                   fetch: async (url: string | URL, init?: RequestInit) => {
                     // eslint-disable-next-line eslint-plugin-n/no-unsupported-features/node-builtins
                     return fetch(url, {
                       ...init,
-                      ...proxyOptions,
+                      ...getProxyFetchOptions(url),
                       headers: {
                         'User-Agent': getMCPUserAgent(),
                         ...init?.headers,
@@ -931,7 +934,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         const hasOAuthTokens = !authorizationSource && !!(await authProvider.tokens())
 
         // Use the auth provider with StreamableHTTPClientTransport
-        const proxyOptions = getProxyFetchOptions()
+        const proxyOptions = getProxyFetchOptions(serverRef.url)
         logMCPDebug(
           name,
           `Proxy options: ${proxyOptions.dispatcher ? 'custom dispatcher' : 'default'}`,

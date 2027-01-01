@@ -108,7 +108,7 @@ export function shouldBypassProxy(
   try {
     const url = new URL(urlString)
     const hostname = url.hostname.toLowerCase()
-    const port = url.port || (url.protocol === 'https:' ? '443' : '80')
+    const port = url.port || (url.protocol === 'https:' || url.protocol === 'wss:' ? '443' : '80')
     const hostWithPort = `${hostname}:${port}`
 
     // Split by comma or space and trim each entry
@@ -116,6 +116,7 @@ export function shouldBypassProxy(
 
     return noProxyList.some(pattern => {
       pattern = pattern.toLowerCase().trim()
+      if (pattern === '*' || pattern === hostname) return true
 
       // Check for port-specific match
       if (pattern.includes(':')) {
@@ -225,7 +226,7 @@ export const getProxyAgent = memoize((uri: string): undici.Dispatcher => {
     // Override both HTTP and HTTPS proxy with the provided URI
     httpProxy: uri,
     httpsProxy: uri,
-    noProxy: process.env.NO_PROXY || process.env.no_proxy,
+    noProxy: getNoProxy(),
   }
 
   // Set both connect and requestTls so TLS options apply to both paths:
@@ -248,7 +249,7 @@ export const getProxyAgent = memoize((uri: string): undici.Dispatcher => {
     undiciMod,
     new undiciMod.EnvHttpProxyAgent(proxyOptions),
   )
-})
+}, (uri: string) => JSON.stringify([uri, getNoProxy()]))
 
 /**
  * Get an HTTP agent configured for WebSocket proxy support
@@ -292,7 +293,7 @@ export function getWebSocketProxyUrl(url: string): string | undefined {
  * Get fetch options for the Anthropic SDK with proxy and mTLS configuration
  * Returns fetch options with appropriate dispatcher for proxy and/or mTLS
  */
-export function getProxyFetchOptions(): {
+export function getProxyFetchOptions(target?: string | URL): {
   tls?: TLSConfig
   dispatcher?: undici.Dispatcher
   proxy?: string
@@ -305,7 +306,8 @@ export function getProxyFetchOptions(): {
   // If we have a proxy, use the proxy agent (which includes mTLS config)
   if (proxyUrl) {
     if (typeof Bun !== 'undefined') {
-      return { ...base, proxy: proxyUrl, ...getTLSFetchOptions() }
+      const proxy = target && shouldBypassProxy(String(target)) ? undefined : proxyUrl
+      return { ...base, proxy, ...getTLSFetchOptions() }
     }
     return { ...base, dispatcher: getProxyAgent(proxyUrl) }
   }
