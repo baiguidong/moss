@@ -148,7 +148,7 @@ export async function persistLargeHookOutput(
   hookEvent: string,
   toolUseID: string,
   { source = 'additionalContext', maxBytes = MAX_PERSISTED_TOOL_RESULT_BYTES }:
-    { source?: 'additionalContext' | 'stdout' | 'blockingError'; maxBytes?: number } = {},
+    { source?: 'additionalContext' | 'stdout' | 'blockingError' | 'systemMessage'; maxBytes?: number } = {},
 ): Promise<string> {
   const blocking = source === 'blockingError'
   const half = 25_000

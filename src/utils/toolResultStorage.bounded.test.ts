@@ -123,6 +123,17 @@ test('oversized hook output is persisted with a bounded model preview', () => is
   expect(await readFile(join(root, 'fixture-session', 'tool-results', files[0]!), 'utf8')).toBe(content)
 }))
 
+test('oversized hook system messages use the same persisted preview contract', () => isolated(async root => {
+  const content = 'system message '.repeat(900)
+  const modelContent = await persistLargeHookOutput(content, 'PreToolUse', 'system-hook', { source: 'systemMessage' })
+  expect(modelContent).toContain('<persisted-output>')
+  expect(modelContent).toContain('Full output saved to:')
+  expect(modelContent).not.toContain(content)
+  const files = await readdir(join(root, 'fixture-session', 'tool-results'))
+  expect(files).toEqual([expect.stringMatching(/^hook-system-hook-PreToolUse-[a-f0-9]{32}-systemMessage\.txt$/)])
+  expect(await readFile(join(root, 'fixture-session', 'tool-results', files[0]!), 'utf8')).toBe(content)
+}))
+
 test('hooks on one call retain distinct context and only reuse matching snapshots', () => isolated(async root => {
   const dir = join(root, 'fixture-session', 'tool-results')
   const prefix = '文'.repeat(10_000)

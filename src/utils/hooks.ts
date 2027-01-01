@@ -2860,10 +2860,16 @@ async function* executeHooks({
 
     // Yield system message separately if present
     if (result.systemMessage) {
+      const systemMessage = await persistLargeHookOutput(
+        escapeHookSystemReminderTags(result.systemMessage),
+        hookEvent,
+        toolUseID,
+        { source: 'systemMessage' },
+      )
       yield {
         message: createAttachmentMessage({
           type: 'hook_system_message',
-          content: escapeHookSystemReminderTags(result.systemMessage),
+          content: systemMessage,
           hookName,
           toolUseID,
           hookEvent,
