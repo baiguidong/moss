@@ -1619,6 +1619,16 @@ function isCommandReadOnly(command: string): boolean {
     testCommand = testCommand.slice(0, -5).trim()
   }
 
+  // A backslash-escaped option is parsed as a normal option by Bash after
+  // quote removal, but shell-quote can normalize it before the read-only
+  // validator sees the token. That lets a dangerous flag such as
+  // `find . \\-delete` look like an ordinary read-only invocation. Keep the
+  // command out of the auto-allow path whenever an option-looking token was
+  // escaped. The caller will continue through the regular permission checks.
+  if (containsEscapedOption(testCommand)) {
+    return false
+  }
+
   // Check for Windows UNC paths that could be vulnerable to WebDAV attacks
   // Do this early to prevent any command with UNC paths from being marked as read-only
   if (containsVulnerableUncPath(testCommand)) {
@@ -1683,6 +1693,10 @@ function isCommandReadOnly(command: string): boolean {
     }
   }
   return false
+}
+
+function containsEscapedOption(command: string): boolean {
+  return /(?:^|[\s"'])\\+-(?=[A-Za-z0-9-])/.test(command)
 }
 
 /**
@@ -1812,6 +1826,16 @@ export function checkReadOnlyConstraints(
   compoundCommandHasCd: boolean,
 ): PermissionResult {
   const { command } = input
+
+  // Preserve the source spelling before AST/token normalization. An escaped
+  // option can be normalized to a regular flag during parsing, so checking
+  // only individual subcommands would miss the unsafe spelling.
+  if (containsEscapedOption(command)) {
+    return {
+      behavior: 'passthrough',
+      message: 'Command contains an escaped option and requires permission checks',
+    }
+  }
 
   // Detect if the command is not parseable and return early
   const result = tryParseShellCommand(command, env => `$${env}`)

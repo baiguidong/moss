@@ -74,10 +74,61 @@ test('safe env prefixes preserve allow rules while arbitrary prefixes stay denie
   ).toBe('allow')
   expect(
     (await bashToolHasPermission(
+      { command: 'LANG=C cat package.json' },
+      context({ allow: ['Bash(cat *)'] }),
+    )).behavior,
+  ).toBe('allow')
+  expect(
+    (await bashToolHasPermission(
+      { command: 'FOO=bar cat package.json' },
+      context({ allow: ['Bash(cat *)'] }),
+    )).behavior,
+  ).not.toBe('allow')
+  expect(
+    (await bashToolHasPermission(
       { command: 'FOO=bar rm -rf tmp' },
       context({ deny: ['Bash(rm *)'] }),
     )).behavior,
   ).toBe('deny')
+})
+
+test('compound ask rules remain enforced in accept-edits and bypass modes', async () => {
+  for (const mode of ['acceptEdits', 'bypassPermissions'] as const) {
+    const toolPermissionContext = {
+      ...getEmptyToolPermissionContext(),
+      mode,
+      alwaysAskRules: { session: ['Bash(rm *)'] },
+    }
+    const result = await hasPermissionsToUseTool(
+      BashTool,
+      { command: 'echo ok && rm -rf /tmp/moss-compound-ask' },
+      {
+        getAppState: () => ({ toolPermissionContext }),
+        options: { isNonInteractiveSession: true },
+        abortController: new AbortController(),
+      } as ToolUseContext,
+    )
+    expect(result.behavior).toBe('ask')
+    expect(result.decisionReason?.type).toBe('rule')
+  }
+})
+
+test('backslash-escaped flags cannot bypass read-only validation', async () => {
+  const context = {
+    getAppState: () => ({
+      toolPermissionContext: {
+        ...getEmptyToolPermissionContext(),
+      },
+    }),
+    options: { isNonInteractiveSession: true },
+    abortController: new AbortController(),
+  } as ToolUseContext
+
+  const result = await bashToolHasPermission(
+    { command: String.raw`find . \-delete` },
+    context,
+  )
+  expect(result.behavior).not.toBe('allow')
 })
 
 test('redirects outside the working directory still require approval', async () => {
@@ -96,6 +147,24 @@ test('redirects outside the working directory still require approval', async () 
   )
   expect(result.behavior).not.toBe('allow')
   expect(result.message).toContain('redirection')
+
+  for (const target of ['/dev/tcp/127.0.0.1/1', '/dev/udp/127.0.0.1/1']) {
+    const networkRedirect = await bashToolHasPermission(
+      { command: `printf ok > ${target}` },
+      {
+        getAppState: () => ({
+          toolPermissionContext: {
+            ...getEmptyToolPermissionContext(),
+            alwaysAllowRules: { session: ['Bash(printf *)'] },
+          },
+        }),
+        options: { isNonInteractiveSession: true },
+        abortController: new AbortController(),
+      } as ToolUseContext,
+    )
+    expect(networkRedirect.behavior).toBe('ask')
+    expect(networkRedirect.message).toContain('redirection')
+  }
 })
 
 const checkers = {
