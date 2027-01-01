@@ -86,9 +86,9 @@ async function getAllCommands(context: ToolUseContext): Promise<Command[]> {
 }
 
 // Re-export Progress from centralized types to break import cycles
-export type { SkillToolProgress as Progress } from '../../types/tools.js'
-
-import type { SkillToolProgress as Progress } from '../../types/tools.js'
+import type { AgentToolProgress, SkillToolProgress } from '../../types/tools.js'
+import { nestedChildProgress, shouldForwardChildMessage } from '../AgentTool/childProgress.js'
+export type Progress = SkillToolProgress | AgentToolProgress
 
 /* eslint-disable @typescript-eslint/no-require-imports */
 const remoteSkillModules = feature('EXPERIMENTAL_SKILL_SEARCH')
@@ -178,6 +178,15 @@ async function executeForkedSkill(
   )
 
   try {
+    if (context.options.isNonInteractiveSession && onProgress) {
+      const kickoff = normalizeMessages(promptMessages).find(m => m.type === 'user')
+      if (kickoff) {
+        onProgress({
+          toolUseID: `skill_${parentMessage.message.id}`,
+          data: { type: 'skill_progress', message: kickoff, prompt: skillContent, agentId },
+        })
+      }
+    }
     // Run the sub-agent
     for await (const message of runAgent({
       agentDefinition,
@@ -197,17 +206,17 @@ async function executeForkedSkill(
     })) {
       agentMessages.push(message)
 
-      // Report progress for tool uses (like AgentTool does)
+      if (context.options.isNonInteractiveSession && onProgress) {
+        const nested = nestedChildProgress(message)
+        if (nested) onProgress(nested)
+      }
       if (
         (message.type === 'assistant' || message.type === 'user') &&
         onProgress
       ) {
         const normalizedNew = normalizeMessages([message])
         for (const m of normalizedNew) {
-          const hasToolContent = m.message.content.some(
-            c => c.type === 'tool_use' || c.type === 'tool_result',
-          )
-          if (hasToolContent) {
+          if (shouldForwardChildMessage(m, context.options.forwardSubagentText)) {
             onProgress({
               toolUseID: `skill_${parentMessage.message.id}`,
               data: {

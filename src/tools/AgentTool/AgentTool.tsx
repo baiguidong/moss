@@ -191,10 +191,11 @@ type TeammateSpawnedOutput = {
 };
 
 type InternalOutput = Output | TeammateSpawnedOutput;
-import type { AgentToolProgress, ShellProgress } from '../../types/tools.js';
+import { nestedChildProgress, shouldForwardChildMessage } from './childProgress.js';
+import type { AgentToolProgress, ShellProgress, SkillToolProgress } from '../../types/tools.js';
 // AgentTool forwards both its own progress events and shell progress
 // events from the sub-agent so the SDK receives tool_progress updates during bash/powershell runs.
-export type Progress = AgentToolProgress | ShellProgress;
+export type Progress = AgentToolProgress | SkillToolProgress | ShellProgress;
 export const AgentTool = buildTool({
   async prompt({
     agents,
@@ -1155,6 +1156,10 @@ export const AgentTool = buildTool({
               }
             }
 
+            if (toolUseContext.options.isNonInteractiveSession && onProgress) {
+              const nested = nestedChildProgress(message);
+              if (nested) onProgress(nested);
+            }
             // Forward bash_progress events from sub-agent to parent so the SDK
             // receives tool_progress events just as it does for the main agent.
             if (message.type === 'progress' && (message.data.type === 'bash_progress' || message.data.type === 'powershell_progress') && onProgress) {
@@ -1178,25 +1183,16 @@ export const AgentTool = buildTool({
             }
             const normalizedNew = normalizeMessages([message]);
             for (const m of normalizedNew) {
-              for (const content of m.message.content) {
-                if (content.type !== 'tool_use' && content.type !== 'tool_result') {
-                  continue;
-                }
-
-                // Forward progress updates
-                if (onProgress) {
-                  onProgress({
-                    toolUseID: `agent_${assistantMessage.message.id}`,
-                    data: {
-                      message: m,
-                      type: 'agent_progress',
-                      // prompt only needed on first progress message (UI.tsx:624
-                      // reads progressMessages[0]). Omit here to avoid duplication.
-                      prompt: '',
-                      agentId: syncAgentId
-                    }
-                  });
-                }
+              if (onProgress && shouldForwardChildMessage(m, toolUseContext.options.forwardSubagentText)) {
+                onProgress({
+                  toolUseID: `agent_${assistantMessage.message.id}`,
+                  data: {
+                    message: m,
+                    type: 'agent_progress',
+                    prompt: '',
+                    agentId: syncAgentId
+                  }
+                });
               }
             }
           }

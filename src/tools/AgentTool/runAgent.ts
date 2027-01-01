@@ -662,6 +662,7 @@ export async function* runAgent({
     commands: [],
     debug: toolUseContext.options.debug,
     verbose: toolUseContext.options.verbose,
+    forwardSubagentText: toolUseContext.options.forwardSubagentText,
     mainLoopModel: resolvedAgentModel,
     fallbackModel: toolUseContext.options.fallbackModel,
     ...(!model && agentDefinition.modelRole

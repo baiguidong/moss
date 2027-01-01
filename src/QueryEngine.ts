@@ -162,6 +162,7 @@ export type QueryEngineConfig = {
   /** Handler for URL elicitations triggered by MCP tool -32042 errors. */
   handleElicitation?: ToolUseContext['handleElicitation']
   includePartialMessages?: boolean
+  forwardSubagentText?: boolean
   setSDKStatus?: (status: SDKStatus) => void
   abortController?: AbortController
   orphanedPermission?: OrphanedPermission
@@ -565,6 +566,7 @@ export class QueryEngine {
         mcpResources: {},
         ideInstallationStatus: null,
         isNonInteractiveSession: true,
+        forwardSubagentText: this.config.forwardSubagentText,
         customSystemPrompt,
         appendSystemPrompt,
         mainSessionSystemPrompt,
@@ -795,6 +797,7 @@ export class QueryEngine {
         mcpResources: {},
         ideInstallationStatus: null,
         isNonInteractiveSession: true,
+        forwardSubagentText: this.config.forwardSubagentText,
         customSystemPrompt,
         appendSystemPrompt,
         mainSessionSystemPrompt,
@@ -1654,6 +1657,7 @@ export async function* ask({
   abortController,
   replayUserMessages = false,
   includePartialMessages = false,
+  forwardSubagentText,
   handleElicitation,
   agents = [],
   allowedAgentTypes,
@@ -1690,6 +1694,7 @@ export async function* ask({
   abortController?: AbortController
   replayUserMessages?: boolean
   includePartialMessages?: boolean
+  forwardSubagentText?: boolean
   handleElicitation?: ToolUseContext['handleElicitation']
   agents?: AgentDefinition[]
   allowedAgentTypes?: string[]
@@ -1723,6 +1728,7 @@ export async function* ask({
     handleElicitation,
     replayUserMessages,
     includePartialMessages,
+    forwardSubagentText,
     setSDKStatus,
     abortController,
     orphanedPermission,

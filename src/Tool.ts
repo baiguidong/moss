@@ -176,6 +176,7 @@ export type ToolUseContext = {
     mcpClients: MCPServerConnection[]
     mcpResources: Record<string, ServerResource[]>
     isNonInteractiveSession: boolean
+    forwardSubagentText?: boolean
     agentDefinitions: AgentDefinitionsResult
     mainThreadAgentDefinition?: AgentDefinition
     maxBudgetUsd?: number
@@ -523,6 +524,7 @@ export type Progress = ToolProgressData | HookProgress
 
 export type ToolProgress<P extends ToolProgressData> = {
   toolUseID: string
+  parentToolUseID?: string
   data: P
 }
 

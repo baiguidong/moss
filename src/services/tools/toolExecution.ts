@@ -604,7 +604,9 @@ function streamedCheckPermissionsAndCallTool(
       stream.enqueue({
         message: createProgressMessage({
           toolUseID: progress.toolUseID,
-          parentToolUseID: toolUseID,
+          parentToolUseID: progress.data.type === 'agent_progress' || progress.data.type === 'skill_progress'
+            ? progress.parentToolUseID ?? toolUseID
+            : toolUseID,
           data: progress.data,
         }),
       })
@@ -1321,6 +1323,7 @@ async function checkPermissionsAndCallTool(
         progress => {
           onToolProgress({
             toolUseID: progress.toolUseID,
+            parentToolUseID: progress.parentToolUseID,
             data: progress.data,
           })
         },
