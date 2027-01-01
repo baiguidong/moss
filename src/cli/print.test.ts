@@ -112,6 +112,29 @@ test('named worktree creation refuses symlinks before creating a branch', async 
   }
 })
 
+test('named worktree creation removes an empty stale directory', async () => {
+  const { createWorktreeForSession } = await import('../utils/worktree.js')
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-stale-tree-')))
+  const previous = getCurrentWorktreeSession()
+  const tree = join(root, '.moss', 'worktrees', 'side')
+  const git = (...args: string[]) => spawnSync('git', ['-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', ...args], {
+    cwd: root, env: { HOME: root, PATH: process.env.PATH }, encoding: 'utf8',
+  })
+  try {
+    expect(git('init', '-b', 'main').status).toBe(0)
+    expect(git('commit', '--allow-empty', '-m', 'base').status).toBe(0)
+    await mkdir(tree, { recursive: true })
+    await runWithCwdOverride(root, async () => {
+      const session = await createWorktreeForSession('owner', 'side')
+      expect(await realpath(session.worktreePath)).toBe(tree)
+      expect(git('worktree', 'list', '--porcelain').stdout).toContain(tree)
+    })
+  } finally {
+    restoreWorktreeSession(previous)
+    await rm(root, { recursive: true, force: true })
+  }
+}, 30000)
+
 test('reentering a named worktree counts its existing unpushed commits', async () => {
   const { createWorktreeForSession, inspectWorktreeChanges } = await import('../utils/worktree.js')
   const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-resume-tree-')))

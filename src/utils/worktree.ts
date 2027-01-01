@@ -327,6 +327,13 @@ async function getOrCreateWorktree(
     }
   }
 
+  // A previous cleanup can unregister a worktree but leave its empty directory
+  // or its lone stale `.git` pointer behind. Git refuses `worktree add` when
+  // the target exists, even though it is no longer a registered worktree.
+  // Remove only an empty directory or a directory containing an invalid
+  // worktree pointer. Any other contents are preserved and reported by Git.
+  await removeStaleWorktreeDirectory(worktreePath)
+
   // New worktree: fetch base branch then add
   await checkWorktreePath(repoRoot, worktreePath)
   await mkdir(worktreesDir(repoRoot), { recursive: true })
@@ -456,6 +463,32 @@ async function getOrCreateWorktree(
     headCommit: baseSha,
     baseBranch,
     existed: false,
+  }
+}
+
+async function removeStaleWorktreeDirectory(worktreePath: string): Promise<void> {
+  let entries: string[]
+  try {
+    entries = await readdir(worktreePath)
+  } catch (error) {
+    if (getErrnoCode(error) === 'ENOENT') return
+    throw error
+  }
+  if (entries.length === 0) {
+    await rmdir(worktreePath)
+    return
+  }
+  if (entries.length !== 1 || entries[0] !== '.git') return
+
+  try {
+    const pointer = (await readFile(join(worktreePath, '.git'), 'utf8')).trim()
+    if (!pointer.startsWith('gitdir:')) return
+    const gitDir = resolve(worktreePath, pointer.slice('gitdir:'.length).trim())
+    await stat(gitDir)
+  } catch (error) {
+    if (getErrnoCode(error) !== 'ENOENT') return
+    await unlink(join(worktreePath, '.git')).catch(() => undefined)
+    await rmdir(worktreePath).catch(() => undefined)
   }
 }
 
