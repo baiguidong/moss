@@ -40,6 +40,8 @@ type SuggestionSource =
   | McpResourceSuggestionSource
   | AgentSuggestionSource
 
+type ScoredSuggestionSource = { source: SuggestionSource; score: number; order: number }
+
 /**
  * Creates a unified suggestion item from a source
  */
@@ -69,6 +71,40 @@ function createSuggestionFromSource(source: SuggestionSource): SuggestionItem {
 
 const MAX_UNIFIED_SUGGESTIONS = 15
 const DESCRIPTION_MAX_LENGTH = 60
+
+function normalizeSuggestionName(value: string): string {
+  const leaf = value.replace(/\\/g, '/').split('/').at(-1) ?? value
+  return leaf.toLocaleLowerCase().replace(/\.[^.]+$/, '')
+}
+
+function hasSimilarFileAndMcpNames(
+  file: FileSuggestionSource,
+  resource: McpResourceSuggestionSource,
+): boolean {
+  const fileName = normalizeSuggestionName(file.filename)
+  const resourceNames = [resource.name, resource.uri].map(normalizeSuggestionName)
+  return resourceNames.some(name =>
+    name === fileName || name.startsWith(fileName) || fileName.startsWith(name),
+  )
+}
+
+/**
+ * Keep a local source file ahead of an MCP resource when both represent the
+ * same name. File paths are the user's workspace context and should remain
+ * the first completion even when Fuse gives the remote resource a lower raw
+ * score.
+ */
+export function rankUnifiedSuggestionSources(
+  results: ScoredSuggestionSource[],
+): ScoredSuggestionSource[] {
+  return [...results].sort((a, b) => {
+    if (a.source.type === 'file' && b.source.type === 'mcp_resource' &&
+        hasSimilarFileAndMcpNames(a.source, b.source)) return -1
+    if (a.source.type === 'mcp_resource' && b.source.type === 'file' &&
+        hasSimilarFileAndMcpNames(b.source, a.source)) return 1
+    return a.score - b.score || a.order - b.order
+  })
+}
 
 function truncateDescription(description: string): string {
   return truncateToWidth(description, DESCRIPTION_MAX_LENGTH)
@@ -158,14 +194,15 @@ export async function generateUnifiedSuggestions(
 
   // Score non-file sources with Fuse.js
   // File sources are already scored by Rust/nucleo
-  type ScoredSource = { source: SuggestionSource; score: number }
-  const scoredResults: ScoredSource[] = []
+  const scoredResults: ScoredSuggestionSource[] = []
+  let order = 0
 
   // Add file sources with their nucleo scores (already 0-1, lower is better)
   for (const fileSource of fileSources) {
     scoredResults.push({
       source: fileSource,
       score: fileSource.score ?? 0.5, // Default to middle score if missing
+      order: order++,
     })
   }
 
@@ -188,14 +225,17 @@ export async function generateUnifiedSuggestions(
       scoredResults.push({
         source: result.item,
         score: result.score ?? 0.5,
+        order: order++,
       })
     }
   }
 
-  // Sort all results by score (lower is better) and return top results
-  scoredResults.sort((a, b) => a.score - b.score)
+  // Sort by fuzzy score while preserving local files over same-name MCP
+  // resources. The latter can receive a better Fuse score because its server
+  // prefix is part of the searchable display text.
+  const rankedResults = rankUnifiedSuggestionSources(scoredResults)
 
-  return scoredResults
+  return rankedResults
     .slice(0, MAX_UNIFIED_SUGGESTIONS)
     .map(r => r.source)
     .map(createSuggestionFromSource)
