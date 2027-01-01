@@ -2292,11 +2292,8 @@ export function normalizeContentFromAPI(
           throw new Error('Tool use input must be a string or object')
         }
 
-        // With fine-grained streaming on, we are getting a stringied JSON back from the API.
-        // The API has strange behaviour, where it returns nested stringified JSONs, and so
-        // we need to recursively parse these. If the top-level value returned from the API is
-        // an empty string, this should become an empty object (nested values should be empty string).
-        // TODO: This needs patching as recursive fields can still be stringified
+        // Decode the streamed input envelope first. normalizeToolInput uses
+        // the tool schema to handle individually encoded container fields.
         let normalizedInput: unknown
         if (typeof contentBlock.input === 'string') {
           const parsed = safeParseJSON(contentBlock.input)

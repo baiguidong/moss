@@ -1,4 +1,5 @@
 import { describe, expect, mock, test } from 'bun:test'
+import { z } from 'zod/v4'
 
 mock.module('color-diff-napi', () => ({
   ColorDiff: {}, ColorFile: {}, getSyntaxTheme: () => ({}),
@@ -6,6 +7,42 @@ mock.module('color-diff-napi', () => ({
 
 const { createAssistantMessage, createUserMessage, ensureToolResultPairing, normalizeContentFromAPI, normalizeMessagesForAPI } =
   await import('./messages.js')
+
+test('decode only declared top-level JSON containers in streamed tool inputs', () => {
+  const name = 'mcp__fixture__probe'
+  const properties = {
+    ids: { type: ['array', 'null'] },
+    args: { anyOf: [{ type: 'object' }, { type: 'null' }] },
+    bad: { type: 'array' }, wrong: { type: 'object' }, text: { type: 'string' },
+  }
+  const raw = { ids: ' [1,2] ', args: '{"nested":"[1]"}', bad: '[bad', wrong: '[1]', text: '[1]', extra: '{}' }
+  const [block] = normalizeContentFromAPI([
+    { type: 'tool_use', id: 'fixture', name, input: JSON.stringify(raw) },
+  ] as never, [{ name, inputJSONSchema: { type: 'object', properties } }] as never)
+  expect(block).toMatchObject({ input: { ...raw, ids: [1, 2], args: { nested: '[1]' } } })
+})
+
+test('built-in tools receive structured arguments before validation without mutating the source', () => {
+  const name = 'fixture'
+  const inputSchema = z.object({ items: z.array(z.number()), label: z.string() })
+  const input = Object.freeze({ items: '[3]', label: '{"text":1}' })
+  const [block] = normalizeContentFromAPI([
+    { type: 'tool_use', id: 'fixture', name, input },
+  ] as never, [{ name, inputSchema }] as never)
+  expect(block?.type).toBe('tool_use')
+  if (block?.type !== 'tool_use') throw new Error('missing call')
+  expect(inputSchema.parse(block.input)).toEqual({ items: [3], label: input.label })
+  expect(input.items).toBe('[3]')
+})
+
+test('an unserializable schema does not skip removal of model-supplied answers', () => {
+  const name = 'AskUserQuestion'
+  const inputSchema = z.string().transform(value => value.length)
+  const [block] = normalizeContentFromAPI([
+    { type: 'tool_use', id: 'fixture', name, input: { questions: '[]', answers: '{"fake":"answer"}' } },
+  ] as never, [{ name, inputSchema }] as never)
+  expect(block?.type === 'tool_use' && block.input).toEqual({ questions: '[]' })
+})
 
 test('hide unavailable SendMessage routing only in generated Agent receipts', () => {
   for (const text of [

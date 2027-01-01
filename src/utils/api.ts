@@ -51,7 +51,7 @@ import {
   persistFileSnapshotIfRemote,
 } from './plans.js'
 import { getPlatform } from './platform.js'
-import { jsonStringify } from './slowOperations.js'
+import { jsonParse, jsonStringify } from './slowOperations.js'
 import type { SystemPrompt } from './systemPromptType.js'
 import { getToolSchemaCache } from './toolSchemaCache.js'
 import { windowsPathToPosixPath } from './windowsPaths.js'
@@ -456,12 +456,53 @@ export function prependUserContext(
   ]
 }
 
-// TODO: Generalize this to all tools
+function declaresContainer(schema: unknown, type: 'array' | 'object'): boolean {
+  if (!schema || typeof schema !== 'object') return false
+  const field = schema as Record<string, unknown>
+  return field.type === type || (Array.isArray(field.type) && field.type.includes(type))
+}
+
+// Some gateways encode individual tool fields as JSON strings. Only
+// decode top-level arguments whose declared type matches the container.
+function decodeToolContainers(tool: Tool, input: Record<string, unknown>) {
+  let result = input
+  let properties: unknown
+  try {
+    properties = (tool.inputJSONSchema ?? zodToJsonSchema(tool.inputSchema)).properties
+  } catch {
+    // A non-serializable schema must not skip the tool's own normalization.
+    return input
+  }
+  if (!properties || typeof properties !== 'object') return input
+  for (const [name, value] of Object.entries(input)) {
+    if (typeof value !== 'string' || !Object.hasOwn(properties, name)) continue
+    const first = value.trimStart()[0]
+    const type = first === '[' ? 'array' : first === '{' ? 'object' : undefined
+    if (!type) continue
+    const field = (properties as Record<string, unknown>)[name]
+    if (!field || typeof field !== 'object') continue
+    const choices = 'anyOf' in field ? field.anyOf : undefined
+    if (!declaresContainer(field, type) &&
+        !(Array.isArray(choices) && choices.some(choice => declaresContainer(choice, type)))) continue
+    try {
+      const parsed: unknown = jsonParse(value)
+      if (result === input) result = { ...input }
+      result[name] = parsed
+    } catch {
+      // Preserve malformed input for the tool's normal validation.
+    }
+  }
+  return result
+}
+
 export function normalizeToolInput<T extends Tool>(
   tool: T,
   input: z.infer<T['inputSchema']>,
   agentId?: AgentId,
 ): z.infer<T['inputSchema']> {
+  if (Object.values(input).some(value => typeof value === 'string' && /^\s*[\[{]/.test(value))) {
+    input = decodeToolContainers(tool, input) as z.infer<T['inputSchema']>
+  }
   switch (tool.name) {
     case ASK_USER_QUESTION_TOOL_NAME: {
       // Only the permission handler can supply a user's answers or notes.
