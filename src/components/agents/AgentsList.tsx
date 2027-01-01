@@ -10,7 +10,29 @@ import type { AgentDefinition } from '../../tools/AgentTool/loadAgentsDir.js';
 import { count } from '../../utils/array.js';
 import { Dialog } from '../design-system/Dialog.js';
 import { Divider } from '../design-system/Divider.js';
+import { useAppState } from '../../state/AppState.js';
 import { getAgentSourceDisplayName } from './utils.js';
+
+type AgentTaskForCount = {
+  type?: string;
+  status?: string;
+  agentType?: string;
+};
+
+/** Return the number of currently running local agents grouped by agent type. */
+export function getRunningAgentCounts(
+  tasks: Record<string, AgentTaskForCount>,
+): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const task of Object.values(tasks)) {
+    if (task.type !== 'local_agent' || task.status !== 'running' || !task.agentType) {
+      continue;
+    }
+    counts.set(task.agentType, (counts.get(task.agentType) ?? 0) + 1);
+  }
+  return counts;
+}
+
 type Props = {
   source: SettingSource | 'all' | 'built-in';
   agents: ResolvedAgent[];
@@ -20,7 +42,7 @@ type Props = {
   changes?: string[];
 };
 export function AgentsList(t0) {
-  const $ = _c(96);
+  const $ = _c(97);
   const {
     source,
     agents,
@@ -29,6 +51,8 @@ export function AgentsList(t0) {
     onCreateNew,
     changes
   } = t0;
+  const tasks = useAppState(s => s.tasks);
+  const runningAgentCounts = getRunningAgentCounts(tasks);
   const [selectedAgent, setSelectedAgent] = React.useState(null);
   const [isCreateNewSelected, setIsCreateNewSelected] = React.useState(true);
   let t1;
@@ -51,7 +75,7 @@ export function AgentsList(t0) {
   }
   const renderCreateNewOption = t2;
   let t3;
-  if ($[4] !== isCreateNewSelected || $[5] !== selectedAgent?.agentType || $[6] !== selectedAgent?.source) {
+  if ($[4] !== isCreateNewSelected || $[5] !== selectedAgent?.agentType || $[6] !== selectedAgent?.source || $[96] !== runningAgentCounts) {
     t3 = agent_0 => {
       const isBuiltIn = agent_0.source === "built-in";
       const isSelected = !isBuiltIn && !isCreateNewSelected && selectedAgent?.agentType === agent_0.agentType && selectedAgent?.source === agent_0.source;
@@ -62,11 +86,13 @@ export function AgentsList(t0) {
       const dimmed = isBuiltIn || isOverridden;
       const textColor = !isBuiltIn && isSelected ? "suggestion" : undefined;
       const resolvedModel = resolveAgentModelDisplay(agent_0);
-      return <Box key={`${agent_0.agentType}-${agent_0.source}`}><Text dimColor={dimmed && !isSelected} color={textColor}>{isBuiltIn ? "" : isSelected ? `${figures.pointer} ` : "  "}</Text><Text dimColor={dimmed && !isSelected} color={textColor}>{agent_0.agentType}</Text>{resolvedModel && <Text dimColor={true} color={textColor}>{" \xB7 "}{resolvedModel}</Text>}{agent_0.memory && <Text dimColor={true} color={textColor}>{" \xB7 "}{agent_0.memory} memory</Text>}{overriddenBy && <Text dimColor={!isSelected} color={isSelected ? "warning" : undefined}>{" "}{figures.warning} shadowed by {getOverrideSourceLabel(overriddenBy)}</Text>}</Box>;
+      const runningCount = runningAgentCounts.get(agent_0.agentType);
+      return <Box key={`${agent_0.agentType}-${agent_0.source}`}><Text dimColor={dimmed && !isSelected} color={textColor}>{isBuiltIn ? "" : isSelected ? `${figures.pointer} ` : "  "}</Text><Text dimColor={dimmed && !isSelected} color={textColor}>{agent_0.agentType}</Text>{runningCount ? <Text dimColor={true} color={textColor}>{` ● ${runningCount} running`}</Text> : null}{resolvedModel && <Text dimColor={true} color={textColor}>{" \xB7 "}{resolvedModel}</Text>}{agent_0.memory && <Text dimColor={true} color={textColor}>{" \xB7 "}{agent_0.memory} memory</Text>}{overriddenBy && <Text dimColor={!isSelected} color={isSelected ? "warning" : undefined}>{" "}{figures.warning} shadowed by {getOverrideSourceLabel(overriddenBy)}</Text>}</Box>;
     };
     $[4] = isCreateNewSelected;
     $[5] = selectedAgent?.agentType;
     $[6] = selectedAgent?.source;
+    $[96] = runningAgentCounts;
     $[7] = t3;
   } else {
     t3 = $[7];
