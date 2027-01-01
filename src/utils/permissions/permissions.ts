@@ -928,6 +928,15 @@ export function syncPermissionRulesFromDisk(
         destination,
       })
     }
+    // Policy settings are read-only and therefore are not valid destinations
+    // in PermissionUpdate. Clear the previous managed snapshot explicitly so
+    // removing an allow/deny/ask entry takes effect without restarting.
+    context = {
+      ...context,
+      alwaysAllowRules: { ...context.alwaysAllowRules, policySettings: [] },
+      alwaysDenyRules: { ...context.alwaysDenyRules, policySettings: [] },
+      alwaysAskRules: { ...context.alwaysAskRules, policySettings: [] },
+    }
   }
 
   // Clear all disk-based source:behavior combos before applying new rules.

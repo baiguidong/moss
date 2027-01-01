@@ -73,6 +73,34 @@ describe('workspace permission initialization', () => {
     }
   })
 
+  test('managed allow rules are revoked immediately when the policy is cleared', async () => {
+    const previous = getManagedFilePath.cache.get(undefined)
+    try {
+      getManagedFilePath.cache.set(undefined, tempRoot)
+      getManagedSettingsDropInDir.cache.clear?.()
+      let current = getDefaultAppState()
+      await writeFile(join(tempRoot, 'managed-settings.json'), JSON.stringify({
+        allowManagedPermissionRulesOnly: true,
+        permissions: { allow: ['Bash(echo:*)'] },
+      }))
+      resetSettingsCache()
+      current = refreshSessionPermissions(current)
+      expect(current.toolPermissionContext.alwaysAllowRules.policySettings).toEqual(['Bash(echo:*)'])
+
+      await writeFile(join(tempRoot, 'managed-settings.json'), JSON.stringify({
+        allowManagedPermissionRulesOnly: true,
+        permissions: { allow: [] },
+      }))
+      resetSettingsCache()
+      const cleared = refreshSessionPermissions(current)
+      expect(cleared.toolPermissionContext.alwaysAllowRules.policySettings).toEqual([])
+    } finally {
+      if (previous === undefined) getManagedFilePath.cache.delete(undefined)
+      else getManagedFilePath.cache.set(undefined, previous)
+      getManagedSettingsDropInDir.cache.clear?.()
+    }
+  })
+
   test('embedded refresh updates directory and deny together in just one session', async () => {
     const file = join(tempRoot, 'settings.json')
     await writeFile(file, '{}')
