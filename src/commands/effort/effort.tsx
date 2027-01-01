@@ -61,7 +61,8 @@ function setEffortValue(effortValue: EffortValue): EffortCommandResult {
 }
 export function showCurrentEffort(appStateEffort: EffortValue | undefined, model: string): EffortCommandResult {
   const envOverride = getEffortEnvOverride();
-  const effectiveValue = envOverride === null ? undefined : envOverride ?? appStateEffort;
+  if (envOverride === null) return { message: 'Effort level: auto' };
+  const effectiveValue = envOverride ?? appStateEffort;
   if (effectiveValue === undefined) {
     const level = getDisplayedEffortLevel(model, appStateEffort);
     return {

@@ -8,6 +8,7 @@ import {
   type EffortLevel,
   type EffortValue,
   getDisplayedEffortLevel,
+  getEffortEnvOverride,
   modelSupportsEffort,
 } from '../utils/effort.js'
 
@@ -19,7 +20,7 @@ export function getEffortNotificationText(
   effortValue: EffortValue | undefined,
   model: string,
 ): string | undefined {
-  if (!modelSupportsEffort(model)) return undefined
+  if (getEffortEnvOverride() === null || !modelSupportsEffort(model)) return undefined
   const level = getDisplayedEffortLevel(model, effortValue)
   const label = {
     low: '低强度',
