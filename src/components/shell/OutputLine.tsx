@@ -9,9 +9,17 @@ import { renderTruncatedContent } from '../../utils/terminal.js';
 import { MessageResponse } from '../MessageResponse.js';
 import { InVirtualListContext } from '../messageActions.js';
 import { useExpandShellOutput } from './ExpandShellOutputContext.js';
+// Repeated indentation makes pretty-printing deeply nested tool output
+// quadratic. Walk the parsed containers so brackets in text do not count.
+function exceedsDisplayDepth(value: unknown, depth = 0): boolean {
+  if (value === null || typeof value !== 'object') return false;
+  if (depth >= 64) return true;
+  return Object.values(value).some(child => exceedsDisplayDepth(child, depth + 1));
+}
 export function tryFormatJson(line: string): string {
   try {
     const parsed = jsonParse(line);
+    if (exceedsDisplayDepth(parsed)) return line;
     const stringified = jsonStringify(parsed);
 
     // Check if precision was lost during JSON round-trip
