@@ -3661,6 +3661,11 @@ export function REPL({
     // pattern as modalPagerAction in ScrollKeybindingHandler.tsx. Each
     // repeat is a step (n isn't idempotent like g).
     const c = input[0];
+    if ((c === '{' || c === '}') && input === c.repeat(input.length)) {
+      jumpRef.current?.jumpPrompt(c === '{' ? -1 : 1, input.length);
+      event.stopImmediatePropagation();
+      return;
+    }
     if ((c === 'n' || c === 'N') && input === c.repeat(input.length) && searchCount > 0) {
       const fn = c === 'n' ? jumpRef.current?.nextMatch : jumpRef.current?.prevMatch;
       if (fn) for (let i = 0; i < input.length; i++) fn();

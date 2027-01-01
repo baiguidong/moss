@@ -15,7 +15,7 @@ import { ScrollChromeContext } from './FullscreenLayout.js';
 const HEADROOM = 3;
 import { logForDebugging } from '../utils/debug.js';
 import { sleep } from '../utils/sleep.js';
-import { nextTranscriptOccurrence, renderableSearchText } from '../utils/transcriptSearch.js';
+import { nextTranscriptOccurrence, nextTranscriptPrompt, renderableSearchText } from '../utils/transcriptSearch.js';
 import { isNavigableMessage, type MessageActionsNav, type MessageActionsState, type NavigableMessage, stripSystemReminders, toolCallOf } from './messageActions.js';
 
 // Fallback extractor: lower + cache here for callers without the
@@ -47,6 +47,7 @@ const STICKY_TEXT_CAP = 500;
  *  Messages.tsx filters and reorders, REPL can't compute externally). */
 export type JumpHandle = {
   jumpToIndex: (i: number) => void;
+  jumpPrompt: (direction: 1 | -1, count: number) => void;
   setSearchQuery: (q: string) => void;
   nextMatch: () => void;
   prevMatch: () => void;
@@ -422,6 +423,7 @@ export function VirtualMessageList({
     idx: number;
     wantLast: boolean;
     tries: number;
+    prompt?: boolean;
   } | null>(null);
   // Message-relative positions from scanElement. Row 0 = message top.
   // Stable across scroll — highlight computes rowOffset fresh. msgIdx
@@ -554,15 +556,12 @@ export function VirtualMessageList({
       // Keep the retry bounded for hidden or zero-height messages.
       if (tries > 1) {
         scanRequestRef.current = null;
+        if (req.prompt) return;
         logForDebugging(`seek(i=${idx}): no mount after scrollToIndex, skip`);
         stepRef.current(wantLast ? -1 : 1);
         return;
       }
-      scanRequestRef.current = {
-        idx,
-        wantLast,
-        tries: tries + 1
-      };
+      scanRequestRef.current = { ...req, tries: tries + 1 };
       scrollToIndex(idx);
       // An urgent update would read the old useDeferredValue range again
       // and exhaust the retries before React could mount the target.
@@ -570,6 +569,10 @@ export function VirtualMessageList({
       return;
     }
     scanRequestRef.current = null;
+    if (req.prompt) {
+      s.scrollToElement(el, 1);
+      return;
+    }
     // Precise scrollTo — scrollToIndex got us in the neighborhood
     // (item is mounted, maybe a few-dozen rows off due to overscan
     // estimate drift). Now land it at top-HEADROOM.
@@ -693,6 +696,24 @@ export function VirtualMessageList({
     jumpToIndex: (i: number) => {
       const s = scrollRef.current;
       if (s) s.scrollTo(targetFor(i));
+    },
+    jumpPrompt: (direction, count) => {
+      const s = scrollRef.current;
+      if (!s) return;
+      const { offsets, start, getItemTop, messages, scrollToIndex } = jumpState.current;
+      const firstTop = getItemTop(start);
+      const origin = firstTop >= 0 ? firstTop - offsets[start]! : 0;
+      // The prompt glyph follows one row of spacing in the message box.
+      const top = s.getScrollTop() + s.getPendingDelta() - origin - 1;
+      const idx = nextTranscriptPrompt(offsets, messages.length, i => stickyPromptText(messages[i]!) !== null, top, direction, count);
+      if (idx === null) return;
+      setPositions?.(null);
+      elementPositions.current = { msgIdx: -1, positions: [] };
+      startPtrRef.current = -1;
+      pendingStepRef.current = 0;
+      scanRequestRef.current = { idx, wantLast: false, tries: 0, prompt: true };
+      scrollToIndex(idx);
+      React.startTransition(bumpSeek);
     },
     setSearchQuery: (q: string) => {
       // New search invalidates everything.

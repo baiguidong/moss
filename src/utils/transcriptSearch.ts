@@ -16,6 +16,35 @@ const RENDERED_AS_SENTINEL = new Set([
 
 const searchTextCache = new WeakMap<RenderableMessage, string>()
 
+// Offsets are list-relative and include a trailing spacer. Locate the
+// viewport first so a single keypress only inspects nearby messages.
+export function nextTranscriptPrompt(
+  offsets: ArrayLike<number>,
+  length: number,
+  isPrompt: (i: number) => boolean,
+  top: number,
+  direction: 1 | -1,
+  count: number,
+): number | null {
+  let lo = 0
+  let hi = length
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1
+    if (offsets[mid]! < top || (direction === 1 && offsets[mid] === top)) {
+      lo = mid + 1
+    } else {
+      hi = mid
+    }
+  }
+  let target = null
+  for (let i = direction === 1 ? lo : lo - 1; i >= 0 && i < length; i += direction) {
+    if (!isPrompt(i)) continue
+    target = i
+    if (--count === 0) break
+  }
+  return target
+}
+
 // A single matching message can contain many rendered hits. Cycle those
 // locally so the all-phantom guard never mistakes the wrap for a failed scan.
 export function nextTranscriptOccurrence(
