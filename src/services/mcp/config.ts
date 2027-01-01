@@ -345,9 +345,11 @@ function isMcpServerAllowedByPolicy(
       if (hasCommandEntries) {
         // If ANY serverCommand entries exist, stdio servers MUST match one of them
         for (const entry of settings.allowedMcpServers) {
+          if (!isMcpServerCommandEntry(entry)) continue
+          const args = entry.serverCommand.map(expandEnvVarsInString)
           if (
-            isMcpServerCommandEntry(entry) &&
-            commandArraysMatch(entry.serverCommand, serverCommand)
+            args.every(arg => arg.missingVars.length === 0) &&
+            commandArraysMatch(args.map(arg => arg.expanded), serverCommand)
           ) {
             return true
           }
@@ -367,10 +369,9 @@ function isMcpServerAllowedByPolicy(
       if (hasUrlEntries) {
         // If ANY serverUrl entries exist, remote servers MUST match one of them
         for (const entry of settings.allowedMcpServers) {
-          if (
-            isMcpServerUrlEntry(entry) &&
-            urlMatchesPattern(serverUrl, entry.serverUrl)
-          ) {
+          if (!isMcpServerUrlEntry(entry)) continue
+          const { expanded, missingVars } = expandEnvVarsInString(entry.serverUrl)
+          if (missingVars.length === 0 && urlMatchesPattern(serverUrl, expanded)) {
             return true
           }
         }
