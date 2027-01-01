@@ -1,7 +1,7 @@
+import type { ImageBlockParam, TextBlockParam } from '@anthropic-ai/sdk/resources/index.mjs'
 import { z } from 'zod/v4'
 import { buildTool, type ToolDef } from '../../Tool.js'
 import { lazySchema } from '../../utils/lazySchema.js'
-import type { MCPToolResult } from '../../utils/mcpValidation.js'
 import type { PermissionResult } from '../../utils/permissions/PermissionResult.js'
 import { isOutputLineTruncated } from '../../utils/terminal.js'
 import { DESCRIPTION, PROMPT } from './prompt.js'
@@ -18,7 +18,7 @@ type InputSchema = ReturnType<typeof inputSchema>
 // The MCP client returns content blocks, while older transcripts can contain
 // a plain string. Check the fields read by the renderer without copying images.
 export const outputSchema = lazySchema(() =>
-  z.custom<NonNullable<MCPToolResult>>(value =>
+  z.custom<string | (TextBlockParam | ImageBlockParam)[]>(value =>
     typeof value === 'string' ||
     (Array.isArray(value) && value.every(block =>
       (block?.type === 'text' && typeof block.text === 'string') ||

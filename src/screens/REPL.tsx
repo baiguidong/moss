@@ -3643,7 +3643,7 @@ export function REPL({
     // (highlights, n/N) is just state. Esc/q/ctrl+c → transcript:exit
     // (ungated). Highlights clear on exit via the screen-change effect.
     if (input === '?') {
-      setTranscriptHelpOpen(open => !open);
+      setTranscriptHelpOpen((open: boolean) => !open);
       event.stopImmediatePropagation();
       return;
     }

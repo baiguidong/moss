@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
-import { outputSchema, MCPTool } from './MCPTool.js'
+import { outputSchema, MCPTool, type Output } from './MCPTool.js'
 
 test('terminal MCP results preserve strings, text and image blocks while rejecting malformed history', () => {
   const schema = outputSchema()
-  const blocks = [
+  const blocks: Output = [
     { type: 'text', text: 'done' },
     { type: 'image', source: { type: 'base64', media_type: 'image/png', data: 'abc' } },
   ]

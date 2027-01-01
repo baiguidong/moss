@@ -153,7 +153,7 @@ export function PermissionRequest(t0) {
   } else {
     t2 = $[4];
   }
-  useRegisterOverlay('permission-confirmation');
+  useRegisterOverlay('permission-confirmation', true);
   useKeybinding("app:interrupt", t1, t2);
   let t3;
   if ($[5] !== toolUseConfirm) {

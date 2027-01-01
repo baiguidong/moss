@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
-import type { Message } from '../types/message.js'
 import { canGenerateAwaySummary } from './useAwaySummary.js'
 
+type Message = Parameters<typeof canGenerateAwaySummary>[0][number]
 const turn = { type: 'user' } as Message
 const recap = { type: 'system', subtype: 'away_summary' } as Message
 

@@ -1185,11 +1185,14 @@ export function getMcpToolListStatus(
 ): Attachment[] {
   if (!isToolSearchEnabledOptimistic() || !isToolSearchToolAvailable(tools)) return []
   const failed = failedToolLists(clients)
-  const previous = messages.findLast(message =>
-    message.type === 'attachment' && message.attachment.type === 'mcp_tool_list_status',
-  )
-  const last = previous?.type === 'attachment' && previous.attachment.type === 'mcp_tool_list_status'
-    ? previous.attachment.failed : []
+  let last: string[] = []
+  for (let i = messages.length - 1; i >= 0; i--) {
+    const message = messages[i]!
+    if (message.type === 'attachment' && message.attachment.type === 'mcp_tool_list_status') {
+      last = message.attachment.failed
+      break
+    }
+  }
   if (last.length === failed.length && last.every((name, i) => name === failed[i])) return []
   return [{ type: 'mcp_tool_list_status', failed }]
 }
