@@ -308,7 +308,10 @@ import {
   restoreSessionStateFromLog,
   restoreWorktreeForResume,
 } from 'src/utils/sessionRestore.js'
-import { SandboxManager } from 'src/utils/sandbox/sandbox-adapter.js'
+import {
+  SandboxManager,
+  shouldAutoAllowSandboxNetwork,
+} from 'src/utils/sandbox/sandbox-adapter.js'
 import {
   headlessProfilerStartTurn,
   headlessProfilerCheckpoint,
@@ -720,7 +723,14 @@ export async function runHeadless(
     // requests to the SDK host via the can_use_tool control_request protocol.
     // This must happen after structuredIO is created so we can send requests.
     try {
-      await SandboxManager.initialize(structuredIO.createSandboxAskCallback())
+      await SandboxManager.initialize(
+        structuredIO.createSandboxAskCallback(() =>
+          shouldAutoAllowSandboxNetwork(
+            getAppState().toolPermissionContext.mode,
+            SandboxManager.isAutoAllowBashIfSandboxedEnabled(),
+          ),
+        ),
+      )
     } catch (err) {
       process.stderr.write(`\n❌ Sandbox Error: ${errorMessage(err)}\n`)
       gracefulShutdownSync(1, 'other')

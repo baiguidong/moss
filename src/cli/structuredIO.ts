@@ -677,11 +677,13 @@ export class StructuredIO {
    * tool name so that SDK hosts (VS Code, remote UI, etc.) can prompt the user
    * for network access without requiring a new protocol subtype.
    */
-  createSandboxAskCallback(): (hostPattern: {
-    host: string
-    port?: number
-  }) => Promise<boolean> {
+  createSandboxAskCallback(
+    shouldAutoAllow?: () => boolean,
+  ): (hostPattern: { host: string; port?: number }) => Promise<boolean> {
     return async (hostPattern): Promise<boolean> => {
+      if (shouldAutoAllow?.()) {
+        return true
+      }
       try {
         const result = await this.sendRequest<PermissionToolOutput>(
           {

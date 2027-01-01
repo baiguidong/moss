@@ -100,3 +100,10 @@ test('prepend during a fragmented message keeps the original input intact', asyn
   expect(messages[0]).toMatchObject({ type: 'user', message: { content: 'first' } })
   expect(messages[1]).toEqual(request)
 })
+
+test('auto-approved sandbox network requests do not ask the SDK host', async () => {
+  const io = new StructuredIO((async function* () {})())
+  const ask = io.createSandboxAskCallback(() => true)
+  await expect(ask({ host: 'api.example.test', port: 443 })).resolves.toBe(true)
+  expect(Reflect.get(io.outbound, 'queue')).toEqual([])
+})
