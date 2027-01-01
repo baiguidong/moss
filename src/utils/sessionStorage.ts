@@ -3520,6 +3520,28 @@ function walkChainBeforeParse(buf: Buffer): Buffer {
   // winning side.
   if (len - chainBytes < len >> 1) return buf
 
+  // A single parent walk misses parallel calls, their receipts and attached
+  // context. Keep candidate children in file order for the parsed recovery
+  // passes, which check the response and tool IDs before restoring them.
+  const toolRecords = [
+    '"type":"tool_use"', '"type":"tool_result"', '"type":"document"',
+    '"type":"hook_additional_context"',
+  ].map(key => Buffer.from(key))
+  for (let i = 0; i < msgIdx.length; i += 3) {
+    if (seen.has(i)) continue
+    const offset = msgIdx[i + 2]!
+    if (offset < 0) continue
+    const parent = uuidToSlot.get(buf.toString('latin1', offset, offset + UUID_LEN))
+    if (parent === undefined || !seen.has(parent)) continue
+    const start = msgIdx[i]!
+    const line = buf.subarray(start, msgIdx[i + 1]!)
+    if (!toolRecords.some(key => line.includes(key))) continue
+    seen.add(i)
+    chain.add(start)
+    chainBytes += line.length
+  }
+  if (len - chainBytes < len >> 1) return buf
+
   // Merge chain entries with metadata in original file order. Both msgIdx and
   // metaRanges are already sorted by offset; interleave them into subarray
   // views and concat once.

@@ -495,6 +495,37 @@ it('reconnects a cyclic parent to an earlier turn without repeating a message', 
   expect(restoreChain([isolated], isolated)).toEqual({ chain: [isolated], incomplete: true })
 })
 
+it('preserves parallel tool branches and their context during large transcript prefiltering', async () => {
+  const sessionId = randomUUID()
+  const file = join(baseDir, sessionId + '.jsonl')
+  const root = transcriptEntry(1)
+  const call = (id: string, parent: string) => ({
+    ...transcriptEntry(2, parent), type: 'assistant',
+    message: { id: 'same-response', role: 'assistant', content: [{ type: 'tool_use', id, name: 'Read', input: {} }] },
+  })
+  const a = call('a', root.uuid)
+  const b = call('b', a.uuid)
+  const result = (id: string, parent: string) => ({
+    ...transcriptEntry(3, parent), type: 'user',
+    message: { role: 'user', content: [{ type: 'tool_result', tool_use_id: id, content: id }] },
+  })
+  const rb = result('b', b.uuid)
+  const context = {
+    ...transcriptEntry(4, rb.uuid), type: 'attachment',
+    attachment: { type: 'hook_additional_context', hookEvent: 'PostToolUse', toolUseID: 'b', content: ['saved'] },
+  }
+  const ra = result('a', a.uuid)
+  const unrelated = { ...transcriptEntry(5, root.uuid), padding: 'x'.repeat(6 * 1024 * 1024) }
+  const leaf = transcriptEntry(6, ra.uuid)
+  const rows = [root, a, b, rb, context, ra, unrelated, leaf]
+  writeFileSync(file, rows.map(({ parentUuid, isSidechain, ...message }) =>
+    JSON.stringify({ parentUuid, isSidechain, ...message, sessionId })).join('\n') + '\n')
+  const { messages } = await loadTranscriptFile(file)
+  expect(messages.has(unrelated.uuid)).toBe(false)
+  expect(buildConversationChain(messages, messages.get(leaf.uuid)!).map(m => m.uuid))
+    .toEqual([root, a, b, rb, context, ra, leaf].map(m => m.uuid))
+})
+
 it('keeps timestamp candidates when prefiltering a large transcript encounters a missing parent', async () => {
   const sessionId = randomUUID()
   const file = join(baseDir, sessionId + '.jsonl')
