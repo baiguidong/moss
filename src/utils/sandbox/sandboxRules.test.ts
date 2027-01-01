@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { parsePermissionRuleWithWildcard, permissionRuleValueFromString } from '../permissions/permissionRuleParser.js'
 import { getInitialSettings } from '../settings/settings.js'
 import { resetSettingsCache } from '../settings/settingsCache.js'
+import { getAllowedSettingSources, setAllowedSettingSources } from '../../bootstrap/state.js'
 import { convertToSandboxRuntimeConfig } from './sandbox-adapter.js'
 
 test('sandbox domain rules normalize a final DNS dot without broadening matches', () => {
@@ -22,6 +23,31 @@ test('sandbox forwards explicitly allowed macOS Mach services', () => {
   const allowMachLookup = ['com.example.fixture']
   const config = convertToSandboxRuntimeConfig({ sandbox: { network: { allowMachLookup } } })
   expect(config.network.allowMachLookup).toEqual(allowMachLookup)
+})
+
+test('sandbox filesystem rules come only from enabled settings sources', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'moss-sandbox-sources-'))
+  const previous = process.env.MOSS_CONFIG_DIR
+  const sources = getAllowedSettingSources()
+  try {
+    process.env.MOSS_CONFIG_DIR = root
+    const target = join(root, 'user-only')
+    await writeFile(join(root, 'settings.json'), JSON.stringify({
+      sandbox: { filesystem: { denyRead: [target], allowWrite: [target] } },
+    }))
+    setAllowedSettingSources(['projectSettings'])
+    resetSettingsCache()
+    const { filesystem } = convertToSandboxRuntimeConfig(getInitialSettings())
+    expect(filesystem.denyRead).not.toContain(target)
+    expect(filesystem.allowWrite).not.toContain(target)
+    expect(filesystem.denyWrite).toContain(join(root, 'settings.json'))
+  } finally {
+    if (previous === undefined) delete process.env.MOSS_CONFIG_DIR
+    else process.env.MOSS_CONFIG_DIR = previous
+    setAllowedSettingSources(sources)
+    resetSettingsCache()
+    await rm(root, { recursive: true, force: true })
+  }
 })
 
 test('Windows sandbox paths retain UNC separators without changing tool-wide rules', () => {

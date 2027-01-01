@@ -35,7 +35,7 @@ import { logForDebugging } from '../debug.js'
 import { expandPath } from '../path.js'
 import { getPlatform, type Platform } from '../platform.js'
 import { settingsChangeDetector } from '../settings/changeDetector.js'
-import { SETTING_SOURCES, type SettingSource } from '../settings/constants.js'
+import { getEnabledSettingSources, SETTING_SOURCES, type SettingSource } from '../settings/constants.js'
 import { getManagedSettingsDropInDir } from '../settings/managedPath.js'
 import {
   getInitialSettings,
@@ -290,7 +290,7 @@ export function convertToSandboxRuntimeConfig(
   // Iterate through each settings source to resolve paths correctly
   // Path patterns like `/foo` are relative to the settings file directory,
   // so we need to know which source each rule came from
-  for (const source of SETTING_SOURCES) {
+  for (const source of getEnabledSettingSources()) {
     const sourceSettings = getSettingsForSource(source)
 
     // Extract filesystem paths from permission rules
