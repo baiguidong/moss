@@ -1,5 +1,9 @@
 import { feature } from 'bun:bundle'
 import { reviewAppToolCall } from './appToolReview.js'
+import { getCwd } from '../../utils/cwd.js'
+import { findCanonicalGitRoot } from '../../utils/git.js'
+import { getCurrentWorktreeSession } from '../../utils/worktree.js'
+import { checkWorktreeTarget } from '../../utils/worktreeIsolation.js'
 import { captureFilePermissionTarget } from './filePermissionTarget.js'
 import type {
   ContentBlockParam,
@@ -1277,7 +1281,20 @@ async function checkPermissionsAndCallTool(
     callInput = processedInput
   }
   try {
-    const result = await reviewAppToolCall(tool, callInput, { ...toolUseContext, toolUseId: toolUseID }, canUseTool, assistantMessage, (reviewedInput, reviewed) => {
+    const result = await reviewAppToolCall(tool, callInput, { ...toolUseContext, toolUseId: toolUseID }, canUseTool, assistantMessage, async (reviewedInput, reviewed) => {
+      // Check the final input, including changes from hooks and approvals.
+      if (tool.name === BASH_TOOL_NAME || tool.name === FILE_EDIT_TOOL_NAME ||
+          tool.name === FILE_WRITE_TOOL_NAME || tool.name === NOTEBOOK_EDIT_TOOL_NAME) {
+        const worker = toolUseContext.getAppState().toolPermissionContext.workingDirectoriesOverride?.[0]
+        const root = worker ?? getCurrentWorktreeSession()?.worktreePath
+        const shared = root && findCanonicalGitRoot(root)
+        if (root && shared && root !== shared) {
+          const input = reviewedInput as { command: string; file_path: string; notebook_path: string }
+          await checkWorktreeTarget(root, shared, getCwd(), tool.name === BASH_TOOL_NAME
+            ? { command: input.command }
+            : { file: tool.name === NOTEBOOK_EDIT_TOOL_NAME ? input.notebook_path : input.file_path })
+        }
+      }
       verifyFileTarget?.((reviewedInput as { file_path: string }).file_path)
       return tool.call(
         reviewedInput,
