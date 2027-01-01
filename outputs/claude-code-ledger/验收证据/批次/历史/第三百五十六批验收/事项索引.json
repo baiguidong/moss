@@ -1,0 +1,31 @@
+{
+  "batch": 356,
+  "version": "2.1.94",
+  "items": [
+    {"id": "CC-94-1d695b1a77", "status": "范围外", "evidence": "../../../范围外/macOS/CC-94-1d695b1a77/验收记录.md"},
+    {"id": "CC-94-4e46a6d349", "status": "样本一致", "evidence": "../../../样本一致/macOS/CC-94-4e46a6d349/验收记录.md"},
+    {"id": "CC-94-9a984afc4a", "status": "已迁移", "evidence": "../../../已迁移/macOS/CC-94-9a984afc4a/验收记录.md"},
+    {"id": "CC-94-6127d616f3", "status": "范围外"},
+    {"id": "CC-94-2be1c89dd6", "status": "已迁移", "evidence": "../../../已迁移/macOS/CC-94-2be1c89dd6/验收记录.md"},
+    {"id": "CC-94-5ae8963a7f", "status": "范围外"},
+    {"id": "CC-94-2cd886ba8c", "status": "样本一致"},
+    {"id": "CC-94-02f219a072", "status": "范围外"},
+    {"id": "CC-94-a232375265", "status": "范围外"},
+    {"id": "CC-94-d5cfd36b01", "status": "范围外"},
+    {"id": "CC-94-7bfc163648", "status": "范围外"},
+    {"id": "CC-94-a01e8bb03e", "status": "环境受限"},
+    {"id": "CC-94-dcd1304093", "status": "部分覆盖"},
+    {"id": "CC-94-57c81fe2a1", "status": "部分覆盖"},
+    {"id": "CC-94-846aa97c9e", "status": "环境受限"},
+    {"id": "CC-94-48cbb1597f", "status": "环境受限"},
+    {"id": "CC-94-c4a063f7a0", "status": "已迁移", "evidence": "../../../已迁移/macOS/CC-94-c4a063f7a0/验收记录.md"},
+    {"id": "CC-94-e74bae5539", "status": "环境受限"},
+    {"id": "CC-94-d8d352c609", "status": "范围外"},
+    {"id": "CC-94-8f984d5600", "status": "已迁移"},
+    {"id": "CC-94-63af4881d3", "status": "已迁移", "evidence": "../../../已迁移/macOS/CC-94-63af4881d3/验收记录.md"},
+    {"id": "CC-94-1c1be706e4", "status": "已迁移"},
+    {"id": "CC-94-665c54b6eb", "status": "范围外"},
+    {"id": "CC-94-4bd38c45b0", "status": "范围外"},
+    {"id": "CC-94-999df94004", "status": "范围外"}
+  ]
+}
