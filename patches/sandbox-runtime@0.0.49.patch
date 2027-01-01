@@ -33,6 +33,20 @@ index 3381073..016fd74 100644
      // If no proxy ports provided, return minimal env vars
      if (!httpProxyPort && !socksProxyPort) {
          return envVars;
+@@ -409,1 +408,12 @@
+-    const regex = new RegExp(globToRegex(normalizedPattern));
++    // A bracketed route can be a real directory as well as a valid class.
++    // Treat an invalid range literally without dropping the rest of the glob.
++    const source = globToRegex(normalizedPattern);
++    const withRoutes = source.replace(/\[[^\]/]*\]/g, part => {
++        const escaped = '\\' + part.slice(0, -1) + '\\]';
++        try {
++            new RegExp(part);
++            return '(?:' + part + '|' + escaped + ')';
++        }
++        catch { return escaped; }
++    });
++    const regex = new RegExp(withRoutes);
 diff --git a/dist/sandbox/macos-sandbox-utils.js b/dist/sandbox/macos-sandbox-utils.js
 --- a/dist/sandbox/macos-sandbox-utils.js
 +++ b/dist/sandbox/macos-sandbox-utils.js

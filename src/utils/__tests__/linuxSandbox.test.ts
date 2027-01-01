@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
-import { mkdirSync, mkdtempSync, realpathSync, rmSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { expandGlobPattern } from '@anthropic-ai/sandbox-runtime/dist/sandbox/sandbox-utils.js'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { tryParseShellCommand } from '../bash/shellQuote.js'
@@ -7,6 +8,22 @@ import {
   cleanupBwrapMountPoints,
   wrapCommandWithSandboxLinux,
 } from '@anthropic-ai/sandbox-runtime/dist/sandbox/linux-sandbox-utils.js'
+
+test.skipIf(process.platform === 'win32')('Linux read globs preserve bracketed route names and valid character classes', () => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'linux-routes-')))
+  try {
+    for (const name of ['a', 'b', 'c', '[ab]', '[user-id]']) {
+      mkdirSync(join(root, name))
+      writeFileSync(join(root, name, 'key'), 'fixture')
+    }
+    const paths = (name: string) => expandGlobPattern(join(root, name, '*')).sort()
+    expect(paths('[user-id]')).toEqual([join(root, '[user-id]', 'key')])
+    expect(paths('[ab]')).toEqual(['[ab]', 'a', 'b'].map(name => join(root, name, 'key')))
+    expect(paths('[a-b]')).toEqual(['a', 'b'].map(name => join(root, name, 'key')))
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
 
 function lastArgument(command: string) {
   const parsed = tryParseShellCommand(command)
