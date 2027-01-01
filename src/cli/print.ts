@@ -510,20 +510,24 @@ export function joinPromptValues(values: PromptValue[]): PromptValue {
   return joined
 }
 
-/**
- * Whether `next` can be batched into the same ask() call as `head`. Only
- * prompt-mode commands batch, and only when the workload tag matches (so the
- * combined turn is attributed correctly) and the isMeta flag matches (so a
- * proactive tick can't merge into a user prompt and lose its hidden-in-
- * transcript marking when the head is spread over the merged command).
- */
+function isTaskCompletion(command: QueuedCommand): boolean {
+  return command.mode === 'task-notification' &&
+    typeof command.value === 'string' &&
+    /<status>(?:completed|failed|killed|stopped)<\/status>/.test(command.value)
+}
+
+// Match attribution and visibility. Never mix task results with user input,
+// progress events, or an outstanding permission request.
 export function canBatchWith(
   head: QueuedCommand,
   next: QueuedCommand | undefined,
 ): boolean {
   return (
     next !== undefined &&
-    next.mode === 'prompt' &&
+    next.mode === head.mode &&
+    (head.mode === 'prompt' || (isTaskCompletion(head) && isTaskCompletion(next))) &&
+    next.sessionId === head.sessionId &&
+    next.agentId === head.agentId &&
     next.interruptedBeforeStart === head.interruptedBeforeStart &&
     next.workload === head.workload &&
     next.isMeta === head.isMeta
@@ -1922,11 +1926,9 @@ function runHeadlessStreaming(
             )
           }
 
-          // Non-prompt commands (task-notification, orphaned-permission) carry
-          // side effects or orphanedPermission state, so they process singly.
-          // Prompt commands greedily collect followers with matching workload.
+          // Only consume entries already waiting on the same thread.
           const batch: QueuedCommand[] = [command]
-          if (command.mode === 'prompt') {
+          if (command.mode === 'prompt' || command.mode === 'task-notification') {
             while (canBatchWith(command, peek(isMainThread))) {
               batch.push(dequeue(isMainThread)!)
             }
@@ -1944,7 +1946,7 @@ function runHeadlessStreaming(
           // the batch) via its messagesToAck path. Emit replays here for the
           // rest so consumers that track per-uuid delivery see an ack for every message they sent,
           // not just the one that survived the merge.
-          if (options.replayUserMessages && batch.length > 1) {
+          if (options.replayUserMessages && command.mode === 'prompt' && batch.length > 1) {
             for (const c of batch) {
               if (c.uuid && c.uuid !== command.uuid) {
                 output.enqueue({
@@ -1981,9 +1983,10 @@ function runHeadlessStreaming(
           // to ask() so the model sees the agent result and can act on it.
           // This matches TUI behavior where useQueueProcessor always feeds
           // notifications to the model regardless of coordinator mode.
-          if (command.mode === 'task-notification') {
+          for (const entry of batch) {
+            if (entry.mode !== 'task-notification') continue
             const notificationText =
-              typeof command.value === 'string' ? command.value : ''
+              typeof entry.value === 'string' ? entry.value : ''
             // Parse the XML-formatted notification
             const taskIdMatch = notificationText.match(
               /<task-id>([^<]+)<\/task-id>/,

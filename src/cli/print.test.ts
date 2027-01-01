@@ -511,3 +511,18 @@ test('a stopped prompt stays separate from new input after a pending model chang
   expect(canBatchWith(next, stopped)).toBe(false)
   expect(canBatchWith(next, { ...next })).toBe(true)
 })
+
+test('only matching terminal task notifications share a model request', () => {
+  const done = { mode: 'task-notification' as const, value: '<status>completed</status>' }
+  const prompt = { mode: 'prompt' as const, value: 'next' }
+  for (const status of ['completed', 'failed', 'killed', 'stopped']) {
+    expect(canBatchWith(done, { ...done, value: '<status>' + status + '</status>' })).toBe(true)
+  }
+  expect(canBatchWith(done, prompt)).toBe(false)
+  expect(canBatchWith(prompt, done)).toBe(false)
+  expect(canBatchWith(done, { ...done, value: '<progress>part</progress>' })).toBe(false)
+  expect(canBatchWith({ ...done, value: 'pending' }, done)).toBe(false)
+  expect(canBatchWith(done, { ...done, workload: 'other' })).toBe(false)
+  expect(canBatchWith(done, { ...done, isMeta: true })).toBe(false)
+  expect(canBatchWith(done, undefined)).toBe(false)
+})
