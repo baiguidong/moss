@@ -4,6 +4,7 @@ import type React from 'react'
 import type { PermissionResult } from '../entrypoints/agentSdkTypes.js'
 import type { Key } from '../ink.js'
 import type { PastedContent } from '../utils/config.js'
+import type { KillRingEdit } from '../utils/Cursor.js'
 import type { ImageDimensions } from '../utils/imageResizer.js'
 import type { TextHighlight } from '../utils/textHighlighting.js'
 import type { AgentId, SessionId } from './ids.js'
@@ -74,7 +75,7 @@ export type BaseTextInputProps = {
   /**
    * Function to call when value updates.
    */
-  readonly onChange: (value: string) => void
+  readonly onChange: (value: string, edit?: KillRingEdit) => void
 
   /**
    * Function to call when `Enter` is pressed, where first argument is a value of the input.

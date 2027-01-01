@@ -1,6 +1,9 @@
 import { expect, test } from 'bun:test'
 import { executeOperatorFind } from '../vim/operators.js'
-import { Cursor } from './Cursor.js'
+import {
+  clearKillRing, Cursor, getKillRingEdit, pushToKillRing, recordYank,
+  resetKillAccumulation, yankPop,
+} from './Cursor.js'
 
 const paste = '[Pasted text #1 +200 lines]'
 const text = 'left ' + paste + ' right'
@@ -14,6 +17,38 @@ test('arrow keys cross a whole paste and word deletion keeps the paste intact', 
   expect(before.deleteWordAfter().text).toBe('left  right')
   expect(Cursor.fromText('[Pasted text #2]', 80).right().offset).toBe(16)
   expect(Cursor.fromText('[ordinary]', 80).right().offset).toBe(1)
+})
+
+test('backspace before a picture deletes the preceding grapheme and Delete removes the picture', () => {
+  const chip = '[Image #1]'
+  for (const prefix of ['', 'L', '👍']) {
+    const cursor = Cursor.fromText(prefix + chip, 80, prefix.length)
+    expect((cursor.deleteTokenBefore() ?? cursor.backspace()).text).toBe(chip)
+    expect(cursor.del().text).toBe(prefix)
+    const after = cursor.right()
+    expect((after.deleteTokenBefore() ?? after.backspace()).text).toBe(prefix)
+  }
+})
+
+test('yanking identical placeholders identifies the original cut, even when cycling', () => {
+  clearKillRing()
+  try {
+    pushToKillRing('[Image #1]')
+    const first = getKillRingEdit()!
+    expect(first.action).toBe('cut')
+    resetKillAccumulation()
+    pushToKillRing('[Image #1]')
+    const second = getKillRingEdit()!
+    expect(second.entry).not.toBe(first.entry)
+    resetKillAccumulation()
+    recordYank(0, second.entry.text.length)
+    expect(getKillRingEdit()!.entry).toBe(second.entry)
+    yankPop()
+    expect(getKillRingEdit()!.action).toBe('yank')
+    expect(getKillRingEdit()!.entry).toBe(first.entry)
+  } finally {
+    clearKillRing()
+  }
 })
 
 test('deletions starting inside a paste include the entire placeholder in the cut', () => {

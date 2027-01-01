@@ -11,7 +11,9 @@ import type {
 } from '../types/textInputTypes.js'
 import {
   Cursor,
+  getKillRingEdit,
   getLastKill,
+  type KillRingEdit,
   pushToKillRing,
   recordYank,
   resetKillAccumulation,
@@ -38,7 +40,7 @@ function mapInput(input_map: Array<[string, InputHandler]>): InputMapper {
 
 export type UseTextInputProps = {
   value: string
-  onChange: (value: string) => void
+  onChange: (value: string, edit?: KillRingEdit) => void
   onSubmit?: (value: string) => void
   onExit?: () => void
   onExitMessage?: (show: boolean, key?: string) => void
@@ -474,7 +476,9 @@ export function useTextInput({
     if (nextCursor) {
       if (!cursor.equals(nextCursor)) {
         if (cursor.text !== nextCursor.text) {
-          onChange(nextCursor.text)
+          const edit = getKillRingEdit()
+          if (edit) onChange(nextCursor.text, edit)
+          else onChange(nextCursor.text)
         }
         setOffset(nextCursor.offset)
       }

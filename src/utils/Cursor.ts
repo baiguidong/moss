@@ -14,7 +14,8 @@ import {
  * other key. Alt+Y cycles through previous kills after a yank.
  */
 const KILL_RING_MAX_SIZE = 10
-let killRing: string[] = []
+type KillEntry = { text: string }
+let killRing: KillEntry[] = []
 let killRingIndex = 0
 let lastActionWasKill = false
 
@@ -31,13 +32,13 @@ export function pushToKillRing(
     if (lastActionWasKill && killRing.length > 0) {
       // Accumulate with the most recent kill
       if (direction === 'prepend') {
-        killRing[0] = text + killRing[0]
+        killRing[0]!.text = text + killRing[0]!.text
       } else {
-        killRing[0] = killRing[0] + text
+        killRing[0]!.text += text
       }
     } else {
       // Add new entry to front of ring
-      killRing.unshift(text)
+      killRing.unshift({ text })
       if (killRing.length > KILL_RING_MAX_SIZE) {
         killRing.pop()
       }
@@ -49,14 +50,22 @@ export function pushToKillRing(
 }
 
 export function getLastKill(): string {
-  return killRing[0] ?? ''
+  return killRing[0]?.text ?? ''
+}
+
+export type KillRingEdit = { action: 'cut' | 'yank'; entry: Readonly<KillEntry> }
+
+export function getKillRingEdit(): KillRingEdit | undefined {
+  const entry = killRing[lastActionWasYank ? killRingIndex : 0]
+  if (!entry || (!lastActionWasKill && !lastActionWasYank)) return undefined
+  return { action: lastActionWasYank ? 'yank' : 'cut', entry }
 }
 
 export function getKillRingItem(index: number): string {
   if (killRing.length === 0) return ''
   const normalizedIndex =
     ((index % killRing.length) + killRing.length) % killRing.length
-  return killRing[normalizedIndex] ?? ''
+  return killRing[normalizedIndex]?.text ?? ''
 }
 
 export function getKillRingSize(): number {
@@ -98,7 +107,7 @@ export function yankPop(): {
   }
   // Cycle to next item in kill ring
   killRingIndex = (killRingIndex + 1) % killRing.length
-  const text = killRing[killRingIndex] ?? ''
+  const text = killRing[killRingIndex]?.text ?? ''
   return { text, start: lastYankStart, length: lastYankLength }
 }
 
@@ -941,8 +950,9 @@ export class Cursor {
    * Only triggers when cursor is at end of token (followed by whitespace or EOL).
    */
   deleteTokenBefore(): Cursor | null {
-    // Cursor at chip.start is the "selected" state — backspace deletes the
-    // chip forward, not the char before it.
+    // Backspace before an image edits the preceding character. Delete
+    // still removes the image to the right as a single unit.
+    if (this.text.startsWith('[Image #', this.offset)) return null
     const chipAfter = this.placeholderStartingAt(this.offset)
     if (chipAfter) {
       const end =

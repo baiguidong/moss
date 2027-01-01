@@ -48,7 +48,8 @@ import type { Message } from '../../types/message.js';
 import type { BaseTextInputProps, PromptInputMode, VimMode } from '../../types/textInputTypes.js';
 import { isAgentSwarmsEnabled } from '../../utils/agentSwarmsEnabled.js';
 import { count } from '../../utils/array.js';
-import { Cursor } from '../../utils/Cursor.js';
+import { Cursor, type KillRingEdit } from '../../utils/Cursor.js';
+import { getSessionId } from '../../bootstrap/state.js';
 import { getGlobalConfig, type PastedContent, saveGlobalConfig } from '../../utils/config.js';
 import { logForDebugging } from '../../utils/debug.js';
 import { parseDirectMemberMessage, sendDirectMemberMessage } from '../../utils/directMemberMessage.js';
@@ -538,8 +539,7 @@ function PromptInput({
   const combinedHighlights = useMemo((): TextHighlight[] => {
     const highlights: TextHighlight[] = [];
 
-    // Invert the [Image #N] chip when the cursor is at chip.start (the
-    // "selected" state) so backspace-to-delete is visually obvious.
+    // Highlight the image under the cursor for forward deletion.
     for (const ref of imageRefPositions) {
       if (cursorOffset === ref.start) {
         highlights.push({
@@ -697,7 +697,23 @@ function PromptInput({
     submitCount,
     viewingAgentName
   });
-  const onChange = useCallback((value: string) => {
+  // Scope cut images to this input. The kill ring itself is shared by all fields.
+  const cutImages = useRef(new WeakMap<object, { session: string; images: Record<number, PastedContent> }>());
+  const onChange = useCallback((value: string, edit?: KillRingEdit) => {
+    if (edit) {
+      const session = getSessionId();
+      const saved = cutImages.current.get(edit.entry);
+      if (edit.action === 'cut') {
+        const images = saved?.session === session ? saved.images : {};
+        for (const ref of parseReferences(edit.entry.text)) {
+          const image = pastedContents[ref.id];
+          if (ref.match.startsWith('[Image') && image?.type === 'image') images[ref.id] = image;
+        }
+        if (Object.keys(images).length) cutImages.current.set(edit.entry, { session, images });
+      } else if (saved?.session === session) {
+        setPastedContents(prev => ({ ...saved.images, ...prev }));
+      }
+    }
     if (value === '?') {
       logEvent('tengu_help_toggled', {});
       setHelpOpen(v => !v);
@@ -744,7 +760,7 @@ function PromptInput({
       footerSelection: null
     });
     trackAndSetInput(processedValue);
-  }, [trackAndSetInput, onModeChange, input, cursorOffset, pushToBuffer, pastedContents, dismissStashHint, setAppState]);
+  }, [trackAndSetInput, onModeChange, input, cursorOffset, pushToBuffer, pastedContents, dismissStashHint, setAppState, setPastedContents]);
   const {
     resetHistory,
     onHistoryUp,
