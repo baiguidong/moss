@@ -15,7 +15,7 @@ import { ScrollChromeContext } from './FullscreenLayout.js';
 const HEADROOM = 3;
 import { logForDebugging } from '../utils/debug.js';
 import { sleep } from '../utils/sleep.js';
-import { renderableSearchText } from '../utils/transcriptSearch.js';
+import { nextTranscriptOccurrence, renderableSearchText } from '../utils/transcriptSearch.js';
 import { isNavigableMessage, type MessageActionsNav, type MessageActionsState, type NavigableMessage, stripSystemReminders, toolCallOf } from './messageActions.js';
 
 // Fallback extractor: lower + cache here for callers without the
@@ -666,8 +666,8 @@ export function VirtualMessageList({
     const {
       positions
     } = elementPositions.current;
-    const newOrd = st.screenOrd + delta;
-    if (newOrd >= 0 && newOrd < positions.length) {
+    const newOrd = nextTranscriptOccurrence(st.screenOrd, delta, positions.length, matches.length);
+    if (newOrd !== null) {
       st.screenOrd = newOrd;
       highlight(newOrd); // updates badge internally
       startPtrRef.current = -1;

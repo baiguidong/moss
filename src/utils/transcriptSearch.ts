@@ -16,6 +16,20 @@ const RENDERED_AS_SENTINEL = new Set([
 
 const searchTextCache = new WeakMap<RenderableMessage, string>()
 
+// A single matching message can contain many rendered hits. Cycle those
+// locally so the all-phantom guard never mistakes the wrap for a failed scan.
+export function nextTranscriptOccurrence(
+  current: number,
+  direction: 1 | -1,
+  renderedHits: number,
+  matchingMessages: number,
+): number | null {
+  if (!renderedHits) return null
+  const next = current + direction
+  if (matchingMessages === 1) return (next + renderedHits) % renderedHits
+  return next >= 0 && next < renderedHits ? next : null
+}
+
 /** Flatten a RenderableMessage to lowercased searchable text. WeakMap-
  *  cached — messages are append-only and immutable so a hit is always
  *  valid. Lowercased at cache time: the only caller immediately
