@@ -10,6 +10,7 @@ import { logEvent } from '../services/analytics/index.js';
 import type { HistoryEntry } from '../utils/config.js';
 import { formatRelativeTimeAgo, truncateToWidth } from '../utils/format.js';
 import { FuzzyPicker } from './design-system/FuzzyPicker.js';
+import { filterHistory, historySearchKey } from './historySearch.js';
 type Props = {
   initialQuery?: string;
   onSelect: (entry: HistoryEntry) => void;
@@ -21,6 +22,7 @@ type Item = {
   entry: TimestampedHistoryEntry;
   display: string;
   lower: string;
+  normalized: string;
   firstLine: string;
   age: string;
 };
@@ -51,7 +53,7 @@ export function HistorySearchDialog({
         loaded.push({
           entry,
           display,
-          lower: display.toLowerCase(),
+          ...historySearchKey(display),
           firstLine: nl === -1 ? display : display.slice(0, nl),
           age: age + ' '.repeat(Math.max(0, AGE_WIDTH - stringWidth(age)))
         });
@@ -64,18 +66,7 @@ export function HistorySearchDialog({
   }, []);
   const filtered = useMemo(() => {
     if (!items) return [];
-    const q = query.trim().toLowerCase();
-    if (!q) return items;
-    const exact: Item[] = [];
-    const fuzzy: Item[] = [];
-    for (const item of items) {
-      if (item.lower.includes(q)) {
-        exact.push(item);
-      } else if (isSubsequence(item.lower, q)) {
-        fuzzy.push(item);
-      }
-    }
-    return exact.concat(fuzzy);
+    return filterHistory(items, query);
   }, [items, query]);
   const previewOnRight = columns >= 100;
   const listWidth = previewOnRight ? Math.floor((columns - 6) * 0.5) : columns - 6;
@@ -107,11 +98,4 @@ export function HistorySearchDialog({
             {more > 0 && <Text dimColor>{`… +${more} more lines`}</Text>}
           </Box>;
   }} />;
-}
-function isSubsequence(text: string, query: string): boolean {
-  let j = 0;
-  for (let i = 0; i < text.length && j < query.length; i++) {
-    if (text[i] === query[j]) j++;
-  }
-  return j === query.length;
 }
