@@ -7,6 +7,7 @@ import * as cwd from './cwd.js'
 import type { ToolUseContext } from '../Tool.js'
 import { executePreToolHooks, executePostToolHooks, executeUserPromptSubmitHooks } from './hooks.js'
 import * as agents from './hooks/execAgentHook.js'
+import * as prompts from './hooks/execPromptHook.js'
 import { checkForAsyncHookResponses } from './hooks/AsyncHookRegistry.js'
 import * as config from './hooks/hooksConfigSnapshot.js'
 
@@ -185,6 +186,32 @@ test('agent hooks run for tool and prompt events without a transcript', async ()
     expect(result.blockingError).toBeUndefined()
   }
   expect(agent).toHaveBeenCalledTimes(3)
+})
+
+test('verifiers skip prompt hooks but still honor command hooks', async () => {
+  const hook = { type: 'prompt' as const, prompt: 'check the read' }
+  const guard = { type: 'command' as const, shell: 'bash' as const, command: 'echo guard >&2; exit 2' }
+  using snapshot = spyOn(config, 'getHooksConfigFromSnapshot').mockReturnValue({
+    PreToolUse: [{ matcher: 'Read', hooks: [hook, guard] }],
+    PostToolUse: [{ matcher: 'Read', hooks: [hook] }],
+  })
+  using enabled = spyOn(config, 'shouldDisableAllHooksIncludingManaged').mockReturnValue(false)
+  using headless = spyOn(state, 'getIsNonInteractiveSession').mockReturnValue(true)
+  using prompt = spyOn(prompts, 'execPromptHook').mockResolvedValue({ hook, outcome: 'success' })
+  for (const actor of [{}, { agentId: 'worker' }, { agentId: 'verifier', isHookAgent: true }]) {
+    const context = {
+      ...actor,
+      getAppState: () => ({ sessionHooks: new Map() }),
+      options: {},
+      abortController: new AbortController(),
+    } as unknown as ToolUseContext
+    prompt.mockClear()
+    const results = []
+    for await (const result of executePreToolHooks('Read', 'call', {}, context)) results.push(result)
+    expect(results.some(r => r.blockingError?.blockingError.includes('guard'))).toBe(true)
+    for await (const result of executePostToolHooks('Read', 'call', {}, 'result', context)) results.push(result)
+    expect(prompt).toHaveBeenCalledTimes('isHookAgent' in actor ? 0 : 2)
+  }
 })
 
 test('async hooks deliver single and multiline responses once, including after an async header', async () => {

@@ -2018,7 +2018,10 @@ async function* executeHooks({
     }
   }
   if (toolUseContext?.isHookAgent) {
-    matchingHooks = matchingHooks.filter(({ hook }) => hook.type !== 'agent')
+    // A verifier's own tool calls must not start another model-based check.
+    matchingHooks = matchingHooks.filter(
+      ({ hook }) => hook.type !== 'agent' && hook.type !== 'prompt',
+    )
   }
   if (matchingHooks.length === 0) {
     return
