@@ -103,6 +103,12 @@ function canApplyToChangedFile(contents: string, match: string | null, replaceAl
   return first !== -1 && (replaceAll || contents.indexOf(match, first + match.length) === -1)
 }
 
+function hasMultipleMatches(contents: string, match: string | null): boolean {
+  if (!match) return false
+  const first = contents.indexOf(match)
+  return first !== -1 && contents.indexOf(match, first + match.length) !== -1
+}
+
 export const FileEditTool = buildTool({
   name: FILE_EDIT_TOOL_NAME,
   searchHint: 'modify file contents in place',
@@ -298,9 +304,9 @@ export const FileEditTool = buildTool({
 
     const file = fileContent
     const actualOldString = findActualString(file, old_string)
-    if (getFileModificationTime(fullFilePath) > readTimestamp.timestamp &&
-        !coversCurrentFile(readTimestamp, file) &&
-        !canApplyToChangedFile(file, actualOldString, replace_all)) {
+    if (!coversCurrentFile(readTimestamp, file) &&
+        !canApplyToChangedFile(file, actualOldString, replace_all) &&
+        (!hasMultipleMatches(file, actualOldString) || getFileModificationTime(fullFilePath) > readTimestamp.timestamp)) {
       return { result: false, behavior: 'ask', message: FILE_UNEXPECTEDLY_MODIFIED_ERROR, errorCode: 7 }
     }
     if (!actualOldString) {
@@ -436,14 +442,16 @@ export const FileEditTool = buildTool({
         if (!lastRead || lastRead.isPartialView) throw new Error(FILE_UNEXPECTEDLY_MODIFIED_ERROR)
         const matchesRead = coversCurrentFile(lastRead, originalFileContents)
         contentNotInModelContext = Boolean(lastRead.contentNotInModelContext) || !matchesRead
-        if (!matchesRead && getFileModificationTime(absoluteFilePath) > lastRead.timestamp) {
+        const invalidTarget = existingFileEditError(absoluteFilePath, originalFileContents, old_string)
+        if (invalidTarget) throw new Error(invalidTarget.message)
+        if (!matchesRead &&
+            (!hasMultipleMatches(originalFileContents, match) ||
+             getFileModificationTime(absoluteFilePath) > lastRead.timestamp)) {
           if (!canApplyToChangedFile(originalFileContents, match, replace_all)) {
             throw new Error(FILE_UNEXPECTEDLY_MODIFIED_ERROR)
           }
           staleRecovered = true
         }
-        const invalidTarget = existingFileEditError(absoluteFilePath, originalFileContents, old_string)
-        if (invalidTarget) throw new Error(invalidTarget.message)
       }
       const actualOldString = match ?? old_string
 

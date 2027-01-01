@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, readFile, rm, utimes, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { getEmptyToolPermissionContext, type ToolUseContext } from '../../Tool.js'
@@ -61,6 +61,31 @@ test('Edit rechecks file contents and notebook type when it applies the edit', a
     const notebook = await prepare('example.ipynb', '{"cells":[]}', '{"cells":[]}', 'cells')
     await expect(notebook.edit()).rejects.toThrow('Use the NotebookEdit')
     expect(await readFile(notebook.file, 'utf8')).toBe('{"cells":[]}')
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
+test('Edit rejects or recovers external content changes when mtime is unchanged', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'moss-edit-same-mtime-'))
+  const file = join(root, 'example.txt')
+  const ctx = {
+    readFileState: createFileStateCacheWithSizeLimit(10),
+    getAppState: () => ({ toolPermissionContext: getEmptyToolPermissionContext() }),
+  } as ToolUseContext
+  const readTimestamp = Date.now()
+  try {
+    ctx.readFileState.set(file, {
+      content: 'old\ninitial\n', offset: 1, limit: undefined, timestamp: readTimestamp,
+    })
+    await writeFile(file, 'old\nexternal\n')
+    await utimes(file, readTimestamp / 1000, readTimestamp / 1000)
+    const { data } = await FileEditTool.call(
+      { file_path: file, old_string: 'old', new_string: 'new' },
+      ctx, hasPermissionsToUseTool, createAssistantMessage({ content: 'edit' }),
+    )
+    expect(data).toMatchObject({ staleRecovered: true, contentNotInModelContext: true })
+    expect(await readFile(file, 'utf8')).toBe('new\nexternal\n')
   } finally {
     await rm(root, { recursive: true, force: true })
   }
