@@ -103,6 +103,7 @@ import {
 } from '../api/claude.js'
 import {
   getPromptTooLongTokenGap,
+  isPromptTooLongMessage,
   PROMPT_TOO_LONG_ERROR_MESSAGE,
   startsWithApiErrorPrefix,
 } from '../api/errors.js'
@@ -1206,6 +1207,9 @@ async function requestCompactSummary({
         overrides: { abortController: context.abortController },
       })
       const assistantMsg = getLastAssistantMessage(result.messages)
+      // Let the outer loop shorten the history before retrying. The streaming
+      // fallback would resend the oversized input without output recovery.
+      if (assistantMsg && isPromptTooLongMessage(assistantMsg)) return assistantMsg
       // The fork already exhausted its output-limit recovery attempts.
       if (assistantMsg?.apiError === 'max_output_tokens') return assistantMsg
       const assistantText = assistantMsg

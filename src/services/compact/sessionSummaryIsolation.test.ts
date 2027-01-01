@@ -15,6 +15,7 @@ mock.module('color-diff-napi', () => ({
   ColorDiff: {}, ColorFile: {}, getSyntaxTheme: () => ({}),
 }))
 const compactor = await import('./compact.js')
+const api = await import('../api/claude.js')
 const cleanup = await import('./postCompactCleanup.js')
 const microCompact = await import('./microCompact.js')
 const prompts = await import('../../constants/prompts.js')
@@ -152,6 +153,41 @@ describe('compaction ignores optional session summaries', () => {
 })
 
 describe('full conversation compaction', () => {
+  test('an oversized summary request retries a shorter fork and retains the newest turn', async () => {
+    await session(async () => {
+      spyOn(hooks, 'executePreCompactHooks').mockResolvedValue({})
+      spyOn(hooks, 'executePostCompactHooks').mockResolvedValue({})
+      spyOn(sessionStart, 'processSessionStartHooks').mockResolvedValue([])
+      spyOn(sessionStorage, 'reAppendSessionMetadata').mockImplementation(() => {})
+      const fallback = spyOn(api, 'queryModelWithStreaming').mockImplementation(async function* () {
+        yield createAssistantMessage({ content: '<summary>fallback</summary>' })
+      })
+      const { context, messages } = fixture()
+      for (const id of ['second', 'latest']) {
+        const answer = createAssistantMessage({ content: id })
+        answer.message.id = id
+        messages.push(createUserMessage({ content: 'task ' + id }), answer)
+      }
+      const fork = spyOn(forkedAgent, 'runForkedAgent')
+      for (const answer of [
+        { ...createAssistantMessage({ content: 'Prompt is too long' }), isApiErrorMessage: true },
+        createAssistantMessage({ content: '<summary>complete</summary>' }),
+      ]) {
+        fork.mockResolvedValueOnce({
+          messages: [answer], totalUsage: answer.message.usage,
+        } as Awaited<ReturnType<typeof forkedAgent.runForkedAgent>>)
+      }
+      const result = await manualCompact('', context as never)
+      expect(fallback).not.toHaveBeenCalled()
+      expect(fork).toHaveBeenCalledTimes(2)
+      const retry = fork.mock.calls[1]![0].cacheSafeParams.forkContextMessages
+      expect(retry).not.toContainEqual(messages[0])
+      expect(retry[0]).toMatchObject({ type: 'user', isMeta: true })
+      expect(retry.at(-1)).toEqual(messages.at(-1))
+      expect(result.type).toBe('compact')
+    })
+  })
+
   test('prompt overflow summarizes completed exchanges and relinks pending input without relying on the summary', async () => {
     await session(async () => {
       spyOn(hooks, 'executePreCompactHooks').mockResolvedValue({})
