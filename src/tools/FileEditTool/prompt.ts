@@ -10,7 +10,7 @@ export function getEditToolDescription(): string {
 
 function getDefaultEditDescription(): string {
   const minimalUniquenessHint =
-    false
+    true
       ? `\n- Use the smallest old_string that's clearly unique — usually 2-4 adjacent lines is sufficient. Avoid including 10+ lines of context when less uniquely identifies the target.`
       : ''
   return `Performs exact string replacements in files.

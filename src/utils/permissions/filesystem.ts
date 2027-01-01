@@ -110,6 +110,7 @@ export const DANGEROUS_DIRECTORIES = [
   '.git',
   '.vscode',
   '.idea',
+  '.husky',
   '.moss',
 ] as const
 

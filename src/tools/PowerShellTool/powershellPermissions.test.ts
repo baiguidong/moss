@@ -30,6 +30,14 @@ test('a cmdlet allow rule does not widen to a same-named script', () => {
   expect(result.behavior).not.toBe('allow')
 })
 
+test('DNS cache inspection is not auto-allowed', () => {
+  const context = getEmptyToolPermissionContext()
+  for (const command of ['Get-DnsClientCache', 'ipconfig /displaydns']) {
+    const result = powershellToolCheckPermission({ command }, context)
+    expect(result.behavior).not.toBe('allow')
+  }
+})
+
 test('parser startup failure still honors deny and ask rules', async () => {
   const previous = process.env.CLAUDE_CODE_PWSH_PARSE_TIMEOUT_MS
   process.env.CLAUDE_CODE_PWSH_PARSE_TIMEOUT_MS = '1'

@@ -39,6 +39,7 @@ export type LogOption = {
   summary?: string // Optional conversation summary
   customTitle?: string // Optional user-set custom title
   tag?: string // Optional tag for the session (searchable in /resume)
+  entrypoint?: string // CLAUDE_CODE_ENTRYPOINT used to create the session
   fileHistorySnapshots?: FileHistorySnapshot[] // Optional file history snapshots
   attributionSnapshots?: AttributionSnapshotMessage[] // Optional attribution snapshots
   gitBranch?: string // Git branch at the end of the session

@@ -13,6 +13,7 @@ import {
 import {
   allWorkingDirectories,
   checkReadPermissionForTool,
+  checkPathSafetyForAutoEdit,
   isMossSettingsPath,
   pathForPermissionMessage,
   permissionPathDetails,
@@ -54,6 +55,11 @@ test('a settings symlink protects its target path', async () => {
   expect(isMossSettingsPath(join(config, 'settings.json'))).toBe(true)
   expect(isMossSettingsPath(target)).toBe(true)
   expect(isMossSettingsPath(join(root, 'other.json'))).toBe(false)
+})
+
+test('acceptEdits protects project hooks from automatic writes', () => {
+  const result = checkPathSafetyForAutoEdit('/tmp/moss-project/.husky/pre-commit')
+  expect(result.safe).toBe(false)
 })
 
 test('symlinked writes outside the workspace remain prompts under auto-edit and tool-wide allow', async () => {

@@ -2621,6 +2621,7 @@ function convertToLogOption(
     fileHistorySnapshots: fileHistorySnapshots,
     attributionSnapshots: attributionSnapshots,
     contentReplacements,
+    entrypoint: firstMessage.entrypoint,
     gitBranch: lastMessage.gitBranch,
     projectPath: firstMessage.cwd,
   }
@@ -2666,6 +2667,11 @@ export async function fetchLogs(limit?: number, onReadError?: (error: unknown) =
   await trackSessionBranchingAnalytics(logs)
 
   return logs
+}
+
+/** SDK and print-mode sessions are addressable by ID but do not belong in the interactive picker. */
+export function isSdkResumeEntrypoint(entrypoint?: string): boolean {
+  return entrypoint === 'sdk-cli' || entrypoint === 'sdk-ts' || entrypoint === 'sdk-py'
 }
 
 /**
@@ -4254,10 +4260,10 @@ export async function loadAllProjectsMessageLogsProgressive(
     .filter(dirent => dirent.isDirectory())
     .map(dirent => join(projectsDir, dirent.name))
 
-  const rawLogs: LogOption[] = []
-  for (const projectDir of projectDirs) {
-    rawLogs.push(...(await getSessionFilesLite(projectDir, limit)))
-  }
+  const projectLogs = await Promise.all(
+    projectDirs.map(projectDir => getSessionFilesLite(projectDir, limit)),
+  )
+  const rawLogs: LogOption[] = projectLogs.flat()
   // Deduplicate — same session can appear in multiple project dirs
   const sorted = deduplicateLogsBySessionId(rawLogs)
 
@@ -4873,6 +4879,7 @@ type LiteMetadata = {
   prNumber?: number
   prUrl?: string
   prRepository?: string
+  entrypoint?: string
 }
 
 /**
@@ -4971,6 +4978,7 @@ export async function loadAllLogsFromSessionFile(
         chain,
       ),
       contentReplacements: contentReplacements.get(sessionId) ?? [],
+      entrypoint: firstMessage.entrypoint,
     })
   }
 
@@ -5035,6 +5043,9 @@ async function readLiteMetadata(
   const projectPath = extractJsonStringField(head, 'cwd')
   const teamName = extractJsonStringField(head, 'teamName')
   const agentSetting = extractJsonStringField(head, 'agentSetting')
+  const entrypoint =
+    extractLastJsonStringField(tail, 'entrypoint') ??
+    extractJsonStringField(head, 'entrypoint')
 
   // Prefer the last-prompt tail entry — captured by extractFirstPrompt at
   // write time (filtered, authoritative) and shows what the user was most
@@ -5093,6 +5104,7 @@ async function readLiteMetadata(
     prNumber,
     prUrl,
     prRepository,
+    entrypoint,
   }
 }
 
@@ -5336,6 +5348,7 @@ async function enrichLog(
     prNumber: meta.prNumber,
     prUrl: meta.prUrl,
     prRepository: meta.prRepository,
+    entrypoint: meta.entrypoint,
     projectPath: meta.projectPath ?? log.projectPath,
   }
 
@@ -5356,6 +5369,12 @@ async function enrichLog(
   if (enriched.teamName) {
     logForDebugging(
       `Session ${log.sessionId} filtered from /resume: teamName=${enriched.teamName}`,
+    )
+    return null
+  }
+  if (isSdkResumeEntrypoint(enriched.entrypoint)) {
+    logForDebugging(
+      `Session ${log.sessionId} filtered from /resume: entrypoint=${enriched.entrypoint}`,
     )
     return null
   }

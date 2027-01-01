@@ -53,7 +53,7 @@ export const PermissionsSchema = lazySchema(() =>
           'List of permission rules that should always prompt for confirmation',
         ),
       defaultMode: z
-        .enum(EXTERNAL_PERMISSION_MODES)
+        .union([z.enum(EXTERNAL_PERMISSION_MODES), z.literal('auto')])
         .optional()
         .describe('Default permission mode when Claude Code needs access'),
       disableBypassPermissionsMode: z

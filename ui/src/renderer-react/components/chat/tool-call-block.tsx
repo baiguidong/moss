@@ -272,7 +272,7 @@ function TranscriptOutput({
           <button
             type="button"
             onClick={onExpand}
-            className="mt-0.5 text-left text-[11px] text-[color:var(--color-repl-muted)] opacity-70 transition-opacity hover:opacity-100"
+            className="mt-0.5 text-left text-[11px] text-[color:var(--color-repl-fg)] opacity-85 transition-opacity hover:opacity-100"
           >
             {hiddenCount ? `… +${hiddenCount} lines (click to expand)` : "展开完整输出"}
           </button>
