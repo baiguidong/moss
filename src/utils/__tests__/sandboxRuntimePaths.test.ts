@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
+import { wrapCommandWithSandboxMacOS } from '@anthropic-ai/sandbox-runtime/dist/sandbox/macos-sandbox-utils.js'
 import {
   getDangerousDirectories,
   generateProxyEnvVars,
@@ -17,6 +18,19 @@ afterEach(() => {
 })
 
 describe('sandbox runtime Moss paths', () => {
+  test.skipIf(process.platform !== 'darwin')('sysctl formats allowed values and omits restricted ones', () => {
+    const command = wrapCommandWithSandboxMacOS({
+      command: '/usr/sbin/sysctl hw.ncpu hw.model kern.ostype',
+      needsNetworkRestriction: false,
+      readConfig: undefined,
+      writeConfig: { allowOnly: [], denyWithinAllow: [] },
+    })
+    const result = Bun.spawnSync(['/bin/sh', '-c', command])
+    expect(result.exitCode).toBe(0)
+    expect(result.stdout.toString()).toMatch(/^hw.ncpu: \d+\nkern.ostype: Darwin\n$/)
+    expect(result.stderr.toString()).toBe('')
+  })
+
   test('the proxy wrapper leaves the per-command sandbox temporary directory intact', () => {
     for (const vars of [generateProxyEnvVars(), generateProxyEnvVars(3128, 1080)]) {
       expect(vars).toContain('SANDBOX_RUNTIME=1')

@@ -33,3 +33,16 @@ index 3381073..016fd74 100644
      // If no proxy ports provided, return minimal env vars
      if (!httpProxyPort && !socksProxyPort) {
          return envVars;
+diff --git a/dist/sandbox/macos-sandbox-utils.js b/dist/sandbox/macos-sandbox-utils.js
+--- a/dist/sandbox/macos-sandbox-utils.js
++++ b/dist/sandbox/macos-sandbox-utils.js
+@@ -359,6 +359,9 @@
+         '  (sysctl-name "machdep.ptrauth_enabled")',
+         '  (sysctl-name "security.mac.lockdown_mode_state")',
+         '  (sysctl-name "sysctl.proc_cputype")',
++        // sysctl(8) looks up metadata before reading an allowed value.
++        '  (sysctl-name-prefix "sysctl.name.")',
++        '  (sysctl-name-prefix "sysctl.oidfmt.")',
+         '  (sysctl-name "vm.loadavg")',
+         '  (sysctl-name-prefix "hw.optional.arm")',
+         '  (sysctl-name-prefix "hw.optional.arm.")',
