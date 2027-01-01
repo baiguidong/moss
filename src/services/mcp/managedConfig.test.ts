@@ -12,6 +12,7 @@ import {
   getMcpConfigByName,
   getMcpPolicyBlockReason,
   getMcpReconnectBlockReason,
+  filterMcpServersByPolicy,
   parseMcpConfigFromFilePath,
 } from './config.js'
 
@@ -108,6 +109,26 @@ test('MCP URL policies fold host case without folding paths or queries', () => {
     expect(blocked('https://example.org:443/API')).toBeNull()
     expect(blocked('https://user@example.org:443/API')).toBeTruthy()
     expect(blocked('https://other.org\\@example.org:443/API')).toBeTruthy()
+  } finally {
+    delete settings.allowedMcpServers
+    delete settings.deniedMcpServers
+    Object.assign(settings, snapshot)
+  }
+})
+
+test('inline MCP servers are filtered by policy while SDK transport placeholders remain available', () => {
+  const settings = getInitialSettings()
+  const snapshot = { ...settings }
+  try {
+    settings.allowedMcpServers = [{ serverName: 'allowed' }]
+    settings.deniedMcpServers = [{ serverName: 'blocked' }]
+    const result = filterMcpServersByPolicy({
+      allowed: { type: 'stdio', command: 'node', args: [] },
+      blocked: { type: 'stdio', command: 'node', args: [] },
+      sdk: { type: 'sdk', name: 'sdk' },
+    })
+    expect(Object.keys(result.allowed).sort()).toEqual(['allowed', 'sdk'])
+    expect(result.blocked).toEqual(['blocked'])
   } finally {
     delete settings.allowedMcpServers
     delete settings.deniedMcpServers

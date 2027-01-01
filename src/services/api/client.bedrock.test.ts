@@ -22,6 +22,7 @@ const environmentKeys = [
   'CLAUDE_CODE_USE_BEDROCK',
   'CLAUDE_CODE_SKIP_BEDROCK_AUTH',
   'AWS_BEARER_TOKEN_BEDROCK',
+  'ANTHROPIC_BEDROCK_BASE_URL',
   'MOSS_MODEL_AUTH_TOKEN',
   'ANTHROPIC_CUSTOM_HEADERS',
 ] as const
@@ -68,5 +69,15 @@ describe('Bedrock authentication options', () => {
 
     expect(capturedOptions).toMatchObject({ skipAuth: true })
     expect(capturedOptions?.apiKey).toBeUndefined()
+  })
+
+  test('treats empty GitHub Actions Bedrock inputs as unset', async () => {
+    process.env.AWS_BEARER_TOKEN_BEDROCK = ''
+    process.env.ANTHROPIC_BEDROCK_BASE_URL = ''
+
+    await getAnthropicClient({ maxRetries: 0, model: 'sonnet' })
+
+    expect(capturedOptions?.apiKey).toBeUndefined()
+    expect(capturedOptions?.baseURL).toBeUndefined()
   })
 })
