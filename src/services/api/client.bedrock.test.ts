@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test'
 
 let capturedOptions: Record<string, unknown> | undefined
 const testGlobal = globalThis as typeof globalThis & {
@@ -17,6 +17,7 @@ mock.module('@anthropic-ai/bedrock-sdk', () => ({
 }))
 
 const { getAnthropicClient } = await import('./client.js')
+const auth = await import('../../utils/auth.js')
 
 const environmentKeys = [
   'CLAUDE_CODE_USE_BEDROCK',
@@ -79,5 +80,26 @@ describe('Bedrock authentication options', () => {
 
     expect(capturedOptions?.apiKey).toBeUndefined()
     expect(capturedOptions?.baseURL).toBeUndefined()
+  })
+
+  test('lets SigV4 own Authorization when helper or custom headers provide one', async () => {
+    process.env.ANTHROPIC_CUSTOM_HEADERS = 'Authorization: Bearer stale\nX-Proxy: enabled'
+    const refresh = spyOn(auth, 'refreshAndGetAwsCredentials').mockResolvedValue({
+      accessKeyId: 'access',
+      secretAccessKey: 'secret',
+      sessionToken: 'session',
+    })
+    try {
+      await getAnthropicClient({ maxRetries: 0, model: 'sonnet' })
+      expect(capturedOptions?.defaultHeaders).not.toHaveProperty('Authorization')
+      expect(capturedOptions?.defaultHeaders).toMatchObject({ 'X-Proxy': 'enabled' })
+      expect(capturedOptions).toMatchObject({
+        awsAccessKey: 'access',
+        awsSecretKey: 'secret',
+        awsSessionToken: 'session',
+      })
+    } finally {
+      refresh.mockRestore()
+    }
   })
 })

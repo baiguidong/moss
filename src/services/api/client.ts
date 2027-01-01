@@ -189,6 +189,18 @@ export async function getAnthropicClient({
         Authorization: `Bearer ${bedrockBearerToken}`,
       }
     } else if (!skipBedrockAuth) {
+      // Bedrock's SigV4 middleware owns the Authorization header. Headers
+      // inherited from ANTHROPIC_AUTH_TOKEN, apiKeyHelper, or custom headers
+      // make the SDK treat the request as already authenticated and can leave
+      // the signature invalid. Keep custom headers for proxy metadata, but
+      // let the AWS signer replace Authorization when real credentials are in
+      // use.
+      const headersWithoutAuth = Object.fromEntries(
+        Object.entries(bedrockArgs.defaultHeaders ?? {}).filter(
+          ([name]) => name.toLowerCase() !== 'authorization',
+        ),
+      )
+      bedrockArgs.defaultHeaders = headersWithoutAuth
       // Refresh auth and get credentials with cache clearing
       const cachedCredentials = await refreshAndGetAwsCredentials()
       if (cachedCredentials) {
