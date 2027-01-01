@@ -8,6 +8,8 @@ import { getFileModificationTime } from '../../utils/file.js'
 import { createAssistantMessage } from '../../utils/messages.js'
 import { hasPermissionsToUseTool } from '../../utils/permissions/permissions.js'
 import { FileEditTool } from './FileEditTool.js'
+import { renderToolResultMessage } from './UI.js'
+import type { FileEditOutput } from './types.js'
 
 test('Edit omits the pre-edit snapshot above the diff limit and still counts changed lines', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'moss-edit-diff-'))
@@ -37,4 +39,16 @@ test('Edit omits the pre-edit snapshot above the diff limit and still counts cha
   } finally {
     await rm(dir, { recursive: true, force: true })
   }
+})
+
+test('Edit result rendering tolerates an omitted large pre-edit snapshot', () => {
+  expect(() => renderToolResultMessage({
+    filePath: '/tmp/large.txt',
+    oldString: 'old',
+    newString: 'new',
+    originalFile: null,
+    structuredPatch: [],
+    userModified: false,
+    replaceAll: false,
+  } as FileEditOutput, [], { verbose: false })).not.toThrow()
 })
