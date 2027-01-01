@@ -41,6 +41,7 @@ export function buildInheritedCliFlags(options?: {
   permissionMode?: PermissionMode
   model?: string
   effort?: EffortValue
+  disallowedTools?: readonly string[]
 }): string {
   const flags: string[] = []
   const { planModeRequired, permissionMode } = options || {}
@@ -59,6 +60,10 @@ export function buildInheritedCliFlags(options?: {
   }
 
   if (typeof options?.effort === 'string') flags.push(`--effort ${quote([options.effort])}`)
+  // The CLI also records tools omitted from --tools in this deny list.
+  if (options?.disallowedTools?.length) {
+    flags.push(`--disallowedTools ${quote([...options.disallowedTools])}`)
+  }
   const allowed = getAllowedSettingSources()
   const sources = allowed.flatMap(source => {
     switch (source) {

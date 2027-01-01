@@ -89,6 +89,9 @@ export function resolveTeammateModel(
   inputModel: string | undefined,
   leaderModel: string | null,
 ): string {
+  if (process.env.CLAUDE_CODE_SUBAGENT_MODEL) {
+    return parseUserSpecifiedModel(process.env.CLAUDE_CODE_SUBAGENT_MODEL)
+  }
   if (inputModel === 'inherit') {
     return leaderModel ?? getDefaultTeammateModel(leaderModel)
   }
@@ -386,6 +389,7 @@ async function handleSpawnSplitPane(
   const inheritedFlags = buildInheritedCliFlags({
     planModeRequired: plan_mode_required,
     permissionMode: appState.toolPermissionContext.mode,
+    disallowedTools: appState.toolPermissionContext.alwaysDenyRules.cliArg,
     effort: appState.effortValue,
     model,
   })
@@ -590,6 +594,7 @@ async function handleSpawnSeparateWindow(
   const inheritedFlags = buildInheritedCliFlags({
     planModeRequired: plan_mode_required,
     permissionMode: appState.toolPermissionContext.mode,
+    disallowedTools: appState.toolPermissionContext.alwaysDenyRules.cliArg,
     effort: appState.effortValue,
     model,
   })

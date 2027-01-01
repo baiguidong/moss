@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { getEmptyToolPermissionContext } from '../Tool.js'
 import { AgentTool } from '../tools/AgentTool/AgentTool.js'
+import { resolveAgentTools } from '../tools/AgentTool/agentToolUtils.js'
+import { resolveTeammateModel } from '../tools/shared/spawnMultiAgent.js'
 import { GENERAL_PURPOSE_AGENT } from '../tools/AgentTool/built-in/generalPurposeAgent.js'
 import { getPrompt } from '../tools/AgentTool/prompt.js'
 import { SendMessageTool } from '../tools/SendMessageTool/SendMessageTool.js'
@@ -12,6 +14,53 @@ import { clearToolSchemaCache, getToolSchemaCache } from './toolSchemaCache.js'
 
 describe('Agent Teams tool exposure', () => {
   beforeEach(() => clearToolSchemaCache())
+
+  test('named teammates check the default, allowed types and deny rules before spawning', async () => {
+    const agent = { ...GENERAL_PURPOSE_AGENT, agentType: 'worker' }
+    const request = (subagent_type?: string) => runWithSessionIdContext(
+      asSessionId('named-worker-permissions'), null,
+      () => AgentTool.call(
+        { name: 'member', team_name: 'team', prompt: 'work', description: 'test', subagent_type },
+        {
+          getAppState: () => ({
+            toolPermissionContext: { ...getEmptyToolPermissionContext(), alwaysDenyRules: { localSettings: ['Agent(worker)'] } },
+          }),
+          options: {
+            agentDefinitions: {
+              activeAgents: [GENERAL_PURPOSE_AGENT, agent],
+              allowedAgentTypes: ['reviewer', 'worker'],
+            },
+          },
+        } as unknown as Parameters<typeof AgentTool.call>[1],
+        (() => { throw new Error('unexpected permission request') }),
+        {} as Parameters<typeof AgentTool.call>[3],
+      ),
+      undefined, { CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS: '1' },
+    )
+    await expect(request('worker')).rejects.toThrow('denied by permission rule')
+    await expect(request('general-purpose')).rejects.toThrow('not found')
+    await expect(request()).rejects.toThrow('subagent_type is required')
+  })
+
+  test('large Agent lists retain all named worker restrictions exactly once', () => {
+    const tools = Array.from({ length: 10000 }, (_, i) => `Agent(reviewer, worker${i % 3})`)
+    const result = resolveAgentTools({ tools, source: 'localSettings' }, [AgentTool], false, true)
+    expect(result.allowedAgentTypes).toEqual(['reviewer', 'worker0', 'worker1', 'worker2'])
+    expect(result.resolvedTools).toEqual([AgentTool])
+  })
+
+  test('teammate launches use the subagent deployment when configured', () => {
+    const old = process.env.CLAUDE_CODE_SUBAGENT_MODEL
+    try {
+      process.env.CLAUDE_CODE_SUBAGENT_MODEL = 'test-deployment'
+      for (const model of [undefined, 'inherit', 'haiku']) {
+        expect(resolveTeammateModel(model, 'lead')).toBe('test-deployment')
+      }
+    } finally {
+      if (old === undefined) delete process.env.CLAUDE_CODE_SUBAGENT_MODEL
+      else process.env.CLAUDE_CODE_SUBAGENT_MODEL = old
+    }
+  })
 
   test('include the agent list inline when attachment delivery is disabled', async () => {
     const flags = ['CLAUDE_CODE_AGENT_LIST_IN_MESSAGES', 'CLAUDE_CODE_DISABLE_ATTACHMENTS', 'CLAUDE_CODE_SIMPLE']

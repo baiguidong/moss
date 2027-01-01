@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { execFileSync } from 'node:child_process'
 import { getAllowedSettingSources, setAllowedSettingSources } from '../../bootstrap/state.js'
 import { buildInheritedCliFlags } from './spawnUtils.js'
 
@@ -26,4 +27,14 @@ test('planned panes do not inherit auto-approval and unset effort remains unset'
   expect(flags).not.toContain('--dangerously-skip-permissions')
   expect(flags).not.toContain('--permission-mode')
   expect(flags).not.toContain('--effort')
+})
+
+test.skipIf(process.platform === 'win32')('pane launch preserves excluded tools and argument boundaries', () => {
+  const denied = ['Write', 'Bash(git push:*)', "Read(./a'b)", 'Agent(worker)']
+  const flags = buildInheritedCliFlags({ disallowedTools: denied })
+  const argv = execFileSync('/bin/sh', ['-c', `printf '%s\\0' ${flags}`], { encoding: 'utf8' }).split('\0')
+  const start = argv.indexOf('--disallowedTools')
+  expect(start).toBeGreaterThanOrEqual(0)
+  expect(argv.slice(start + 1, start + 1 + denied.length)).toEqual(denied)
+  expect(buildInheritedCliFlags({ disallowedTools: [] })).not.toContain('--disallowedTools')
 })

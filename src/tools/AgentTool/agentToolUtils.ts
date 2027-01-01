@@ -184,7 +184,7 @@ export function resolveAgentTools(
   const invalidTools: string[] = []
   const resolved: Tool[] = []
   const resolvedToolsSet = new Set<Tool>()
-  let allowedAgentTypes: string[] | undefined
+  let allowedAgentTypes: Set<string> | undefined
 
   for (const toolSpec of agentTools) {
     // Parse the tool spec to extract the base tool name and any permission pattern
@@ -194,7 +194,11 @@ export function resolveAgentTools(
     if (toolName === AGENT_TOOL_NAME) {
       if (ruleContent) {
         // Parse comma-separated agent types: "worker, researcher" → ["worker", "researcher"]
-        allowedAgentTypes = ruleContent.split(',').map(s => s.trim())
+        allowedAgentTypes ??= new Set()
+        for (const type of ruleContent.split(',')) {
+          const value = type.trim()
+          if (value) allowedAgentTypes.add(value)
+        }
       }
       // For sub-agents, Agent is excluded by filterToolsForAgent — mark the spec
       // valid for allowedAgentTypes tracking but skip tool resolution.
@@ -223,7 +227,7 @@ export function resolveAgentTools(
     validTools,
     invalidTools,
     resolvedTools: resolved,
-    allowedAgentTypes,
+    allowedAgentTypes: allowedAgentTypes && [...allowedAgentTypes],
   }
 }
 

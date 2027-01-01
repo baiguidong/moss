@@ -302,11 +302,30 @@ export const AgentTool = buildTool({
       throw new Error('In-process teammates cannot spawn background agents. Use run_in_background=false for synchronous subagents.');
     }
 
+    // Named teammates must pass the same checks before creating a task or pane.
+    const requireAgent = (effectiveType: string) => {
+      const { activeAgents, allowedAgentTypes } = toolUseContext.options.agentDefinitions;
+      const allowed = allowedAgentTypes && new Set(allowedAgentTypes);
+      const candidates = allowed ? activeAgents.filter(a => allowed.has(a.agentType)) : activeAgents;
+      const agents = filterDeniedAgents(candidates, appState.toolPermissionContext, AGENT_TOOL_NAME);
+      const found = agents.find(agent => agent.agentType === effectiveType);
+      if (found) return found;
+      if (candidates.some(agent => agent.agentType === effectiveType)) {
+        const denyRule = getDenyRuleForAgent(appState.toolPermissionContext, AGENT_TOOL_NAME, effectiveType);
+        throw new Error(`Agent type '${effectiveType}' has been denied by permission rule '${AGENT_TOOL_NAME}(${effectiveType})' from ${denyRule?.source ?? 'settings'}.`);
+      }
+      const reason = subagent_type === undefined
+        ? 'subagent_type is required: the general-purpose agent is not available in this session.'
+        : `Agent type '${effectiveType}' not found.`;
+      throw new Error(`${reason} Available agents: ${agents.map(a => a.agentType).join(', ')}`);
+    };
+
     // Check if this is a multi-agent spawn request
     // Spawn is triggered when team_name is set (from param or context) and name is provided
     if (teamName && name) {
       // Set agent definition color for grouped UI display before spawning
-      const agentDef = subagent_type ? toolUseContext.options.agentDefinitions.activeAgents.find(a => a.agentType === subagent_type) : undefined;
+      const availableAgent = requireAgent(subagent_type ?? GENERAL_PURPOSE_AGENT.agentType);
+      const agentDef = subagent_type ? availableAgent : undefined;
       if (agentDef?.color) {
         setAgentColor(subagent_type!, agentDef.color);
       }
@@ -360,27 +379,7 @@ export const AgentTool = buildTool({
       }
       selectedAgent = FORK_AGENT;
     } else {
-      // Filter agents to exclude those denied via Agent(AgentName) syntax
-      const allAgents = toolUseContext.options.agentDefinitions.activeAgents;
-      const {
-        allowedAgentTypes
-      } = toolUseContext.options.agentDefinitions;
-      const candidates = allowedAgentTypes
-        ? allAgents.filter(a => allowedAgentTypes.includes(a.agentType))
-        : allAgents;
-      const agents = filterDeniedAgents(candidates, appState.toolPermissionContext, AGENT_TOOL_NAME);
-      const found = agents.find(agent => agent.agentType === effectiveType);
-      if (!found) {
-        if (candidates.some(agent => agent.agentType === effectiveType)) {
-          const denyRule = getDenyRuleForAgent(appState.toolPermissionContext, AGENT_TOOL_NAME, effectiveType);
-          throw new Error(`Agent type '${effectiveType}' has been denied by permission rule '${AGENT_TOOL_NAME}(${effectiveType})' from ${denyRule?.source ?? 'settings'}.`);
-        }
-        const reason = subagent_type === undefined
-          ? 'subagent_type is required: the general-purpose agent is not available in this session.'
-          : `Agent type '${effectiveType}' not found.`;
-        throw new Error(`${reason} Available agents: ${agents.map(a => a.agentType).join(', ')}`);
-      }
-      selectedAgent = found;
+      selectedAgent = requireAgent(effectiveType);
     }
 
     // Same lifecycle constraint as the run_in_background guard above, but for
