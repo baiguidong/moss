@@ -325,19 +325,19 @@ export async function exec(
   const sandboxBinShell = isSandboxedPowerShell ? '/bin/sh' : binShell
 
   if (shouldUseSandbox) {
-    commandString = await SandboxManager.wrapWithSandbox(
-      commandString,
-      sandboxBinShell,
-      sandboxConfig,
-      abortSignal,
-    )
-    // Create sandbox temp directory for sandboxed processes with secure permissions
+    // Linux omits missing writable directories when preparing bind mounts.
     try {
       const fs = getFsImplementation()
       await fs.mkdir(sandboxTmpDir, { mode: 0o700 })
     } catch (error) {
       logForDebugging(`Failed to create ${sandboxTmpDir} directory: ${error}`)
     }
+    commandString = await SandboxManager.wrapWithSandbox(
+      commandString,
+      sandboxBinShell,
+      sandboxConfig,
+      abortSignal,
+    )
   }
 
   const spawnBinary = isSandboxedPowerShell ? '/bin/sh' : binShell
