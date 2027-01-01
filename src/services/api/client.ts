@@ -157,6 +157,10 @@ export async function getAnthropicClient({
   }
   if (isEnvTruthy(process.env.CLAUDE_CODE_USE_BEDROCK)) {
     const { AnthropicBedrock } = await import('@anthropic-ai/bedrock-sdk')
+    const bedrockBearerToken = process.env.AWS_BEARER_TOKEN_BEDROCK
+    const skipBedrockAuth = isEnvTruthy(
+      process.env.CLAUDE_CODE_SKIP_BEDROCK_AUTH,
+    )
     // Use region override for small fast model if specified
     const awsRegion =
       model === getSmallFastModel() &&
@@ -167,21 +171,24 @@ export async function getAnthropicClient({
     const bedrockArgs: ConstructorParameters<typeof AnthropicBedrock>[0] = {
       ...ARGS,
       awsRegion,
-      ...(isEnvTruthy(process.env.CLAUDE_CODE_SKIP_BEDROCK_AUTH) && {
+      // The Bedrock SDK uses skipAuth for unauthenticated proxy requests. A
+      // bearer token is a real SDK credential and must go through apiKey so
+      // the SDK emits Authorization on every request.
+      ...(skipBedrockAuth && !bedrockBearerToken && {
         skipAuth: true,
       }),
+      ...(bedrockBearerToken && { apiKey: bedrockBearerToken }),
       ...(isDebugToStdErr() && { logger: createStderrLogger() }),
     }
 
-    // Add API key authentication if available
-    if (process.env.AWS_BEARER_TOKEN_BEDROCK) {
-      bedrockArgs.skipAuth = true
-      // Add the Bearer token for Bedrock API key authentication
+    // Keep the explicit header override for custom SDK versions and for
+    // callers that also provide an unrelated Anthropic auth header.
+    if (bedrockBearerToken) {
       bedrockArgs.defaultHeaders = {
         ...bedrockArgs.defaultHeaders,
-        Authorization: `Bearer ${process.env.AWS_BEARER_TOKEN_BEDROCK}`,
+        Authorization: `Bearer ${bedrockBearerToken}`,
       }
-    } else if (!isEnvTruthy(process.env.CLAUDE_CODE_SKIP_BEDROCK_AUTH)) {
+    } else if (!skipBedrockAuth) {
       // Refresh auth and get credentials with cache clearing
       const cachedCredentials = await refreshAndGetAwsCredentials()
       if (cachedCredentials) {

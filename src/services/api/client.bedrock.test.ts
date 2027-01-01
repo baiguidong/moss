@@ -1,0 +1,72 @@
+import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+
+let capturedOptions: Record<string, unknown> | undefined
+const testGlobal = globalThis as typeof globalThis & {
+  MACRO?: { VERSION: string }
+}
+const originalMacro = testGlobal.MACRO
+
+class MockAnthropicBedrock {
+  constructor(options: Record<string, unknown>) {
+    capturedOptions = options
+  }
+}
+
+mock.module('@anthropic-ai/bedrock-sdk', () => ({
+  AnthropicBedrock: MockAnthropicBedrock,
+}))
+
+const { getAnthropicClient } = await import('./client.js')
+
+const environmentKeys = [
+  'CLAUDE_CODE_USE_BEDROCK',
+  'CLAUDE_CODE_SKIP_BEDROCK_AUTH',
+  'AWS_BEARER_TOKEN_BEDROCK',
+  'MOSS_MODEL_AUTH_TOKEN',
+  'ANTHROPIC_CUSTOM_HEADERS',
+] as const
+
+const originalEnvironment = new Map(
+  environmentKeys.map(key => [key, process.env[key]]),
+)
+
+beforeEach(() => {
+  capturedOptions = undefined
+  testGlobal.MACRO = { VERSION: 'test' }
+  for (const key of environmentKeys) delete process.env[key]
+  process.env.CLAUDE_CODE_USE_BEDROCK = '1'
+})
+
+afterEach(() => {
+  for (const key of environmentKeys) {
+    const value = originalEnvironment.get(key)
+    if (value === undefined) delete process.env[key]
+    else process.env[key] = value
+  }
+  if (originalMacro === undefined) delete testGlobal.MACRO
+  else testGlobal.MACRO = originalMacro
+})
+
+describe('Bedrock authentication options', () => {
+  test('passes bearer tokens as the SDK apiKey without skipAuth', async () => {
+    process.env.AWS_BEARER_TOKEN_BEDROCK = 'bedrock-token'
+    process.env.CLAUDE_CODE_SKIP_BEDROCK_AUTH = '1'
+
+    await getAnthropicClient({ maxRetries: 0, model: 'sonnet' })
+
+    expect(capturedOptions).toMatchObject({
+      apiKey: 'bedrock-token',
+      defaultHeaders: { Authorization: 'Bearer bedrock-token' },
+    })
+    expect(capturedOptions?.skipAuth).toBeUndefined()
+  })
+
+  test('uses skipAuth when no bearer token is configured', async () => {
+    process.env.CLAUDE_CODE_SKIP_BEDROCK_AUTH = 'true'
+
+    await getAnthropicClient({ maxRetries: 0, model: 'sonnet' })
+
+    expect(capturedOptions).toMatchObject({ skipAuth: true })
+    expect(capturedOptions?.apiKey).toBeUndefined()
+  })
+})
