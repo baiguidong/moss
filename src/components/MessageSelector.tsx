@@ -12,6 +12,7 @@ import { useExitOnCtrlCDWithKeybindings } from '../hooks/useExitOnCtrlCDWithKeyb
 import { Box, Text } from '../ink.js';
 import { useKeybinding, useKeybindings } from '../keybindings/useKeybinding.js';
 import type { Message, PartialCompactDirection, UserMessage } from '../types/message.js';
+import { rewindPrompt } from './rewindPrompt.js';
 import { stripDisplayTags } from '../utils/displayTags.js';
 import { isEnvTruthy } from '../utils/envUtils.js';
 import { createUserMessage, extractTag, isEmptyMessageText, isSyntheticMessage, isToolUseResultMessage } from '../utils/messages.js';
@@ -590,7 +591,7 @@ function UserMessageOption(t0) {
     return t1;
   }
   const content = userMessage.message.content;
-  const lastBlock = typeof content === "string" ? null : content[content.length - 1];
+  const imagePasteIds = userMessage.imagePasteIds;
   let T0;
   let T1;
   let t1;
@@ -599,10 +600,10 @@ function UserMessageOption(t0) {
   let t4;
   let t5;
   let t6;
-  if ($[3] !== color || $[4] !== columns || $[5] !== content || $[6] !== dimColor || $[7] !== lastBlock || $[8] !== paddingRight) {
+  if ($[3] !== color || $[4] !== columns || $[5] !== content || $[6] !== dimColor || $[7] !== imagePasteIds || $[8] !== paddingRight) {
     t6 = Symbol.for("react.early_return_sentinel");
     bb0: {
-      const rawMessageText = typeof content === "string" ? content.trim() : lastBlock && isTextBlock(lastBlock) ? lastBlock.text.trim() : "(no prompt)";
+      const rawMessageText = rewindPrompt(userMessage);
       const messageText = stripDisplayTags(rawMessageText);
       if (isEmptyMessageText(messageText)) {
         let t7;
@@ -657,7 +658,7 @@ function UserMessageOption(t0) {
     $[4] = columns;
     $[5] = content;
     $[6] = dimColor;
-    $[7] = lastBlock;
+    $[7] = imagePasteIds;
     $[8] = paddingRight;
     $[9] = T0;
     $[10] = T1;
