@@ -35,7 +35,7 @@ export type CrossProjectResumeResult =
 export function checkCrossProjectResume(
   log: LogOption,
   showAllProjects: boolean,
-  _worktreePaths: string[],
+  worktreePaths: string[],
 ): CrossProjectResumeResult {
   const currentCwd = getOriginalCwd()
 
@@ -50,6 +50,23 @@ export function checkCrossProjectResume(
     )
   ) {
     return { isCrossProject: false }
+  }
+
+  const normalizePath = (value: string) => {
+    const normalized = value.replaceAll('\\', '/').replace(/\/+$/, '')
+    return process.platform === 'win32' ? normalized.toLowerCase() : normalized
+  }
+  const projectPath = normalizePath(log.projectPath)
+  const isSameRepoWorktree = worktreePaths.some(worktreePath => {
+    const worktree = normalizePath(worktreePath)
+    return projectPath === worktree || projectPath.startsWith(`${worktree}/`)
+  })
+  if (isSameRepoWorktree) {
+    return {
+      isCrossProject: true,
+      isSameRepoWorktree: true,
+      projectPath: log.projectPath,
+    }
   }
 
   const sessionId = getSessionIdFromLog(log)

@@ -26,6 +26,20 @@ test('a sibling remains a separate project', () => {
   expect(select(getOriginalCwd() + '-other').isCrossProject).toBe(true)
 })
 
+test('a session from a discovered worktree resumes without a cd hint', () => {
+  const worktree = getOriginalCwd() + '-worktree'
+  const result = checkCrossProjectResume(
+    { projectPath: worktree, sessionId: '12345678-1234-4321-8765-123456789012' } as LogOption,
+    true,
+    [getOriginalCwd(), worktree],
+  )
+  expect(result).toEqual({
+    isCrossProject: true,
+    isSameRepoWorktree: true,
+    projectPath: worktree,
+  })
+})
+
 test.skipIf(process.platform !== 'win32')('Windows PowerShell resumes only after changing to the literal directory', () => {
   const root = mkdtempSync(join(tmpdir(), 'resume-'))
   const target = join(root, "team's [project]")
