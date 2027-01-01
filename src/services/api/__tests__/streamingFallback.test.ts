@@ -256,6 +256,41 @@ test('prompt hooks preserve reasoning and still honor negative decisions', async
   expect(result.outcome).toBe('blocking')
   expect(requests[0]?.thinking).toEqual({ type: 'adaptive' })
   expect(requests[0]).toHaveProperty('output_config.effort', 'low')
+  expect(result.preventContinuation).toBeFalsy()
+})
+
+test.each(['Stop', 'SubagentStop', 'PreToolUse'] as const)(
+  'a negative %s decision distinguishes retry from denial',
+  async event => {
+    const { execPromptHook } = await import('../../../utils/hooks/execPromptHook.js')
+    captureHelperRequests('{"ok":false,"reason":"review required"}')
+    const result = await execPromptHook(
+      { type: 'prompt', prompt: 'Check review', model: 'fixture-model' },
+      'Review', event, '{}', new AbortController().signal, {
+        options: { tools: [] },
+        getAppState: () => ({ toolPermissionContext: getEmptyToolPermissionContext() }),
+        setResponseLength: () => {},
+      } as unknown as Parameters<typeof execPromptHook>[5],
+    )
+    expect(result.outcome).toBe('blocking')
+    expect(result.blockingError?.blockingError).toContain('review required')
+    expect(Boolean(result.preventContinuation)).toBe(event === 'PreToolUse')
+  },
+)
+
+test.each(['Stop', 'PreToolUse'] as const)('impossible cannot authorize %s', async event => {
+  const { execPromptHook } = await import('../../../utils/hooks/execPromptHook.js')
+  captureHelperRequests('{"ok":false,"reason":"missing device","impossible":true}')
+  const result = await execPromptHook(
+    { type: 'prompt', prompt: 'Check device', model: 'fixture-model' },
+    'Review', event, '{}', new AbortController().signal, {
+      options: { tools: [] },
+      getAppState: () => ({ toolPermissionContext: getEmptyToolPermissionContext() }),
+      setResponseLength: () => {},
+    } as unknown as Parameters<typeof execPromptHook>[5],
+  )
+  expect(Boolean(result.preventContinuation)).toBe(event === 'PreToolUse')
+  expect(Boolean(result.blockingError)).toBe(event === 'PreToolUse')
 })
 
 test('agent generator omits forced thinking and accepts a complete definition', async () => {

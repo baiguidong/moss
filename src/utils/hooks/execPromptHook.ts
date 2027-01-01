@@ -30,6 +30,7 @@ export async function execPromptHook(
 ): Promise<HookResult> {
   // Use provided toolUseID or generate a new one
   const effectiveToolUseID = toolUseID || `hook-${randomUUID()}`
+  const isStop = hookEvent === 'Stop' || hookEvent === 'SubagentStop'
   try {
     // Replace $ARGUMENTS with the JSON input
     const processedPrompt = addArgumentsToPrompt(hook.prompt, jsonInput)
@@ -93,6 +94,7 @@ Your response must be a JSON object matching one of the following schemas:
               properties: {
                 ok: { type: 'boolean' },
                 reason: { type: 'string' },
+                ...(isStop && { impossible: { type: 'boolean' } }),
               },
               required: ['ok'],
               additionalProperties: false,
@@ -154,18 +156,35 @@ Your response must be a JSON object matching one of the following schemas:
 
       // Failed to meet condition
       if (!parsed.data.ok) {
+        const reason = parsed.data.reason || 'The hook condition has not been met.'
+        // Only stopping conditions can be unachievable. Never grant an action
+        // because an evaluator could not meet its condition.
+        if (isStop && typeof json === 'object' && 'impossible' in json && json.impossible === true) {
+          return {
+            hook,
+            outcome: 'non_blocking_error',
+            message: createAttachmentMessage({
+              type: 'hook_non_blocking_error',
+              hookName,
+              toolUseID: effectiveToolUseID,
+              hookEvent,
+              stderr: reason,
+              stdout: '',
+              exitCode: 1,
+            }),
+          }
+        }
         logForDebugging(
-          `Hooks: Prompt hook condition was not met: ${parsed.data.reason}`,
+          `Hooks: Prompt hook condition was not met: ${reason}`,
         )
         return {
           hook,
           outcome: 'blocking',
           blockingError: {
-            blockingError: `Prompt hook condition was not met: ${parsed.data.reason}`,
+            blockingError: `Prompt hook condition was not met: ${reason}`,
             command: hook.prompt,
           },
-          preventContinuation: true,
-          stopReason: parsed.data.reason,
+          ...(!isStop && { preventContinuation: true, stopReason: reason }),
         }
       }
 
