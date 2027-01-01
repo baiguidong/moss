@@ -2,6 +2,7 @@ import { afterEach, describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
 import {
   getDangerousDirectories,
+  generateProxyEnvVars,
   getDefaultWritePaths,
 } from '@anthropic-ai/sandbox-runtime/dist/sandbox/sandbox-utils.js'
 
@@ -16,6 +17,13 @@ afterEach(() => {
 })
 
 describe('sandbox runtime Moss paths', () => {
+  test('the proxy wrapper leaves the per-command sandbox temporary directory intact', () => {
+    for (const vars of [generateProxyEnvVars(), generateProxyEnvVars(3128, 1080)]) {
+      expect(vars).toContain('SANDBOX_RUNTIME=1')
+      expect(vars.some(value => value.startsWith('TMPDIR='))).toBe(false)
+    }
+  })
+
   test('protects Moss commands and agents instead of Claude directories', () => {
     const directories = getDangerousDirectories()
 

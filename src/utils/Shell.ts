@@ -368,6 +368,9 @@ export async function exec(
     CLAUDECODE: '1',
     ...envOverrides,
     ...launch.env,
+    ...(shouldUseSandbox && process.platform !== 'win32'
+      ? { TMPDIR: sandboxTmpDir, CLAUDE_CODE_TMPDIR: sandboxTmpDir }
+      : {}),
     CLAUDE_CODE_CHILD_SESSION: '1',
   }
   let managed
