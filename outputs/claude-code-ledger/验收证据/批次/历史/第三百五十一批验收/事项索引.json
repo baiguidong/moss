@@ -1,0 +1,12 @@
+[
+  {
+    "row": 196,
+    "id": "CC-96-a0d71a0a6d",
+    "version": "2.1.96",
+    "feature": "其他运行时与产品",
+    "from": "部分覆盖",
+    "status": "已迁移",
+    "dir": "验收证据/已迁移/macOS/CC-96-a0d71a0a6d",
+    "note": "Bedrock bearer token 通过 SDK apiKey 认证链，skip-auth 代理模式保留。真实 SDK 端到端受仓库 stub 和无 AWS 凭据限制。"
+  }
+]

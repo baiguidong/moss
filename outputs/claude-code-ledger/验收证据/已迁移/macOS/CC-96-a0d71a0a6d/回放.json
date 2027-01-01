@@ -1,0 +1,20 @@
+{
+  "batch": 351,
+  "item": "CC-96-a0d71a0a6d",
+  "review": "复核351.json",
+  "tests": [
+    {
+      "command": "bun test ./src/services/api/client.bedrock.test.ts",
+      "result": "2 pass, 0 fail"
+    },
+    {
+      "command": "bun run build:node",
+      "result": "passed"
+    }
+  ],
+  "scenarios": [
+    "AWS_BEARER_TOKEN_BEDROCK with CLAUDE_CODE_SKIP_BEDROCK_AUTH",
+    "CLAUDE_CODE_SKIP_BEDROCK_AUTH without bearer token"
+  ],
+  "e2e": "unavailable: vendor Bedrock SDK stub and no AWS credentials"
+}

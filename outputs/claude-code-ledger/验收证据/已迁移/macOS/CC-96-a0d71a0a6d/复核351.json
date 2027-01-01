@@ -1,0 +1,28 @@
+{
+  "batch": 351,
+  "item": "CC-96-a0d71a0a6d",
+  "row": 196,
+  "version": "2.1.96",
+  "feature": "其他运行时与产品",
+  "origin": {
+    "version": "2.1.96",
+    "category": "Fix / Bug",
+    "text": "Fixed Bedrock requests failing with `403 \"Authorization header is missing\"` when using `AWS_BEARER_TOKEN_BEDROCK` or `CLAUDE_CODE_SKIP_BEDROCK_AUTH` (regression in 2.1.94)"
+  },
+  "previousStatus": "部分覆盖",
+  "status": "已迁移",
+  "summary": "Bedrock bearer token now flows through the SDK apiKey path, while skip-auth remains available for unauthenticated proxy requests.",
+  "detail": "The bearer token path is covered by a constructor-options regression test. A real Bedrock request is unavailable because this repository bundles an SDK stub and the host has no AWS credentials.",
+  "references": [
+    "src/services/api/client.ts",
+    "src/services/api/client.bedrock.test.ts",
+    "vendor/@anthropic-ai/bedrock-sdk/index.mjs"
+  ],
+  "commits": [
+    "bb5371169"
+  ],
+  "tests": [
+    "bun test ./src/services/api/client.bedrock.test.ts",
+    "bun run build:node"
+  ]
+}
