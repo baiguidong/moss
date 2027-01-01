@@ -2227,6 +2227,7 @@ export type McpConnectionResult = {
 export async function getMcpToolsCommandsAndResources(
   onConnectionAttempt: (params: McpConnectionResult) => void,
   mcpConfigs?: Record<string, ScopedMcpServerConfig>,
+  { deferResources = false }: { deferResources?: boolean } = {},
 ): Promise<void> {
   let resourceToolsAdded = false
 
@@ -2345,6 +2346,11 @@ export async function getMcpToolsCommandsAndResources(
 
       const supportsResources = !!client.capabilities?.resources
 
+      // Headless startup needs tools before turn one, but has no resource
+      // autocomplete. Warm the shared cache without blocking SDK interrupts.
+      const resourcesReady = supportsResources
+        ? fetchResourcesForClient(client)
+        : Promise.resolve([])
       const [tools, mcpCommands, mcpSkills, resources] = await Promise.all([
         fetchToolsForClient(client).catch(error => {
           // A JSON-RPC error listing tools need not take down resources or
@@ -2362,10 +2368,7 @@ export async function getMcpToolsCommandsAndResources(
         feature('MCP_SKILLS') && supportsResources && !isReservedMcpSkillServer(client.name)
           ? fetchMcpSkillsForClient!(client)
           : Promise.resolve([]),
-        // Fetch resources if supported
-        supportsResources
-          ? fetchResourcesForClient(client)
-          : Promise.resolve([]),
+        deferResources ? [] : resourcesReady,
       ])
       const commands = [...mcpCommands, ...mcpSkills]
 

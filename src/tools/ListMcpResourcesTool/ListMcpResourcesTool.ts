@@ -9,6 +9,7 @@ import { lazySchema } from '../../utils/lazySchema.js'
 import { logMCPError } from '../../utils/log.js'
 import { jsonStringify } from '../../utils/slowOperations.js'
 import { isOutputLineTruncated } from '../../utils/terminal.js'
+import { withResolvers } from '../../utils/withResolvers.js'
 import { DESCRIPTION, LIST_MCP_RESOURCES_TOOL_NAME, PROMPT } from './prompt.js'
 import { renderToolResultMessage, renderToolUseMessage } from './UI.js'
 
@@ -59,7 +60,8 @@ export const ListMcpResourcesTool = buildTool({
   get outputSchema(): OutputSchema {
     return outputSchema()
   },
-  async call(input, { options: { mcpClients } }) {
+  async call(input, { options: { mcpClients }, abortController: { signal } }) {
+    signal.throwIfAborted()
     const { server: targetServer } = input
 
     const clientsToProcess = targetServer
@@ -77,7 +79,7 @@ export const ListMcpResourcesTool = buildTool({
     // resources/list_changed notifications, so results are never stale.
     // ensureConnectedClient is a no-op when healthy (memoize hit), but after
     // onclose it returns a fresh connection so the re-fetch succeeds.
-    const results = await Promise.all(
+    const resources = Promise.all(
       clientsToProcess.map(async client => {
         if (client.type !== 'connected') return []
         try {
@@ -91,8 +93,15 @@ export const ListMcpResourcesTool = buildTool({
       }),
     )
 
-    return {
-      data: results.flat(),
+    // The cached request may have other readers. Cancel only this wait.
+    const cancelled = withResolvers<never>()
+    const onAbort = () => cancelled.reject(signal.reason)
+    signal.addEventListener('abort', onAbort, { once: true })
+    try {
+      const results = await Promise.race([resources, cancelled.promise])
+      return { data: results.flat() }
+    } finally {
+      signal.removeEventListener('abort', onAbort)
     }
   },
   renderToolUseMessage,

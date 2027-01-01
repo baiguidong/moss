@@ -1757,7 +1757,7 @@ async function run(): Promise<CommanderCommand> {
             current: () => headlessStore.getState().mcp.clients.find(c => c.name === result.client.name),
             publish
           }).catch(err => logForDebugging(`[MCP] ${label} retry error: ${err}`));
-        }, configs).catch(err => logForDebugging(`[MCP] ${label} connect error: ${err}`));
+        }, configs, { deferResources: true }).catch(err => logForDebugging(`[MCP] ${label} connect error: ${err}`));
       };
       // Await all MCP configs — print mode is often single-turn, so
       // "late-connecting servers visible next turn" doesn't help. SDK init
