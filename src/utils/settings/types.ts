@@ -62,6 +62,7 @@ export const PermissionsSchema = lazySchema(() =>
         .describe('Disable the ability to bypass permission prompts'),
       additionalDirectories: z
         .array(z.string())
+        .overwrite(directories => directories.filter(path => !path.includes('\0')))
         .optional()
         .describe('Additional directories to include in the permission scope'),
     })
