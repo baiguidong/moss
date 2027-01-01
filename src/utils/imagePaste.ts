@@ -327,6 +327,15 @@ export function isImageFilePath(text: string): boolean {
   return IMAGE_EXTENSION_REGEX.test(unescaped)
 }
 
+/** A sentence or command mentioning an image is text, even when it ends in a path. */
+export function getPastedImagePaths(text: string): string[] {
+  const paths = text.trim().split(/ (?=\/|[A-Za-z]:\\)|\r?\n/).filter(Boolean)
+  return paths.every(part => {
+    const path = asImageFilePath(part)
+    return path && (isAbsolute(path) || /^[A-Za-z]:\\/.test(path) || !/[\s/\\]/.test(path))
+  }) ? paths : []
+}
+
 /**
  * Clean and normalize a text string that might be an image file path
  * @param text Text to process

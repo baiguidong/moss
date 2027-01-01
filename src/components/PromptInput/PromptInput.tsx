@@ -1812,7 +1812,7 @@ function PromptInput({
       show,
       key
     }),
-    onImagePaste,
+    onImagePaste: mode === 'bash' ? undefined : onImagePaste,
     columns: textInputColumns,
     maxVisibleLines,
     disableCursorMovementForUpDownKeys: suggestions.length > 0 || !!footerItemSelected,

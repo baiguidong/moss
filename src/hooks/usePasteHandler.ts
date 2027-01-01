@@ -5,7 +5,7 @@ import { useDebounceCallback } from 'usehooks-ts'
 import type { InputEvent, Key } from '../ink.js'
 import {
   getImageFromClipboard,
-  isImageFilePath,
+  getPastedImagePaths,
   PASTE_THRESHOLD,
   tryReadImageFromPath,
 } from '../utils/imagePaste.js'
@@ -131,11 +131,7 @@ export function usePasteHandler({
             // - Unix: space followed by `/` (e.g., `/Users/...`)
             // - Windows: space followed by drive letter and `:\` (e.g., `C:\Users\...`)
             // This works because spaces within paths are escaped (e.g., `file\ name.png`)
-            const lines = pastedText
-              .split(/ (?=\/|[A-Za-z]:\\)/)
-              .flatMap(part => part.split('\n'))
-              .filter(line => line.trim())
-            const imagePaths = lines.filter(line => isImageFilePath(line))
+            const imagePaths = getPastedImagePaths(pastedText)
 
             if (onImagePaste && imagePaths.length > 0) {
               const isTempScreenshot =
@@ -162,13 +158,6 @@ export function usePasteHandler({
                       imageData.dimensions,
                       imageData.path,
                     )
-                  }
-                  // If some paths weren't images, paste them as text
-                  const nonImageLines = lines.filter(
-                    line => !isImageFilePath(line),
-                  )
-                  if (nonImageLines.length > 0 && onPaste) {
-                    onPaste(nonImageLines.join('\n'))
                   }
                   setIsPasting(false)
                 } else if (isTempScreenshot && isMacOS) {
@@ -238,10 +227,7 @@ export function usePasteHandler({
     // When dragging multiple images, they may come as newline-separated or
     // space-separated paths. Split on spaces preceding absolute paths:
     // - Unix: ` /` - Windows: ` C:\` etc.
-    const hasImageFilePath = input
-      .split(/ (?=\/|[A-Za-z]:\\)/)
-      .flatMap(part => part.split('\n'))
-      .some(line => isImageFilePath(line.trim()))
+    const hasImageFilePath = !!onImagePaste && getPastedImagePaths(input).length > 0
 
     // Ink has already collected all chunks up to the closing paste marker.
     if (isFromPaste && input && onPaste && !hasImageFilePath && !pastePendingRef.current) {
