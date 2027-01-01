@@ -58,12 +58,10 @@ afterEach(async () => {
 
 test('each read uses the calling model for its reminder, even if mapped out of order', async () => {
   await writeFile(path, 'example')
-  const fromModel = async (model: string) => (await FileReadTool.call(
-    { file_path: path },
-    { ...ctx, options: { ...ctx.options, mainLoopModel: model }, readFileState: createFileStateCacheWithSizeLimit(10) },
-    undefined,
-    undefined,
-  )).data
+  const fromModel = async (model: string) => {
+    ctx = { ...ctx, options: { ...ctx.options, mainLoopModel: model }, readFileState: createFileStateCacheWithSizeLimit(10) }
+    return (await read()).data
+  }
   const [opus, sonnet] = await Promise.all([
     fromModel('claude-opus-4-6'),
     fromModel('claude-sonnet-4-6'),
