@@ -989,9 +989,17 @@ export interface ISandboxManager {
   reset(): Promise<void>
 }
 
-/**
- * Claude CLI sandbox manager - wraps sandbox-runtime with Claude-specific features
- */
+// Only the Bash prompt and the configuration tab consume this view.
+// Leave glob expansion to the runtime when it constructs the actual mounts.
+export function sandboxReadRulesForDisplay(
+  filesystem?: Pick<SandboxRuntimeConfig['filesystem'], 'denyRead' | 'allowRead'>,
+): FsReadRestrictionConfig {
+  return {
+    denyOnly: filesystem?.denyRead ?? [],
+    allowWithinDeny: filesystem?.allowRead ?? [],
+  }
+}
+
 export const SandboxManager: ISandboxManager = {
   // Custom implementations
   initialize,
@@ -1011,7 +1019,10 @@ export const SandboxManager: ISandboxManager = {
   checkDependencies,
 
   // Forward to base sandbox manager
-  getFsReadConfig: BaseSandboxManager.getFsReadConfig,
+  getFsReadConfig: () =>
+    getPlatform() === 'linux'
+      ? sandboxReadRulesForDisplay(BaseSandboxManager.getConfig()?.filesystem)
+      : BaseSandboxManager.getFsReadConfig(),
   getFsWriteConfig: BaseSandboxManager.getFsWriteConfig,
   getNetworkRestrictionConfig: BaseSandboxManager.getNetworkRestrictionConfig,
   getIgnoreViolations: BaseSandboxManager.getIgnoreViolations,

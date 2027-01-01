@@ -116,3 +116,10 @@ diff --git a/dist/sandbox/linux-sandbox-utils.js b/dist/sandbox/linux-sandbox-ut
 +        if (maskedDirs.some(dir => within(dest, dir) &&
 +            ![...readAllowPaths, ...allowedWritePaths].some(p => within(p, dir) && within(dest, p))))
 +            continue;
+@@ -927,1 +952,5 @@
+-        const wrappedCommand = shellquote.quote(['bwrap', ...bwrapArgs]);
++        if (bwrapArgs.length > 9000) {
++            throw new Error('Sandbox profile has ' + bwrapArgs.length +
++                ' bwrap arguments (limit 9000). Narrow sandbox filesystem globs to fewer paths.');
++        }
++        const wrappedCommand = shellquote.quote(['bwrap', ...bwrapArgs]);

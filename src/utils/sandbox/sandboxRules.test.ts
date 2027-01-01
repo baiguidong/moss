@@ -8,7 +8,14 @@ import { getMossConfigHomeDir } from '../envUtils.js'
 import { getGlobalMossFile } from '../env.js'
 import { resetSettingsCache } from '../settings/settingsCache.js'
 import { getAllowedSettingSources, getOriginalCwd, setAllowedSettingSources } from '../../bootstrap/state.js'
-import { bareGitProtectedEntries, convertToSandboxRuntimeConfig, detectWorktreeMainRepoPath, expandSandboxDenyPaths } from './sandbox-adapter.js'
+import { bareGitProtectedEntries, convertToSandboxRuntimeConfig, detectWorktreeMainRepoPath, expandSandboxDenyPaths, sandboxReadRulesForDisplay } from './sandbox-adapter.js'
+
+test('Bash prompt and sandbox config use the original read rules without scanning the home directory', () => {
+  const filesystem = { denyRead: ['~/**/.env'], allowRead: ['~/safe/**/.env'] }
+  const shown = sandboxReadRulesForDisplay(filesystem)
+  expect(shown).toEqual({ denyOnly: ['~/**/.env'], allowWithinDeny: ['~/safe/**/.env'] })
+  expect(sandboxReadRulesForDisplay(undefined)).toEqual({ denyOnly: [], allowWithinDeny: [] })
+})
 
 test('sandbox protects file checkpoints and privileged config paths independently of write grants', () => {
   const { filesystem } = convertToSandboxRuntimeConfig({})
