@@ -56,6 +56,22 @@ afterEach(async () => {
   await rm(dir, { recursive: true, force: true })
 })
 
+test('each read uses the calling model for its reminder, even if mapped out of order', async () => {
+  await writeFile(path, 'example')
+  const fromModel = async (model: string) => (await FileReadTool.call(
+    { file_path: path },
+    { ...ctx, options: { ...ctx.options, mainLoopModel: model }, readFileState: createFileStateCacheWithSizeLimit(10) },
+    undefined,
+    undefined,
+  )).data
+  const [opus, sonnet] = await Promise.all([
+    fromModel('claude-opus-4-6'),
+    fromModel('claude-sonnet-4-6'),
+  ])
+  expect(FileReadTool.mapToolResultToToolResultBlockParam(sonnet, 'b').content).toContain('Whenever you read')
+  expect(FileReadTool.mapToolResultToToolResultBlockParam(opus, 'a').content).not.toContain('Whenever you read')
+})
+
 test('default size error, bounded first page, exact continuation, explicit range and EOF', async () => {
   const lines = Array.from({ length: 10_000 }, (_, i) => String(i + 1) + ' alphabet '.repeat(5))
   await writeFile(path, '\uFEFF' + lines.join('\r\n'))

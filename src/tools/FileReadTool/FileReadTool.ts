@@ -665,7 +665,7 @@ export const FileReadTool = buildTool({
         } else if (file.encodingIssue === 'invalidUtf8') {
           content += '\n\n[This file is not valid UTF-8. Undecodable bytes appear as U+FFFD. Edit and Write will refuse it. Preserve its encoding or ask before converting it.]'
         }
-        if ((file.content || file.truncatedByTokenCap) && shouldIncludeFileReadMitigation()) {
+        if ((file.content || file.truncatedByTokenCap) && shouldIncludeFileReadMitigation(readModels.get(data))) {
           content += CYBER_RISK_MITIGATION_REMINDER
         }
 
@@ -705,8 +705,8 @@ export const CYBER_RISK_MITIGATION_REMINDER =
 // Models where cyber risk mitigation should be skipped
 const MITIGATION_EXEMPT_MODELS = new Set(['claude-opus-4-6'])
 
-function shouldIncludeFileReadMitigation(): boolean {
-  const shortName = getCanonicalName(getMainLoopModel())
+function shouldIncludeFileReadMitigation(model = getMainLoopModel()): boolean {
+  const shortName = getCanonicalName(model)
   return !MITIGATION_EXEMPT_MODELS.has(shortName)
 }
 
@@ -719,6 +719,7 @@ function shouldIncludeFileReadMitigation(): boolean {
  */
 const memoryFileMtimes = new WeakMap<object, number>()
 const firstPageNotices = new WeakMap<object, string>()
+const readModels = new WeakMap<object, string>()
 
 function memoryFileFreshnessPrefix(data: object): string {
   const mtimeMs = memoryFileMtimes.get(data)
@@ -1067,6 +1068,7 @@ async function callInner(
       ...(range.truncatedFirstLine && { truncatedFirstLine: true as const }),
     },
   }
+  readModels.set(data, context.options.mainLoopModel)
   if (pageNotice) firstPageNotices.set(data, pageNotice)
   if (isAutoMemFile(fullFilePath)) {
     memoryFileMtimes.set(data, mtimeMs)
