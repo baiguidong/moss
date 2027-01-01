@@ -71,15 +71,34 @@ diff --git a/dist/sandbox/linux-sandbox-utils.js b/dist/sandbox/linux-sandbox-ut
 +    const denyWriteArgs = [];
 +    const readOnlyDirs = [];
 +    const within = (name, dir) => name === dir || name.startsWith(dir === '/' ? '/' : dir + '/');
-@@ -553,2 +555,5 @@
+@@ -553,2 +555,24 @@
 -        for (const pathPattern of denyPaths) {
 -            const normalizedPath = normalizePathForSandbox(pathPattern);
-+        // Apply read-only parents first. Creating a placeholder below one
-+        // fails on bwrap and is unnecessary once the parent is read-only.
-+        for (const normalizedPath of denyPaths.map(p => normalizePathForSandbox(p)).sort((a, b) => a.length - b.length)) {
++        // bwrap cannot mount a mask on a symlink. Keep auto-loaded links
++        // in place by protecting the config directory and their live targets.
++        const protectedPaths = new Set();
++        for (const pattern of denyPaths) {
++            const name = normalizePathForSandbox(pattern);
++            const link = findSymlinkInPath(name, allowedWritePaths);
++            if (!link || path.basename(path.dirname(link)) !== '.moss') {
++                protectedPaths.add(name);
++                continue;
++            }
++            protectedPaths.add(path.dirname(link));
++            try {
++                protectedPaths.add(fs.realpathSync(link));
++            }
++            catch (error) {
++                if (error.code !== 'ENOENT')
++                    throw error;
++                protectedPaths.add(path.resolve(path.dirname(link), fs.readlinkSync(link)));
++            }
++        }
++        // Apply read-only parents before checking for missing placeholders.
++        for (const normalizedPath of [...protectedPaths].sort((a, b) => a.length - b.length)) {
 +            if (readOnlyDirs.some(dir => within(normalizedPath, dir)))
 +                continue;
-@@ -628,1 +633,9 @@
+@@ -628,1 +652,9 @@
 -                denyWriteArgs.push('--ro-bind', normalizedPath, normalizedPath);
 +                // Apply directory restrictions before the read masks so a
 +                // read-only bind cannot bring a hidden child back into view.
@@ -90,15 +109,15 @@ diff --git a/dist/sandbox/linux-sandbox-utils.js b/dist/sandbox/linux-sandbox-ut
 +                else {
 +                    denyWriteArgs.push('--ro-bind', normalizedPath, normalizedPath);
 +                }
-@@ -645,1 +658,2 @@
+@@ -645,1 +677,2 @@
 -    const maskedFiles = new Set();
 +    const maskedFiles = new Set();
 +    const maskedDirs = [];
-@@ -683,1 +697,2 @@
+@@ -683,1 +716,2 @@
 -            args.push('--tmpfs', normalizedPath);
 +            maskedDirs.push(normalizedPath);
 +            args.push('--tmpfs', normalizedPath);
-@@ -687,1 +702,8 @@
+@@ -687,1 +721,8 @@
 -                    args.push('--bind', writePath, writePath);
 +                    const mode = readOnlyDirs.some(dir => within(writePath, dir)) ? '--ro-bind' : '--bind';
 +                    args.push(mode, writePath, writePath);
@@ -108,7 +127,7 @@ diff --git a/dist/sandbox/linux-sandbox-utils.js b/dist/sandbox/linux-sandbox-ut
 +                                args.push('--ro-bind', child, child);
 +                        }
 +                    }
-@@ -735,2 +757,5 @@
+@@ -735,2 +776,5 @@
 -        if (maskedFiles.has(dest))
 -            continue;
 +        if (maskedFiles.has(dest))
@@ -116,7 +135,7 @@ diff --git a/dist/sandbox/linux-sandbox-utils.js b/dist/sandbox/linux-sandbox-ut
 +        if (maskedDirs.some(dir => within(dest, dir) &&
 +            ![...readAllowPaths, ...allowedWritePaths].some(p => within(p, dir) && within(dest, p))))
 +            continue;
-@@ -927,1 +952,5 @@
+@@ -927,1 +971,5 @@
 -        const wrappedCommand = shellquote.quote(['bwrap', ...bwrapArgs]);
 +        if (bwrapArgs.length > 9000) {
 +            throw new Error('Sandbox profile has ' + bwrapArgs.length +

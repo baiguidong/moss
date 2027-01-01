@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { expandGlobPattern } from '@anthropic-ai/sandbox-runtime/dist/sandbox/sandbox-utils.js'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -20,6 +20,39 @@ test.skipIf(process.platform === 'win32')('Linux read globs preserve bracketed r
     expect(paths('[user-id]')).toEqual([join(root, '[user-id]', 'key')])
     expect(paths('[ab]')).toEqual(['[ab]', 'a', 'b'].map(name => join(root, name, 'key')))
     expect(paths('[a-b]')).toEqual(['a', 'b'].map(name => join(root, name, 'key')))
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test.skipIf(process.platform === 'win32')('Linux protects config links and their targets without mounting on links', async () => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'linux-links-')))
+  const config = join(root, '.moss')
+  const target = join(root, 'real')
+  const link = join(config, 'hooks')
+  try {
+    mkdirSync(config)
+    mkdirSync(target)
+    symlinkSync('../real', link)
+    const command = await wrapCommandWithSandboxLinux({
+      command: 'true',
+      binShell: 'sh',
+      needsNetworkRestriction: false,
+      allowAllUnixSockets: true,
+      writeConfig: { allowOnly: [root], denyWithinAllow: [link] },
+    })
+    try {
+      const args = tryParseShellCommand(command)
+      if (!args.success) throw new Error(args.error)
+      expect(args.tokens).not.toContain(link)
+      for (const dir of [config, target]) {
+        const i = args.tokens.indexOf(dir)
+        expect(args.tokens.slice(i - 1, i + 2)).toEqual(['--ro-bind', dir, dir])
+      }
+      expect(args.tokens[args.tokens.indexOf(root) - 1]).toBe('--bind')
+    } finally {
+      cleanupBwrapMountPoints()
+    }
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
