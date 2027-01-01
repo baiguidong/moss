@@ -164,6 +164,16 @@ export const SDKControlSetMaxThinkingTokensRequestSchema = lazySchema(() =>
     ),
 )
 
+export const SDKControlReadFileRequestSchema = lazySchema(() =>
+  z.object({
+    subtype: z.literal('read_file'),
+    path: z.string(),
+    offset: z.number().int().optional(),
+    max_bytes: z.number().optional(),
+    encoding: z.string().optional(),
+  }),
+)
+
 export const SDKControlMcpStatusRequestSchema = lazySchema(() =>
   z
     .object({
@@ -537,6 +547,7 @@ export const SDKControlRequestInnerSchema = lazySchema(() =>
     SDKControlInitializeRequestSchema(),
     SDKControlSetPermissionModeRequestSchema(),
     SDKControlSetModelRequestSchema(),
+    SDKControlReadFileRequestSchema(),
     SDKControlSetMaxThinkingTokensRequestSchema(),
     SDKControlMcpStatusRequestSchema(),
     SDKControlGetContextUsageRequestSchema(),

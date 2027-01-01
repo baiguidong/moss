@@ -2950,6 +2950,17 @@ function runHeadlessStreaming(
             }
           }
           sendControlResponseSuccess(message)
+        } else if (message.request.subtype === 'read_file') {
+          const { readControlFile } = await import('./readControlFile.js')
+          const result = structuredIO instanceof RemoteIO
+            ? null
+            : await readControlFile(message.request, getAppState().toolPermissionContext)
+          if (result) {
+            sendControlResponseSuccess(message, result)
+          } else {
+            const name = typeof message.request.path === 'string' ? message.request.path : ''
+            sendControlResponseError(message, 'read denied: ' + name.replace(/[\x00-\x1f\x7f]/g, ''))
+          }
         } else if (message.request.subtype === 'mcp_status') {
           sendControlResponseSuccess(message, {
             mcpServers: buildMcpServerStatuses(),
