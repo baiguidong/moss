@@ -82,6 +82,11 @@ import {
 // that prevents OOM without being unnecessarily restrictive.
 const MAX_EDIT_FILE_SIZE = 1024 * 1024 * 1024 // 1 GiB (stat bytes)
 
+// Keep large pre-edit snapshots out of tool results and transcript/UI state.
+// The edit still reads and writes the complete file, but a full diff is not
+// useful once the previous content is larger than the display budget.
+const MAX_PREVIOUS_CONTENT_FOR_DIFF = 10 * 1024 * 1024
+
 function existingFileEditError(path: string, content: string, oldString: string) {
   if (oldString === '') {
     if (content.trim() !== '') return { message: 'Cannot create new file - file already exists.', errorCode: 3 }
@@ -463,13 +468,15 @@ export const FileEditTool = buildTool({
       )
 
       // 4. Generate patch
-      const { patch, updatedFile } = getPatchForEdit({
+      const { patch: fullPatch, updatedFile } = getPatchForEdit({
         filePath: absoluteFilePath,
         fileContents: originalFileContents,
         oldString: actualOldString,
         newString: actualNewString,
         replaceAll: replace_all,
       })
+      const skipDiff = originalFileContents.length > MAX_PREVIOUS_CONTENT_FOR_DIFF
+      const patch = skipDiff ? [] : fullPatch
 
       if (staleRecovered) {
         const invalid = validateInputForSettingsFileEdit(absoluteFilePath, originalFileContents, () => updatedFile)
@@ -519,7 +526,7 @@ export const FileEditTool = buildTool({
       // Notify VSCode about the file change for diff view
       notifyVscodeFileUpdated(
         absoluteFilePath,
-        originalFileContents,
+        skipDiff ? null : originalFileContents,
         updatedFile,
       )
 
@@ -527,7 +534,11 @@ export const FileEditTool = buildTool({
       if (isInstructionFilename(basename(absoluteFilePath))) {
         logEvent('tengu_write_mossmd', {})
       }
-      countLinesChanged(patch)
+      countLinesChanged(
+        patch,
+        skipDiff ? updatedFile : undefined,
+        skipDiff ? originalFileContents : undefined,
+      )
 
       logFileOperation({
         operation: 'edit',
@@ -548,7 +559,7 @@ export const FileEditTool = buildTool({
         filePath: file_path,
         oldString: actualOldString,
         newString: new_string,
-        originalFile: originalFileContents,
+        originalFile: skipDiff ? null : originalFileContents,
         ...(staleRecovered && { staleRecovered }),
         ...(contentNotInModelContext && { contentNotInModelContext }),
         structuredPatch: patch,
