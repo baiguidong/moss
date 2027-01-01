@@ -1,0 +1,847 @@
+{
+  "products": {
+    "d14e93e31": {
+      "hash": "d14e93e31",
+      "subject": "fix: ignore held Escape repeats after clearing a draft",
+      "files": [
+        "src/components/PromptInput/PromptInput.tsx",
+        "src/components/PromptInput/rewindEscape.test.ts",
+        "src/components/PromptInput/rewindEscape.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/components/PromptInput/rewindEscape.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 2,
+          "fail": 0,
+          "skip": 0,
+          "expect": 67
+        }
+      ]
+    },
+    "d54c44ec4": {
+      "hash": "d54c44ec4",
+      "subject": "fix: wrap transcript search within a single matching message",
+      "files": [
+        "src/components/VirtualMessageList.tsx",
+        "src/utils/transcriptSearch.test.ts",
+        "src/utils/transcriptSearch.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/utils/transcriptSearch.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 2,
+          "fail": 0,
+          "skip": 0,
+          "expect": 8
+        }
+      ]
+    },
+    "92d06ce2b": {
+      "hash": "92d06ce2b",
+      "subject": "fix: keep transcript exit shortcuts visible in short terminals",
+      "files": [
+        "src/components/transcriptHelp.test.ts",
+        "src/components/transcriptHelp.ts",
+        "src/screens/REPL.tsx"
+      ],
+      "tests": [
+        {
+          "file": "src/components/transcriptHelp.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 2,
+          "fail": 0,
+          "skip": 0,
+          "expect": 7
+        }
+      ]
+    },
+    "910b24e37": {
+      "hash": "910b24e37",
+      "subject": "fix: wait for deferred transcript rows before skipping matches",
+      "files": [
+        "src/components/VirtualMessageList.tsx"
+      ],
+      "tests": []
+    },
+    "8a33f0567": {
+      "hash": "8a33f0567",
+      "subject": "fix: report unavailable MCP tool lists without dropping live connections",
+      "files": [
+        "src/components/messages/nullRenderingAttachments.ts",
+        "src/services/mcp/client.ts",
+        "src/services/mcp/lifecycle.integration.test.ts",
+        "src/services/mcp/toolListStatus.ts",
+        "src/services/mcp/types.ts",
+        "src/tools/ToolSearchTool/ToolSearchTool.groups.test.ts",
+        "src/tools/ToolSearchTool/ToolSearchTool.ts",
+        "src/utils/attachments.ts",
+        "src/utils/conversationRecovery.ts",
+        "src/utils/messages.ts",
+        "src/utils/toolSearch.test.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/services/mcp/lifecycle.integration.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 17,
+          "fail": 0,
+          "skip": 0,
+          "expect": 117
+        },
+        {
+          "file": "src/tools/ToolSearchTool/ToolSearchTool.groups.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 22,
+          "fail": 0,
+          "skip": 0,
+          "expect": 55
+        },
+        {
+          "file": "src/utils/toolSearch.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 14,
+          "fail": 0,
+          "skip": 0,
+          "expect": 42
+        }
+      ]
+    },
+    "ef1d7f905": {
+      "hash": "ef1d7f905",
+      "subject": "fix: prevent silent fallback to an older print session on read errors",
+      "files": [
+        "src/cli/print.ts",
+        "src/utils/__tests__/conversationRecovery.file-resume.test.ts",
+        "src/utils/conversationRecovery.ts",
+        "src/utils/sessionStorage.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/utils/__tests__/conversationRecovery.file-resume.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 1,
+          "fail": 0,
+          "skip": 0,
+          "expect": 12
+        }
+      ]
+    },
+    "30e0f4d9e": {
+      "hash": "30e0f4d9e",
+      "subject": "fix: decode schema-declared JSON container fields in tool calls",
+      "files": [
+        "src/utils/api.ts",
+        "src/utils/messages.ts",
+        "src/utils/messagesNormalization.test.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/utils/messagesNormalization.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 23,
+          "fail": 0,
+          "skip": 0,
+          "expect": 117
+        }
+      ]
+    },
+    "6374199cb": {
+      "hash": "6374199cb",
+      "subject": "fix: match canonically equivalent text in terminal history search",
+      "files": [
+        "src/components/HistorySearchDialog.tsx",
+        "src/components/historySearch.test.ts",
+        "src/components/historySearch.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/components/historySearch.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 2,
+          "fail": 0,
+          "skip": 0,
+          "expect": 0
+        }
+      ]
+    },
+    "2fa06e7b9": {
+      "hash": "2fa06e7b9",
+      "subject": "fix: shorten repeated git status waits after a repository times out",
+      "files": [
+        "src/context.gitStatus.test.ts",
+        "src/context.ts",
+        "src/utils/execFileNoThrow.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/context.gitStatus.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 5,
+          "fail": 0,
+          "skip": 0,
+          "expect": 0
+        }
+      ]
+    },
+    "f5b43e149": {
+      "hash": "f5b43e149",
+      "subject": "fix: clear stale MCP validation errors when optional text is erased",
+      "files": [
+        "src/components/mcp/ElicitationDialog.test.tsx",
+        "src/components/mcp/ElicitationDialog.tsx",
+        "src/utils/mcp/elicitationValidation.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/components/mcp/ElicitationDialog.test.tsx",
+          "status": 0,
+          "signal": null,
+          "pass": 4,
+          "fail": 0,
+          "skip": 0,
+          "expect": 80
+        }
+      ]
+    },
+    "2e4fa08bb": {
+      "hash": "2e4fa08bb",
+      "subject": "fix: validate current MCP picks and ignore stale date resolutions",
+      "files": [
+        "src/components/mcp/ElicitationDialog.test.tsx",
+        "src/components/mcp/ElicitationDialog.tsx",
+        "src/hooks/usePasteHandler.ts",
+        "src/utils/mcp/elicitationValidation.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/components/mcp/ElicitationDialog.test.tsx",
+          "status": 0,
+          "signal": null,
+          "pass": 4,
+          "fail": 0,
+          "skip": 0,
+          "expect": 80
+        }
+      ]
+    },
+    "5e3810302": {
+      "hash": "5e3810302",
+      "subject": "fix: cancel terminal confirmations on a second interrupt or exit key",
+      "files": [
+        "src/components/design-system/ConfirmationCancelKeys.tsx",
+        "src/components/mcp/ElicitationDialog.tsx",
+        "src/components/permissions/PermissionRequest.tsx",
+        "src/keybindings/confirmation.test.ts",
+        "src/keybindings/defaultBindings.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/keybindings/confirmation.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 1,
+          "fail": 0,
+          "skip": 0,
+          "expect": 3
+        }
+      ]
+    },
+    "5b2d37203": {
+      "hash": "5b2d37203",
+      "subject": "fix: bound JSON indentation depth in terminal tool output",
+      "files": [
+        "src/components/shell/OutputLine.test.ts",
+        "src/components/shell/OutputLine.tsx"
+      ],
+      "tests": [
+        {
+          "file": "src/components/shell/OutputLine.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 2,
+          "fail": 0,
+          "skip": 0,
+          "expect": 7
+        }
+      ]
+    },
+    "e626e27ae": {
+      "hash": "e626e27ae",
+      "subject": "fix: render MCP content blocks and align keys by terminal width",
+      "files": [
+        "src/tools/MCPTool/MCPTool.ts",
+        "src/tools/MCPTool/UI.tsx",
+        "src/tools/MCPTool/output.test.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/tools/MCPTool/output.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 1,
+          "fail": 0,
+          "skip": 0,
+          "expect": 10
+        }
+      ]
+    },
+    "7d7feed72": {
+      "hash": "7d7feed72",
+      "subject": "fix: keep pull request scope when review includes a fix flag",
+      "files": [
+        "src/commands/localReview.test.ts",
+        "src/commands/localReview.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/commands/localReview.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 5,
+          "fail": 0,
+          "skip": 0,
+          "expect": 57
+        }
+      ]
+    },
+    "92cdac2b0": {
+      "hash": "92cdac2b0",
+      "subject": "fix: preserve image labels and original text in rewind choices",
+      "files": [
+        "src/components/MessageSelector.tsx",
+        "src/components/rewindPrompt.test.ts",
+        "src/components/rewindPrompt.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/components/rewindPrompt.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 1,
+          "fail": 0,
+          "skip": 0,
+          "expect": 7
+        }
+      ]
+    },
+    "cd67616f2": {
+      "hash": "cd67616f2",
+      "subject": "fix: retain explicitly mentioned images when restoring conversations",
+      "files": [
+        "src/utils/attachments.fileChanges.test.ts",
+        "src/utils/sessionStorage.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/utils/attachments.fileChanges.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 18,
+          "fail": 0,
+          "skip": 0,
+          "expect": 70
+        }
+      ]
+    },
+    "7d50f3e0e": {
+      "hash": "7d50f3e0e",
+      "subject": "fix: skip prompt hooks during agent hook verification",
+      "files": [
+        "src/utils/hooks.exitCode.test.ts",
+        "src/utils/hooks.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/utils/hooks.exitCode.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 11,
+          "fail": 0,
+          "skip": 2,
+          "expect": 67
+        }
+      ]
+    },
+    "eed63f94c": {
+      "hash": "eed63f94c",
+      "subject": "fix: use current context size for idle return hints",
+      "files": [
+        "src/screens/REPL.tsx",
+        "src/utils/__tests__/contextTokenUsage.test.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/utils/__tests__/contextTokenUsage.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 6,
+          "fail": 0,
+          "skip": 0,
+          "expect": 12
+        }
+      ]
+    },
+    "4cdc230e2": {
+      "hash": "4cdc230e2",
+      "subject": "fix: avoid duplicate subagent transcripts during compaction",
+      "files": [
+        "src/services/compact/compact.ts",
+        "src/services/compact/sessionSummaryIsolation.test.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/services/compact/sessionSummaryIsolation.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 10,
+          "fail": 0,
+          "skip": 0,
+          "expect": 59
+        }
+      ]
+    },
+    "fe0cde72e": {
+      "hash": "fe0cde72e",
+      "subject": "fix: shorten oversized compaction requests before retrying",
+      "files": [
+        "src/services/compact/compact.ts",
+        "src/services/compact/sessionSummaryIsolation.test.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/services/compact/sessionSummaryIsolation.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 10,
+          "fail": 0,
+          "skip": 0,
+          "expect": 59
+        }
+      ]
+    },
+    "8f2f738d2": {
+      "hash": "8f2f738d2",
+      "subject": "fix: skip automatic session recaps while composing a draft",
+      "files": [
+        "src/hooks/useAwaySummary.test.ts",
+        "src/hooks/useAwaySummary.ts",
+        "src/screens/REPL.tsx"
+      ],
+      "tests": [
+        {
+          "file": "src/hooks/useAwaySummary.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 2,
+          "fail": 0,
+          "skip": 0,
+          "expect": 7
+        }
+      ]
+    }
+  },
+  "counts": {
+    "pass": 151,
+    "skip": 2,
+    "fail": 0,
+    "expect": 804
+  },
+  "tests": [
+    {
+      "file": "src/commands/localReview.test.ts",
+      "status": 0,
+      "signal": null,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "expect": 57,
+      "names": [
+        "(pass) default uses the fixed root, its immediate include and only eligible committed ancestors",
+        "(pass) explicit ranges respect both endpoints, including ranges away from HEAD",
+        "(pass) path, branch and PR select root rules only",
+        "(pass) PR review scopes the diff to the requested PR, including --fix on either side",
+        "(pass) skips rules when disabled, restricted by Read, or missing a local base"
+      ]
+    },
+    {
+      "file": "src/components/PromptInput/rewindEscape.test.ts",
+      "status": 0,
+      "signal": null,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "expect": 67,
+      "names": [
+        "(pass) a held Escape cannot open rewind after clearing the prompt",
+        "(pass) empty prompt double presses work even at repeat speed"
+      ]
+    },
+    {
+      "file": "src/components/historySearch.test.ts",
+      "status": 0,
+      "signal": null,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "expect": 0,
+      "names": [
+        "(pass) history search matches canonical equivalents and preserves the original entry",
+        "(pass) history search keeps direct matches first and preserves existing subsequences"
+      ]
+    },
+    {
+      "file": "src/components/mcp/ElicitationDialog.test.tsx",
+      "status": 0,
+      "signal": null,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "expect": 80,
+      "names": [
+        "(pass) MCP selections enforce both limits and allow an optional answer to be unset",
+        "(pass) clearing an MCP field drops stale errors and preserves only valid explicit empty strings",
+        "(pass) MCP link prompts show the actual HTTP destination with room for a decision",
+        "(pass) MCP links that cannot be opened offer only decline or cancellation"
+      ]
+    },
+    {
+      "file": "src/components/rewindPrompt.test.ts",
+      "status": 0,
+      "signal": null,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "expect": 7,
+      "names": [
+        "(pass) rewind keeps pasted image labels in the original prompt order"
+      ]
+    },
+    {
+      "file": "src/components/shell/OutputLine.test.ts",
+      "status": 0,
+      "signal": null,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "expect": 7,
+      "names": [
+        "(pass) tool output keeps deeply nested JSON compact without hiding its contents",
+        "(pass) ordinary JSON still formats, including quoted brackets and escaped quotes"
+      ]
+    },
+    {
+      "file": "src/components/transcriptHelp.test.ts",
+      "status": 0,
+      "signal": null,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "expect": 7,
+      "names": [
+        "(pass) short transcript help keeps the exit binding on its first row",
+        "(pass) full transcript help fits the terminal and lists search navigation"
+      ]
+    },
+    {
+      "file": "src/context.gitStatus.test.ts",
+      "status": 0,
+      "signal": null,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "expect": 0,
+      "names": [
+        "(pass) only a real process timeout is reported when discarding Git output",
+        "(pass) repeated status queries use a shorter timeout only in the affected directory and recover",
+        "(pass) read-only agents skip Git context without dropping other overrides",
+        "(pass) the first Git status row keeps the index and worktree columns",
+        "(pass) keep the branch and mark status unavailable when git status fails"
+      ]
+    },
+    {
+      "file": "src/hooks/useAwaySummary.test.ts",
+      "status": 0,
+      "signal": null,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "expect": 7,
+      "names": [
+        "(pass) a pending draft suppresses an away summary until cleared",
+        "(pass) only a new user turn makes a conversation eligible for another recap"
+      ]
+    },
+    {
+      "file": "src/keybindings/confirmation.test.ts",
+      "status": 0,
+      "signal": null,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "expect": 3,
+      "names": [
+        "(pass) confirmation keeps the interrupt and exit keys available for double-press cancellation"
+      ]
+    },
+    {
+      "file": "src/services/compact/sessionSummaryIsolation.test.ts",
+      "status": 0,
+      "signal": null,
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "expect": 59,
+      "names": [
+        "(pass) compaction ignores optional session summaries > an unanswered first prompt must reach the model without being summarized",
+        "(pass) compaction ignores optional session summaries > automatic, manual, and prompt-too-long paths compact the conversation despite legacy flags and an existing summary",
+        "(pass) compaction ignores optional session summaries > a failed compaction cannot fall back to a partial saved summary",
+        "(pass) full conversation compaction > an oversized summary request retries a shorter fork and retains the newest turn",
+        "(pass) full conversation compaction > prompt overflow summarizes completed exchanges and relinks pending input without relying on the summary",
+        "(pass) full conversation compaction > an exhausted output limit stops compaction before the streaming fallback",
+        "(pass) full conversation compaction > automatic compaction retries the original context without the rejected answer",
+        "(pass) full conversation compaction > automatic reaches the summary model and produces a compact boundary",
+        "(pass) full conversation compaction > manual reaches the summary model and produces a compact boundary",
+        "(pass) full conversation compaction > prompt-too-long reaches the summary model and produces a compact boundary"
+      ]
+    },
+    {
+      "file": "src/services/mcp/lifecycle.integration.test.ts",
+      "status": 0,
+      "signal": null,
+      "pass": 17,
+      "fail": 0,
+      "skip": 0,
+      "expect": 117,
+      "names": [
+        "(pass) an unanswered tool stream fails only while the GET channel is unavailable",
+        "(pass) MCP scope challenges stay local to the tool call on a shared connection",
+        "(pass) remote connections distinguish forbidden responses from server failures",
+        "(pass) a zero retry delay cannot spin the optional HTTP MCP event stream",
+        "(pass) an HTTP initialize rejection can negotiate a legacy SSE endpoint without changing the config",
+        "(pass) a failed initial tool list can recover on the original connection",
+        "(pass) SSE disconnect rejects the pending call and negotiates a fresh endpoint on next use",
+        "(pass) HTTP MCP refreshes rejected helper authorization once, without OAuth or replaying RPC errors",
+        "(pass) HTTP MCP only replays ambiguous calls for read-only or idempotent tools",
+        "(pass) a cached tool cannot restart a disabled server after disconnect",
+        "(pass) cached startup defers MCP launch, and first actual use refreshes the catalog once per connection",
+        "(pass) real global-scope services isolate state, defer cached startup, and release child processes",
+        "(pass) global shutdown reaps a local MCP server during initialization",
+        "(pass) cancel during real MCP handshake closes the process and never reconnects during cleanup",
+        "(pass) real idle recycling reconnects stateless services while preserving stateful sessions, and revocation blocks stale tools",
+        "(pass) tools change on a live connection even without the optional listChanged flag",
+        "(pass) real paginated catalogs refresh on the same transport, retain failures, and reject stale tool adapters"
+      ]
+    },
+    {
+      "file": "src/tools/MCPTool/output.test.ts",
+      "status": 0,
+      "signal": null,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "expect": 10,
+      "names": [
+        "(pass) terminal MCP results preserve strings, text and image blocks while rejecting malformed history"
+      ]
+    },
+    {
+      "file": "src/tools/ToolSearchTool/ToolSearchTool.groups.test.ts",
+      "status": 0,
+      "signal": null,
+      "pass": 22,
+      "fail": 0,
+      "skip": 0,
+      "expect": 55,
+      "names": [
+        "(pass) ToolSearch distinguishes failed discovery from an empty catalog on both search paths",
+        "(pass) search uses only the refreshed permitted pool after a catalog change",
+        "(pass) deferred native tool discovery > specific App query computer_use browser does not activate the browser group",
+        "(pass) deferred native tool discovery > specific App query browser COMPUTER_USE does not activate the browser group",
+        "(pass) deferred native tool discovery > specific App query +computer_use browser does not activate the browser group",
+        "(pass) deferred native tool discovery > specific App query 电脑操控 does not activate the browser group",
+        "(pass) deferred native tool discovery > explicit names respect required terms and the available pool",
+        "(pass) deferred native tool discovery > only an explicit native App mention gets a lookup hint before discovery",
+        "(pass) provider tool group activation > select resolves exact MCP short names inside the permitted session pool",
+        "(pass) provider tool group activation > native child services expand independently within the same App",
+        "(pass) provider tool group activation > Browser Use App tools remain separate from a customer service with the same local name",
+        "(pass) provider tool group activation > MCP query browser_navigate activates the full server group even when max_results is one",
+        "(pass) provider tool group activation > MCP query browser navigate activates the full server group even when max_results is one",
+        "(pass) provider tool group activation > MCP query select:mcp__playwright-cdp__browser_navigate activates the full server group even when max_results is one",
+        "(pass) provider tool group activation > MCP query mcp__playwright-cdp activates the full server group even when max_results is one",
+        "(pass) provider tool group activation > App query select:search activates only tools from the same actual App ID",
+        "(pass) provider tool group activation > App query find records activates only tools from the same actual App ID",
+        "(pass) provider tool group activation > server metadata keeps separator-containing names and unprefixed SDK tools isolated",
+        "(pass) provider tool group activation > multiple matches deduplicate groups and remain scoped to the current pool",
+        "(pass) provider tool group activation > tools lacking provider metadata remain individual even if they have MCP-like names",
+        "(pass) provider tool group activation > real MCP conversion removes excluded tools before group expansion and permission filtering remains effective",
+        "(pass) provider tool group activation > entire MCP and App groups persist through history restoration and compaction, without carrying into a new conversation"
+      ]
+    },
+    {
+      "file": "src/utils/__tests__/contextTokenUsage.test.ts",
+      "status": 0,
+      "signal": null,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "expect": 12,
+      "names": [
+        "(pass) Claude-compatible context usage > idle hints use the current context including cached and output tokens",
+        "(pass) Claude-compatible context usage > uses the final valid iteration instead of cumulative billed token counts",
+        "(pass) Claude-compatible context usage > does not anchor on a later output-only response",
+        "(pass) Claude-compatible context usage > uses cache-only input as a valid anchor and does not sum earlier requests",
+        "(pass) Claude-compatible context usage > anchors before every interleaved result in a split response",
+        "(pass) Claude-compatible context usage > does not recover usage before a compact boundary"
+      ]
+    },
+    {
+      "file": "src/utils/__tests__/conversationRecovery.file-resume.test.ts",
+      "status": 0,
+      "signal": null,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "expect": 12,
+      "names": [
+        "(pass) explicit desktop transcript resumes without a source UUID or default-project lookup"
+      ]
+    },
+    {
+      "file": "src/utils/attachments.fileChanges.test.ts",
+      "status": 0,
+      "signal": null,
+      "pass": 18,
+      "fail": 0,
+      "skip": 0,
+      "expect": 70,
+      "names": [
+        "(pass) history retains only the text selected by the user, not automatic compact reads",
+        "(pass) history restores explicit image mentions without persisting automatic image reads",
+        "(pass) history retains the directory listing without consulting the directory again",
+        "(pass) ranged mentions and successive external saves each deliver the selected lines and one change reminder",
+        "(pass) a pipe substituted before stat does not consume the edited file snapshot",
+        "(pass) a pipe substituted after stat does not consume the edited file snapshot",
+        "(pass) unchanged files, whole-file mentions and edits without a mention",
+        "(pass) mentions after a partial read attach the requested lines or the full file",
+        "(pass) only a range reaching EOF before its limit can suppress another mention",
+        "(pass) a first ranged mention discloses only the selection",
+        "(pass) denied reads neither attach the range nor disclose external edits",
+        "(pass) if a full reread exceeds its budget, a range cannot make an old whole-file write current",
+        "(pass) the truncated attachment retry stays inside the requested range",
+        "(pass) finishing an attachment read cannot restore a discarded session baseline",
+        "(pass) changed image attachments reject a link replaced after the first stable read",
+        "(pass) oversized text mentions carry the size without marking the file read",
+        "(pass) an unpublished first page cannot make the next file mention appear already read",
+        "(pass) a failed bounded retry only reports size for a size or token error"
+      ]
+    },
+    {
+      "file": "src/utils/hooks.exitCode.test.ts",
+      "status": 0,
+      "signal": null,
+      "pass": 11,
+      "fail": 0,
+      "skip": 2,
+      "expect": 67,
+      "names": [
+        "(skip) PowerShell hooks preserve a final native exit 2 after script declarations",
+        "(skip) default Windows approval hooks invoke a quoted executable and arguments",
+        "(pass) Monitor honors Bash-only blocks and prompts but not permission grants or rewrites",
+        "(pass) a hook matching both tools runs once as Monitor and can update its input",
+        "(pass) a late Bash allow cannot erase a Monitor rewrite",
+        "(pass) command hooks can still block after the working directory disappears",
+        "(pass) agent hooks run for tool and prompt events without a transcript",
+        "(pass) verifiers skip prompt hooks but still honor command hooks",
+        "(pass) async hooks deliver single and multiline responses once, including after an async header",
+        "(pass) async exit 2 reports stderr without blocking or replacing hook context",
+        "(pass) exit 2 blocks even with an allow, additional context or invalid JSON",
+        "(pass) exit 2 keeps the explicit deny reason",
+        "(pass) malformed hook objects report a parse error while plain logs stay readable"
+      ]
+    },
+    {
+      "file": "src/utils/messagesNormalization.test.ts",
+      "status": 0,
+      "signal": null,
+      "pass": 23,
+      "fail": 0,
+      "skip": 0,
+      "expect": 117,
+      "names": [
+        "(pass) decode only declared top-level JSON containers in streamed tool inputs",
+        "(pass) built-in tools receive structured arguments before validation without mutating the source",
+        "(pass) an unserializable schema does not skip removal of model-supplied answers",
+        "(pass) hide unavailable SendMessage routing only in generated Agent receipts",
+        "(pass) discard malformed text but preserve valid text, thinking and signatures from a gateway",
+        "(pass) overlong tool names fit the wire limit without dispatching a matching prefix",
+        "(pass) tool history repairs malformed parameter names without editing the original input",
+        "(pass) tool history keeps the last parameter when repaired names collide",
+        "(pass) invalid streamed parameters cannot turn into an empty tool call",
+        "(pass) malformed tool names get an unavailable name without changing sibling calls",
+        "(pass) a thinking history reset preserves new signatures and old text across resume",
+        "(pass) replay repairs missing tool names without consuming a registered name or alias",
+        "(pass) wrap non-object tool inputs only in API history and bound the preview",
+        "(pass) empty text cannot turn an orphaned thinking block into a standalone reply",
+        "(pass) remove blank text beside valid assistant blocks without rewriting history",
+        "(pass) strip whitespace-only blocks across streamed fragments but keep signed thinking and padded text",
+        "(pass) send error images with a failure notice without changing the transcript",
+        "(pass) assistant response boundaries > keeps repeated df requests after the previous answer when response ID is undefined",
+        "(pass) assistant response boundaries > keeps repeated df requests after the previous answer when response ID is null",
+        "(pass) assistant response boundaries > keeps repeated df requests after the previous answer when response ID is ",
+        "(pass) assistant response boundaries > does not replay the summary instruction after successful edits in an older transcript",
+        "(pass) assistant response boundaries > still merges streamed blocks with a real shared response ID across tool results",
+        "(pass) assistant response boundaries > preserves all results for adjacent blocks from an older stream without IDs"
+      ]
+    },
+    {
+      "file": "src/utils/toolSearch.test.ts",
+      "status": 0,
+      "signal": null,
+      "pass": 14,
+      "fail": 0,
+      "skip": 0,
+      "expect": 42,
+      "names": [
+        "(pass) generic ToolSearch > tool list diagnostics follow the current connection and clear after recovery",
+        "(pass) generic ToolSearch > keeps MCP announcements in history and appends only connection changes",
+        "(pass) generic ToolSearch > is enabled by default independently of experimental API betas",
+        "(pass) generic ToolSearch > keeps the explicit environment kill switch",
+        "(pass) generic ToolSearch > auto search uses schema size when counting fails, even after a context estimate",
+        "(pass) generic ToolSearch > does not restrict discovery by model name",
+        "(pass) generic ToolSearch > keeps built-in task, plan, network, notebook, shell, and worktree tools resident",
+        "(pass) generic ToolSearch > continues to defer MCP tools unless they opt out",
+        "(pass) generic ToolSearch > restores activated tools from an ordinary ToolSearch result",
+        "(pass) generic ToolSearch > keeps activated groups loaded after conversation compaction",
+        "(pass) generic ToolSearch > activates the complete settings group for a matched host tool",
+        "(pass) generic ToolSearch > only activates group members present in the permitted tool pool",
+        "(pass) generic ToolSearch > keeps tools outside configured groups scoped to the individual match",
+        "(pass) generic ToolSearch > ignores identical JSON returned by a different tool"
+      ]
+    },
+    {
+      "file": "src/utils/transcriptSearch.test.ts",
+      "status": 0,
+      "signal": null,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "expect": 8,
+      "names": [
+        "(pass) transcript search wraps both ways within the only matching message",
+        "(pass) cross-message navigation and empty scans defer to the message search"
+      ]
+    }
+  ]
+}

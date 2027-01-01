@@ -1,0 +1,3581 @@
+{
+  "arrayBad-new": {
+    "scenario": "arrayBad",
+    "suite": "sdk",
+    "tags": "new",
+    "head": "ef1d7f905",
+    "evidence_id": "ev_349d639c55179dd1ffabff36b7d31a5745111b6a1ba3f5aa1b078e7010c450d2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "times": [
+        {
+          "ms": 957,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": []
+        },
+        {
+          "ms": 999,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": [
+            "[{\"type\":\"text\",\"text\":\"DYNAMIC347\"}]"
+          ]
+        }
+      ],
+      "flags": {},
+      "rpc": [
+        {
+          "ms": 790,
+          "path": "/dynamic",
+          "method": "initialize",
+          "done": 790
+        },
+        {
+          "ms": 798,
+          "path": "/dynamic",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 802,
+          "path": "/dynamic",
+          "method": "tools/list"
+        },
+        {
+          "ms": 989,
+          "path": "/dynamic",
+          "method": "tools/call",
+          "args": {
+            "items": "[bad",
+            "info": {
+              "n": 3
+            }
+          }
+        }
+      ],
+      "trace": [
+        {
+          "subtype": "mcp_set_servers",
+          "at": 6,
+          "ms": 847,
+          "status": "success",
+          "fields": [
+            "added",
+            "removed",
+            "errors"
+          ]
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1452
+    }
+  },
+  "arrayBad-up-old": {
+    "scenario": "arrayBad",
+    "suite": "sdk",
+    "tags": "up,old",
+    "head": "ef1d7f905",
+    "evidence_id": "ev_fb4583c37471d01e427881e065d76328e95a7cf2b3e8f8ec5fdb75af6d2a2ce9",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "times": [
+        {
+          "ms": 398,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": []
+        },
+        {
+          "ms": 411,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": [
+            "[{\"type\":\"text\",\"text\":\"DYNAMIC347\"}]"
+          ]
+        }
+      ],
+      "flags": {},
+      "rpc": [
+        {
+          "ms": 363,
+          "path": "/dynamic",
+          "method": "server/discover"
+        },
+        {
+          "ms": 367,
+          "path": "/dynamic",
+          "method": "initialize",
+          "done": 367
+        },
+        {
+          "ms": 368,
+          "path": "/dynamic",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 369,
+          "path": "/dynamic",
+          "method": "tools/list"
+        },
+        {
+          "ms": 405,
+          "path": "/dynamic",
+          "method": "tools/call",
+          "args": {
+            "items": "[bad",
+            "info": {
+              "n": 3
+            }
+          }
+        }
+      ],
+      "trace": [
+        {
+          "subtype": "mcp_set_servers",
+          "at": 7,
+          "ms": 371,
+          "status": "success",
+          "fields": [
+            "added",
+            "removed",
+            "errors"
+          ]
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 833
+    },
+    "old": {
+      "times": [
+        {
+          "ms": 951,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": []
+        },
+        {
+          "ms": 992,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": [
+            "[{\"type\":\"text\",\"text\":\"DYNAMIC347\"}]"
+          ]
+        }
+      ],
+      "flags": {},
+      "rpc": [
+        {
+          "ms": 786,
+          "path": "/dynamic",
+          "method": "initialize",
+          "done": 786
+        },
+        {
+          "ms": 794,
+          "path": "/dynamic",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 799,
+          "path": "/dynamic",
+          "method": "tools/list"
+        },
+        {
+          "ms": 982,
+          "path": "/dynamic",
+          "method": "tools/call",
+          "args": {
+            "items": "[bad",
+            "info": "{\"n\":3}"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "subtype": "mcp_set_servers",
+          "at": 1,
+          "ms": 842,
+          "status": "success",
+          "fields": [
+            "added",
+            "removed",
+            "errors"
+          ]
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1441
+    }
+  },
+  "arrayEdge-new": {
+    "scenario": "arrayEdge",
+    "suite": "sdk",
+    "tags": "new",
+    "head": "ef1d7f905",
+    "evidence_id": "ev_b364ac518621e9f819d40bfef8a63edcec79d9e1a40557a4cd3b143cd9671163",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "times": [
+        {
+          "ms": 953,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": []
+        },
+        {
+          "ms": 996,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": [
+            "[{\"type\":\"text\",\"text\":\"DYNAMIC347\"}]"
+          ]
+        }
+      ],
+      "flags": {},
+      "rpc": [
+        {
+          "ms": 779,
+          "path": "/dynamic",
+          "method": "initialize",
+          "done": 779
+        },
+        {
+          "ms": 788,
+          "path": "/dynamic",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 792,
+          "path": "/dynamic",
+          "method": "tools/list"
+        },
+        {
+          "ms": 986,
+          "path": "/dynamic",
+          "method": "tools/call",
+          "args": {
+            "items": "{\"x\":2}",
+            "info": "[3]",
+            "text": "[1,2]",
+            "optional": [
+              9
+            ],
+            "variant": {
+              "k": 3
+            },
+            "nested": {
+              "a": "[42]"
+            },
+            "list": [
+              {
+                "a": "[4]"
+              }
+            ],
+            "unknown": "{\"a\":1}",
+            "number": "7",
+            "flag": "false",
+            "empty": "null",
+            "spaces": [
+              4
+            ],
+            "mixed": [
+              7
+            ]
+          }
+        }
+      ],
+      "trace": [
+        {
+          "subtype": "mcp_set_servers",
+          "at": 7,
+          "ms": 843,
+          "status": "success",
+          "fields": [
+            "added",
+            "removed",
+            "errors"
+          ]
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1449
+    }
+  },
+  "arrayEdge-up-old": {
+    "scenario": "arrayEdge",
+    "suite": "sdk",
+    "tags": "up,old",
+    "head": "ef1d7f905",
+    "evidence_id": "ev_68041248eb3226ca12ffe6df5447bdc4f5b4a5e63894cfa64380d2e43456f81a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "times": [
+        {
+          "ms": 402,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": []
+        },
+        {
+          "ms": 413,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": [
+            "[{\"type\":\"text\",\"text\":\"DYNAMIC347\"}]"
+          ]
+        }
+      ],
+      "flags": {},
+      "rpc": [
+        {
+          "ms": 361,
+          "path": "/dynamic",
+          "method": "server/discover"
+        },
+        {
+          "ms": 365,
+          "path": "/dynamic",
+          "method": "initialize",
+          "done": 365
+        },
+        {
+          "ms": 366,
+          "path": "/dynamic",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 368,
+          "path": "/dynamic",
+          "method": "tools/list"
+        },
+        {
+          "ms": 407,
+          "path": "/dynamic",
+          "method": "tools/call",
+          "args": {
+            "items": "{\"x\":2}",
+            "info": "[3]",
+            "text": "[1,2]",
+            "optional": [
+              9
+            ],
+            "variant": {
+              "k": 3
+            },
+            "nested": {
+              "a": "[42]"
+            },
+            "list": [
+              {
+                "a": "[4]"
+              }
+            ],
+            "unknown": "{\"a\":1}",
+            "number": 7,
+            "flag": false,
+            "empty": "null",
+            "spaces": [
+              4
+            ],
+            "mixed": [
+              7
+            ]
+          }
+        }
+      ],
+      "trace": [
+        {
+          "subtype": "mcp_set_servers",
+          "at": 6,
+          "ms": 376,
+          "status": "success",
+          "fields": [
+            "added",
+            "removed",
+            "errors"
+          ]
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 839
+    },
+    "old": {
+      "times": [
+        {
+          "ms": 946,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": []
+        },
+        {
+          "ms": 988,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": [
+            "[{\"type\":\"text\",\"text\":\"DYNAMIC347\"}]"
+          ]
+        }
+      ],
+      "flags": {},
+      "rpc": [
+        {
+          "ms": 783,
+          "path": "/dynamic",
+          "method": "initialize",
+          "done": 783
+        },
+        {
+          "ms": 790,
+          "path": "/dynamic",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 794,
+          "path": "/dynamic",
+          "method": "tools/list"
+        },
+        {
+          "ms": 977,
+          "path": "/dynamic",
+          "method": "tools/call",
+          "args": {
+            "items": "{\"x\":2}",
+            "info": "[3]",
+            "text": "[1,2]",
+            "optional": "[9]",
+            "variant": "{\"k\":3}",
+            "nested": {
+              "a": "[42]"
+            },
+            "list": "[{\"a\":\"[4]\"}]",
+            "unknown": "{\"a\":1}",
+            "number": "7",
+            "flag": "false",
+            "empty": "null",
+            "spaces": "  [4]  ",
+            "mixed": "[7]"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "subtype": "mcp_set_servers",
+          "at": 0,
+          "ms": 844,
+          "status": "success",
+          "fields": [
+            "added",
+            "removed",
+            "errors"
+          ]
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1442
+    }
+  },
+  "arrayMcp-new": {
+    "scenario": "arrayMcp",
+    "suite": "sdk",
+    "tags": "new",
+    "head": "ef1d7f905",
+    "evidence_id": "ev_79cca49e4322f1e0fe77da195f77fdac101fb4eaf56cfff6d319db0f03303afe",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "times": [
+        {
+          "ms": 1793,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": []
+        },
+        {
+          "ms": 1856,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": [
+            "[{\"type\":\"text\",\"text\":\"DYNAMIC347\"}]"
+          ]
+        }
+      ],
+      "flags": {},
+      "rpc": [
+        {
+          "ms": 861,
+          "path": "/dynamic",
+          "method": "initialize",
+          "done": 861
+        },
+        {
+          "ms": 871,
+          "path": "/dynamic",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 876,
+          "path": "/dynamic",
+          "method": "tools/list"
+        },
+        {
+          "ms": 1841,
+          "path": "/dynamic",
+          "method": "tools/call",
+          "args": {
+            "items": [
+              3,
+              4
+            ],
+            "info": {
+              "n": 3
+            }
+          }
+        }
+      ],
+      "trace": [
+        {
+          "subtype": "mcp_set_servers",
+          "at": 7,
+          "ms": 937,
+          "status": "success",
+          "fields": [
+            "added",
+            "removed",
+            "errors"
+          ]
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2297
+    }
+  },
+  "arrayMcp-up-old": {
+    "scenario": "arrayMcp",
+    "suite": "sdk",
+    "tags": "up,old",
+    "head": "ef1d7f905",
+    "evidence_id": "ev_d3b7f88dda431b59cf1ad70aea66544bd443ef4029849bf17698132b411dc9bc",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "times": [
+        {
+          "ms": 403,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": []
+        },
+        {
+          "ms": 416,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": [
+            "[{\"type\":\"text\",\"text\":\"DYNAMIC347\"}]"
+          ]
+        }
+      ],
+      "flags": {},
+      "rpc": [
+        {
+          "ms": 364,
+          "path": "/dynamic",
+          "method": "server/discover"
+        },
+        {
+          "ms": 369,
+          "path": "/dynamic",
+          "method": "initialize",
+          "done": 369
+        },
+        {
+          "ms": 370,
+          "path": "/dynamic",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 371,
+          "path": "/dynamic",
+          "method": "tools/list"
+        },
+        {
+          "ms": 409,
+          "path": "/dynamic",
+          "method": "tools/call",
+          "args": {
+            "items": [
+              3,
+              4
+            ],
+            "info": {
+              "n": 3
+            }
+          }
+        }
+      ],
+      "trace": [
+        {
+          "subtype": "mcp_set_servers",
+          "at": 7,
+          "ms": 375,
+          "status": "success",
+          "fields": [
+            "added",
+            "removed",
+            "errors"
+          ]
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 839
+    },
+    "old": {
+      "times": [
+        {
+          "ms": 945,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": []
+        },
+        {
+          "ms": 987,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": [
+            "[{\"type\":\"text\",\"text\":\"DYNAMIC347\"}]"
+          ]
+        }
+      ],
+      "flags": {},
+      "rpc": [
+        {
+          "ms": 782,
+          "path": "/dynamic",
+          "method": "initialize",
+          "done": 782
+        },
+        {
+          "ms": 789,
+          "path": "/dynamic",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 793,
+          "path": "/dynamic",
+          "method": "tools/list"
+        },
+        {
+          "ms": 977,
+          "path": "/dynamic",
+          "method": "tools/call",
+          "args": {
+            "items": "[3,4]",
+            "info": "{\"n\":3}"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "subtype": "mcp_set_servers",
+          "at": 1,
+          "ms": 838,
+          "status": "success",
+          "fields": [
+            "added",
+            "removed",
+            "errors"
+          ]
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1438
+    }
+  },
+  "arrayNative-new": {
+    "scenario": "arrayNative",
+    "suite": "sdk",
+    "tags": "new",
+    "head": "ef1d7f905",
+    "evidence_id": "ev_b0b899192ef5c601172f4148485968b4f73d5733fbdde6c5538b70ae2bc227c0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "times": [
+        {
+          "ms": 996,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": []
+        },
+        {
+          "ms": 1039,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": [
+            "[{\"type\":\"text\",\"text\":\"DYNAMIC347\"}]"
+          ]
+        }
+      ],
+      "flags": {},
+      "rpc": [
+        {
+          "ms": 845,
+          "path": "/dynamic",
+          "method": "initialize",
+          "done": 845
+        },
+        {
+          "ms": 854,
+          "path": "/dynamic",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 858,
+          "path": "/dynamic",
+          "method": "tools/list"
+        },
+        {
+          "ms": 1027,
+          "path": "/dynamic",
+          "method": "tools/call",
+          "args": {
+            "items": [
+              3,
+              4
+            ],
+            "info": {
+              "n": 3
+            }
+          }
+        }
+      ],
+      "trace": [
+        {
+          "subtype": "mcp_set_servers",
+          "at": 7,
+          "ms": 887,
+          "status": "success",
+          "fields": [
+            "added",
+            "removed",
+            "errors"
+          ]
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1493
+    }
+  },
+  "arrayNative-up-old": {
+    "scenario": "arrayNative",
+    "suite": "sdk",
+    "tags": "up,old",
+    "head": "ef1d7f905",
+    "evidence_id": "ev_e969e82ff7c9bde275a0acccfd646cdd5020eeb89e06a50fe6611f6c34bc3c82",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "times": [
+        {
+          "ms": 403,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": []
+        },
+        {
+          "ms": 415,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": [
+            "[{\"type\":\"text\",\"text\":\"DYNAMIC347\"}]"
+          ]
+        }
+      ],
+      "flags": {},
+      "rpc": [
+        {
+          "ms": 374,
+          "path": "/dynamic",
+          "method": "server/discover"
+        },
+        {
+          "ms": 378,
+          "path": "/dynamic",
+          "method": "initialize",
+          "done": 378
+        },
+        {
+          "ms": 380,
+          "path": "/dynamic",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 381,
+          "path": "/dynamic",
+          "method": "tools/list"
+        },
+        {
+          "ms": 409,
+          "path": "/dynamic",
+          "method": "tools/call",
+          "args": {
+            "items": [
+              3,
+              4
+            ],
+            "info": {
+              "n": 3
+            }
+          }
+        }
+      ],
+      "trace": [
+        {
+          "subtype": "mcp_set_servers",
+          "at": 7,
+          "ms": 376,
+          "status": "success",
+          "fields": [
+            "added",
+            "removed",
+            "errors"
+          ]
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 836
+    },
+    "old": {
+      "times": [
+        {
+          "ms": 946,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": []
+        },
+        {
+          "ms": 988,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": [
+            "[{\"type\":\"text\",\"text\":\"DYNAMIC347\"}]"
+          ]
+        }
+      ],
+      "flags": {},
+      "rpc": [
+        {
+          "ms": 789,
+          "path": "/dynamic",
+          "method": "initialize",
+          "done": 789
+        },
+        {
+          "ms": 796,
+          "path": "/dynamic",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 802,
+          "path": "/dynamic",
+          "method": "tools/list"
+        },
+        {
+          "ms": 978,
+          "path": "/dynamic",
+          "method": "tools/call",
+          "args": {
+            "items": [
+              3,
+              4
+            ],
+            "info": {
+              "n": 3
+            }
+          }
+        }
+      ],
+      "trace": [
+        {
+          "subtype": "mcp_set_servers",
+          "at": 1,
+          "ms": 842,
+          "status": "success",
+          "fields": [
+            "added",
+            "removed",
+            "errors"
+          ]
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1441
+    }
+  },
+  "bridgeGrow-up-pre": {
+    "scenario": "bridgeGrow",
+    "suite": "sdk",
+    "tags": "up,pre",
+    "head": "7d50f3e0e",
+    "evidence_id": "ev_df8e96fe9fd886c0aafa96dc6398629004b6e1ec573d0561e7f9f2a9d116a85d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "times": [
+        {
+          "ms": 1094,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        }
+      ],
+      "flags": {
+        "sizes": [
+          {
+            "status": "success",
+            "bytes": 32,
+            "lossy": false
+          },
+          {
+            "status": "success",
+            "bytes": 999999,
+            "lossy": false
+          },
+          {
+            "status": "success",
+            "bytes": 1000000,
+            "lossy": false
+          },
+          {
+            "status": "success",
+            "bytes": 1000000,
+            "truncated": true,
+            "lossy": false
+          },
+          {
+            "status": "success",
+            "bytes": 1000000,
+            "truncated": true,
+            "lossy": false
+          },
+          {
+            "status": "success",
+            "bytes": 997000,
+            "lossy": false
+          },
+          {
+            "status": "success",
+            "bytes": 997000,
+            "lossy": false
+          },
+          {
+            "status": "success",
+            "bytes": 997000,
+            "lossy": false
+          },
+          {
+            "status": "success",
+            "bytes": 997000,
+            "lossy": false
+          }
+        ]
+      },
+      "rpc": [],
+      "trace": [
+        {
+          "subtype": "initialize",
+          "at": 8,
+          "ms": 470,
+          "status": "success",
+          "fields": [
+            "commands",
+            "agents",
+            "output_style",
+            "available_output_styles",
+            "user_output_styles_dir",
+            "models",
+            "account",
+            "pid",
+            "claude_code_version",
+            "current_permission_mode",
+            "hook_on_failure_supported",
+            "hooks_when_unanswered_kept",
+            "other_hook_ask_outranks_host",
+            "feedback_mode",
+            "analytics_disabled",
+            "sandbox_enabled"
+          ]
+        },
+        {
+          "subtype": "read_file",
+          "at": 478,
+          "ms": 47,
+          "status": "success",
+          "fields": [
+            "contents",
+            "absPath",
+            "lossy",
+            "requested_path"
+          ]
+        },
+        {
+          "subtype": "read_file",
+          "at": 525,
+          "ms": 48,
+          "status": "success",
+          "fields": [
+            "contents",
+            "absPath",
+            "lossy",
+            "requested_path"
+          ]
+        },
+        {
+          "subtype": "read_file",
+          "at": 573,
+          "ms": 54,
+          "status": "success",
+          "fields": [
+            "contents",
+            "absPath",
+            "lossy",
+            "requested_path"
+          ]
+        },
+        {
+          "subtype": "read_file",
+          "at": 628,
+          "ms": 59,
+          "status": "success",
+          "fields": [
+            "contents",
+            "absPath",
+            "truncated",
+            "lossy",
+            "requested_path"
+          ]
+        },
+        {
+          "subtype": "read_file",
+          "at": 688,
+          "ms": 65,
+          "status": "success",
+          "fields": [
+            "contents",
+            "absPath",
+            "truncated",
+            "lossy",
+            "requested_path"
+          ]
+        },
+        {
+          "subtype": "read_file",
+          "at": 754,
+          "ms": 69,
+          "status": "success",
+          "fields": [
+            "contents",
+            "absPath",
+            "lossy",
+            "requested_path"
+          ]
+        },
+        {
+          "subtype": "read_file",
+          "at": 823,
+          "ms": 73,
+          "status": "success",
+          "fields": [
+            "contents",
+            "absPath",
+            "lossy",
+            "requested_path"
+          ]
+        },
+        {
+          "subtype": "read_file",
+          "at": 897,
+          "ms": 88,
+          "status": "success",
+          "fields": [
+            "contents",
+            "absPath",
+            "lossy",
+            "requested_path"
+          ]
+        },
+        {
+          "subtype": "read_file",
+          "at": 992,
+          "ms": 81,
+          "status": "success",
+          "fields": [
+            "contents",
+            "absPath",
+            "lossy",
+            "requested_path"
+          ]
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-1\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 1565
+    },
+    "pre": {
+      "times": [
+        {
+          "ms": 1115,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        }
+      ],
+      "flags": {
+        "sizes": [
+          {
+            "status": "error",
+            "bytes": null,
+            "err": "Unsupported control request subtype: read_file"
+          },
+          {
+            "status": "error",
+            "bytes": null,
+            "err": "Unsupported control request subtype: read_file"
+          },
+          {
+            "status": "error",
+            "bytes": null,
+            "err": "Unsupported control request subtype: read_file"
+          },
+          {
+            "status": "error",
+            "bytes": null,
+            "err": "Unsupported control request subtype: read_file"
+          },
+          {
+            "status": "error",
+            "bytes": null,
+            "err": "Unsupported control request subtype: read_file"
+          },
+          {
+            "status": "error",
+            "bytes": null,
+            "err": "Unsupported control request subtype: read_file"
+          },
+          {
+            "status": "error",
+            "bytes": null,
+            "err": "Unsupported control request subtype: read_file"
+          },
+          {
+            "status": "error",
+            "bytes": null,
+            "err": "Unsupported control request subtype: read_file"
+          },
+          {
+            "status": "error",
+            "bytes": null,
+            "err": "Unsupported control request subtype: read_file"
+          }
+        ]
+      },
+      "rpc": [],
+      "trace": [
+        {
+          "subtype": "initialize",
+          "at": 1,
+          "ms": 560,
+          "status": "success",
+          "fields": [
+            "commands",
+            "agents",
+            "output_style",
+            "available_output_styles",
+            "models",
+            "account",
+            "pid"
+          ]
+        },
+        {
+          "subtype": "read_file",
+          "at": 562,
+          "ms": 48,
+          "status": "error",
+          "err": "Unsupported control request subtype: read_file",
+          "fields": []
+        },
+        {
+          "subtype": "read_file",
+          "at": 613,
+          "ms": 48,
+          "status": "error",
+          "err": "Unsupported control request subtype: read_file",
+          "fields": []
+        },
+        {
+          "subtype": "read_file",
+          "at": 663,
+          "ms": 47,
+          "status": "error",
+          "err": "Unsupported control request subtype: read_file",
+          "fields": []
+        },
+        {
+          "subtype": "read_file",
+          "at": 714,
+          "ms": 47,
+          "status": "error",
+          "err": "Unsupported control request subtype: read_file",
+          "fields": []
+        },
+        {
+          "subtype": "read_file",
+          "at": 761,
+          "ms": 48,
+          "status": "error",
+          "err": "Unsupported control request subtype: read_file",
+          "fields": []
+        },
+        {
+          "subtype": "read_file",
+          "at": 810,
+          "ms": 48,
+          "status": "error",
+          "err": "Unsupported control request subtype: read_file",
+          "fields": []
+        },
+        {
+          "subtype": "read_file",
+          "at": 859,
+          "ms": 47,
+          "status": "error",
+          "err": "Unsupported control request subtype: read_file",
+          "fields": []
+        },
+        {
+          "subtype": "read_file",
+          "at": 907,
+          "ms": 47,
+          "status": "error",
+          "err": "Unsupported control request subtype: read_file",
+          "fields": []
+        },
+        {
+          "subtype": "read_file",
+          "at": 955,
+          "ms": 47,
+          "status": "error",
+          "err": "Unsupported control request subtype: read_file",
+          "fields": []
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-1\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1602
+    }
+  },
+  "bridgeRead-up-pre": {
+    "scenario": "bridgeRead",
+    "suite": "sdk",
+    "tags": "up,pre",
+    "head": "cd67616f2",
+    "evidence_id": "ev_d0c1dbc48d025e4023600809639be09662f6dac93d73e9d9d55c167717414923",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "times": [
+        {
+          "ms": 960,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        }
+      ],
+      "flags": {},
+      "rpc": [],
+      "trace": [
+        {
+          "subtype": "initialize",
+          "at": 7,
+          "ms": 784,
+          "status": "success",
+          "fields": [
+            "commands",
+            "agents",
+            "output_style",
+            "available_output_styles",
+            "user_output_styles_dir",
+            "models",
+            "account",
+            "pid",
+            "claude_code_version",
+            "current_permission_mode",
+            "hook_on_failure_supported",
+            "hooks_when_unanswered_kept",
+            "other_hook_ask_outranks_host",
+            "feedback_mode",
+            "analytics_disabled",
+            "sandbox_enabled"
+          ],
+          "bytes": 18630,
+          "sample": "{\"commands\":[{\"name\":\"compact\",\"description\":\"Free up context by summarizing the conversation so far\",\"argumentHint\":\"<opt"
+        },
+        {
+          "subtype": "read_file",
+          "at": 791,
+          "ms": 46,
+          "status": "success",
+          "fields": [
+            "contents",
+            "absPath",
+            "lossy",
+            "requested_path"
+          ],
+          "bytes": 156,
+          "sample": "{\"contents\":\"fixture347\\n\",\"absPath\":\"<fixture>/project/tiny.txt\",\"lossy\":false,\"requested_path\":\"/private/"
+        },
+        {
+          "subtype": "read_file",
+          "at": 851,
+          "ms": 51,
+          "status": "success",
+          "fields": [
+            "contents",
+            "absPath",
+            "truncated",
+            "lossy",
+            "requested_path"
+          ],
+          "bytes": 1111272,
+          "sample": "{\"contents\":\"testline\\ntestline\\ntestline\\ntestline\\ntestline\\ntestline\\ntestline\\ntestline\\ntestline\\ntestline\\ntestline\\"
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-1\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 1416
+    },
+    "pre": {
+      "times": [
+        {
+          "ms": 813,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        }
+      ],
+      "flags": {},
+      "rpc": [],
+      "trace": [
+        {
+          "subtype": "initialize",
+          "at": 1,
+          "ms": 552,
+          "status": "success",
+          "fields": [
+            "commands",
+            "agents",
+            "output_style",
+            "available_output_styles",
+            "models",
+            "account",
+            "pid"
+          ],
+          "bytes": 5865,
+          "sample": "{\"commands\":[{\"name\":\"skill-creator\",\"description\":\"创建或修改 Moss 技能，把稳定流程整理为 SKILL.md、参考资料和必要脚本。适用于新增技能或维护既有技能；从当前会话提炼流程也可用 "
+        },
+        {
+          "subtype": "read_file",
+          "at": 553,
+          "ms": 45,
+          "status": "error",
+          "err": "Unsupported control request subtype: read_file",
+          "fields": [],
+          "bytes": 2,
+          "sample": "{}"
+        },
+        {
+          "subtype": "read_file",
+          "at": 611,
+          "ms": 46,
+          "status": "error",
+          "err": "Unsupported control request subtype: read_file",
+          "fields": [],
+          "bytes": 2,
+          "sample": "{}"
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-1\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1300
+    }
+  },
+  "dynamic-up-old": {
+    "scenario": "dynamic",
+    "suite": "sdk",
+    "tags": "up,old",
+    "head": "ef1d7f905",
+    "evidence_id": "ev_3840c87d7a0d5fa5eae21d3fa05d213d388925db4a7d91b75e8f048f8fd13f11",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "times": [
+        {
+          "ms": 457,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": []
+        },
+        {
+          "ms": 473,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": true,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": [
+            "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never qu"
+          ]
+        },
+        {
+          "ms": 475,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": false,
+          "child": true,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": []
+        },
+        {
+          "ms": 487,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": false,
+          "child": true,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": [
+            "[{\"type\":\"text\",\"text\":\"DYNAMIC347\"}]"
+          ]
+        },
+        {
+          "ms": 521,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": true,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": [
+            "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never qu"
+          ]
+        }
+      ],
+      "flags": {},
+      "rpc": [
+        {
+          "ms": 380,
+          "path": "/dynamic",
+          "method": "server/discover"
+        },
+        {
+          "ms": 384,
+          "path": "/dynamic",
+          "method": "initialize",
+          "done": 384
+        },
+        {
+          "ms": 385,
+          "path": "/dynamic",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 387,
+          "path": "/dynamic",
+          "method": "tools/list"
+        },
+        {
+          "ms": 481,
+          "path": "/dynamic",
+          "method": "tools/call",
+          "args": {}
+        }
+      ],
+      "trace": [
+        {
+          "subtype": "mcp_set_servers",
+          "at": 8,
+          "ms": 420,
+          "status": "success",
+          "fields": [
+            "added",
+            "removed",
+            "errors"
+          ]
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ],
+        [
+          "success",
+          false,
+          "\"ACK347-5\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 930
+    },
+    "old": {
+      "times": [
+        {
+          "ms": 1034,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": []
+        },
+        {
+          "ms": 1087,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": false,
+          "child": true,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": []
+        },
+        {
+          "ms": 1106,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": false,
+          "child": true,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": [
+            "[{\"type\":\"text\",\"text\":\"DYNAMIC347\"}]"
+          ]
+        },
+        {
+          "ms": 1118,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": true,
+          "prior": false,
+          "mcp": [
+            "mcp__dynamic347__probe"
+          ],
+          "res": [
+            "[{\"type\":\"text\",\"text\":\"ACK347-3\"},{\"type\":\"text\",\"text\":\"agentId: aa13fe6f7e01e049c\\n<usage>total_tokens: 1"
+          ]
+        }
+      ],
+      "flags": {},
+      "rpc": [
+        {
+          "ms": 820,
+          "path": "/dynamic",
+          "method": "initialize",
+          "done": 820
+        },
+        {
+          "ms": 827,
+          "path": "/dynamic",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 832,
+          "path": "/dynamic",
+          "method": "tools/list"
+        },
+        {
+          "ms": 1094,
+          "path": "/dynamic",
+          "method": "tools/call",
+          "args": {}
+        }
+      ],
+      "trace": [
+        {
+          "subtype": "mcp_set_servers",
+          "at": 1,
+          "ms": 876,
+          "status": "success",
+          "fields": [
+            "added",
+            "removed",
+            "errors"
+          ]
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-4\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1573
+    }
+  },
+  "flagged-up-old": {
+    "scenario": "flagged",
+    "suite": "sdk",
+    "tags": "up,old",
+    "head": "ef1d7f905",
+    "evidence_id": "ev_1d0408c0139a8a7c1cc2072b13101a7f76e92a8a3a8af1f21ab3e657c3e3198c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "times": [
+        {
+          "ms": 406,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        },
+        {
+          "ms": 445,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        }
+      ],
+      "flags": {},
+      "rpc": [],
+      "trace": [],
+      "results": [
+        [
+          "success",
+          true,
+          "\"API Error: 400 Output blocked by content filtering policy\""
+        ],
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 888
+    },
+    "old": {
+      "times": [
+        {
+          "ms": 634,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        },
+        {
+          "ms": 719,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        }
+      ],
+      "flags": {},
+      "rpc": [],
+      "trace": [],
+      "results": [
+        [
+          "success",
+          true,
+          "\"API Error: 400 Output blocked by content filtering policy\""
+        ],
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1160
+    }
+  },
+  "flaggedDeny-up-pre": {
+    "scenario": "flaggedDeny",
+    "suite": "sdk",
+    "tags": "up,pre",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_fdde24bf84f846d1621a78fcce770f52d1c81e72670bd579f16ac376f2f3749d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "times": [
+        {
+          "ms": 412,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        },
+        {
+          "ms": 416,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        },
+        {
+          "ms": 419,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        },
+        {
+          "ms": 485,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        }
+      ],
+      "flags": {
+        "turns": [
+          {
+            "ask": true,
+            "after": false,
+            "first": false,
+            "roles": [
+              "user",
+              "system"
+            ]
+          },
+          {
+            "ask": true,
+            "after": false,
+            "first": false,
+            "roles": [
+              "user",
+              "system"
+            ]
+          },
+          {
+            "ask": true,
+            "after": false,
+            "first": false,
+            "roles": [
+              "user",
+              "system"
+            ]
+          },
+          {
+            "ask": true,
+            "after": true,
+            "first": false,
+            "roles": [
+              "user",
+              "system"
+            ]
+          }
+        ]
+      },
+      "rpc": [],
+      "trace": [],
+      "results": [
+        [
+          "success",
+          true,
+          "\"API Error: 400 Your request was blocked by our content safety policy.\""
+        ],
+        [
+          "success",
+          false,
+          "\"ACK347-4\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 934
+    },
+    "pre": {
+      "times": [
+        {
+          "ms": 747,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        },
+        {
+          "ms": 829,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        }
+      ],
+      "flags": {
+        "turns": [
+          {
+            "ask": true,
+            "after": false,
+            "first": false,
+            "roles": [
+              "user"
+            ]
+          },
+          {
+            "ask": true,
+            "after": true,
+            "first": false,
+            "roles": [
+              "user"
+            ]
+          }
+        ]
+      },
+      "rpc": [],
+      "trace": [],
+      "results": [
+        [
+          "success",
+          true,
+          "\"API Error: 400 Your request was blocked by our content safety policy.\""
+        ],
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1256
+    }
+  },
+  "flaggedExact-up-pre": {
+    "scenario": "flaggedExact",
+    "suite": "sdk",
+    "tags": "up,pre",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_ab34bf5dad13a8588de8a3632298f14b5a74b461ce1480bfa9ae024742aed2d5",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "times": [
+        {
+          "ms": 515,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        },
+        {
+          "ms": 526,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        },
+        {
+          "ms": 581,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        }
+      ],
+      "flags": {
+        "turns": [
+          {
+            "ask": true,
+            "after": false,
+            "first": false,
+            "roles": [
+              "user",
+              "system"
+            ]
+          },
+          {
+            "ask": true,
+            "after": false,
+            "first": false,
+            "roles": [
+              "user",
+              "system"
+            ]
+          },
+          {
+            "ask": true,
+            "after": true,
+            "first": false,
+            "roles": [
+              "user",
+              "system",
+              "assistant",
+              "user"
+            ]
+          }
+        ]
+      },
+      "rpc": [],
+      "trace": [],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ],
+        [
+          "success",
+          false,
+          "\"ACK347-3\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 1032
+    },
+    "pre": {
+      "times": [
+        {
+          "ms": 715,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        },
+        {
+          "ms": 780,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        }
+      ],
+      "flags": {
+        "turns": [
+          {
+            "ask": true,
+            "after": false,
+            "first": false,
+            "roles": [
+              "user"
+            ]
+          },
+          {
+            "ask": true,
+            "after": true,
+            "first": false,
+            "roles": [
+              "user"
+            ]
+          }
+        ]
+      },
+      "rpc": [],
+      "trace": [],
+      "results": [
+        [
+          "success",
+          true,
+          "\"API Error: 400 Your request was blocked by our content safety policy.\""
+        ],
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1211
+    }
+  },
+  "reload-up-old": {
+    "scenario": "reload",
+    "suite": "sdk",
+    "tags": "up,old",
+    "head": "ef1d7f905",
+    "evidence_id": "ev_57b84aa3b80f347a1e4ef5857eb666ee741141d5fbd5131ec7568fe777b69d2c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "times": [
+        {
+          "ms": 895,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": false,
+          "child": false,
+          "prior": true,
+          "mcp": [
+            "mcp__fixture347a__probe",
+            "mcp__fixture347b__probe",
+            "mcp__fixture347c__probe"
+          ],
+          "res": []
+        },
+        {
+          "ms": 958,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": true,
+          "mcp": [
+            "mcp__fixture347a__probe",
+            "mcp__fixture347b__probe",
+            "mcp__fixture347c__probe"
+          ],
+          "res": []
+        }
+      ],
+      "flags": {},
+      "rpc": [
+        {
+          "ms": 386,
+          "path": "/a",
+          "method": "server/discover"
+        },
+        {
+          "ms": 388,
+          "path": "/b",
+          "method": "server/discover"
+        },
+        {
+          "ms": 388,
+          "path": "/c",
+          "method": "server/discover"
+        },
+        {
+          "ms": 390,
+          "path": "/a",
+          "method": "initialize",
+          "done": 871
+        },
+        {
+          "ms": 390,
+          "path": "/b",
+          "method": "initialize",
+          "done": 872
+        },
+        {
+          "ms": 390,
+          "path": "/c",
+          "method": "initialize",
+          "done": 872
+        },
+        {
+          "ms": 874,
+          "path": "/a",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 874,
+          "path": "/b",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 875,
+          "path": "/c",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 876,
+          "path": "/a",
+          "method": "tools/list"
+        },
+        {
+          "ms": 876,
+          "path": "/b",
+          "method": "tools/list"
+        },
+        {
+          "ms": 876,
+          "path": "/c",
+          "method": "tools/list"
+        }
+      ],
+      "trace": [
+        {
+          "subtype": "reload_plugins",
+          "at": 902,
+          "ms": 47,
+          "status": "success",
+          "fields": [
+            "commands",
+            "agents",
+            "plugins",
+            "mcpServers",
+            "error_count"
+          ]
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-1\""
+        ],
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 1406
+    },
+    "old": {
+      "times": [
+        {
+          "ms": 1499,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": false,
+          "child": false,
+          "prior": true,
+          "mcp": [
+            "mcp__fixture347a__probe",
+            "mcp__fixture347b__probe",
+            "mcp__fixture347c__probe"
+          ],
+          "res": []
+        },
+        {
+          "ms": 1611,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": true,
+          "mcp": [
+            "mcp__fixture347a__probe",
+            "mcp__fixture347b__probe",
+            "mcp__fixture347c__probe"
+          ],
+          "res": []
+        }
+      ],
+      "flags": {},
+      "rpc": [
+        {
+          "ms": 806,
+          "path": "/a",
+          "method": "initialize",
+          "done": 1287
+        },
+        {
+          "ms": 807,
+          "path": "/b",
+          "method": "initialize",
+          "done": 1287
+        },
+        {
+          "ms": 808,
+          "path": "/c",
+          "method": "initialize",
+          "done": 1287
+        },
+        {
+          "ms": 1297,
+          "path": "/b",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 1299,
+          "path": "/a",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 1302,
+          "path": "/b",
+          "method": "tools/list"
+        },
+        {
+          "ms": 1302,
+          "path": "/c",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 1344,
+          "path": "/a",
+          "method": "tools/list"
+        },
+        {
+          "ms": 1344,
+          "path": "/c",
+          "method": "tools/list"
+        }
+      ],
+      "trace": [
+        {
+          "subtype": "reload_plugins",
+          "at": 1548,
+          "ms": 47,
+          "status": "error",
+          "err": "Unsupported control request subtype: reload_plugins",
+          "fields": []
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-1\""
+        ],
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2055
+    }
+  },
+  "repeat-up-old": {
+    "scenario": "repeat",
+    "suite": "sdk",
+    "tags": "up,old",
+    "head": "ef1d7f905",
+    "evidence_id": "ev_eac1999cbe5586e9b2f7b65982207519a364f3adf8d8ca2137ff22b5f488dfc0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "times": [
+        {
+          "ms": 372,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        },
+        {
+          "ms": 461,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": [
+            "\"(Bash completed with no output)\""
+          ]
+        }
+      ],
+      "flags": {
+        "initial": true,
+        "size": 6544706,
+        "before": "X",
+        "after": "X"
+      },
+      "rpc": [],
+      "trace": [],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 2199
+    },
+    "old": {
+      "times": [
+        {
+          "ms": 628,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        },
+        {
+          "ms": 748,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": [
+            "\"(Bash completed with no output)\""
+          ]
+        }
+      ],
+      "flags": {
+        "initial": true,
+        "size": 6305042,
+        "before": "X",
+        "after": "X"
+      },
+      "rpc": [],
+      "trace": [],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2518
+    }
+  },
+  "same-up-old": {
+    "scenario": "same",
+    "suite": "sdk",
+    "tags": "up,old",
+    "head": "ef1d7f905",
+    "evidence_id": "ev_8eab7fe338c463f7d02c32efb82868e145e3b41e7d0d38f8040850fc5908859b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "times": [
+        {
+          "ms": 450,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__fixture347a__probe",
+            "mcp__fixture347b__probe",
+            "mcp__fixture347c__probe"
+          ],
+          "res": []
+        }
+      ],
+      "flags": {},
+      "rpc": [
+        {
+          "ms": 362,
+          "path": "/a",
+          "method": "server/discover"
+        },
+        {
+          "ms": 364,
+          "path": "/b",
+          "method": "server/discover"
+        },
+        {
+          "ms": 364,
+          "path": "/c",
+          "method": "server/discover"
+        },
+        {
+          "ms": 366,
+          "path": "/a",
+          "method": "initialize",
+          "done": 366
+        },
+        {
+          "ms": 366,
+          "path": "/b",
+          "method": "initialize",
+          "done": 366
+        },
+        {
+          "ms": 366,
+          "path": "/c",
+          "method": "initialize",
+          "done": 366
+        },
+        {
+          "ms": 366,
+          "path": "/a",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 367,
+          "path": "/b",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 368,
+          "path": "/c",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 368,
+          "path": "/a",
+          "method": "tools/list"
+        },
+        {
+          "ms": 369,
+          "path": "/b",
+          "method": "tools/list"
+        },
+        {
+          "ms": 369,
+          "path": "/c",
+          "method": "tools/list"
+        }
+      ],
+      "trace": [
+        {
+          "subtype": "mcp_set_servers",
+          "at": 7,
+          "ms": 376,
+          "status": "success",
+          "fields": [
+            "added",
+            "removed",
+            "errors"
+          ]
+        },
+        {
+          "subtype": "mcp_set_servers",
+          "at": 383,
+          "ms": 47,
+          "status": "success",
+          "fields": [
+            "added",
+            "removed",
+            "errors"
+          ]
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-1\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 886
+    },
+    "old": {
+      "times": [
+        {
+          "ms": 998,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": false,
+          "mcp": [
+            "mcp__fixture347a__probe",
+            "mcp__fixture347b__probe",
+            "mcp__fixture347c__probe"
+          ],
+          "res": []
+        }
+      ],
+      "flags": {},
+      "rpc": [
+        {
+          "ms": 786,
+          "path": "/a",
+          "method": "initialize",
+          "done": 786
+        },
+        {
+          "ms": 794,
+          "path": "/a",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 799,
+          "path": "/a",
+          "method": "tools/list"
+        },
+        {
+          "ms": 824,
+          "path": "/b",
+          "method": "initialize",
+          "done": 824
+        },
+        {
+          "ms": 826,
+          "path": "/b",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 827,
+          "path": "/b",
+          "method": "tools/list"
+        },
+        {
+          "ms": 830,
+          "path": "/c",
+          "method": "initialize",
+          "done": 830
+        },
+        {
+          "ms": 832,
+          "path": "/c",
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 834,
+          "path": "/c",
+          "method": "tools/list"
+        }
+      ],
+      "trace": [
+        {
+          "subtype": "mcp_set_servers",
+          "at": 1,
+          "ms": 843,
+          "status": "success",
+          "fields": [
+            "added",
+            "removed",
+            "errors"
+          ]
+        },
+        {
+          "subtype": "mcp_set_servers",
+          "at": 844,
+          "ms": 47,
+          "status": "success",
+          "fields": [
+            "added",
+            "removed",
+            "errors"
+          ]
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-1\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1440
+    }
+  },
+  "switch-up-old": {
+    "scenario": "switch",
+    "suite": "sdk",
+    "tags": "up,old",
+    "head": "ef1d7f905",
+    "evidence_id": "ev_fac81002b3c6fc002a9818ba71cb759572074aac3eae0637a72e4f631a21f242",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "times": [
+        {
+          "ms": 409,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": false,
+          "child": false,
+          "prior": true,
+          "mcp": [],
+          "res": []
+        },
+        {
+          "ms": 435,
+          "m": "model347-test",
+          "stream": false,
+          "main": false,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        },
+        {
+          "ms": 1026,
+          "m": "model347-test",
+          "stream": false,
+          "main": false,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        },
+        {
+          "ms": 1050,
+          "m": "model347-test",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": true,
+          "mcp": [],
+          "res": []
+        }
+      ],
+      "flags": {
+        "rejected": true
+      },
+      "rpc": [],
+      "trace": [
+        {
+          "subtype": "set_model",
+          "at": 430,
+          "ms": 612,
+          "status": "success",
+          "fields": [
+            "model"
+          ]
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-1\""
+        ],
+        [
+          "success",
+          false,
+          "\"ACK347-4\""
+        ]
+      ],
+      "err": "[claude-code:unrecognized_model] {\"model\":\"model347-test\",\"query_source\":\"sdk\"}\n",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "model347-test",
+        "model347-test",
+        "model347-test"
+      ],
+      "ms": 1499
+    },
+    "old": {
+      "times": [
+        {
+          "ms": 649,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": false,
+          "child": false,
+          "prior": true,
+          "mcp": [],
+          "res": []
+        },
+        {
+          "ms": 708,
+          "m": "model347-test",
+          "stream": false,
+          "main": false,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        },
+        {
+          "ms": 1212,
+          "m": "model347-test",
+          "stream": false,
+          "main": false,
+          "child": false,
+          "prior": false,
+          "mcp": [],
+          "res": []
+        },
+        {
+          "ms": 1247,
+          "m": "model347-test",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": true,
+          "mcp": [],
+          "res": []
+        }
+      ],
+      "flags": {
+        "rejected": true
+      },
+      "rpc": [],
+      "trace": [
+        {
+          "subtype": "set_model",
+          "at": 704,
+          "ms": 514,
+          "status": "success",
+          "fields": []
+        }
+      ],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-1\""
+        ],
+        [
+          "success",
+          false,
+          "\"ACK347-4\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "model347-test",
+        "model347-test",
+        "model347-test"
+      ],
+      "ms": 1676
+    }
+  },
+  "twice-up-old": {
+    "scenario": "twice",
+    "suite": "sdk",
+    "tags": "up,old",
+    "head": "ef1d7f905",
+    "evidence_id": "ev_1ce7351d1d2f8162f1761fc61cb270adce11b802f75471ffcdd2c0399b868e7d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "times": [
+        {
+          "ms": 651,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": false,
+          "child": false,
+          "prior": true,
+          "mcp": [],
+          "res": []
+        },
+        {
+          "ms": 671,
+          "m": "claude-opus-5-5",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": true,
+          "mcp": [],
+          "res": []
+        }
+      ],
+      "flags": {},
+      "rpc": [],
+      "trace": [],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-1\""
+        ],
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 1118
+    },
+    "old": {
+      "times": [
+        {
+          "ms": 596,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": false,
+          "child": false,
+          "prior": true,
+          "mcp": [],
+          "res": []
+        },
+        {
+          "ms": 675,
+          "m": "claude-sonnet-4-6",
+          "stream": true,
+          "main": true,
+          "child": false,
+          "prior": true,
+          "mcp": [],
+          "res": []
+        }
+      ],
+      "flags": {},
+      "rpc": [],
+      "trace": [],
+      "results": [
+        [
+          "success",
+          false,
+          "\"ACK347-1\""
+        ],
+        [
+          "success",
+          false,
+          "\"ACK347-2\""
+        ]
+      ],
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1117
+    }
+  }
+}

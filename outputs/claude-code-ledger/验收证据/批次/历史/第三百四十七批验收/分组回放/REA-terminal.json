@@ -1,0 +1,2493 @@
+{
+  "burst-new": {
+    "scenario": "burst",
+    "suite": "terminal",
+    "tags": "new",
+    "head": "0236d1d24",
+    "evidence_id": "ev_5f3ee557e1db51cef6043a950457eb61438a15efb1d38c2b8efbec652b51bb4a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "steps": [
+        {
+          "speed": 38,
+          "menu": false,
+          "cleared": true
+        },
+        {
+          "speed": 90,
+          "menu": false,
+          "cleared": true
+        },
+        {
+          "speed": 103,
+          "menu": false,
+          "cleared": true
+        },
+        {
+          "speed": 116,
+          "menu": false,
+          "cleared": true
+        },
+        {
+          "speed": 128,
+          "menu": false,
+          "cleared": true
+        },
+        {
+          "speed": 140,
+          "menu": false,
+          "cleared": true
+        },
+        {
+          "speed": 150,
+          "menu": true,
+          "cleared": true
+        }
+      ],
+      "last": "▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 15306
+    }
+  },
+  "burst-up-old": {
+    "scenario": "burst",
+    "suite": "terminal",
+    "tags": "up,old",
+    "head": "0236d1d24",
+    "evidence_id": "ev_b345a2d6eb6584a5cece00a552a8d2e183e86483fe13626c3cf3c636bbe61d1f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "steps": [
+        {
+          "speed": 38,
+          "menu": false,
+          "cleared": true
+        },
+        {
+          "speed": 90,
+          "menu": false,
+          "cleared": true
+        },
+        {
+          "speed": 103,
+          "menu": false,
+          "cleared": true
+        },
+        {
+          "speed": 116,
+          "menu": false,
+          "cleared": true
+        },
+        {
+          "speed": 128,
+          "menu": false,
+          "cleared": true
+        },
+        {
+          "speed": 140,
+          "menu": false,
+          "cleared": true
+        },
+        {
+          "speed": 150,
+          "menu": true,
+          "cleared": true
+        }
+      ],
+      "last": "sk,\n▎ and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n❯ FIRST347\n⏺ ACK347\n✻ Sautéed for 0s · done 9:16 AM\n-\n❯ \n-\n  ⏵⏵ auto mode on (shift+tab to cycle)",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 15129
+    },
+    "old": {
+      "steps": [
+        {
+          "speed": 38,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 90,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 103,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 116,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 128,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 140,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 150,
+          "menu": true,
+          "cleared": true
+        }
+      ],
+      "last": "▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 16025
+    }
+  },
+  "color-up-check": {
+    "scenario": "color",
+    "suite": "terminal",
+    "tags": "up,check",
+    "head": "d54c44ec4",
+    "evidence_id": "ev_03145626f26211f0a2d5ea9ee3beafd8f27f4deeeab6503d673847643b88f67c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "first": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ FIRST347\n  Ran 1 shell command\n⏺ ACK347\n✻ Crunched for 0s · done 9:21 AM ◐ medium · /effort\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts · ← for agents",
+      "detail": "⎿  green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo 09:21 AM claude-opus-5-5\n⏺ ACK347\n✻ Crunched for 0s · done 9:21 AM\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts verbose",
+      "toolResultCount": 21,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 3890
+    },
+    "check": {
+      "first": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n  Ran 1 bash command\n⏺ ACK347 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+      "detail": "⏺ Bash(printf '\\033[32mgreen\\033[0m https://example.org/foo\\n%.0s' {1..20})\n  ⎿  green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo green https://example.org/foo 09:21 AM claude-sonnet-4-6\n⏺ ACK347\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts",
+      "toolResultCount": 21,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2795
+    }
+  },
+  "empty-new": {
+    "scenario": "empty",
+    "suite": "terminal",
+    "tags": "new",
+    "head": "0236d1d24",
+    "evidence_id": "ev_1e171a32f292130167332241f9c329bee04de14e1387a7f4011be63a75c513a2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "steps": [
+        {
+          "speed": 38,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 90,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 103,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 116,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 128,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 140,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 150,
+          "menu": true,
+          "cleared": true
+        }
+      ],
+      "last": "▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 11753
+    }
+  },
+  "empty-up-old": {
+    "scenario": "empty",
+    "suite": "terminal",
+    "tags": "up,old",
+    "head": "0236d1d24",
+    "evidence_id": "ev_360e458977ce0a91fdf6f92848cd81d5a7075c30b519ad772185183c8b0e149f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "steps": [
+        {
+          "speed": 38,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 90,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 103,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 116,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 128,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 140,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 150,
+          "menu": true,
+          "cleared": true
+        }
+      ],
+      "last": "k,\n▎ and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n❯ FIRST347\n⏺ ACK347\n✻ Crunched for 0s · done 9:16 AM\n-\n❯ \n-\n  ⏵⏵ auto mode on (shift+tab to cycle)",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 11562
+    },
+    "old": {
+      "steps": [
+        {
+          "speed": 38,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 90,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 103,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 116,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 128,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 140,
+          "menu": true,
+          "cleared": true
+        },
+        {
+          "speed": 150,
+          "menu": true,
+          "cleared": true
+        }
+      ],
+      "last": "▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 11785
+    }
+  },
+  "esc160-new": {
+    "scenario": "esc160",
+    "suite": "terminal",
+    "tags": "new",
+    "head": "0236d1d24",
+    "evidence_id": "ev_c3464b7f736e24b0bd8cc37e3301d23df16a1775dce706eaa826c1f02506c81a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "speed": 160,
+      "typed": true,
+      "steps": [
+        {
+          "ms": 411,
+          "typed": true,
+          "menu": false
+        },
+        {
+          "ms": 573,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 735,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 895,
+          "typed": false,
+          "menu": true
+        },
+        {
+          "ms": 1057,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 1218,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 1378,
+          "typed": false,
+          "menu": true
+        },
+        {
+          "ms": 1540,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 1701,
+          "typed": false,
+          "menu": false
+        }
+      ],
+      "final": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+      "afterPair": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347\n-\n Rewind\n Restore the code and/or conversation to the point before…\n   FIRST347\n   No code changes\n ❯ (current)\n Enter to continue · Esc to exit",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5863
+    }
+  },
+  "esc160-up-old": {
+    "scenario": "esc160",
+    "suite": "terminal",
+    "tags": "up,old",
+    "head": "0236d1d24",
+    "evidence_id": "ev_becfa7496f43be9baebc3521f46b0d2a58a1b49272d5af2cd087c421666441f6",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "speed": 160,
+      "typed": true,
+      "steps": [
+        {
+          "ms": 412,
+          "typed": true,
+          "menu": false
+        },
+        {
+          "ms": 574,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 735,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 896,
+          "typed": false,
+          "menu": true
+        },
+        {
+          "ms": 1058,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 1219,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 1380,
+          "typed": false,
+          "menu": true
+        },
+        {
+          "ms": 1541,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 1702,
+          "typed": false,
+          "menu": false
+        }
+      ],
+      "final": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n▎ Auto mode is now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for\n▎ risky actions and prompt injection before executing, runs the ones it assesses as lower-risk,\n▎ and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n❯ FIRST347\n⏺ ACK347\n✻ Cooked for 0s · done 9:15 AM\n-\n❯ \n-\n  ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents",
+      "afterPair": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n▎ Auto mode is now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for\n▎ risky actions and prompt injection before executing, runs the ones it assesses as lower-risk,\n▎ and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n❯ FIRST347\n⏺ ACK347\n✻ Cooked for 0s · done 9:15 AM\n─\n  Rewind\n  Restore the code and/or conversation to the point before… FIRST347 No code changes\n  ❯ (current)\n  ↑/↓ to navigate · enter to continue · esc to cancel",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 5684
+    },
+    "old": {
+      "speed": 160,
+      "typed": true,
+      "steps": [
+        {
+          "ms": 411,
+          "typed": true,
+          "menu": false
+        },
+        {
+          "ms": 573,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 735,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 896,
+          "typed": false,
+          "menu": true
+        },
+        {
+          "ms": 1057,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 1218,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 1378,
+          "typed": false,
+          "menu": true
+        },
+        {
+          "ms": 1539,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 1700,
+          "typed": false,
+          "menu": false
+        }
+      ],
+      "final": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+      "afterPair": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347\n-\n Rewind\n Restore the code and/or conversation to the point before…\n   FIRST347\n   No code changes\n ❯ (current)\n Enter to continue · Esc to exit",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5954
+    }
+  },
+  "esc33-new": {
+    "scenario": "esc33",
+    "suite": "terminal",
+    "tags": "new",
+    "head": "0236d1d24",
+    "evidence_id": "ev_df9b4c03c8d2102ffcbc97d541f230408688923fbd3f258cbff8c087a323dd60",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "speed": 33,
+      "typed": true,
+      "steps": [
+        {
+          "ms": 410,
+          "typed": true,
+          "menu": false
+        },
+        {
+          "ms": 444,
+          "typed": true,
+          "menu": false
+        },
+        {
+          "ms": 478,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 513,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 547,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 581,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 616,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 650,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 684,
+          "typed": false,
+          "menu": false
+        }
+      ],
+      "final": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+      "afterPair": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347\n-\n Rewind\n Restore the code and/or conversation to the point before…\n   FIRST347\n   No code changes\n ❯ (current)\n Enter to continue · Esc to exit",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5130
+    }
+  },
+  "esc33-up-old": {
+    "scenario": "esc33",
+    "suite": "terminal",
+    "tags": "up,old",
+    "head": "0236d1d24",
+    "evidence_id": "ev_ff6874720473e23fab1b3c52d9cfde88ea4652f3b0b58d0de3eecdd2831f3207",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "speed": 33,
+      "typed": true,
+      "steps": [
+        {
+          "ms": 411,
+          "typed": true,
+          "menu": false
+        },
+        {
+          "ms": 445,
+          "typed": true,
+          "menu": false
+        },
+        {
+          "ms": 480,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 514,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 548,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 582,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 617,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 651,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 685,
+          "typed": false,
+          "menu": false
+        }
+      ],
+      "final": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n▎ Auto mode is now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for\n▎ risky actions and prompt injection before executing, runs the ones it assesses as lower-risk,\n▎ and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n❯ FIRST347\n⏺ ACK347\n✻ Cogitated for 0s · done 9:15 AM ◐ medium · /effort\n-\n❯ \n-\n  ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents",
+      "afterPair": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n▎ Auto mode is now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for\n▎ risky actions and prompt injection before executing, runs the ones it assesses as lower-risk,\n▎ and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n❯ FIRST347\n⏺ ACK347\n✻ Cogitated for 0s · done 9:15 AM\n─\n  Rewind\n  Restore the code and/or conversation to the point before… FIRST347 No code changes\n  ❯ (current)\n  ↑/↓ to navigate · enter to continue · esc to cancel",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 4621
+    },
+    "old": {
+      "speed": 33,
+      "typed": true,
+      "steps": [
+        {
+          "ms": 411,
+          "typed": true,
+          "menu": false
+        },
+        {
+          "ms": 445,
+          "typed": true,
+          "menu": false
+        },
+        {
+          "ms": 480,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 514,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 548,
+          "typed": false,
+          "menu": true
+        },
+        {
+          "ms": 582,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 617,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 651,
+          "typed": false,
+          "menu": true
+        },
+        {
+          "ms": 685,
+          "typed": false,
+          "menu": false
+        }
+      ],
+      "final": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+      "afterPair": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347\n-\n Rewind\n Restore the code and/or conversation to the point before…\n   FIRST347\n   No code changes\n ❯ (current)\n Enter to continue · Esc to exit",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 4798
+    }
+  },
+  "esc65-new": {
+    "scenario": "esc65",
+    "suite": "terminal",
+    "tags": "new",
+    "head": "0236d1d24",
+    "evidence_id": "ev_97a014b48c0e7b46b341c3a90330eb41809eb20db0b3bdd5acb6e2ec338f512b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "speed": 65,
+      "typed": true,
+      "steps": [
+        {
+          "ms": 411,
+          "typed": true,
+          "menu": false
+        },
+        {
+          "ms": 477,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 543,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 609,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 675,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 740,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 807,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 873,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 939,
+          "typed": false,
+          "menu": false
+        }
+      ],
+      "final": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+      "afterPair": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347\n-\n Rewind\n Restore the code and/or conversation to the point before…\n   FIRST347\n   No code changes\n ❯ (current)\n Enter to continue · Esc to exit",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5104
+    }
+  },
+  "esc65-up-old": {
+    "scenario": "esc65",
+    "suite": "terminal",
+    "tags": "up,old",
+    "head": "0236d1d24",
+    "evidence_id": "ev_2e74e7f25d92e19e23c3f3a01aa23e5c7eff67a6133f2439372adbdd0cc43447",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "speed": 65,
+      "typed": true,
+      "steps": [
+        {
+          "ms": 411,
+          "typed": true,
+          "menu": false
+        },
+        {
+          "ms": 477,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 543,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 609,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 675,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 742,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 808,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 874,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 941,
+          "typed": false,
+          "menu": false
+        }
+      ],
+      "final": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n▎ Auto mode is now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for\n▎ risky actions and prompt injection before executing, runs the ones it assesses as lower-risk,\n▎ and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n❯ FIRST347\n⏺ ACK347\n✻ Brewed for 0s · done 9:15 AM ◐ medium · /effort\n-\n❯ \n-\n  ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents",
+      "afterPair": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n▎ Auto mode is now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for\n▎ risky actions and prompt injection before executing, runs the ones it assesses as lower-risk,\n▎ and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n❯ FIRST347\n⏺ ACK347\n✻ Brewed for 0s · done 9:15 AM\n─\n  Rewind\n  Restore the code and/or conversation to the point before… FIRST347 No code changes\n  ❯ (current)\n  ↑/↓ to navigate · enter to continue · esc to cancel",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 4921
+    },
+    "old": {
+      "speed": 65,
+      "typed": true,
+      "steps": [
+        {
+          "ms": 411,
+          "typed": true,
+          "menu": false
+        },
+        {
+          "ms": 477,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 543,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 608,
+          "typed": false,
+          "menu": true
+        },
+        {
+          "ms": 674,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 739,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 805,
+          "typed": false,
+          "menu": true
+        },
+        {
+          "ms": 870,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 937,
+          "typed": false,
+          "menu": false
+        }
+      ],
+      "final": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+      "afterPair": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347\n-\n Rewind\n Restore the code and/or conversation to the point before…\n   FIRST347\n   No code changes\n ❯ (current)\n Enter to continue · Esc to exit",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5049
+    }
+  },
+  "esc95-new": {
+    "scenario": "esc95",
+    "suite": "terminal",
+    "tags": "new",
+    "head": "0236d1d24",
+    "evidence_id": "ev_e6e67530ef15444399ba03dd0cf3a11f8c245895ebd7b1c64592f749769c57a9",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "speed": 95,
+      "typed": true,
+      "steps": [
+        {
+          "ms": 411,
+          "typed": true,
+          "menu": false
+        },
+        {
+          "ms": 508,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 603,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 700,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 796,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 892,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 989,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 1085,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 1181,
+          "typed": false,
+          "menu": false
+        }
+      ],
+      "final": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+      "afterPair": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347\n-\n Rewind\n Restore the code and/or conversation to the point before…\n   FIRST347\n   No code changes\n ❯ (current)\n Enter to continue · Esc to exit",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5347
+    }
+  },
+  "esc95-up-old": {
+    "scenario": "esc95",
+    "suite": "terminal",
+    "tags": "up,old",
+    "head": "0236d1d24",
+    "evidence_id": "ev_75339938ea3cff798f615b052fd5cf769001b0e9a9fa0aee987b8f1156e0febb",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "speed": 95,
+      "typed": true,
+      "steps": [
+        {
+          "ms": 411,
+          "typed": true,
+          "menu": false
+        },
+        {
+          "ms": 507,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 603,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 698,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 794,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 890,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 986,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 1082,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 1178,
+          "typed": false,
+          "menu": false
+        }
+      ],
+      "final": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n▎ Auto mode is now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for\n▎ risky actions and prompt injection before executing, runs the ones it assesses as lower-risk,\n▎ and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n❯ FIRST347\n⏺ ACK347\n✻ Crunched for 0s · done 9:15 AM ◐ medium · /effort\n-\n❯ \n-\n  ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents",
+      "afterPair": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n▎ Auto mode is now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for\n▎ risky actions and prompt injection before executing, runs the ones it assesses as lower-risk,\n▎ and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n❯ FIRST347\n⏺ ACK347\n✻ Crunched for 0s · done 9:15 AM\n─\n  Rewind\n  Restore the code and/or conversation to the point before… FIRST347 No code changes\n  ❯ (current)\n  ↑/↓ to navigate · enter to continue · esc to cancel",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 5159
+    },
+    "old": {
+      "speed": 95,
+      "typed": true,
+      "steps": [
+        {
+          "ms": 411,
+          "typed": true,
+          "menu": false
+        },
+        {
+          "ms": 507,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 603,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 699,
+          "typed": false,
+          "menu": true
+        },
+        {
+          "ms": 794,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 891,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 987,
+          "typed": false,
+          "menu": true
+        },
+        {
+          "ms": 1082,
+          "typed": false,
+          "menu": false
+        },
+        {
+          "ms": 1178,
+          "typed": false,
+          "menu": false
+        }
+      ],
+      "final": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+      "afterPair": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347\n-\n Rewind\n Restore the code and/or conversation to the point before…\n   FIRST347\n   No code changes\n ❯ (current)\n Enter to continue · Esc to exit",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5291
+    }
+  },
+  "help-up-final": {
+    "scenario": "help",
+    "suite": "terminal",
+    "tags": "up,final",
+    "head": "d54c44ec4",
+    "evidence_id": "ev_489242cab61c81ebfb21d12557febf994b1668ecec797b0e61635ac42bb36516",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "view": "line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n✻ Brewed for 0s · done 9:22 AM\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts verbose",
+      "help": "line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n✻ Brewed for 0s · done 9:22 AM\n-\n  q/ctrl+o to exit g/G to go to top/bottom v to open in vi\n  ? to close {/} to jump between prompts\n  ↑/↓/j/k to scroll / to search\n  ctrl+u/d to move half a page    n/N to cycle matches",
+      "closed": "line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n✻ Brewed for 0s · done 9:22 AM\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts verbose",
+      "quit": "line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n✻ Brewed for 0s · done 9:22 AM\n-\n❯ \n-\n  ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents",
+      "reopen": "line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n✻ Brewed for 0s · done 9:22 AM\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts verbose",
+      "query": "r 0s · done 9:22 AM\n-\n  ⌕ ? no matches · esc to cancel",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 4773
+    },
+    "final": {
+      "view": "line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts",
+      "help": "line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  q/ctrl+o to exit g/G to go to top/bottom   v to open in editor\n  ? to close / to search\n  ↑/↓/j/k to scroll n/N to cycle matches\n  ctrl+u/d to move half a page    ctrl+b/f to move a page",
+      "closed": "line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts",
+      "quit": "line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+      "reopen": "line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts",
+      "query": " filler\n  ACK347-1\n-\n  /? no matches",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 4952
+    }
+  },
+  "help-up-old": {
+    "scenario": "help",
+    "suite": "terminal",
+    "tags": "up,old",
+    "head": "d54c44ec4",
+    "evidence_id": "ev_cb2f1e8c5595e49e5e1381c849afb6d5ed93262b1386140c47a8a9289440e6bc",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "view": "line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n✻ Baked for 0s · done 9:20 AM\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts verbose",
+      "help": "line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n✻ Baked for 0s · done 9:20 AM\n-\n  q/ctrl+o to exit g/G to go to top/bottom v to open in vi\n  ? to close {/} to jump between prompts\n  ↑/↓/j/k to scroll / to search\n  ctrl+u/d to move half a page    n/N to cycle matches",
+      "closed": "line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n✻ Baked for 0s · done 9:20 AM\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts verbose",
+      "quit": "line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n✻ Baked for 0s · done 9:20 AM\n-\n❯ \n-\n  ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents",
+      "reopen": "line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n✻ Baked for 0s · done 9:20 AM\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts verbose",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 4290
+    },
+    "old": {
+      "view": "line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  Showing detailed transcript · ctrl+o to toggle · ↑↓ scroll · home/end top/bottom",
+      "help": "line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  Showing detailed transcript · ctrl+o to toggle · ↑↓ scroll · home/end top/bottom",
+      "closed": "line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  Showing detailed transcript · ctrl+o to toggle · ↑↓ scroll · home/end top/bottom",
+      "quit": "line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+      "reopen": "line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  Showing detailed transcript · ctrl+o to toggle · ↑↓ scroll · home/end top/bottom",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 4471
+    }
+  },
+  "many-debug": {
+    "scenario": "many",
+    "suite": "terminal",
+    "tags": "debug",
+    "head": "92d06ce2b",
+    "evidence_id": "ev_492ae7f3686915473f029ead6b8e43ed53a4aebdc844e407c4874de0c24322b5",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "debug": {
+      "view": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-2\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts",
+      "first": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-2\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 14/14",
+      "steps": [
+        {
+          "char": "n",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 1/14"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 8/14"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 1/14"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 14/14"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line163 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 7/14"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 8/14"
+          ]
+        }
+      ],
+      "trace": [
+        "2027-01-01T01:23:04.049Z [DEBUG] setSearchQuery('MATCH347'): 2 msgs · ptr=1 msgIdx=4 curTop=352 origin=6",
+        "2027-01-01T01:23:04.059Z [DEBUG] seek(i=4 t=0): 7 positions",
+        "1-01T01:23:04.060Z [DEBUG] highlight(i=4, ord=6/7): pos={row:164,col:10} lo=-161 screenRow=4 badge=14/14",
+        "2027-01-01T01:23:04.601Z [DEBUG] seek(i=2): no mount after scrollToIndex, skip",
+        "2027-01-01T01:23:04.601Z [DEBUG] step: wraparound at ptr=1, all 2 msgs phantoms",
+        "2027-01-01T01:23:04.841Z [DEBUG] seek(i=4): no mount after scrollToIndex, skip",
+        "2027-01-01T01:23:04.841Z [DEBUG] step: wraparound at ptr=0, all 2 msgs phantoms",
+        "2027-01-01T01:23:05.087Z [DEBUG] seek(i=2 t=0): 7 positions",
+        "027-01-01T01:23:05.087Z [DEBUG] highlight(i=2, ord=0/7): pos={row:8,col:10} lo=3 screenRow=12 badge=1/14",
+        "2027-01-01T01:23:05.326Z [DEBUG] seek(i=4): no mount after scrollToIndex, skip",
+        "2027-01-01T01:23:05.327Z [DEBUG] step: wraparound at ptr=0, all 2 msgs phantoms",
+        "2027-01-01T01:23:05.570Z [DEBUG] seek(i=2 t=0): 7 positions",
+        "01-01T01:23:05.570Z [DEBUG] highlight(i=2, ord=6/7): pos={row:164,col:10} lo=-161 screenRow=4 badge=7/14",
+        "2027-01-01T01:23:05.814Z [DEBUG] seek(i=4 t=0): 7 positions",
+        "027-01-01T01:23:05.815Z [DEBUG] highlight(i=4, ord=0/7): pos={row:8,col:10} lo=3 screenRow=12 badge=8/14",
+        "2027-01-01T01:23:06.581Z [DEBUG] setSearchQuery('MATCH347'): 2 msgs · ptr=1 msgIdx=4 curTop=190 origin=6",
+        "2027-01-01T01:23:06.588Z [DEBUG] seek(i=4 t=0): 7 positions",
+        "1-01T01:23:06.588Z [DEBUG] highlight(i=4, ord=6/7): pos={row:164,col:10} lo=-161 screenRow=4 badge=14/14"
+      ],
+      "cancel": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-2\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 14/14",
+      "sentAgain": true,
+      "alive": true,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 7932
+    }
+  },
+  "many-new1-new2-new3": {
+    "scenario": "many",
+    "suite": "terminal",
+    "tags": "new1,new2,new3",
+    "head": "92d06ce2b",
+    "evidence_id": "ev_2c438b44f5cc2e908d53fdc380b39fcdc74852cd8b3c7548b455de6a9f56e50b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new1": {
+      "view": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-2\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts",
+      "first": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-2\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 14/14",
+      "steps": [
+        {
+          "char": "n",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 1/14"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line033 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 2/14"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line059 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 3/14"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line033 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 2/14"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 1/14"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line033 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 2/14"
+          ]
+        }
+      ],
+      "trace": [
+        "2027-01-01T01:24:15.702Z [DEBUG] setSearchQuery('MATCH347'): 2 msgs · ptr=1 msgIdx=4 curTop=352 origin=6",
+        "2027-01-01T01:24:15.710Z [DEBUG] seek(i=4 t=0): 7 positions",
+        "1-01T01:24:15.710Z [DEBUG] highlight(i=4, ord=6/7): pos={row:164,col:10} lo=-161 screenRow=4 badge=14/14",
+        "2027-01-01T01:24:16.259Z [DEBUG] seek(i=2 t=1): 7 positions",
+        "027-01-01T01:24:16.260Z [DEBUG] highlight(i=2, ord=0/7): pos={row:8,col:10} lo=3 screenRow=12 badge=1/14",
+        "7-01-01T01:24:16.486Z [DEBUG] highlight(i=2, ord=1/7): pos={row:34,col:10} lo=-31 screenRow=4 badge=2/14",
+        "7-01-01T01:24:16.728Z [DEBUG] highlight(i=2, ord=2/7): pos={row:60,col:10} lo=-57 screenRow=4 badge=3/14",
+        "7-01-01T01:24:16.970Z [DEBUG] highlight(i=2, ord=1/7): pos={row:34,col:10} lo=-31 screenRow=4 badge=2/14",
+        "027-01-01T01:24:17.212Z [DEBUG] highlight(i=2, ord=0/7): pos={row:8,col:10} lo=-5 screenRow=4 badge=1/14",
+        "7-01-01T01:24:17.453Z [DEBUG] highlight(i=2, ord=1/7): pos={row:34,col:10} lo=-31 screenRow=4 badge=2/14",
+        "2027-01-01T01:24:18.231Z [DEBUG] setSearchQuery('MATCH347'): 2 msgs · ptr=0 msgIdx=2 curTop=39 origin=6",
+        "2027-01-01T01:24:18.240Z [DEBUG] seek(i=2 t=0): 7 positions",
+        "01-01T01:24:18.240Z [DEBUG] highlight(i=2, ord=6/7): pos={row:164,col:10} lo=-161 screenRow=4 badge=7/14"
+      ],
+      "cancel": "line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n❯ SECONDLONG\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 7/14",
+      "sentAgain": true,
+      "alive": true,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 8349
+    },
+    "new2": {
+      "view": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-2\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts",
+      "first": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-2\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 14/14",
+      "steps": [
+        {
+          "char": "n",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 1/14"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line033 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 2/14"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line059 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 3/14"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line033 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 2/14"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 1/14"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line033 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 2/14"
+          ]
+        }
+      ],
+      "trace": [
+        "2027-01-01T01:24:23.633Z [DEBUG] setSearchQuery('MATCH347'): 2 msgs · ptr=1 msgIdx=4 curTop=352 origin=6",
+        "2027-01-01T01:24:23.642Z [DEBUG] seek(i=4 t=0): 7 positions",
+        "1-01T01:24:23.642Z [DEBUG] highlight(i=4, ord=6/7): pos={row:164,col:10} lo=-161 screenRow=4 badge=14/14",
+        "2027-01-01T01:24:24.193Z [DEBUG] seek(i=2 t=1): 7 positions",
+        "027-01-01T01:24:24.193Z [DEBUG] highlight(i=2, ord=0/7): pos={row:8,col:10} lo=3 screenRow=12 badge=1/14",
+        "7-01-01T01:24:24.420Z [DEBUG] highlight(i=2, ord=1/7): pos={row:34,col:10} lo=-31 screenRow=4 badge=2/14",
+        "7-01-01T01:24:24.662Z [DEBUG] highlight(i=2, ord=2/7): pos={row:60,col:10} lo=-57 screenRow=4 badge=3/14",
+        "7-01-01T01:24:24.903Z [DEBUG] highlight(i=2, ord=1/7): pos={row:34,col:10} lo=-31 screenRow=4 badge=2/14",
+        "027-01-01T01:24:25.145Z [DEBUG] highlight(i=2, ord=0/7): pos={row:8,col:10} lo=-5 screenRow=4 badge=1/14",
+        "7-01-01T01:24:25.388Z [DEBUG] highlight(i=2, ord=1/7): pos={row:34,col:10} lo=-31 screenRow=4 badge=2/14",
+        "2027-01-01T01:24:26.165Z [DEBUG] setSearchQuery('MATCH347'): 2 msgs · ptr=0 msgIdx=2 curTop=39 origin=6",
+        "2027-01-01T01:24:26.174Z [DEBUG] seek(i=2 t=0): 7 positions",
+        "01-01T01:24:26.174Z [DEBUG] highlight(i=2, ord=6/7): pos={row:164,col:10} lo=-161 screenRow=4 badge=7/14"
+      ],
+      "cancel": "line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n❯ SECONDLONG\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 7/14",
+      "sentAgain": true,
+      "alive": true,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 7876
+    },
+    "new3": {
+      "view": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-2\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts",
+      "first": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-2\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 14/14",
+      "steps": [
+        {
+          "char": "n",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 1/14"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line033 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 2/14"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line059 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 3/14"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line033 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 2/14"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 1/14"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line033 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 2/14"
+          ]
+        }
+      ],
+      "trace": [
+        "2027-01-01T01:24:31.563Z [DEBUG] setSearchQuery('MATCH347'): 2 msgs · ptr=1 msgIdx=4 curTop=352 origin=6",
+        "2027-01-01T01:24:31.572Z [DEBUG] seek(i=4 t=0): 7 positions",
+        "1-01T01:24:31.573Z [DEBUG] highlight(i=4, ord=6/7): pos={row:164,col:10} lo=-161 screenRow=4 badge=14/14",
+        "2027-01-01T01:24:32.124Z [DEBUG] seek(i=2 t=1): 7 positions",
+        "027-01-01T01:24:32.124Z [DEBUG] highlight(i=2, ord=0/7): pos={row:8,col:10} lo=3 screenRow=12 badge=1/14",
+        "7-01-01T01:24:32.350Z [DEBUG] highlight(i=2, ord=1/7): pos={row:34,col:10} lo=-31 screenRow=4 badge=2/14",
+        "7-01-01T01:24:32.593Z [DEBUG] highlight(i=2, ord=2/7): pos={row:60,col:10} lo=-57 screenRow=4 badge=3/14",
+        "7-01-01T01:24:32.835Z [DEBUG] highlight(i=2, ord=1/7): pos={row:34,col:10} lo=-31 screenRow=4 badge=2/14",
+        "027-01-01T01:24:33.078Z [DEBUG] highlight(i=2, ord=0/7): pos={row:8,col:10} lo=-5 screenRow=4 badge=1/14",
+        "7-01-01T01:24:33.319Z [DEBUG] highlight(i=2, ord=1/7): pos={row:34,col:10} lo=-31 screenRow=4 badge=2/14",
+        "2027-01-01T01:24:34.095Z [DEBUG] setSearchQuery('MATCH347'): 2 msgs · ptr=0 msgIdx=2 curTop=39 origin=6",
+        "2027-01-01T01:24:34.104Z [DEBUG] seek(i=2 t=0): 7 positions",
+        "01-01T01:24:34.104Z [DEBUG] highlight(i=2, ord=6/7): pos={row:164,col:10} lo=-161 screenRow=4 badge=7/14"
+      ],
+      "cancel": "line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n❯ SECONDLONG\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 7/14",
+      "sentAgain": true,
+      "alive": true,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 7871
+    }
+  },
+  "many-up-final": {
+    "scenario": "many",
+    "suite": "terminal",
+    "tags": "up,final",
+    "head": "92d06ce2b",
+    "evidence_id": "ev_2da8fb45d110e4379da6c33321c670a96b5fde4aaf068d006e9a09ef36090475",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "view": "line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-2\n✻ Sautéed for 0s · done 9:22 AM\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts verbose",
+      "first": "line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-2\n✻ Sautéed for 0s · done 9:22 AM\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 14 of 14",
+      "steps": [
+        {
+          "char": "n",
+          "display": [
+            "  line007 MATCH347 filler"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line033 MATCH347 filler"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line059 MATCH347 filler"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line033 MATCH347 filler"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line007 MATCH347 filler"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line033 MATCH347 filler"
+          ]
+        }
+      ],
+      "cancel": "line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n✻ Baked for 0s · done 9:22 AM\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 7 of 14",
+      "sentAgain": true,
+      "alive": true,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 7700
+    },
+    "final": {
+      "view": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-2\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts",
+      "first": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-2\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 14/14",
+      "steps": [
+        {
+          "char": "n",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 1/14"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 8/14"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 1/14"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 14/14"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line163 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 7/14"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 8/14"
+          ]
+        }
+      ],
+      "cancel": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-2\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 14/14",
+      "sentAgain": true,
+      "alive": true,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 7874
+    }
+  },
+  "search-new1-new2-new3": {
+    "scenario": "search",
+    "suite": "terminal",
+    "tags": "new1,new2,new3",
+    "head": "910b24e37",
+    "evidence_id": "ev_6aa97e9ac22d6fe1c243c4a4a2745306b98b110e517d0ae3223ab449dc25d004",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new1": {
+      "view": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts",
+      "first": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 7/7",
+      "steps": [
+        {
+          "char": "n",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 1/7"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line033 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 2/7"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line059 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 3/7"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line033 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 2/7"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 1/7"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line033 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 2/7"
+          ]
+        }
+      ],
+      "trace": [],
+      "cancel": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 7/7",
+      "sentAgain": true,
+      "alive": true,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6794
+    },
+    "new2": {
+      "view": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts",
+      "first": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 7/7",
+      "steps": [
+        {
+          "char": "n",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 1/7"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line033 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 2/7"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line059 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 3/7"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line033 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 2/7"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 1/7"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line033 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 2/7"
+          ]
+        }
+      ],
+      "trace": [],
+      "cancel": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 7/7",
+      "sentAgain": true,
+      "alive": true,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6835
+    },
+    "new3": {
+      "view": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts",
+      "first": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 7/7",
+      "steps": [
+        {
+          "char": "n",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 1/7"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line033 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 2/7"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line059 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 3/7"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line033 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 2/7"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line007 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 1/7"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line033 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 2/7"
+          ]
+        }
+      ],
+      "trace": [],
+      "cancel": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 7/7",
+      "sentAgain": true,
+      "alive": true,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6779
+    }
+  },
+  "search-up-old": {
+    "scenario": "search",
+    "suite": "terminal",
+    "tags": "up,old",
+    "head": "0236d1d24",
+    "evidence_id": "ev_ea61a441e7bcf1967424710b1b087268cdb28610c4a3dd7fd4f961ae553073ba",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "view": "line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347\n✻ Baked for 0s · done 9:15 AM\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts verbose",
+      "first": "line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347\n✻ Baked for 0s · done 9:15 AM\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 7 of 7",
+      "steps": [
+        {
+          "char": "n",
+          "display": [
+            "  line007 MATCH347 filler"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line033 MATCH347 filler"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line059 MATCH347 filler"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line033 MATCH347 filler"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line007 MATCH347 filler"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line033 MATCH347 filler"
+          ]
+        }
+      ],
+      "cancel": "line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347\n✻ Baked for 0s · done 9:15 AM\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 7 of 7",
+      "sentAgain": true,
+      "alive": true,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 6620
+    },
+    "old": {
+      "view": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347\n-\n  Showing detailed transcript · ctrl+o to toggle · ↑↓ scroll · home/end top/bottom",
+      "first": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 7/7",
+      "steps": [
+        {
+          "char": "n",
+          "display": [
+            "  line163 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 7/7"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line163 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 7/7"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line163 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 7/7"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line137 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 6/7"
+          ]
+        },
+        {
+          "char": "N",
+          "display": [
+            "  line111 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 5/7"
+          ]
+        },
+        {
+          "char": "n",
+          "display": [
+            "  line137 MATCH347 filler",
+            "  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 6/7"
+          ]
+        }
+      ],
+      "cancel": "line157 filler\n  line158 filler\n  line159 filler\n  line160 filler\n  line161 filler\n  line162 filler\n  line163 MATCH347 filler\n  line164 filler\n  line165 filler\n  line166 filler\n  line167 filler\n  line168 filler\n  line169 filler\n  line170 filler\n  line171 filler\n  line172 filler\n  line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347\n-\n  Showing detailed transcript · ctrl+o to toggle · n/N to navigate 7/7",
+      "sentAgain": true,
+      "alive": true,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6799
+    }
+  },
+  "small-up-final": {
+    "scenario": "small",
+    "suite": "terminal",
+    "tags": "up,final",
+    "head": "d54c44ec4",
+    "evidence_id": "ev_2b5b0963d3b30d8ac7be7e0b7359473ecf428671c62d6fabd50a88aa01bcbce3",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "view": "line180 filler\n  ACK347-1\n✻ Crunched for 0s · done 9:22 AM\n-\n  Showing detailed transcri…verbos",
+      "help": "line180 filler\n  ACK347-1\n✻ Crunched for 0s · done 9:22 AM\n-\n  q/ctrl+o to exit",
+      "closed": "line180 filler\n  ACK347-1\n✻ Crunched for 0s · done 9:22 AM\n-\n  Showing detailed transcri…verbos",
+      "quit": "line180 filler\n  ACK347-1\n✻ Crunched for 0s · done 9:22 AM\n-\n❯",
+      "reopen": "line180 filler\n  ACK347-1\n✻ Crunched for 0s · done 9:22 AM\n-\n  Showing detailed transcri…verbos",
+      "query": "line180 filler\n  ACK347-1\n✻ Crunched for 0s · done 9:22 AM\n-\n  ⌕ ? no matches",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 5709
+    },
+    "final": {
+      "view": "line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  q to exit · ? for shortcuts",
+      "help": "line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  q/ctrl+o to exit",
+      "closed": "line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  q to exit · ? for shortcuts",
+      "quit": "line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1 ● 高强度 · /effort\n-\n❯",
+      "reopen": "line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  q to exit · ? for shortcuts",
+      "query": "line178 filler\n  line179 filler\n  line180 filler\n-\n  /? no matches",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5189
+    }
+  },
+  "small-up-old": {
+    "scenario": "small",
+    "suite": "terminal",
+    "tags": "up,old",
+    "head": "d54c44ec4",
+    "evidence_id": "ev_8f9785eec3c950409dc28b624c33c0104fd9150016ea6cbd04a3724e27bb9f2d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "view": "line180 filler\n  ACK347-1\n✻ Baked for 0s · done 9:20 AM\n-\n  Showing detailed transcri…verbos",
+      "help": "line180 filler\n  ACK347-1\n✻ Baked for 0s · done 9:20 AM\n-\n  q/ctrl+o to exit",
+      "closed": "line180 filler\n  ACK347-1\n✻ Baked for 0s · done 9:20 AM\n-\n  Showing detailed transcri…verbos",
+      "quit": "line180 filler\n  ACK347-1\n✻ Baked for 0s · done 9:20 AM\n-\n❯",
+      "reopen": "line180 filler\n  ACK347-1\n✻ Baked for 0s · done 9:20 AM\n-\n  Showing detailed transcri…verbos",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 4530
+    },
+    "old": {
+      "view": "line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  ctrl+o to toggle · ↑↓ scroll ·",
+      "help": "line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  ctrl+o to toggle · ↑↓ scroll ·",
+      "closed": "line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  ctrl+o to toggle · ↑↓ scroll ·",
+      "quit": "line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1 ● 高强度 · /effort\n-\n❯",
+      "reopen": "line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  ctrl+o to toggle · ↑↓ scroll ·",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 4475
+    }
+  },
+  "wrap-up-old": {
+    "scenario": "wrap",
+    "suite": "terminal",
+    "tags": "up,old",
+    "head": "d54c44ec4",
+    "evidence_id": "ev_395e7b4a6c9ad0e367aea4dc9cabac0708e732277e47bb2ab380c65787df8169",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "screens": [
+        {
+          "w": 80,
+          "h": 24,
+          "end": true,
+          "start": true,
+          "blank": false,
+          "lines": 24
+        },
+        {
+          "w": 48,
+          "h": 14,
+          "end": true,
+          "start": true,
+          "blank": false,
+          "lines": 14
+        },
+        {
+          "w": 96,
+          "h": 40,
+          "end": true,
+          "start": true,
+          "blank": false,
+          "lines": 40
+        },
+        {
+          "w": 42,
+          "h": 11,
+          "end": true,
+          "start": true,
+          "blank": false,
+          "lines": 11
+        },
+        {
+          "w": 122,
+          "h": 28,
+          "end": true,
+          "start": true,
+          "blank": false,
+          "lines": 28
+        },
+        {
+          "w": 30,
+          "h": 13,
+          "end": true,
+          "start": false,
+          "blank": false,
+          "lines": 13
+        },
+        {
+          "w": 90,
+          "h": 28,
+          "end": true,
+          "start": true,
+          "blank": false,
+          "lines": 28
+        },
+        {
+          "w": 48,
+          "h": 14,
+          "end": true,
+          "start": true,
+          "blank": false,
+          "lines": 14
+        }
+      ],
+      "turns": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "submitted": true,
+      "last": "line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-6\n✻ Cogitated for 0s · done 9:20 AM ◐ medium · /effort\n-\n❯ \n-\n  ⏵⏵ auto mode on (shift+tab to cycle) · ← fo…",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 7440
+    },
+    "old": {
+      "screens": [
+        {
+          "w": 80,
+          "h": 24,
+          "end": true,
+          "start": true,
+          "blank": false,
+          "lines": 23
+        },
+        {
+          "w": 48,
+          "h": 14,
+          "end": true,
+          "start": true,
+          "blank": false,
+          "lines": 13
+        },
+        {
+          "w": 96,
+          "h": 40,
+          "end": true,
+          "start": true,
+          "blank": false,
+          "lines": 39
+        },
+        {
+          "w": 42,
+          "h": 11,
+          "end": true,
+          "start": true,
+          "blank": false,
+          "lines": 11
+        },
+        {
+          "w": 122,
+          "h": 28,
+          "end": true,
+          "start": true,
+          "blank": false,
+          "lines": 27
+        },
+        {
+          "w": 30,
+          "h": 13,
+          "end": false,
+          "start": false,
+          "blank": false,
+          "lines": 12
+        },
+        {
+          "w": 90,
+          "h": 28,
+          "end": true,
+          "start": true,
+          "blank": false,
+          "lines": 27
+        },
+        {
+          "w": 48,
+          "h": 14,
+          "end": true,
+          "start": true,
+          "blank": false,
+          "lines": 13
+        }
+      ],
+      "turns": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "submitted": true,
+      "last": "line173 filler\n  line174 filler\n  line175 filler\n  line176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-10\n-\n❯ \n-\n  ? for shortcuts",
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 31367
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "batch": 347,
+  "row": 675,
+  "item": "CC-121-4534f18f79",
+  "group": "图片输入与会话恢复",
+  "origin": [
+    {
+      "version": "2.1.121",
+      "line": 10109,
+      "text": "Fixed unbounded memory growth (multi-GB RSS) when processing many images in a session"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "部分覆盖",
+  "summary": "同会话 36 轮每轮三张小图均完成，Moss 峰值 RSS 为 297152 KiB，文本对照为 300304 KiB。",
+  "detail": "共 108 张单像素图，Moss 末轮请求含 100 张，官方末轮含 87 张。按每轮回执采样，Moss 图片组末轮 197344 KiB。未覆盖大分辨率图和多小时高负载，不据本样本推断没有泄漏。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "manyImages-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_68e552c6250da1708d761221645ae38963ee0e8a58730f164f89b952074843bd",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "textOnly-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_76f13dbe90596bbd05189358ab7b16c6dbb08cac212f123b8aef35a974f86576",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

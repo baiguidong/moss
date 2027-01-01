@@ -1,0 +1,49 @@
+{
+  "batch": 347,
+  "row": 643,
+  "item": "CC-120-599975c7a4",
+  "group": "MCP 连接与工具发现",
+  "origin": [
+    {
+      "version": "2.1.120",
+      "line": 10141,
+      "text": "Fixed pressing Esc during a stdio MCP tool call closing the entire server connection (regression in 2.1.105)"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "样本一致",
+  "summary": "stdio 工具挂起后按 Esc，两端向同一服务发取消通知，下一次工具调用成功。",
+  "detail": "服务仅收到一次 initialize 和两次 tools/call。取消通知中的 ID 指向首轮，记录的进程号前后一致。第二轮有工具回执和 NEXT-ACK347，未断开重建。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "interrupt-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_4194cb3ad692198c80997b9efe62d1e35433b284d52c4ad27639318ace79831a",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

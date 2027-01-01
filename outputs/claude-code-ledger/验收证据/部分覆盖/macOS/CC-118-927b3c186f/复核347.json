@@ -1,0 +1,36 @@
+{
+  "batch": 347,
+  "row": 565,
+  "item": "CC-118-927b3c186f",
+  "group": "远程连接与授权",
+  "origin": [
+    {
+      "version": "2.1.118",
+      "line": 10226,
+      "text": "Fixed an unhandled promise rejection when an MCP server's OAuth flow times out or is cancelled"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "部分覆盖",
+  "summary": "在本地 OAuth 回调等待阶段取消和模拟超时，均关闭监听，零未处理拒绝。",
+  "detail": "临时存储和模拟授权服务器。进入 listen 后注入 abort 或回调超时异常，检查异常类别、清理和未处理拒绝。没有打开浏览器，未等待默认计时器到期。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "auth-local",
+      "method": "内存存储与模拟 HTTP",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/专项实测.json"
+    },
+    {
+      "key": "test-auth",
+      "method": "Bun test",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/模块回归.json",
+      "pass": 10,
+      "skip": 0,
+      "fail": 0,
+      "expect": 38
+    }
+  ]
+}

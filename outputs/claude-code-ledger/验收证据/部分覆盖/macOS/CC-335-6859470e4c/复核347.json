@@ -1,0 +1,98 @@
+{
+  "batch": 347,
+  "row": 8784,
+  "item": "CC-335-6859470e4c",
+  "group": "会话恢复与历史",
+  "origin": [
+    {
+      "version": "2.1.335",
+      "line": 840,
+      "text": "Fixed `claude --resume <name>` and `/resume <name>` not finding a session whose name has zero-width characters, as in Persian and Hindi words and some emoji"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "包含波斯语 ZWNJ 和 emoji ZWJ 的标题在 Moss 两个交互入口可恢复，官方未匹配手写标题。",
+  "detail": "同一结构的 custom-title 追加至真实日志。Moss 后续请求含首轮，官方命令报告未找到。需用双方原生命名并确认服务索引，暂不归因于零宽字符。",
+  "prior": [
+    "58247d0c"
+  ],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "named-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sessions.json",
+      "evidence_id": "ev_6aa2e66f617e70ebdc45d36c9132ab86556e5a1743d3dbf998d0a9109802dde5",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 1,
+            "signal": 0,
+            "closed": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "resumeCmd-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sessions.json",
+      "evidence_id": "ev_0c88f5e88ea7026e08ea05bf5d61806bf37f27803f6973ccadb92246323de7f9",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

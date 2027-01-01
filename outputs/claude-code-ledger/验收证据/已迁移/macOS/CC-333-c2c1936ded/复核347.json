@@ -1,0 +1,280 @@
+{
+  "batch": 347,
+  "row": 8426,
+  "item": "CC-333-c2c1936ded",
+  "group": "终端输入与记录搜索",
+  "origin": [
+    {
+      "version": "2.1.333",
+      "line": 1354,
+      "text": "Fixed ctrl+r history search missing text with decomposed accents, kana or Hangul, such as macOS file names"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "已迁移",
+  "summary": "Ctrl+R 能按组合等价的重音、假名和韩文找回原文。5 组终端回放的 24 次选择与官方一致。",
+  "detail": "93 列单条、121 列多条、预填和打开后再输入均以按回车取回的值判定。旧版漏掉三组分解文本。修复只对比较键加 NFC，保留原子序匹配、空查询与排序。复核了 PromptInput 取回原 display 和粘贴内容的路径。未将窄屏候选行绘制作为本项依据。",
+  "prior": [],
+  "commits": [
+    "6374199cb"
+  ],
+  "regression": [
+    {
+      "hash": "6374199cb",
+      "subject": "fix: match canonically equivalent text in terminal history search",
+      "files": [
+        "src/components/HistorySearchDialog.tsx",
+        "src/components/historySearch.test.ts",
+        "src/components/historySearch.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/components/historySearch.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 2,
+          "fail": 0,
+          "skip": 0,
+          "expect": 0
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "key": "histOne-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_bcbf2363370362244dddd0e00da684e8062a6d0fc61447a59ce42af46e261320",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "histOneNFC-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_56c1676c269aec4aa0cf38770a4eb1b496c4a019334b3a41740d8a967ac62c06",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "histWide-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_8f3e80ee57611fd0bed088704e9971aeca39a705eb6e7da3c5aedb097494cd63",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "histWideNFCReverse-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_ea10c67096b6424cea87d6e66ea4a1bfeff26688f67ca451f9311f28c9bc2fdc",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "histPrefill-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_baab7c4778ff5aaf45fb3a0927f41c9f9ca0f1eb9e1935a14b8474a6b3da7118",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "histOne-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_7451ea78b52c98d648d5bf0167ebb92a161a87bc8e9d3d8d618a92d511948c5f",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "histOneNFC-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_428118c496a93f52cf1405561175f56303af7a056a8c7f04b1bc5b2fef4fa382",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "histWide-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_b99432256baa5a366bf662c01650f8681e6c58fff4e84f9f3b5aec1cbfe2c7a6",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "histWideNFCReverse-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_2eb8ca7e2ef2d3bdb798420ee1b1d75a802326e0b3fa7d390041e359c81a1b38",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "histPrefill-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_ea7dceb7d22fd767cc0039173de506f71d104c7480d97bdb31a618fc1f803e8b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "batch": 347,
+  "row": 8339,
+  "item": "CC-333-22dbe74e99",
+  "group": "代理与工作树",
+  "origin": [
+    {
+      "version": "2.1.333",
+      "line": 1266,
+      "text": "Fixed the first prompt, subagents and `-p` waiting up to 10 minutes when `git status` is very slow or stalls; Claude now continues after 30 seconds"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "git status 直接阻塞 38 秒时，双方首轮约 31 秒送达，工作树子代理约再等 30 秒后发出请求。",
+  "detail": "包装脚本使用 exec 替换进程。两个进程均自然退出，父子请求已命中超时。另有工作树收尾查询，整体耗时高于单次上限。未覆盖所有代理类型。",
+  "prior": [
+    "c131626c"
+  ],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "slowgit-up-direct",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-workers.json",
+      "evidence_id": "ev_0405992da484feaa81c4b8c2ad5030d06f3269f4398fb118f3763a062c76d159",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "direct": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

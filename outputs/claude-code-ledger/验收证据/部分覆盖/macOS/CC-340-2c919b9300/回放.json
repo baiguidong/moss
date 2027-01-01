@@ -1,0 +1,13 @@
+{
+  "item": "CC-340-2c919b9300",
+  "previous": "../../../批次/历史/第三百二十批验收/验收记录.md",
+  "review": "复核347.json",
+  "batch": 347,
+  "evidence": [
+    "late-up-old",
+    "images-up-old",
+    "bad-up-old",
+    "emptySse-up-old",
+    "disconnect-up-old"
+  ]
+}

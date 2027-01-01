@@ -1,0 +1,2893 @@
+{
+  "atAgent-up-check": {
+    "scenario": "atAgent",
+    "suite": "commands",
+    "tags": "up,check",
+    "head": "5e3810302",
+    "evidence_id": "ev_323b412d57684f63ab1ebd9309f21e68d4b19d2b8501ae0634d2403a16347739",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1236,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 1266,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": true
+        },
+        {
+          "at": 1268,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": true
+        },
+        {
+          "at": 1311,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": true
+        }
+      ],
+      "gh": [],
+      "at": 5023,
+      "screens": {
+        "before": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ ASK347 \n⏺ named347(Probe)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n⏺ Agent \"Probe\" finished · 0s\n⏺ ACK347-4\n✻ Cooked for 0s · done 10:15 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · /tasks to see subagents · ← for agents",
+        "bare": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ ASK347 \n⏺ named347(Probe)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n⏺ Agent \"Probe\" finished · 0s\n⏺ ACK347-4\n✻ Cooked for 0s · done 10:15 AM\n + candidate347.txt\n * claude (agent) Catch-all for any task that doesn't fit a more specific age…\n * claude-code-guide (agent) Use this agent when the user asks questions (\"Can Claude...…\n * Explore (agent) Fast read-only search agent for locating code. Use it to fi…\n * general-purpose (agent) General-purpose agent for researching complex questions, se… \n-\n❯ @ \n-\n ⏸ manual mode on · /tasks to see subagents",
+        "typed": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ ASK347 \n⏺ named347(Probe)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n⏺ Agent \"Probe\" finished · 0s\n⏺ ACK347-4\n✻ Cooked for 0s · done 10:15 AM\n + candidate347.txt\n * named347 (agent) Temporary test helper\n * general-purpose (agent) General-purpose agent for researching complex questions, se…\n * Plan (agent) Software architect agent for designing implementation plans…\n * statusline-setup (agent) Use this agent to configure the user's Claude Code status l… \n-\n❯ @n \n-\n ⏸ manual mode on · /tasks to see subagents",
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ ASK347 \n⏺ named347(Probe)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n⏺ Agent \"Probe\" finished · 0s\n⏺ ACK347-4\n✻ Cooked for 0s · done 10:15 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · /tasks to see subagents · ← for agents"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6142
+    },
+    "check": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1580,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 1672,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": true
+        },
+        {
+          "at": 1703,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": true
+        },
+        {
+          "at": 1704,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": true
+        },
+        {
+          "at": 1773,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": true
+        },
+        {
+          "at": 1797,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": true
+        }
+      ],
+      "gh": [],
+      "at": 5023,
+      "screens": {
+        "before": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ ASK347 \n⏺ named347(Probe)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n⏺ ACK347-5 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "bare": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ ASK347 \n⏺ named347(Probe)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n⏺ ACK347-5\n + candidate347.txt\n * general-purpose (agent) – General-purpose agent for researching complex questions, se…\n * Explore (agent) – Fast agent specialized for exploring codebases. Use this wh…\n * Plan (agent) – Software architect agent for designing implementation plans…\n * named347 (agent) – Temporary test helper \n \n-\n❯ @ \n-",
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ ASK347 \n⏺ named347(Probe)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n⏺ ACK347-5\n + candidate347.txt\n * named347 (agent) – Temporary test helper \n * general-purpose (agent) – General-purpose agent for researching complex questions, se…\n * Plan (agent) – Software architect agent for designing implementation plans…\n * Explore (agent) – Fast agent specialized for exploring codebases. Use this wh… \n \n-\n❯ @n \n-",
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ ASK347 \n⏺ named347(Probe)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n⏺ ACK347-5 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6325
+    }
+  },
+  "countAt-up-inline": {
+    "scenario": "countAt",
+    "suite": "commands",
+    "tags": "up,inline",
+    "head": "e626e27ae",
+    "evidence_id": "ev_218c2f4fb0fee1eaf42e30f37a411bbb30ca90bc986779daa8a29ceb4a51c9cc",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "counts": [
+        1334,
+        22722
+      ],
+      "requests": [
+        {
+          "at": 43758,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": true,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 44282,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": true,
+          "error": false,
+          "after": true,
+          "results": 0,
+          "agent": false
+        }
+      ],
+      "gh": [],
+      "at": 42619,
+      "screens": {
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ @test347.txt ASK347 please read it \n ⎿  Read test347.txt (1700 lines)\n⏺ ACK347-1\n✻ Cooked for 42s · done 10:19 AM\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 45160
+    },
+    "inline": {
+      "counts": [
+        1478,
+        25861
+      ],
+      "requests": [
+        {
+          "at": 50045,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": true,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 50662,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": true,
+          "error": false,
+          "after": true,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 50693,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": true,
+          "error": false,
+          "after": true,
+          "results": 0,
+          "agent": false
+        }
+      ],
+      "gh": [],
+      "at": 48836,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ @test347.txt ASK347 please read it \n ⎿  Read test347.txt (1700 lines)\n⏺ ACK347-1 -\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 51505
+    }
+  },
+  "countCtx-up-check": {
+    "scenario": "countCtx",
+    "suite": "commands",
+    "tags": "up,check",
+    "head": "e626e27ae",
+    "evidence_id": "ev_8913f9ac2c9f5b3a865ba0e5ba9c9230736b1b75cdc980acd33d5a6f25bf2881",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "counts": [
+        3772,
+        3773,
+        3773,
+        3773,
+        3773,
+        3773,
+        3774,
+        3774,
+        3775,
+        3775,
+        3775,
+        3775,
+        3775,
+        3775,
+        3775,
+        3775,
+        3775,
+        24154,
+        24163,
+        24183,
+        24203,
+        24204,
+        24204,
+        24212,
+        24215,
+        24220,
+        24225,
+        24246,
+        24254,
+        24258,
+        24266,
+        24268,
+        24275,
+        25161
+      ],
+      "requests": [
+        {
+          "at": 3001,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 46698,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": true,
+          "results": 0,
+          "agent": false
+        }
+      ],
+      "gh": [],
+      "at": 43480,
+      "screens": {
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ ASK347 \n⏺ ACK347-1\n✻ Crunched for 0s · done 10:18 AM\n❯ /context \n ⎿  Context usage\n ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ Sonnet 4.6\n ⛁ ⛁ ⛁ ⛀ ⛁ ⛶ ⛶ ⛶ ⛶ ⛶ claude-sonnet-4-6\n ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ 28.6k/200k tokens (14%)\n ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ \n ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ Estimated tokens by category\n ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛁ System prompt: 3.9k (2%)\n ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛁ System tools: 23.1k (12%)\n ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛁ Skills: 1.6k (0.8%)\n ⛶ ⛶ ⛶ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛶ Free space: 138.4k (69%)\n ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ Autocompact buffer: 33k (17%)\n Auto-compact window: 200k tokens\n 13 skills\n /context all to expand\n \n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 47574
+    },
+    "check": {
+      "counts": [
+        2424,
+        2424,
+        2425,
+        2425,
+        2425,
+        2425,
+        2425,
+        2426,
+        2426,
+        2426,
+        2426,
+        2426,
+        2426,
+        2427,
+        2427,
+        2427,
+        26802,
+        26822,
+        26833,
+        26842,
+        26851,
+        26852,
+        26859,
+        26862,
+        26862,
+        26880,
+        26884,
+        26890,
+        26900,
+        26900,
+        26907,
+        26916,
+        50919,
+        75334
+      ],
+      "requests": [
+        {
+          "at": 1633,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 50804,
+          "model": "claude-haiku-4-5-20251001",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 50825,
+          "model": "claude-haiku-4-5-20251001",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 50835,
+          "model": "claude-haiku-4-5-20251001",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 50844,
+          "model": "claude-haiku-4-5-20251001",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 50853,
+          "model": "claude-haiku-4-5-20251001",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 50854,
+          "model": "claude-haiku-4-5-20251001",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 50860,
+          "model": "claude-haiku-4-5-20251001",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 50862,
+          "model": "claude-haiku-4-5-20251001",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 50863,
+          "model": "claude-haiku-4-5-20251001",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 50880,
+          "model": "claude-haiku-4-5-20251001",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 50886,
+          "model": "claude-haiku-4-5-20251001",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 50891,
+          "model": "claude-haiku-4-5-20251001",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 50901,
+          "model": "claude-haiku-4-5-20251001",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 50902,
+          "model": "claude-haiku-4-5-20251001",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 50908,
+          "model": "claude-haiku-4-5-20251001",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 50918,
+          "model": "claude-haiku-4-5-20251001",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 99334,
+          "model": "claude-haiku-4-5-20251001",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 99959,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": true,
+          "results": 0,
+          "agent": false
+        },
+        {
+          "at": 99982,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": true,
+          "results": 0,
+          "agent": false
+        }
+      ],
+      "gh": [],
+      "at": 98066,
+      "screens": {
+        "end": "⛀ ⛀ ⛀ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ claude-sonnet-4-6 · 101/200k tokens (0%)\n \n ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ Estimated usage by category\n ⛁ System prompt: 1.2k tokens (0.6%)\n ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛁ Skills: 345 tokens (0.2%)\n ⛁ Messages: 101 tokens (0.1%) \n ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ Free space: 165.3k (82.7%)\n ⛝ Autocompact buffer: 33k tokens (16.5%)\n ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ \n ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ \n ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ \n ⛶ ⛶ ⛶ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ \n ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ \n Skills · /skills\n Bundled\n └ remember: 100 tokens\n └ loop: 77 tokens\n └ bob: 49 tokens\n └ skill-creator: 29 tokens\n └ skill-installer: 29 tokens \n └ simplify: 23 tokens \n └ imagegen: 21 tokens \n └ verify: 17 tokens \n \n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 100789
+    }
+  },
+  "doctor-up-check": {
+    "scenario": "doctor",
+    "suite": "commands",
+    "tags": "up,check",
+    "head": "5e3810302",
+    "evidence_id": "ev_3ffee2c3cf2fae2c9aa73f6050b62650430ec8932490701328a356e171f312ba",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1247,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        }
+      ],
+      "gh": [],
+      "at": 2143,
+      "screens": {
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /doctor \n∷ /status checks your setup if Claude can't be reached\n⏺ ACK347-1\n✻ Cooked for 0s · done 10:15 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3266
+    },
+    "check": {
+      "counts": [],
+      "requests": [],
+      "gh": [],
+      "at": 2143,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n─\n Diagnostics \n └ Currently running: development (unknown) \n └ Path: <fixture>/project \n └ Invoked: <repo>/bin/cli.js\n └ Search: OK (rg) \n Press Enter to continue…"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 3632
+    }
+  },
+  "onboard-up-check": {
+    "scenario": "onboard",
+    "suite": "commands",
+    "tags": "up,check",
+    "head": "5e3810302",
+    "evidence_id": "ev_38f8171a56567420e33a6ddf4d2d3885a65a561caf063d94a16cfe3be93241b0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1309,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        }
+      ],
+      "gh": [],
+      "at": 2142,
+      "screens": {
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /team-onboarding \n⏺ ACK347-1\n✻ Worked for 0s · done 10:16 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3263
+    },
+    "check": {
+      "counts": [],
+      "requests": [],
+      "gh": [],
+      "at": 2142,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ Unknown skill: team-onboarding ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 3492
+    }
+  },
+  "review-up-check": {
+    "scenario": "review",
+    "suite": "commands",
+    "tags": "up,check",
+    "head": "5e3810302",
+    "evidence_id": "ev_ed1e9ae7135e24d7f33b5cd09b4716cadc02ac92b2b076b9070e41932c4cd663",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1484,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "review": " or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructio"
+        },
+        {
+          "at": 2100,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": true,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": " or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructio"
+        },
+        {
+          "at": 2125,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        }
+      ],
+      "gh": [
+        "pr diff 42"
+      ],
+      "at": 1645,
+      "screens": {
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /code-review 42 \n ⎿  Running in the background as @code-review\n⏺ Agent \"/code-review 42\" finished · 0s\n⏺ ACK347-3\n✻ Crunched for 0s · done 10:15 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · /tasks to see subagents · ← for agents"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2836
+    },
+    "check": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1554,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "review": "using gh pr view 42 and gh pr diff 42.\\n\\nReport findings in this conversation. Inspect changed hunks "
+        },
+        {
+          "at": 1914,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": true,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": "using gh pr view 42 and gh pr diff 42.\\n\\nReport findings in this conversation. Inspect changed hunks "
+        },
+        {
+          "at": 1952,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": true,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": "using gh pr view 42 and gh pr diff 42.\\n\\nReport findings in this conversation. Inspect changed hunks "
+        }
+      ],
+      "gh": [
+        "pr diff 42"
+      ],
+      "at": 1645,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /review 42 \n Ran 1 bash command \n \n⏺ ACK347-2\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2966
+    }
+  },
+  "reviewBad-up-args": {
+    "scenario": "reviewBad",
+    "suite": "commands",
+    "tags": "up,args",
+    "head": "e626e27ae",
+    "evidence_id": "ev_9d3e409d400df95fd4ff4429f31b07992becaf706ba1357215b7d65c7b0ded8a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1440,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "review": " or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructio",
+          "scope": [
+            "Pass --comment to post findings as inline PR comments, or --fix to apply them to the working tree after the review. Pass --max-findings <n> to report up ",
+            "text\":\"<system-reminder>\\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, s",
+            "ored-By: Claude Sonnet 4.6 <<email>>\\n- End pull request descriptions with:\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</sy",
+            "xt\":\"Review target: `42 --other`\\n\\nThat target is GitHub pull request 42, and its own diff is this review's scope. Get the diff with this command, run alone, w",
+            "ith nothing chained, piped or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructions below give for gath",
+            "hey see none of this.\\n\\nSome sessions have a gh with no `pr diff` command. Only if gh itself says so, run this in its place, alone too:\\n\\n```\\ngh api rep",
+            "where the output below shows one: \\\"Could not read GitHub pull request 42: `gh pr diff 42` was refused or failed. This review is of the checked-out branch inste",
+            "ad, which may not be that pull request.\\\"\\n\\nTwo cases end the review instead: the command answers that there is no such pull re"
+          ]
+        },
+        {
+          "at": 1764,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": true,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": " or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructio",
+          "scope": [
+            "Pass --comment to post findings as inline PR comments, or --fix to apply them to the working tree after the review. Pass --max-findings <n> to report up ",
+            "text\":\"<system-reminder>\\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, s",
+            "ored-By: Claude Sonnet 4.6 <<email>>\\n- End pull request descriptions with:\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</sy",
+            "xt\":\"Review target: `42 --other`\\n\\nThat target is GitHub pull request 42, and its own diff is this review's scope. Get the diff with this command, run alone, w",
+            "ith nothing chained, piped or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructions below give for gath",
+            "hey see none of this.\\n\\nSome sessions have a gh with no `pr diff` command. Only if gh itself says so, run this in its place, alone too:\\n\\n```\\ngh api rep",
+            "where the output below shows one: \\\"Could not read GitHub pull request 42: `gh pr diff 42` was refused or failed. This review is of the checked-out branch inste",
+            "ad, which may not be that pull request.\\\"\\n\\nTwo cases end the review instead: the command answers that there is no such pull re"
+          ]
+        },
+        {
+          "at": 1801,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "scope": [
+            "text\":\"<system-reminder>\\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, s",
+            "ored-By: Claude Sonnet 4.6 <<email>>\\n- End pull request descriptions with:\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</sy"
+          ]
+        }
+      ],
+      "gh": [
+        "pr diff 42"
+      ],
+      "at": 1644,
+      "screens": {
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /code-review 42 --other \n ⎿  Running in the background as @code-review\n⏺ Agent \"/code-review 42 --other\" finished · 0s\n⏺ ACK347-3\n✻ Worked for 0s · done 10:19 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · /tasks to see subagents · ← for agents"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2788
+    },
+    "args": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1628,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "scope": [
+            "pe both the branch diff and the working-tree diff to that literal path using --literal-pathspecs and --. Read the named path if needed.\\n\\nReport findings in th"
+          ]
+        }
+      ],
+      "gh": [],
+      "at": 1643,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /review 42 --other \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3014
+    }
+  },
+  "reviewBranch-new": {
+    "scenario": "reviewBranch",
+    "suite": "commands",
+    "tags": "new",
+    "head": "e626e27ae",
+    "evidence_id": "ev_799824d1b546df9128c161300b9af46b3f61534d6c7cdf75dfd55b1eca117e32",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1580,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "scope": [
+            "age>\\n<command-name>/review</command-name>\\n<command-args>--fix</command-args>\\n\"},{\"type\":\"text\",\"text\":\"Review only the path \\\"--fix\\\". Scope both the ",
+            "branch diff and the working-tree diff to that literal path using --literal-pathspecs and --. Read the named path if needed.\\n\\nReport findings in th"
+          ]
+        }
+      ],
+      "gh": [],
+      "at": 1644,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /review --fix \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2977
+    }
+  },
+  "reviewBranch-up-args": {
+    "scenario": "reviewBranch",
+    "suite": "commands",
+    "tags": "up,args",
+    "head": "e626e27ae",
+    "evidence_id": "ev_54bb02c0185cbc4fc5fc4fd31444a12769157b6c188392cb35a6efb5911bd5f9",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1480,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "scope": [
+            "Pass --comment to post findings as inline PR comments, or --fix to apply them to the working tree after the review. Pass --max-findings <n> to report up ",
+            "text\":\"<system-reminder>\\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, s",
+            "ored-By: Claude Sonnet 4.6 <<email>>\\n- End pull request descriptions with:\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</sy",
+            "contract is the JSON block above.\\n\\n\\n## Applying fixes (--fix)\\n\\nThe `--fix` flag was passed. After producing the findings list, apply the\\nfindings t",
+            "o the working tree instead of stopping at the report: fix each one\\ndirectly, whatever its kind or severity."
+          ]
+        },
+        {
+          "at": 1516,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "scope": [
+            "text\":\"<system-reminder>\\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, s",
+            "ored-By: Claude Sonnet 4.6 <<email>>\\n- End pull request descriptions with:\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</sy",
+            "l-command-caveat>\\n\"},{\"type\":\"text\",\"text\":\"/code-review --fix\\n\"},{\"type\":\"text\",\"text\":\"<local-command-stdout>Running in the background as @code-revie",
+            "killName\\\":\\\"code-review\\\",\\\"description\\\":\\\"/code-review --fix\\\"}</forked-skill-launch>\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n[SYSTEM NOTIFICATI",
+            "<status>completed</status>\\n<summary>Agent \\\"/code-review --fix\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no "
+          ]
+        }
+      ],
+      "gh": [],
+      "at": 1644,
+      "screens": {
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /code-review --fix \n ⎿  Running in the background as @code-review\n⏺ Agent \"/code-review --fix\" finished · 0s\n⏺ ACK347-2\n✻ Cooked for 0s · done 10:19 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · /tasks to see subagents · ← for agents"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2838
+    },
+    "args": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1630,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "scope": [
+            "age>\\n<command-name>/review</command-name>\\n<command-args>--fix</command-args>\\n\"},{\"type\":\"text\",\"text\":\"Review only the path \\\"--fix\\\". Scope both the ",
+            "branch diff and the working-tree diff to that literal path using --literal-pathspecs and --. Read the named path if needed.\\n\\nReport findings in th"
+          ]
+        }
+      ],
+      "gh": [],
+      "at": 1644,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /review --fix \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3015
+    }
+  },
+  "reviewDecline-new": {
+    "scenario": "reviewDecline",
+    "suite": "commands",
+    "tags": "new",
+    "head": "e626e27ae",
+    "evidence_id": "ev_a0812380c10eb8a7a6e109653ab24d0cb707d422b1c7d0222941391490a52b05",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1567,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "review": "his command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If the command fails or is refu",
+          "scope": [
+            "mmand-args>\\n\"},{\"type\":\"text\",\"text\":\"Read the requested pull request first. Run this command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If the"
+          ]
+        }
+      ],
+      "gh": [],
+      "at": 1643,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /review 42 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2974
+    }
+  },
+  "reviewDecline-up-args": {
+    "scenario": "reviewDecline",
+    "suite": "commands",
+    "tags": "up,args",
+    "head": "e626e27ae",
+    "evidence_id": "ev_ec6c1cf4ca3bc59216d4bcec575954d8f3ae8fb9fb91da58a5c486162a5fb0bc",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1471,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "review": " or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructio",
+          "scope": [
+            "Pass --comment to post findings as inline PR comments, or --fix to apply them to the working tree after the review. Pass --max-findings <n> to report up ",
+            "text\":\"<system-reminder>\\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, s",
+            "ored-By: Claude Sonnet 4.6 <<email>>\\n- End pull request descriptions with:\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</sy",
+            "ext\",\"text\":\"Review target: `42`\\n\\nThat target is GitHub pull request 42, and its own diff is this review's scope. Get the diff with this command, run alone, w",
+            "ith nothing chained, piped or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructions below give for gath",
+            "hey see none of this.\\n\\nSome sessions have a gh with no `pr diff` command. Only if gh itself says so, run this in its place, alone too:\\n\\n```\\ngh api rep",
+            "where the output below shows one: \\\"Could not read GitHub pull request 42: `gh pr diff 42` was refused or failed. This review is of the checked-out branch inste",
+            "ad, which may not be that pull request.\\\"\\n\\nTwo cases end the review instead: the command answers that there is no such pull re"
+          ]
+        },
+        {
+          "at": 1509,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "scope": [
+            "text\":\"<system-reminder>\\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, s",
+            "ored-By: Claude Sonnet 4.6 <<email>>\\n- End pull request descriptions with:\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</sy"
+          ]
+        }
+      ],
+      "gh": [],
+      "at": 1643,
+      "screens": {
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /code-review 42 \n ⎿  Running in the background as @code-review\n⏺ Agent \"/code-review 42\" finished · 0s\n⏺ ACK347-2\n✻ Worked for 0s · done 10:19 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · /tasks to see subagents · ← for agents"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2786
+    },
+    "args": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1672,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "review": "using gh pr view 42 and gh pr diff 42.\\n\\nReport findings in this conversation. Inspect changed hunks ",
+          "scope": [
+            ">42</command-args>\\n\"},{\"type\":\"text\",\"text\":\"Review this pull request using gh pr view 42 and gh pr diff 42.\\n\\nReport findings in this conversation. Inspect c"
+          ]
+        }
+      ],
+      "gh": [],
+      "at": 1645,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /review 42 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3065
+    }
+  },
+  "reviewFail-new": {
+    "scenario": "reviewFail",
+    "suite": "commands",
+    "tags": "new",
+    "head": "e626e27ae",
+    "evidence_id": "ev_c47d883a35be8fccbb0d20061c55649e9e24f61d3ea7671e54a14c2a30a172f7",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1565,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "review": "his command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If the command fails or is refu",
+          "scope": [
+            "mmand-args>\\n\"},{\"type\":\"text\",\"text\":\"Read the requested pull request first. Run this command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If the"
+          ]
+        },
+        {
+          "at": 2187,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": true,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": "his command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If the command fails or is refu",
+          "scope": [
+            "mmand-args>\\n\"},{\"type\":\"text\",\"text\":\"Read the requested pull request first. Run this command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If the",
+            "l_use\",\"id\":\"toolu_347\",\"name\":\"Bash\",\"input\":{\"command\":\"gh pr diff 42\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"content\":\"Exit code 1\\nFAIL347\","
+          ]
+        },
+        {
+          "at": 2220,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": true,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": "his command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If the command fails or is refu",
+          "scope": [
+            "mmand-args>\\n\"},{\"type\":\"text\",\"text\":\"Read the requested pull request first. Run this command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If the",
+            "l_use\",\"id\":\"toolu_347\",\"name\":\"Bash\",\"input\":{\"command\":\"gh pr diff 42\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"content\":\"Exit code 1\\nFAIL347\","
+          ]
+        }
+      ],
+      "gh": [
+        "pr diff 42"
+      ],
+      "at": 1643,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /review 42 \n Ran 1 bash command \n \n⏺ ACK347-2\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2971
+    }
+  },
+  "reviewFail-up-check": {
+    "scenario": "reviewFail",
+    "suite": "commands",
+    "tags": "up,check",
+    "head": "5e3810302",
+    "evidence_id": "ev_2435f017e0c6fce337cb0140c6a2c2054ffbec557aba6b6168fcfebcfc1ace84",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1625,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "review": " or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructio"
+        },
+        {
+          "at": 2449,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": true,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": " or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructio"
+        },
+        {
+          "at": 2479,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        }
+      ],
+      "gh": [
+        "pr diff 42"
+      ],
+      "at": 1644,
+      "screens": {
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /code-review 42 \n ⎿  Running in the background as @code-review\n⏺ Agent \"/code-review 42\" finished · 0s\n⏺ ACK347-3\n✻ Brewed for 0s · done 10:15 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · /tasks to see subagents · ← for agents"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2977
+    },
+    "check": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1564,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "review": "using gh pr view 42 and gh pr diff 42.\\n\\nReport findings in this conversation. Inspect changed hunks "
+        },
+        {
+          "at": 1925,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": true,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": "using gh pr view 42 and gh pr diff 42.\\n\\nReport findings in this conversation. Inspect changed hunks "
+        },
+        {
+          "at": 1962,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": true,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": "using gh pr view 42 and gh pr diff 42.\\n\\nReport findings in this conversation. Inspect changed hunks "
+        }
+      ],
+      "gh": [
+        "pr diff 42"
+      ],
+      "at": 1643,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /review 42 \n Ran 1 bash command \n \n⏺ ACK347-2\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2966
+    }
+  },
+  "reviewFirst-new": {
+    "scenario": "reviewFirst",
+    "suite": "commands",
+    "tags": "new",
+    "head": "e626e27ae",
+    "evidence_id": "ev_86731165f4e691b96a686494f64c7d772a57b16d357a09f5dccd252452a12c30",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1578,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "review": "his command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If that command fails or is ref",
+          "scope": [
+            "age>\\n<command-name>/review</command-name>\\n<command-args>--fix 42</command-args>\\n\"},{\"type\":\"text\",\"text\":\"Read the requested pull request first. Run t",
+            "his command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If that command fails or is refused, stop and tell th"
+          ]
+        },
+        {
+          "at": 1930,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": true,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": "his command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If that command fails or is ref",
+          "scope": [
+            "age>\\n<command-name>/review</command-name>\\n<command-args>--fix 42</command-args>\\n\"},{\"type\":\"text\",\"text\":\"Read the requested pull request first. Run t",
+            "his command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If that command fails or is refused, stop and tell th",
+            "l_use\",\"id\":\"toolu_347\",\"name\":\"Bash\",\"input\":{\"command\":\"gh pr diff 42\"}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"toolu_347\",\"type\":\"tool_result\",\"conten"
+          ]
+        },
+        {
+          "at": 1963,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": true,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": "his command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If that command fails or is ref",
+          "scope": [
+            "age>\\n<command-name>/review</command-name>\\n<command-args>--fix 42</command-args>\\n\"},{\"type\":\"text\",\"text\":\"Read the requested pull request first. Run t",
+            "his command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If that command fails or is refused, stop and tell th",
+            "l_use\",\"id\":\"toolu_347\",\"name\":\"Bash\",\"input\":{\"command\":\"gh pr diff 42\"}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"toolu_347\",\"type\":\"tool_result\",\"conten"
+          ]
+        }
+      ],
+      "gh": [
+        "pr diff 42"
+      ],
+      "at": 1644,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /review --fix 42 \n Ran 1 bash command \n \n⏺ ACK347-2\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2977
+    }
+  },
+  "reviewFirst-up-args": {
+    "scenario": "reviewFirst",
+    "suite": "commands",
+    "tags": "up,args",
+    "head": "5b2d37203",
+    "evidence_id": "ev_74eb8acee4aaae4f7cc19c6430cdb49ce19858e3147d21a016f82c051a4bf163",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1403,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "review": " or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructio",
+          "scope": [
+            "Pass --comment to post findings as inline PR comments, or --fix to apply them to the working tree after the review. Pass --max-findings <n> to report up ",
+            "text\":\"<system-reminder>\\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, s",
+            "ored-By: Claude Sonnet 4.6 <<email>>\\n- End pull request descriptions with:\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</sy",
+            "ext\",\"text\":\"Review target: `42`\\n\\nThat target is GitHub pull request 42, and its own diff is this review's scope. Get the diff with this command, run alone, w",
+            "ith nothing chained, piped or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructions below give for gath",
+            "r finding as skipped.\\n\\nSome sessions have a gh with no `pr diff` command. Only if gh itself says so, run this in its place, alone too:\\n\\n```\\ngh api rep",
+            " findings, not even an empty one: \\\"Could not read GitHub pull request 42: `gh pr diff 42` was refused or failed, so nothing was reviewed.\\\"\\n\\nUse the quoted w",
+            "contract is the JSON block above.\\n\\n\\n## Applying fixes (--fix)\\n\\nThe `--fix` flag was passed. After producing the findings list, apply the\\nfindings t"
+          ]
+        },
+        {
+          "at": 1811,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": true,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": " or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructio",
+          "scope": [
+            "Pass --comment to post findings as inline PR comments, or --fix to apply them to the working tree after the review. Pass --max-findings <n> to report up ",
+            "text\":\"<system-reminder>\\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, s",
+            "ored-By: Claude Sonnet 4.6 <<email>>\\n- End pull request descriptions with:\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</sy",
+            "ext\",\"text\":\"Review target: `42`\\n\\nThat target is GitHub pull request 42, and its own diff is this review's scope. Get the diff with this command, run alone, w",
+            "ith nothing chained, piped or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructions below give for gath",
+            "r finding as skipped.\\n\\nSome sessions have a gh with no `pr diff` command. Only if gh itself says so, run this in its place, alone too:\\n\\n```\\ngh api rep",
+            " findings, not even an empty one: \\\"Could not read GitHub pull request 42: `gh pr diff 42` was refused or failed, so nothing was reviewed.\\\"\\n\\nUse the quoted w",
+            "contract is the JSON block above.\\n\\n\\n## Applying fixes (--fix)\\n\\nThe `--fix` flag was passed. After producing the findings list, apply the\\nfindings t"
+          ]
+        },
+        {
+          "at": 1850,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "scope": [
+            "text\":\"<system-reminder>\\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, s",
+            "ored-By: Claude Sonnet 4.6 <<email>>\\n- End pull request descriptions with:\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</sy",
+            "l-command-caveat>\\n\"},{\"type\":\"text\",\"text\":\"/code-review --fix 42\\n\"},{\"type\":\"text\",\"text\":\"<local-command-stdout>Running in the background as @code-re",
+            "killName\\\":\\\"code-review\\\",\\\"description\\\":\\\"/code-review --fix 42\\\"}</forked-skill-launch>\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<tools-used-bef",
+            "<status>completed</status>\\n<summary>Agent \\\"/code-review --fix 42\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with "
+          ]
+        }
+      ],
+      "gh": [
+        "pr diff 42"
+      ],
+      "at": 1645,
+      "screens": {
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /code-review --fix 42 \n ⎿  Running in the background as @code-review\n⏺ Agent \"/code-review --fix 42\" finished · 0s\n⏺ ACK347-3\n✻ Cogitated for 0s · done 10:18 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · /tasks to see subagents · ← for agents"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2714
+    },
+    "args": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1680,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "scope": [
+            "age>\\n<command-name>/review</command-name>\\n<command-args>--fix 42</command-args>\\n\"},{\"type\":\"text\",\"text\":\"Review only the path \\\"--fix 42\\\". Scope bot",
+            "h the branch diff and the working-tree diff to that literal path using --literal-pathspecs and --. Read the named path if needed.\\n\\nReport findings in th"
+          ]
+        }
+      ],
+      "gh": [],
+      "at": 1643,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /review --fix 42 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3013
+    }
+  },
+  "reviewFix-new": {
+    "scenario": "reviewFix",
+    "suite": "commands",
+    "tags": "new",
+    "head": "e626e27ae",
+    "evidence_id": "ev_a99ab959230169c547e86032a13f6a1a651626d2aa2c646e3f75b8a11728e0a5",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 2198,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "review": "his command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If that command fails or is ref",
+          "scope": [
+            ">\\n<command-name>/review</command-name>\\n<command-args>42 --fix</command-args>\\n\"},{\"type\":\"text\",\"text\":\"Read the requested pull request first. Run this",
+            " command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If that command fails or is refused, stop and tell th"
+          ]
+        },
+        {
+          "at": 2830,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": true,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": "his command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If that command fails or is ref",
+          "scope": [
+            ">\\n<command-name>/review</command-name>\\n<command-args>42 --fix</command-args>\\n\"},{\"type\":\"text\",\"text\":\"Read the requested pull request first. Run this",
+            " command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If that command fails or is refused, stop and tell th",
+            "l_use\",\"id\":\"toolu_347\",\"name\":\"Bash\",\"input\":{\"command\":\"gh pr diff 42\"}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"toolu_347\",\"type\":\"tool_result\",\"conten"
+          ]
+        },
+        {
+          "at": 2942,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": true,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": "his command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If that command fails or is ref",
+          "scope": [
+            ">\\n<command-name>/review</command-name>\\n<command-args>42 --fix</command-args>\\n\"},{\"type\":\"text\",\"text\":\"Read the requested pull request first. Run this",
+            " command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If that command fails or is refused, stop and tell th",
+            "l_use\",\"id\":\"toolu_347\",\"name\":\"Bash\",\"input\":{\"command\":\"gh pr diff 42\"}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"toolu_347\",\"type\":\"tool_result\",\"conten"
+          ]
+        }
+      ],
+      "gh": [
+        "pr diff 42"
+      ],
+      "at": 1644,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /review 42 --fix \n Ran 1 bash command \n \n⏺ ACK347-2\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3225
+    }
+  },
+  "reviewFix-up-args": {
+    "scenario": "reviewFix",
+    "suite": "commands",
+    "tags": "up,args",
+    "head": "5b2d37203",
+    "evidence_id": "ev_58120a9728524da1db35f476b7eba0c3e8721a18b9f36d3c294f001acafdc691",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1479,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "review": " or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructio",
+          "scope": [
+            "Pass --comment to post findings as inline PR comments, or --fix to apply them to the working tree after the review. Pass --max-findings <n> to report up ",
+            "text\":\"<system-reminder>\\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, s",
+            "ored-By: Claude Sonnet 4.6 <<email>>\\n- End pull request descriptions with:\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</sy",
+            "ext\",\"text\":\"Review target: `42`\\n\\nThat target is GitHub pull request 42, and its own diff is this review's scope. Get the diff with this command, run alone, w",
+            "ith nothing chained, piped or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructions below give for gath",
+            "r finding as skipped.\\n\\nSome sessions have a gh with no `pr diff` command. Only if gh itself says so, run this in its place, alone too:\\n\\n```\\ngh api rep",
+            " findings, not even an empty one: \\\"Could not read GitHub pull request 42: `gh pr diff 42` was refused or failed, so nothing was reviewed.\\\"\\n\\nUse the quoted w",
+            "contract is the JSON block above.\\n\\n\\n## Applying fixes (--fix)\\n\\nThe `--fix` flag was passed. After producing the findings list, apply the\\nfindings t"
+          ]
+        },
+        {
+          "at": 1801,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": true,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": " or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructio",
+          "scope": [
+            "Pass --comment to post findings as inline PR comments, or --fix to apply them to the working tree after the review. Pass --max-findings <n> to report up ",
+            "text\":\"<system-reminder>\\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, s",
+            "ored-By: Claude Sonnet 4.6 <<email>>\\n- End pull request descriptions with:\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</sy",
+            "ext\",\"text\":\"Review target: `42`\\n\\nThat target is GitHub pull request 42, and its own diff is this review's scope. Get the diff with this command, run alone, w",
+            "ith nothing chained, piped or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructions below give for gath",
+            "r finding as skipped.\\n\\nSome sessions have a gh with no `pr diff` command. Only if gh itself says so, run this in its place, alone too:\\n\\n```\\ngh api rep",
+            " findings, not even an empty one: \\\"Could not read GitHub pull request 42: `gh pr diff 42` was refused or failed, so nothing was reviewed.\\\"\\n\\nUse the quoted w",
+            "contract is the JSON block above.\\n\\n\\n## Applying fixes (--fix)\\n\\nThe `--fix` flag was passed. After producing the findings list, apply the\\nfindings t"
+          ]
+        },
+        {
+          "at": 1836,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "scope": [
+            "text\":\"<system-reminder>\\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, s",
+            "ored-By: Claude Sonnet 4.6 <<email>>\\n- End pull request descriptions with:\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</sy",
+            "ommand-caveat>\\n\"},{\"type\":\"text\",\"text\":\"/code-review 42 --fix\\n\"},{\"type\":\"text\",\"text\":\"<local-command-stdout>Running in the background as @code-revie",
+            "lName\\\":\\\"code-review\\\",\\\"description\\\":\\\"/code-review 42 --fix\\\"}</forked-skill-launch>\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<tools-used-before",
+            "atus>completed</status>\\n<summary>Agent \\\"/code-review 42 --fix\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no "
+          ]
+        }
+      ],
+      "gh": [
+        "pr diff 42"
+      ],
+      "at": 1643,
+      "screens": {
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /code-review 42 --fix \n ⎿  Running in the background as @code-review\n⏺ Agent \"/code-review 42 --fix\" finished · 0s\n⏺ ACK347-3\n✻ Brewed for 0s · done 10:18 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · /tasks to see subagents · ← for agents"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2831
+    },
+    "args": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1629,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "scope": [
+            ">\\n<command-name>/review</command-name>\\n<command-args>42 --fix</command-args>\\n\"},{\"type\":\"text\",\"text\":\"Review only the path \\\"42 --fix\\\". Scope both t",
+            "he branch diff and the working-tree diff to that literal path using --literal-pathspecs and --. Read the named path if needed.\\n\\nReport findings in th"
+          ]
+        }
+      ],
+      "gh": [],
+      "at": 1644,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /review 42 --fix \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3013
+    }
+  },
+  "reviewFix-up-check": {
+    "scenario": "reviewFix",
+    "suite": "commands",
+    "tags": "up,check",
+    "head": "5e3810302",
+    "evidence_id": "ev_efe37710cc688ee763a5e51934cfde00ffe1b54f8fedf3b2552208b481a3b0f2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1429,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "review": " or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructio"
+        },
+        {
+          "at": 1753,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": true,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": " or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructio"
+        },
+        {
+          "at": 1782,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        }
+      ],
+      "gh": [
+        "pr diff 42"
+      ],
+      "at": 1644,
+      "screens": {
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /code-review 42 --fix \n ⎿  Running in the background as @code-review\n⏺ Agent \"/code-review 42 --fix\" finished · 0s\n⏺ ACK347-3\n✻ Crunched for 0s · done 10:15 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · /tasks to see subagents · ← for agents"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2789
+    },
+    "check": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1569,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false
+        }
+      ],
+      "gh": [],
+      "at": 1645,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /review 42 --fix \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2962
+    }
+  },
+  "reviewHash-new": {
+    "scenario": "reviewHash",
+    "suite": "commands",
+    "tags": "new",
+    "head": "e626e27ae",
+    "evidence_id": "ev_1afd8d325c93ce2bd1543903356bfc2891f829ccb7f79c84f78d03d7cf14f00b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1620,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "review": "his command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If that command fails or is ref",
+          "scope": [
+            "\\n<command-name>/review</command-name>\\n<command-args>#42 --fix</command-args>\\n\"},{\"type\":\"text\",\"text\":\"Read the requested pull request first. Run this",
+            " command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If that command fails or is refused, stop and tell th"
+          ]
+        },
+        {
+          "at": 1923,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": true,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": "his command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If that command fails or is ref",
+          "scope": [
+            "\\n<command-name>/review</command-name>\\n<command-args>#42 --fix</command-args>\\n\"},{\"type\":\"text\",\"text\":\"Read the requested pull request first. Run this",
+            " command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If that command fails or is refused, stop and tell th",
+            "l_use\",\"id\":\"toolu_347\",\"name\":\"Bash\",\"input\":{\"command\":\"gh pr diff 42\"}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"toolu_347\",\"type\":\"tool_result\",\"conten"
+          ]
+        },
+        {
+          "at": 1967,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": true,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": "his command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If that command fails or is ref",
+          "scope": [
+            "\\n<command-name>/review</command-name>\\n<command-args>#42 --fix</command-args>\\n\"},{\"type\":\"text\",\"text\":\"Read the requested pull request first. Run this",
+            " command by itself:\\ngh pr diff 42\\nUse that diff for all findings. If that command fails or is refused, stop and tell th",
+            "l_use\",\"id\":\"toolu_347\",\"name\":\"Bash\",\"input\":{\"command\":\"gh pr diff 42\"}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"toolu_347\",\"type\":\"tool_result\",\"conten"
+          ]
+        }
+      ],
+      "gh": [
+        "pr diff 42"
+      ],
+      "at": 1643,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /review #42 --fix \n Ran 1 bash command \n \n⏺ ACK347-2\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3020
+    }
+  },
+  "reviewHash-up-args": {
+    "scenario": "reviewHash",
+    "suite": "commands",
+    "tags": "up,args",
+    "head": "5b2d37203",
+    "evidence_id": "ev_556ebe4edc12481b55ddb8d7e1ccff10f75fe53e55f1c038db4ba6222fc7e695",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1438,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "review": " or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructio",
+          "scope": [
+            "Pass --comment to post findings as inline PR comments, or --fix to apply them to the working tree after the review. Pass --max-findings <n> to report up ",
+            "text\":\"<system-reminder>\\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, s",
+            "ored-By: Claude Sonnet 4.6 <<email>>\\n- End pull request descriptions with:\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</sy",
+            "ext\",\"text\":\"Review target: `42`\\n\\nThat target is GitHub pull request 42, and its own diff is this review's scope. Get the diff with this command, run alone, w",
+            "ith nothing chained, piped or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructions below give for gath",
+            "r finding as skipped.\\n\\nSome sessions have a gh with no `pr diff` command. Only if gh itself says so, run this in its place, alone too:\\n\\n```\\ngh api rep",
+            " findings, not even an empty one: \\\"Could not read GitHub pull request 42: `gh pr diff 42` was refused or failed, so nothing was reviewed.\\\"\\n\\nUse the quoted w",
+            "contract is the JSON block above.\\n\\n\\n## Applying fixes (--fix)\\n\\nThe `--fix` flag was passed. After producing the findings list, apply the\\nfindings t"
+          ]
+        },
+        {
+          "at": 1761,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": true,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": " or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructio",
+          "scope": [
+            "Pass --comment to post findings as inline PR comments, or --fix to apply them to the working tree after the review. Pass --max-findings <n> to report up ",
+            "text\":\"<system-reminder>\\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, s",
+            "ored-By: Claude Sonnet 4.6 <<email>>\\n- End pull request descriptions with:\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</sy",
+            "ext\",\"text\":\"Review target: `42`\\n\\nThat target is GitHub pull request 42, and its own diff is this review's scope. Get the diff with this command, run alone, w",
+            "ith nothing chained, piped or redirected:\\n\\n```\\ngh pr diff 42\\n```\\n\\nIt replaces every `git diff` command that the instructions below give for gath",
+            "r finding as skipped.\\n\\nSome sessions have a gh with no `pr diff` command. Only if gh itself says so, run this in its place, alone too:\\n\\n```\\ngh api rep",
+            " findings, not even an empty one: \\\"Could not read GitHub pull request 42: `gh pr diff 42` was refused or failed, so nothing was reviewed.\\\"\\n\\nUse the quoted w",
+            "contract is the JSON block above.\\n\\n\\n## Applying fixes (--fix)\\n\\nThe `--fix` flag was passed. After producing the findings list, apply the\\nfindings t"
+          ]
+        },
+        {
+          "at": 1798,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "scope": [
+            "text\":\"<system-reminder>\\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, s",
+            "ored-By: Claude Sonnet 4.6 <<email>>\\n- End pull request descriptions with:\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</sy",
+            "mmand-caveat>\\n\"},{\"type\":\"text\",\"text\":\"/code-review #42 --fix\\n\"},{\"type\":\"text\",\"text\":\"<local-command-stdout>Running in the background as @code-revie",
+            "Name\\\":\\\"code-review\\\",\\\"description\\\":\\\"/code-review #42 --fix\\\"}</forked-skill-launch>\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<tools-used-before",
+            "tus>completed</status>\\n<summary>Agent \\\"/code-review #42 --fix\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no "
+          ]
+        }
+      ],
+      "gh": [
+        "pr diff 42"
+      ],
+      "at": 1640,
+      "screens": {
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /code-review #42 --fix \n ⎿  Running in the background as @code-review\n⏺ Agent \"/code-review #42 --fix\" finished · 0s\n⏺ ACK347-3\n✻ Churned for 0s · done 10:18 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · /tasks to see subagents · ← for agents"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2785
+    },
+    "args": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1628,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "scope": [
+            "\\n<command-name>/review</command-name>\\n<command-args>#42 --fix</command-args>\\n\"},{\"type\":\"text\",\"text\":\"Review only the path \\\"#42 --fix\\\". Scope both ",
+            "the branch diff and the working-tree diff to that literal path using --literal-pathspecs and --. Read the named path if needed.\\n\\nReport findings in th"
+          ]
+        }
+      ],
+      "gh": [],
+      "at": 1643,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /review #42 --fix \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3012
+    }
+  },
+  "reviewPath-new": {
+    "scenario": "reviewPath",
+    "suite": "commands",
+    "tags": "new",
+    "head": "e626e27ae",
+    "evidence_id": "ev_70fc9883b6e7da5f0b46922696875df964e45ab2b287770b01816c05871baf9b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1576,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "scope": [
+            "command-name>/review</command-name>\\n<command-args>dir/42 --fix</command-args>\\n\"},{\"type\":\"text\",\"text\":\"Review only the path \\\"dir/42 --fix\\\". Scope bo",
+            "th the branch diff and the working-tree diff to that literal path using --literal-pathspecs and --. Read the named path if needed.\\n\\nReport findings in th"
+          ]
+        }
+      ],
+      "gh": [],
+      "at": 1643,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /review dir/42 --fix \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2972
+    }
+  },
+  "reviewPath-up-args": {
+    "scenario": "reviewPath",
+    "suite": "commands",
+    "tags": "up,args",
+    "head": "e626e27ae",
+    "evidence_id": "ev_adcd25b71d187709a6b27a7ec1cd8da5b9eb99149c40c4f1fd53103ff95a28d2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1415,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "scope": [
+            "Pass --comment to post findings as inline PR comments, or --fix to apply them to the working tree after the review. Pass --max-findings <n> to report up ",
+            "text\":\"<system-reminder>\\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, s",
+            "ored-By: Claude Sonnet 4.6 <<email>>\\n- End pull request descriptions with:\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</sy",
+            "contract is the JSON block above.\\n\\n\\n## Applying fixes (--fix)\\n\\nThe `--fix` flag was passed. After producing the findings list, apply the\\nfindings t",
+            "o the working tree instead of stopping at the report: fix each one\\ndirectly, whatever its kind or severity."
+          ]
+        },
+        {
+          "at": 1449,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "scope": [
+            "text\":\"<system-reminder>\\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, s",
+            "ored-By: Claude Sonnet 4.6 <<email>>\\n- End pull request descriptions with:\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</sy",
+            "nd-caveat>\\n\"},{\"type\":\"text\",\"text\":\"/code-review dir/42 --fix\\n\"},{\"type\":\"text\",\"text\":\"<local-command-stdout>Running in the background as @code-revie",
+            "e\\\":\\\"code-review\\\",\\\"description\\\":\\\"/code-review dir/42 --fix\\\"}</forked-skill-launch>\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n[SYSTEM NOTIFICATI",
+            ">completed</status>\\n<summary>Agent \\\"/code-review dir/42 --fix\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no "
+          ]
+        }
+      ],
+      "gh": [],
+      "at": 1643,
+      "screens": {
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /code-review dir/42 --fix \n ⎿  Running in the background as @code-review\n⏺ Agent \"/code-review dir/42 --fix\" finished · 0s\n⏺ ACK347-2\n✻ Sautéed for 0s · done 10:19 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · /tasks to see subagents · ← for agents"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2785
+    },
+    "args": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1637,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "scope": [
+            "command-name>/review</command-name>\\n<command-args>dir/42 --fix</command-args>\\n\"},{\"type\":\"text\",\"text\":\"Review only the path \\\"dir/42 --fix\\\". Scope bo",
+            "th the branch diff and the working-tree diff to that literal path using --literal-pathspecs and --. Read the named path if needed.\\n\\nReport findings in th"
+          ]
+        }
+      ],
+      "gh": [],
+      "at": 1644,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /review dir/42 --fix \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3017
+    }
+  },
+  "reviewURL-new": {
+    "scenario": "reviewURL",
+    "suite": "commands",
+    "tags": "new",
+    "head": "e626e27ae",
+    "evidence_id": "ev_18a179f5235d9b1722786a3a70e1601b722c45cbf41f605211852d35842c4b94",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1574,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "review": "his command by itself:\\ngh pr diff 42 -R example/fixture\\nUse that diff for all findings. If that comm",
+          "scope": [
+            "n<command-args>https://github.com/example/fixture/pull/42 --fix</command-args>\\n\"},{\"type\":\"text\",\"text\":\"Read the requested pull request first. Run this",
+            " command by itself:\\ngh pr diff 42 -R example/fixture\\nUse that diff for all findings. If that command fails or is refuse"
+          ]
+        },
+        {
+          "at": 1939,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": true,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": "his command by itself:\\ngh pr diff 42 -R example/fixture\\nUse that diff for all findings. If that comm",
+          "scope": [
+            "n<command-args>https://github.com/example/fixture/pull/42 --fix</command-args>\\n\"},{\"type\":\"text\",\"text\":\"Read the requested pull request first. Run this",
+            " command by itself:\\ngh pr diff 42 -R example/fixture\\nUse that diff for all findings. If that command fails or is refuse",
+            "l_use\",\"id\":\"toolu_347\",\"name\":\"Bash\",\"input\":{\"command\":\"gh pr diff 42 -R example/fixture\"}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"toolu_347\",\"type\":\"t"
+          ]
+        },
+        {
+          "at": 1970,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": true,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": "his command by itself:\\ngh pr diff 42 -R example/fixture\\nUse that diff for all findings. If that comm",
+          "scope": [
+            "n<command-args>https://github.com/example/fixture/pull/42 --fix</command-args>\\n\"},{\"type\":\"text\",\"text\":\"Read the requested pull request first. Run this",
+            " command by itself:\\ngh pr diff 42 -R example/fixture\\nUse that diff for all findings. If that command fails or is refuse",
+            "l_use\",\"id\":\"toolu_347\",\"name\":\"Bash\",\"input\":{\"command\":\"gh pr diff 42 -R example/fixture\"}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"toolu_347\",\"type\":\"t"
+          ]
+        }
+      ],
+      "gh": [
+        "pr diff 42 -R example/fixture"
+      ],
+      "at": 1644,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /review https://github.com/example/fixture/pull/42 --fix \n Ran 1 bash command \n \n⏺ ACK347-2\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2984
+    }
+  },
+  "reviewURL-up-args": {
+    "scenario": "reviewURL",
+    "suite": "commands",
+    "tags": "up,args",
+    "head": "e626e27ae",
+    "evidence_id": "ev_7583ebf366d33f28f2204b1597d296c83e3c224f975ad9e7226e7ecbd0bd2422",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1454,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "review": " or redirected:\\n\\n```\\ngh pr diff 42 -R example/fixture\\n```\\n\\nIt replaces every `git diff` command ",
+          "scope": [
+            "Pass --comment to post findings as inline PR comments, or --fix to apply them to the working tree after the review. Pass --max-findings <n> to report up ",
+            "text\":\"<system-reminder>\\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, s",
+            "ored-By: Claude Sonnet 4.6 <<email>>\\n- End pull request descriptions with:\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</sy",
+            "hub.com/example/fixture/pull/42`\\n\\nThat target is GitHub pull request https://github.com/example/fixture/pull/42, and its own diff is this review's scope. Get ",
+            "alone, with nothing chained, piped or redirected:\\n\\n```\\ngh pr diff 42 -R example/fixture\\n```\\n\\nIt replaces every `git diff` command that the instructions ",
+            "r finding as skipped.\\n\\nSome sessions have a gh with no `pr diff` command. Only if gh itself says so, run this in its place, alone too:\\n\\n```\\ngh api rep",
+            " findings, not even an empty one: \\\"Could not read GitHub pull request https://github.com/example/fixture/pull/42: `gh pr diff 42 -R example/fixture` was refuse",
+            "contract is the JSON block above.\\n\\n\\n## Applying fixes (--fix)\\n\\nThe `--fix` flag was passed. After producing the findings list, apply the\\nfindings t"
+          ]
+        },
+        {
+          "at": 2351,
+          "model": "claude-sonnet-4-6",
+          "cmd": true,
+          "pr": true,
+          "specific": true,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 1,
+          "agent": false,
+          "review": " or redirected:\\n\\n```\\ngh pr diff 42 -R example/fixture\\n```\\n\\nIt replaces every `git diff` command ",
+          "scope": [
+            "Pass --comment to post findings as inline PR comments, or --fix to apply them to the working tree after the review. Pass --max-findings <n> to report up ",
+            "text\":\"<system-reminder>\\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, s",
+            "ored-By: Claude Sonnet 4.6 <<email>>\\n- End pull request descriptions with:\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</sy",
+            "hub.com/example/fixture/pull/42`\\n\\nThat target is GitHub pull request https://github.com/example/fixture/pull/42, and its own diff is this review's scope. Get ",
+            "alone, with nothing chained, piped or redirected:\\n\\n```\\ngh pr diff 42 -R example/fixture\\n```\\n\\nIt replaces every `git diff` command that the instructions ",
+            "r finding as skipped.\\n\\nSome sessions have a gh with no `pr diff` command. Only if gh itself says so, run this in its place, alone too:\\n\\n```\\ngh api rep",
+            " findings, not even an empty one: \\\"Could not read GitHub pull request https://github.com/example/fixture/pull/42: `gh pr diff 42 -R example/fixture` was refuse",
+            "contract is the JSON block above.\\n\\n\\n## Applying fixes (--fix)\\n\\nThe `--fix` flag was passed. After producing the findings list, apply the\\nfindings t"
+          ]
+        },
+        {
+          "at": 2383,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "scope": [
+            "text\":\"<system-reminder>\\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, s",
+            "ored-By: Claude Sonnet 4.6 <<email>>\\n- End pull request descriptions with:\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</sy",
+            ":\"/code-review https://github.com/example/fixture/pull/42 --fix\\n\"},{\"type\":\"text\",\"text\":\"<local-command-stdout>Running in the background as @code-revie",
+            "\\\"/code-review https://github.com/example/fixture/pull/42 --fix\\\"}</forked-skill-launch>\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<tools-used-before"
+          ]
+        }
+      ],
+      "gh": [
+        "pr diff 42"
+      ],
+      "at": 1644,
+      "screens": {
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /code-review https://github.com/example/fixture/pull/42 --fix \n ⎿  Running in the background as @code-review\n⏺ Agent \"/code-review https://github.com/example/fixture/p…\" finished · 0s\n⏺ ACK347-3\n✻ Cogitated for 0s · done 10:18 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · /tasks to see subagents · ← for agents"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2789
+    },
+    "args": {
+      "counts": [],
+      "requests": [
+        {
+          "at": 1694,
+          "model": "claude-sonnet-4-6",
+          "cmd": false,
+          "pr": false,
+          "specific": false,
+          "marker": false,
+          "error": false,
+          "after": false,
+          "results": 0,
+          "agent": false,
+          "scope": [
+            "n<command-args>https://github.com/example/fixture/pull/42 --fix</command-args>\\n\"},{\"type\":\"text\",\"text\":\"Review only the path \\\"https://github.com/examp",
+            "le/fixture/pull/42 --fix\\\". Scope both the branch diff and the working-tree diff to that literal path using --lite"
+          ]
+        }
+      ],
+      "gh": [],
+      "at": 1645,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /review https://github.com/example/fixture/pull/42 --fix \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3073
+    }
+  },
+  "theme-up-check": {
+    "scenario": "theme",
+    "suite": "commands",
+    "tags": "up,check",
+    "head": "5e3810302",
+    "evidence_id": "ev_e504f8b2003281cce464e546686f173019b23eb7e35536d84d274457d5d1f36b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "counts": [],
+      "requests": [],
+      "gh": [],
+      "at": 2144,
+      "screens": {
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n─\n Theme\n Choose the text style that looks best with your terminal\n Auto (match terminal)\n ❯ ✔ Dark mode\n Light mode\n Dark mode (colorblind-friendly)\n Light mode (colorblind-friendly)\n Dark mode (ANSI colors only)\n Light mode (ANSI colors only)\n Fixture347 custom\n New custom theme…\n ─\n 1 function greet() {\n 2 - console.log(\"Hello, World!\"); \n 2 + console.log(\"Hello, Claude!\"); \n 3 }\n ─\n Syntax theme: Monokai Extended (ctrl+t to disable)\n ↑/↓ to navigate · enter to select · esc to cancel"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 3314
+    },
+    "check": {
+      "counts": [],
+      "requests": [],
+      "gh": [],
+      "at": 2144,
+      "screens": {
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n─\n Theme\n Choose the text style that looks best with your terminal\n ❯ 1. Dark mode ✔\n 2. Light mode\n 3. Dark mode (colorblind-friendly)\n 4. Light mode (colorblind-friendly)\n 5. Dark mode (ANSI colors only)\n 6. Light mode (ANSI colors only)\n ─\n function greet() {\n console.log(\"Hello, World!\"); \n console.log(\"Hello, Claude!\"); \n }3 \n ─ \n Syntax theme: Monokai Extended (ctrl+t to disable)\n \n Enter to select · Esc to cancel"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 3542
+    }
+  }
+}

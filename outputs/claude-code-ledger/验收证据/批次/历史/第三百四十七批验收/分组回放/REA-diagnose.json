@@ -1,0 +1,575 @@
+{
+  "doctorBom-up-pre": {
+    "scenario": "doctorBom",
+    "suite": "diagnose",
+    "tags": "up,pre",
+    "head": "fe0cde72e",
+    "evidence_id": "ev_5a91850353b7fd6dfb93a4ca6db266ea35a43a6d80810c149eb9c0d74c66aa76",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "hits": [
+        [
+          "/local",
+          "server/discover"
+        ],
+        [
+          "/team",
+          "server/discover"
+        ],
+        [
+          "/local",
+          "initialize"
+        ],
+        [
+          "/team",
+          "initialize"
+        ],
+        [
+          "/local",
+          "notifications/initialized"
+        ],
+        [
+          "/team",
+          "notifications/initialized"
+        ],
+        [
+          "/team",
+          "tools/list"
+        ],
+        [
+          "/local",
+          "tools/list"
+        ]
+      ],
+      "calls": [
+        {
+          "config": false,
+          "ask": false,
+          "diagnosis": true
+        }
+      ],
+      "screens": {
+        "first": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Opus 5.5 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n▎ Auto mode is now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt \n▎ injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n ◐ medium · /effort\n-\n❯  \n-\n ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents",
+        "run": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Opus 5.5 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n▎ Auto mode is now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt \n▎ injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n❯ /doctor \n∷ /status checks your setup if Claude can't be reached\n⏺ ACK347\n✻ Sautéed for 0s · done 10:57 AM\n ◐ medium · /effort\n-\n❯  \n-\n ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents",
+        "last": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Opus 5.5 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n▎ Auto mode is now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt \n▎ injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n❯ /doctor \n∷ /status checks your setup if Claude can't be reached\n⏺ ACK347\n✻ Sautéed for 0s · done 10:57 AM\n ◐ medium · /effort\n-\n❯  \n-\n ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents"
+      },
+      "marker": false,
+      "natural": false,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 6961
+    },
+    "pre": {
+      "hits": [
+        [
+          "/local",
+          "initialize"
+        ],
+        [
+          "/team",
+          "initialize"
+        ],
+        [
+          "/local",
+          "notifications/initialized"
+        ],
+        [
+          "/team",
+          "notifications/initialized"
+        ],
+        [
+          "/local",
+          "tools/list"
+        ],
+        [
+          "/team",
+          "tools/list"
+        ]
+      ],
+      "calls": [],
+      "screens": {
+        "first": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n ● 高强度 · /effort\n-\n❯ 试试：“how does <filepath> work?”\n-\n ? for shortcuts",
+        "run": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n-\n Diagnostics\n └ Currently running: development (unknown)\n └ Path: <fixture>/project\n └ Invoked: <repo>/bin/cli.js\n └ Search: OK (rg)\n MCP Config Diagnostics\n For help configuring MCP servers, run `claude mcp --help`.\n \n [Contains warnings] User config (available in all your projects) \n Location: <fixture>/cfg/moss.json \n └ [Warning] [same347] mcpServers.same347: Missing environment variables: UNSET347\n \n Press Enter to continue…",
+        "last": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n-\n Diagnostics\n └ Currently running: development (unknown)\n └ Path: <fixture>/project\n └ Invoked: <repo>/bin/cli.js\n └ Search: OK (rg)\n MCP Config Diagnostics\n For help configuring MCP servers, run `claude mcp --help`.\n \n [Contains warnings] User config (available in all your projects) \n Location: <fixture>/cfg/moss.json \n └ [Warning] [same347] mcpServers.same347: Missing environment variables: UNSET347\n \n Press Enter to continue…"
+      },
+      "marker": false,
+      "natural": false,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 6951
+    }
+  },
+  "doctorInvalid-up-pre": {
+    "scenario": "doctorInvalid",
+    "suite": "diagnose",
+    "tags": "up,pre",
+    "head": "fe0cde72e",
+    "evidence_id": "ev_5054c5a24d22d86dce8e26dc6469c05182a69834a2951d384dccf38831d784f0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "hits": [],
+      "calls": [],
+      "screens": {
+        "first": "settings\n- <fixture>/cfg/.claude.json › mcpServers.same347: Missing environment variables: UNSET347\n Suggested fix: Set the following environment variables: UNSET347\nRemote Control\nRemote Control is only available when using Claude via api.anthropic.com. ANTHROPIC_BASE_URL is set and does not point at a\npi.anthropic.com, so this session is using a custom endpoint — unset it (or run in a shell without it) to use Remote Contro\nl.\n- Not connected to the Anthropic API (api.anthropic.com)\n- Not signed in to claude.ai\n- claude.ai subscription auth not active\n- Sign-in is missing the user:profile scope\n- Organization no […] uld not be verified (no server response this session)\n⚠ 1 warning found\n- macOS Keychain is not writable. Console login will fail to save your API key.\n Fix: Run: security unlock-keychain ~/Library/Keychains/login.keychain-db — if that doesn't fix it, your login keychain pa\nssword may be out of sync with your account password: open Keychain Access, select the 'login' keychain, then Edit → Change\n Password for Keychain 'login'.\nFor a full setup checkup that can also fix issues, run /doctor in a Claude Code session on this machine.",
+        "last": "settings\n- <fixture>/cfg/.claude.json › mcpServers.same347: Missing environment variables: UNSET347\n Suggested fix: Set the following environment variables: UNSET347\nRemote Control\nRemote Control is only available when using Claude via api.anthropic.com. ANTHROPIC_BASE_URL is set and does not point at a\npi.anthropic.com, so this session is using a custom endpoint — unset it (or run in a shell without it) to use Remote Contro\nl.\n- Not connected to the Anthropic API (api.anthropic.com)\n- Not signed in to claude.ai\n- claude.ai subscription auth not active\n- Sign-in is missing the user:profile scope\n- Organization no […] uld not be verified (no server response this session)\n⚠ 1 warning found\n- macOS Keychain is not writable. Console login will fail to save your API key.\n Fix: Run: security unlock-keychain ~/Library/Keychains/login.keychain-db — if that doesn't fix it, your login keychain pa\nssword may be out of sync with your account password: open Keychain Access, select the 'login' keychain, then Edit → Change\n Password for Keychain 'login'.\nFor a full setup checkup that can also fix issues, run /doctor in a Claude Code session on this machine."
+      },
+      "marker": false,
+      "natural": true,
+      "exits": [
+        {
+          "code": 0,
+          "signal": 0,
+          "closed": false
+        }
+      ],
+      "models": [],
+      "ms": 4829
+    },
+    "pre": {
+      "hits": [
+        [
+          "/$%7BUNSET347%7D",
+          "initialize"
+        ],
+        [
+          "/$%7BUNSET347%7D",
+          "notifications/initialized"
+        ],
+        [
+          "/$%7BUNSET347%7D",
+          "tools/list"
+        ]
+      ],
+      "calls": [],
+      "screens": {
+        "first": "-\n Diagnostics \n └ Currently running: development (unknown)\n └ Path: <fixture>/project\n └ Invoked: <repo>/bin/cli.js\n └ Search: OK (rg)\n MCP Config Diagnostics\n For help configuring MCP servers, run `claude mcp --help`.\n [Contains warnings] User config (available in all your projects)\n Location: <fixture>/cfg/moss.json\n └ [Warning] [same347] mcpServers.same347: Missing environment variables: UNSET347\n Press Enter to continue…",
+        "last": "-\n Diagnostics \n └ Currently running: development (unknown)\n └ Path: <fixture>/project\n └ Invoked: <repo>/bin/cli.js\n └ Search: OK (rg)\n MCP Config Diagnostics\n For help configuring MCP servers, run `claude mcp --help`.\n [Contains warnings] User config (available in all your projects)\n Location: <fixture>/cfg/moss.json\n └ [Warning] [same347] mcpServers.same347: Missing environment variables: UNSET347\n Press Enter to continue…"
+      },
+      "marker": false,
+      "natural": false,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 4859
+    }
+  },
+  "doctorJson-up-pre": {
+    "scenario": "doctorJson",
+    "suite": "diagnose",
+    "tags": "up,pre",
+    "head": "fe0cde72e",
+    "evidence_id": "ev_f94ebbcc2622977b5d82c461823132b04311e1cec5f0f0636475df02ee632542",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "hits": [
+        [
+          "/local",
+          "server/discover"
+        ],
+        [
+          "/team",
+          "server/discover"
+        ],
+        [
+          "/local",
+          "initialize"
+        ],
+        [
+          "/team",
+          "initialize"
+        ],
+        [
+          "/local",
+          "notifications/initialized"
+        ],
+        [
+          "/team",
+          "notifications/initialized"
+        ],
+        [
+          "/local",
+          "tools/list"
+        ],
+        [
+          "/team",
+          "tools/list"
+        ]
+      ],
+      "calls": [
+        {
+          "config": false,
+          "ask": false,
+          "diagnosis": true
+        }
+      ],
+      "screens": {
+        "first": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Opus 5.5 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n▎ Auto mode is now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt \n▎ injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n ◐ medium · /effort\n-\n❯  \n-\n ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents",
+        "run": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Opus 5.5 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n▎ Auto mode is now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt \n▎ injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n❯ /doctor \n∷ /status checks your setup if Claude can't be reached\n⏺ ACK347\n✻ Crunched for 0s · done 10:57 AM\n ◐ medium · /effort\n-\n❯  \n-\n ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents",
+        "last": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Opus 5.5 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n▎ Auto mode is now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt \n▎ injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n❯ /doctor \n∷ /status checks your setup if Claude can't be reached\n⏺ ACK347\n✻ Crunched for 0s · done 10:57 AM\n ◐ medium · /effort\n-\n❯  \n-\n ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents"
+      },
+      "marker": false,
+      "natural": false,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 6968
+    },
+    "pre": {
+      "hits": [
+        [
+          "/local",
+          "initialize"
+        ],
+        [
+          "/team",
+          "initialize"
+        ],
+        [
+          "/local",
+          "notifications/initialized"
+        ],
+        [
+          "/team",
+          "notifications/initialized"
+        ],
+        [
+          "/local",
+          "tools/list"
+        ],
+        [
+          "/team",
+          "tools/list"
+        ]
+      ],
+      "calls": [],
+      "screens": {
+        "first": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n ● 高强度 · /effort\n-\n❯ 试试：“write a test for <filepath>”\n-\n ? for shortcuts",
+        "run": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n-\n Diagnostics\n └ Currently running: development (unknown)\n └ Path: <fixture>/project\n └ Invoked: <repo>/bin/cli.js\n └ Search: OK (rg)\n MCP Config Diagnostics\n For help configuring MCP servers, run `claude mcp --help`.\n \n [Contains warnings] User config (available in all your projects) \n Location: <fixture>/cfg/moss.json \n └ [Warning] [same347] mcpServers.same347: Missing environment variables: UNSET347\n \n Press Enter to continue…",
+        "last": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n-\n Diagnostics\n └ Currently running: development (unknown)\n └ Path: <fixture>/project\n └ Invoked: <repo>/bin/cli.js\n └ Search: OK (rg)\n MCP Config Diagnostics\n For help configuring MCP servers, run `claude mcp --help`.\n \n [Contains warnings] User config (available in all your projects) \n Location: <fixture>/cfg/moss.json \n └ [Warning] [same347] mcpServers.same347: Missing environment variables: UNSET347\n \n Press Enter to continue…"
+      },
+      "marker": false,
+      "natural": false,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 6995
+    }
+  },
+  "doctorOverride-up-pre": {
+    "scenario": "doctorOverride",
+    "suite": "diagnose",
+    "tags": "up,pre",
+    "head": "fe0cde72e",
+    "evidence_id": "ev_126bd0567279e4bdd3dfd2b410435078adebb25c19bdb24dcfc39994d8f141a0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "hits": [],
+      "calls": [],
+      "screens": {
+        "first": "settings\n- <fixture>/cfg/.claude.json › mcpServers.same347: Missing environment variables: UNSET347\n Suggested fix: Set the following environment variables: UNSET347\nRemote Control\nRemote Control is only available when using Claude via api.anthropic.com. ANTHROPIC_BASE_URL is set and does not point at a\npi.anthropic.com, so this session is using a custom endpoint — unset it (or run in a shell without it) to use Remote Contro\nl.\n- Not connected to the Anthropic API (api.anthropic.com)\n- Not signed in to claude.ai\n- claude.ai subscription auth not active\n- Sign-in is missing the user:profile scope\n- Organization no […] uld not be verified (no server response this session)\n⚠ 1 warning found\n- macOS Keychain is not writable. Console login will fail to save your API key.\n Fix: Run: security unlock-keychain ~/Library/Keychains/login.keychain-db — if that doesn't fix it, your login keychain pa\nssword may be out of sync with your account password: open Keychain Access, select the 'login' keychain, then Edit → Change\n Password for Keychain 'login'.\nFor a full setup checkup that can also fix issues, run /doctor in a Claude Code session on this machine.",
+        "last": "settings\n- <fixture>/cfg/.claude.json › mcpServers.same347: Missing environment variables: UNSET347\n Suggested fix: Set the following environment variables: UNSET347\nRemote Control\nRemote Control is only available when using Claude via api.anthropic.com. ANTHROPIC_BASE_URL is set and does not point at a\npi.anthropic.com, so this session is using a custom endpoint — unset it (or run in a shell without it) to use Remote Contro\nl.\n- Not connected to the Anthropic API (api.anthropic.com)\n- Not signed in to claude.ai\n- claude.ai subscription auth not active\n- Sign-in is missing the user:profile scope\n- Organization no […] uld not be verified (no server response this session)\n⚠ 1 warning found\n- macOS Keychain is not writable. Console login will fail to save your API key.\n Fix: Run: security unlock-keychain ~/Library/Keychains/login.keychain-db — if that doesn't fix it, your login keychain pa\nssword may be out of sync with your account password: open Keychain Access, select the 'login' keychain, then Edit → Change\n Password for Keychain 'login'.\nFor a full setup checkup that can also fix issues, run /doctor in a Claude Code session on this machine."
+      },
+      "marker": false,
+      "natural": true,
+      "exits": [
+        {
+          "code": 0,
+          "signal": 0,
+          "closed": false
+        }
+      ],
+      "models": [],
+      "ms": 4834
+    },
+    "pre": {
+      "hits": [
+        [
+          "/local",
+          "initialize"
+        ],
+        [
+          "/local",
+          "notifications/initialized"
+        ],
+        [
+          "/local",
+          "tools/list"
+        ]
+      ],
+      "calls": [],
+      "screens": {
+        "first": "-\n Diagnostics \n └ Currently running: development (unknown)\n └ Path: <fixture>/project\n └ Invoked: <repo>/bin/cli.js\n └ Search: OK (rg)\n MCP Config Diagnostics\n For help configuring MCP servers, run `claude mcp --help`.\n [Contains warnings] User config (available in all your projects)\n Location: <fixture>/cfg/moss.json\n └ [Warning] [same347] mcpServers.same347: Missing environment variables: UNSET347\n Press Enter to continue…",
+        "last": "-\n Diagnostics \n └ Currently running: development (unknown)\n └ Path: <fixture>/project\n └ Invoked: <repo>/bin/cli.js\n └ Search: OK (rg)\n MCP Config Diagnostics\n For help configuring MCP servers, run `claude mcp --help`.\n [Contains warnings] User config (available in all your projects)\n Location: <fixture>/cfg/moss.json\n └ [Warning] [same347] mcpServers.same347: Missing environment variables: UNSET347\n Press Enter to continue…"
+      },
+      "marker": false,
+      "natural": false,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 4862
+    }
+  },
+  "doctorPlain-up-pre": {
+    "scenario": "doctorPlain",
+    "suite": "diagnose",
+    "tags": "up,pre",
+    "head": "fe0cde72e",
+    "evidence_id": "ev_bc9ed5d8b4913c62d5039420b45e1eb98eff26b048bef23b6fa06e145592909f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "hits": [],
+      "calls": [],
+      "screens": {
+        "first": "le with a custom ANTHROPIC_BASE_URL\nOrganization policy: not fetched with a custom ANTHROPIC_BASE_URL\nAPI connectivity\n- Not tested: CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC is set\nRemote Control\nRemote Control is only available when using Claude via api.anthropic.com. ANTHROPIC_BASE_URL is set and does not point at a\npi.anthropic.com, so this session is using a custom endpoint — unset it (or run in a shell without it) to use Remote Contro\nl.\n- Not connected to the Anthropic API (api.anthropic.com)\n- Not signed in to claude.ai\n- claude.ai subscription auth not active\n- Sign-in is missing the user:profile scope\n-  […] uld not be verified (no server response this session)\n⚠ 1 warning found\n- macOS Keychain is not writable. Console login will fail to save your API key.\n Fix: Run: security unlock-keychain ~/Library/Keychains/login.keychain-db — if that doesn't fix it, your login keychain pa\nssword may be out of sync with your account password: open Keychain Access, select the 'login' keychain, then Edit → Change\n Password for Keychain 'login'.\nFor a full setup checkup that can also fix issues, run /doctor in a Claude Code session on this machine.",
+        "last": "le with a custom ANTHROPIC_BASE_URL\nOrganization policy: not fetched with a custom ANTHROPIC_BASE_URL\nAPI connectivity\n- Not tested: CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC is set\nRemote Control\nRemote Control is only available when using Claude via api.anthropic.com. ANTHROPIC_BASE_URL is set and does not point at a\npi.anthropic.com, so this session is using a custom endpoint — unset it (or run in a shell without it) to use Remote Contro\nl.\n- Not connected to the Anthropic API (api.anthropic.com)\n- Not signed in to claude.ai\n- claude.ai subscription auth not active\n- Sign-in is missing the user:profile scope\n-  […] uld not be verified (no server response this session)\n⚠ 1 warning found\n- macOS Keychain is not writable. Console login will fail to save your API key.\n Fix: Run: security unlock-keychain ~/Library/Keychains/login.keychain-db — if that doesn't fix it, your login keychain pa\nssword may be out of sync with your account password: open Keychain Access, select the 'login' keychain, then Edit → Change\n Password for Keychain 'login'.\nFor a full setup checkup that can also fix issues, run /doctor in a Claude Code session on this machine."
+      },
+      "marker": false,
+      "natural": true,
+      "exits": [
+        {
+          "code": 0,
+          "signal": 0,
+          "closed": false
+        }
+      ],
+      "models": [],
+      "ms": 4830
+    },
+    "pre": {
+      "hits": [
+        [
+          "/local",
+          "initialize"
+        ],
+        [
+          "/team",
+          "initialize"
+        ],
+        [
+          "/local",
+          "notifications/initialized"
+        ],
+        [
+          "/team",
+          "notifications/initialized"
+        ],
+        [
+          "/local",
+          "tools/list"
+        ],
+        [
+          "/team",
+          "tools/list"
+        ]
+      ],
+      "calls": [],
+      "screens": {
+        "first": "-\n Diagnostics \n └ Currently running: development (unknown)\n └ Path: <fixture>/project\n └ Invoked: <repo>/bin/cli.js\n └ Search: OK (rg)\n Press Enter to continue…",
+        "last": "-\n Diagnostics \n └ Currently running: development (unknown)\n └ Path: <fixture>/project\n └ Invoked: <repo>/bin/cli.js\n └ Search: OK (rg)\n Press Enter to continue…"
+      },
+      "marker": false,
+      "natural": false,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 4854
+    }
+  },
+  "managedLocal-up-pre": {
+    "scenario": "managedLocal",
+    "suite": "diagnose",
+    "tags": "up,pre",
+    "head": "fe0cde72e",
+    "evidence_id": "ev_aa1760937a55efe413c119ae7a3c30656b97b96418d716d17f6e7383d9775ce1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "hits": [],
+      "calls": [
+        {
+          "config": false,
+          "ask": true,
+          "diagnosis": true
+        }
+      ],
+      "screens": {
+        "first": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Opus 5.5 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n▎ Auto mode is now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt \n▎ injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n ◐ medium · /effort\n-\n❯  \n-\n ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents",
+        "run": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Opus 5.5 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n▎ Auto mode is now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt \n▎ injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n❯ CHECK347 \n⏺ ACK347\n✻ Cooked for 0s · done 10:56 AM\n ◐ medium · /effort\n-\n❯  \n-\n ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents",
+        "last": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Opus 5.5 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n▎ Auto mode is now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt \n▎ injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n❯ CHECK347 \n⏺ ACK347\n✻ Cooked for 0s · done 10:56 AM\n ◐ medium · /effort\n-\n❯  \n-\n ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents"
+      },
+      "marker": false,
+      "natural": false,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 6963
+    },
+    "pre": {
+      "hits": [],
+      "calls": [
+        {
+          "config": false,
+          "ask": true,
+          "diagnosis": false
+        }
+      ],
+      "screens": {
+        "first": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n ● 高强度 · /effort\n-\n❯ 试试：“how does <filepath> work?”\n-\n ? for shortcuts",
+        "run": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ CHECK347 \n⏺ ACK347\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "last": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ CHECK347 \n⏺ ACK347\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "marker": false,
+      "natural": false,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6950
+    }
+  },
+  "managedRemote-up-pre": {
+    "scenario": "managedRemote",
+    "suite": "diagnose",
+    "tags": "up,pre",
+    "head": "fe0cde72e",
+    "evidence_id": "ev_11fe92b763ab810d7c69cf1486d7f700822ef921d5a1c47e5949976802cab8e5",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "hits": [],
+      "calls": [
+        {
+          "config": false,
+          "ask": true,
+          "diagnosis": true
+        }
+      ],
+      "screens": {
+        "first": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Opus 5.5 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n▎ Auto mode is now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt \n▎ injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n ◐ medium · /effort\n-\n❯  \n-\n ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents",
+        "run": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Opus 5.5 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n▎ Auto mode is now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt \n▎ injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n❯ CHECK347 \n⏺ ACK347\n✻ Sautéed for 0s · done 10:57 AM\n ◐ medium · /effort\n-\n❯  \n-\n ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents",
+        "last": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Opus 5.5 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n▎ Auto mode is now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt \n▎ injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n❯ CHECK347 \n⏺ ACK347\n✻ Sautéed for 0s · done 10:57 AM\n ◐ medium · /effort\n-\n❯  \n-\n ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents"
+      },
+      "marker": false,
+      "natural": false,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 6969
+    },
+    "pre": {
+      "hits": [],
+      "calls": [
+        {
+          "config": false,
+          "ask": true,
+          "diagnosis": false
+        }
+      ],
+      "screens": {
+        "first": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n ● 高强度 · /effort\n-\n❯ 试试：“how do I log an error?”\n-\n ? for shortcuts",
+        "run": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ CHECK347 \n⏺ ACK347\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "last": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ CHECK347 \n⏺ ACK347\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "marker": false,
+      "natural": false,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 7004
+    }
+  }
+}

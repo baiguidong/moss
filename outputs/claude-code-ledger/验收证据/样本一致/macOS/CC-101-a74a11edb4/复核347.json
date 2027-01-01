@@ -1,0 +1,125 @@
+{
+  "batch": 347,
+  "row": 320,
+  "item": "CC-101-a74a11edb4",
+  "group": "配置与诊断",
+  "origin": [
+    {
+      "version": "2.1.101",
+      "line": 10544,
+      "text": "Fixed in-app settings writes (e.g. `/add-dir --remember`, `/config`) not refreshing the in-memory snapshot, preventing removed directories from being revoked mid-session"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "样本一致",
+  "summary": "双方添加目录后首次可读，从权限页撤销后下次读取都重新询问。临时和记住目录两个分支一致。",
+  "detail": "官方需先接受额外信任、进入 Workspace、选中目录并将默认取消切为确认，以 up4 为准。Moss 以 check 为准。之前的试按没有完成官方删除，不计为通过。记住目录的本地设置仍有路径，此处只判当前会话访问权。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "revokeSaved-up-check",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-access.json",
+      "evidence_id": "ev_b74d1c918f2eff3971f08472dd0fa07e241c4be2327c67e7edc4242c5699de1e",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "check": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "revokeSession-up-check",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-access.json",
+      "evidence_id": "ev_93a0e018494fa964a7251981228a8e60c56268abc8af4cda9e43979099036a97",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "check": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "revokeSaved-up4",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-access.json",
+      "evidence_id": "ev_2e868ddc4400acbcaba76aeb6dc9de96e64f3e6e58ad495c2a44bf28c4c9d2c0",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up4": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "revokeSession-up4",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-access.json",
+      "evidence_id": "ev_8ee799fcbc4e02e756389e000b223454eb0cb78d0ff4ebe9662556a627e21c27",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up4": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "test-permission",
+      "method": "Bun test",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/模块回归.json",
+      "pass": 20,
+      "skip": 0,
+      "fail": 0,
+      "expect": 74
+    }
+  ]
+}

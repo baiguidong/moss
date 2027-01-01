@@ -1,0 +1,4509 @@
+{
+  "background-up-old": {
+    "scenario": "background",
+    "suite": "workers",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_6de18090254e4fe1135b58f92772de25661a072be66026b6c605655fc7771128",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 381,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "model",
+            "effort",
+            "run_in_background",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 396,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a45457e1da99f40f0 (internal ID - do not mention to user. Use SendMessage with to: 'a45457e1da99f40f0', summary: '<5-10 word rec",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 398,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 14,
+          "tools": [
+            "Agent",
+            "Bash",
+            "Read",
+            "SendMessage",
+            "TaskStop"
+          ],
+          "results": []
+        },
+        {
+          "ms": 1772,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a45457e1da99f40f0 (internal ID - do not mention to user. Use SendMessage with to: 'a45457e1da99f40f0', summary: '<5-10 word rec",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ],
+        [
+          "init",
+          null,
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 396,
+          "parentResult": true
+        },
+        {
+          "ms": 398,
+          "child": true
+        },
+        {
+          "ms": 1749,
+          "childDone": true
+        },
+        {
+          "ms": 1772,
+          "parentResult": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1782
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 622,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "connector_ids",
+            "skill_ids",
+            "app_ids",
+            "expert_id",
+            "model",
+            "run_in_background",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 676,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: a9abde05716557761 (internal ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avoid working with the same files or topics it is using. Work on non-o",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 681,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 19,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate"
+          ],
+          "results": []
+        },
+        {
+          "ms": 2120,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: a9abde05716557761 (internal ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avoid working with the same files or topics it is using. Work on non-o",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ],
+        [
+          "init",
+          null,
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 676,
+          "parentResult": true
+        },
+        {
+          "ms": 681,
+          "child": true
+        },
+        {
+          "ms": 2032,
+          "childDone": true
+        },
+        {
+          "ms": 2120,
+          "parentResult": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2133
+    }
+  },
+  "cloud-up-old": {
+    "scenario": "cloud",
+    "suite": "workers",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_7e7ac0d62ff4ee292c9ab3e2df87a502477dcade2a0c0079a09bb4e1c8ce72d0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 417,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 36,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "ReadNotifications",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "model",
+            "effort",
+            "run_in_background",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 433,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 36,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "ReadNotifications",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: ae94616010ecd263d (internal ID - do not mention to user. Use SendMessage with to: 'ae94616010ecd263d', summary: '<5-10 word rec",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 434,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 18,
+          "tools": [
+            "Agent",
+            "Bash",
+            "Read",
+            "SendMessage",
+            "TaskStop"
+          ],
+          "results": []
+        },
+        {
+          "ms": 1810,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 36,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "ReadNotifications",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: ae94616010ecd263d (internal ID - do not mention to user. Use SendMessage with to: 'ae94616010ecd263d', summary: '<5-10 word rec",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ],
+        [
+          "init",
+          null,
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 433,
+          "parentResult": true
+        },
+        {
+          "ms": 434,
+          "child": true
+        },
+        {
+          "ms": 1786,
+          "childDone": true
+        },
+        {
+          "ms": 1810,
+          "parentResult": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1819
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 620,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "connector_ids",
+            "skill_ids",
+            "app_ids",
+            "expert_id",
+            "model",
+            "run_in_background",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 673,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 26,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate"
+          ],
+          "results": []
+        },
+        {
+          "ms": 2037,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"CHILD_DONE347\"},{\"type\":\"text\",\"text\":\"agentId: af1423bd9f78ece6b\\n<usage>total_tokens: 109\\ntool_uses: 0\\nduration_ms: 1381</usage>\"}]",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 673,
+          "child": true
+        },
+        {
+          "ms": 2025,
+          "childDone": true
+        },
+        {
+          "ms": 2037,
+          "parentResult": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2051
+    }
+  },
+  "desk-up-old": {
+    "scenario": "desk",
+    "suite": "workers",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_acdb280e9acb5e25cd7533efa64543c917c958a5edac0bcdcbe00e8139f159bd",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 566,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "model",
+            "effort",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 584,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a35c511f564eb7b56 (internal ID - do not mention to user. Use SendMessage with to: 'a35c511f564eb7b56', summary: '<5-10 word rec",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 585,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 14,
+          "tools": [
+            "Agent",
+            "Bash",
+            "Read",
+            "SendMessage",
+            "TaskStop"
+          ],
+          "results": []
+        },
+        {
+          "ms": 615,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a35c511f564eb7b56 (internal ID - do not mention to user. Use SendMessage with to: 'a35c511f564eb7b56', summary: '<5-10 word rec",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ],
+        [
+          "init",
+          null,
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 584,
+          "parentResult": true
+        },
+        {
+          "ms": 585,
+          "child": true
+        },
+        {
+          "ms": 585,
+          "childDone": true
+        },
+        {
+          "ms": 615,
+          "parentResult": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 623
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 628,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "connector_ids",
+            "skill_ids",
+            "app_ids",
+            "expert_id",
+            "model",
+            "run_in_background",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 679,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 26,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate"
+          ],
+          "results": []
+        },
+        {
+          "ms": 696,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"CHILD_DONE347\"},{\"type\":\"text\",\"text\":\"agentId: abb012da97f031e5f\\n<usage>total_tokens: 109\\ntool_uses: 0\\nduration_ms: 28</usage>\"}]",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 679,
+          "child": true
+        },
+        {
+          "ms": 679,
+          "childDone": true
+        },
+        {
+          "ms": 696,
+          "parentResult": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 716
+    }
+  },
+  "followCwd-up-matched": {
+    "scenario": "followCwd",
+    "suite": "workers",
+    "tags": "up,matched",
+    "head": "8a33f0567",
+    "evidence_id": "ev_bb5e087b306444a9efdacb8e2f4150f52217bbc7b64e5b0b9e43b1ad1ed83ee2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 436,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "model",
+            "effort",
+            "run_in_background",
+            "name",
+            "team_name",
+            "mode",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 457,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a2097a8de0df6c0ec (internal ID - do not mention to user. Use SendMessage with to: 'a2097a8de0df6c0ec', summary: '<5-10 word rec",
+              "warning": false
+            }
+          ],
+          "hasId": true,
+          "issued": "SendMessage"
+        },
+        {
+          "ms": 459,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 14,
+          "tools": [
+            "Agent",
+            "Bash",
+            "Read",
+            "SendMessage",
+            "TaskStop"
+          ],
+          "results": [],
+          "issued": "Bash"
+        },
+        {
+          "ms": 471,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a2097a8de0df6c0ec (internal ID - do not mention to user. Use SendMessage with to: 'a2097a8de0df6c0ec', summary: '<5-10 word rec",
+              "warning": false
+            },
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message queued for delivery to a2097a8de0df6c0ec at its next tool round. If it finishes first, it is resumed with the message and notifies again, so wait for that notification before resending.\\\",\\\"pin\\\":{\\\"id\\\":\\\"a2097a8de0df6c0ec\\\",\\\"name\\\":\\\"a2097a8de0df6c0ec\\\",\\\"ref\\\":\\",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 500,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 14,
+          "tools": [
+            "Agent",
+            "Bash",
+            "Read",
+            "SendMessage",
+            "TaskStop"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "\"<fixture>/project\\ntests/eval\\nx/source\\n\\n<system-reminder>\\nAvailable agent types for the Agent tool:\\n- claude: Catch-all for any task that doesn't fit a more specific agent. FleetView's default when no agent name is typed. (Tools: *)\\n- Explore: Fast read-only search agent for locating code. Use it to find fi",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 526,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a2097a8de0df6c0ec (internal ID - do not mention to user. Use SendMessage with to: 'a2097a8de0df6c0ec', summary: '<5-10 word rec",
+              "warning": false
+            },
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message queued for delivery to a2097a8de0df6c0ec at its next tool round. If it finishes first, it is resumed with the message and notifies again, so wait for that notification before resending.\\\",\\\"pin\\\":{\\\"id\\\":\\\"a2097a8de0df6c0ec\\\",\\\"name\\\":\\\"a2097a8de0df6c0ec\\\",\\\"ref\\\":\\",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_progress",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ],
+        [
+          "init",
+          null,
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 457,
+          "parentResult": true
+        },
+        {
+          "ms": 459,
+          "child": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 537
+    },
+    "matched": {
+      "api": [
+        {
+          "ms": 738,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 35,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate",
+            "TeamCreate",
+            "TeamDelete"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "connector_ids",
+            "skill_ids",
+            "app_ids",
+            "expert_id",
+            "model",
+            "run_in_background",
+            "name",
+            "team_name",
+            "task_id",
+            "mode",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 802,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 29,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate",
+            "TeamCreate",
+            "TeamDelete"
+          ],
+          "results": [],
+          "issued": "Bash"
+        },
+        {
+          "ms": 886,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 29,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate",
+            "TeamCreate",
+            "TeamDelete"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "\"<fixture>/project\\ntests/eval\\nx/source\\n\\n<system-reminder>\\nThe following skills are available for use with the Skill tool:\\n\\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.md、参考资料和必要脚本。适用于新增技能或维护既有技能；从当前会话提炼流程也可用 skillify，安装已有技能用 skill-installer。\\n- skill-installer: 查找、查看并安装已有 Moss 技能，支持 Moss SkillHub、本地技能目录或 ",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 903,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 35,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate",
+            "TeamCreate",
+            "TeamDelete"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"ACK347\"},{\"type\":\"text\",\"text\":\"agentId: ae731eea3d2b914ba (use SendMessage with to: 'ae731eea3d2b914ba' to continue this agent)\\n<usage>total_tokens: 109\\ntool_uses: 1\\nduration_ms: 112</usage>\"}]",
+              "warning": false
+            }
+          ],
+          "hasId": true,
+          "issued": "SendMessage"
+        },
+        {
+          "ms": 930,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 35,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate",
+            "TeamCreate",
+            "TeamDelete"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"ACK347\"},{\"type\":\"text\",\"text\":\"agentId: ae731eea3d2b914ba (use SendMessage with to: 'ae731eea3d2b914ba' to continue this agent)\\n<usage>total_tokens: 109\\ntool_uses: 1\\nduration_ms: 112</usage>\"}]",
+              "warning": false
+            },
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"ae731eea3d2b914ba\\\\\\\" had no active task; resumed from transcript in the background with your message. You'll be notified when it finishes. Output: <fixture>",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 938,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 19,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "\"<fixture>/project\\ntests/eval\\nx/source\\n\\n<system-reminder>\\nThe following skills are available for use with the Skill tool:\\n\\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.md、参考资料和必要脚本。适用于新增技能或维护既有技能；从当前会话提炼流程也可用 skillify，安装已有技能用 skill-installer。\\n- skill-installer: 查找、查看并安装已有 Moss 技能，支持 Moss SkillHub、本地技能目录或 ",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 1060,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 35,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate",
+            "TeamCreate",
+            "TeamDelete"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"ACK347\"},{\"type\":\"text\",\"text\":\"agentId: ae731eea3d2b914ba (use SendMessage with to: 'ae731eea3d2b914ba' to continue this agent)\\n<usage>total_tokens: 109\\ntool_uses: 1\\nduration_ms: 112</usage>\"}]",
+              "warning": false
+            },
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"ae731eea3d2b914ba\\\\\\\" had no active task; resumed from transcript in the background with your message. You'll be notified when it finishes. Output: <fixture>",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_progress",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ],
+        [
+          "init",
+          null,
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 802,
+          "child": true
+        },
+        {
+          "ms": 903,
+          "parentResult": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1078
+    }
+  },
+  "followRule-up-matched": {
+    "scenario": "followRule",
+    "suite": "workers",
+    "tags": "up,matched",
+    "head": "8a33f0567",
+    "evidence_id": "ev_8d5e0c42b6e4b7700a8ccc554fe36197428cae38d8d80c8f7d4e75395c48e417",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 423,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "model",
+            "effort",
+            "run_in_background",
+            "name",
+            "team_name",
+            "mode",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 463,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: ab4b3402398ecb602 (internal ID - do not mention to user. Use SendMessage with to: 'ab4b3402398ecb602', summary: '<5-10 word rec",
+              "warning": false
+            }
+          ],
+          "hasId": true,
+          "issued": "SendMessage"
+        },
+        {
+          "ms": 464,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 14,
+          "tools": [
+            "Agent",
+            "Bash",
+            "Read",
+            "SendMessage",
+            "TaskStop"
+          ],
+          "results": []
+        },
+        {
+          "ms": 496,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: ab4b3402398ecb602 (internal ID - do not mention to user. Use SendMessage with to: 'ab4b3402398ecb602', summary: '<5-10 word rec",
+              "warning": false
+            },
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message queued for delivery to ab4b3402398ecb602 at its next tool round. If it finishes first, it is resumed with the message and notifies again, so wait for that notification before resending.\\\",\\\"pin\\\":{\\\"id\\\":\\\"ab4b3402398ecb602\\\",\\\"name\\\":\\\"ab4b3402398ecb602\\\",\\\"ref\\\":\\",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 525,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: ab4b3402398ecb602 (internal ID - do not mention to user. Use SendMessage with to: 'ab4b3402398ecb602', summary: '<5-10 word rec",
+              "warning": false
+            },
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message queued for delivery to ab4b3402398ecb602 at its next tool round. If it finishes first, it is resumed with the message and notifies again, so wait for that notification before resending.\\\",\\\"pin\\\":{\\\"id\\\":\\\"ab4b3402398ecb602\\\",\\\"name\\\":\\\"ab4b3402398ecb602\\\",\\\"ref\\\":\\",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 544,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 14,
+          "tools": [
+            "Agent",
+            "Bash",
+            "Read",
+            "SendMessage",
+            "TaskStop"
+          ],
+          "results": []
+        },
+        {
+          "ms": 560,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: ab4b3402398ecb602 (internal ID - do not mention to user. Use SendMessage with to: 'ab4b3402398ecb602', summary: '<5-10 word rec",
+              "warning": false
+            },
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message queued for delivery to ab4b3402398ecb602 at its next tool round. If it finishes first, it is resumed with the message and notifies again, so wait for that notification before resending.\\\",\\\"pin\\\":{\\\"id\\\":\\\"ab4b3402398ecb602\\\",\\\"name\\\":\\\"ab4b3402398ecb602\\\",\\\"ref\\\":\\",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ],
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ],
+        [
+          "init",
+          null,
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 463,
+          "parentResult": true
+        },
+        {
+          "ms": 464,
+          "child": true
+        },
+        {
+          "ms": 464,
+          "childDone": true
+        },
+        {
+          "ms": 544,
+          "child": true
+        },
+        {
+          "ms": 544,
+          "childDone": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 571
+    },
+    "matched": {
+      "api": [
+        {
+          "ms": 877,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 35,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate",
+            "TeamCreate",
+            "TeamDelete"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "connector_ids",
+            "skill_ids",
+            "app_ids",
+            "expert_id",
+            "model",
+            "run_in_background",
+            "name",
+            "team_name",
+            "task_id",
+            "mode",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 947,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 29,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate",
+            "TeamCreate",
+            "TeamDelete"
+          ],
+          "results": []
+        },
+        {
+          "ms": 975,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 35,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate",
+            "TeamCreate",
+            "TeamDelete"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"CHILD_DONE347\"},{\"type\":\"text\",\"text\":\"agentId: a3b8247284efe62f0 (use SendMessage with to: 'a3b8247284efe62f0' to continue this agent)\\n<usage>total_tokens: 109\\ntool_uses: 0\\nduration_ms: 39</usage>\"}]",
+              "warning": false
+            }
+          ],
+          "hasId": true,
+          "issued": "SendMessage"
+        },
+        {
+          "ms": 1010,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 35,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate",
+            "TeamCreate",
+            "TeamDelete"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"CHILD_DONE347\"},{\"type\":\"text\",\"text\":\"agentId: a3b8247284efe62f0 (use SendMessage with to: 'a3b8247284efe62f0' to continue this agent)\\n<usage>total_tokens: 109\\ntool_uses: 0\\nduration_ms: 39</usage>\"}]",
+              "warning": false
+            },
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"a3b8247284efe62f0\\\\\\\" had no active task; resumed from transcript in the background with your message. You'll be notified when it finishes. Output: <fixture>",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 1023,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 19,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate"
+          ],
+          "results": []
+        },
+        {
+          "ms": 1138,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 35,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate",
+            "TeamCreate",
+            "TeamDelete"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"CHILD_DONE347\"},{\"type\":\"text\",\"text\":\"agentId: a3b8247284efe62f0 (use SendMessage with to: 'a3b8247284efe62f0' to continue this agent)\\n<usage>total_tokens: 109\\ntool_uses: 0\\nduration_ms: 39</usage>\"}]",
+              "warning": false
+            },
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"a3b8247284efe62f0\\\\\\\" had no active task; resumed from transcript in the background with your message. You'll be notified when it finishes. Output: <fixture>",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ],
+        [
+          "init",
+          null,
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 947,
+          "child": true
+        },
+        {
+          "ms": 947,
+          "childDone": true
+        },
+        {
+          "ms": 975,
+          "parentResult": true
+        },
+        {
+          "ms": 1023,
+          "child": true
+        },
+        {
+          "ms": 1023,
+          "childDone": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1155
+    }
+  },
+  "fork-up-old": {
+    "scenario": "fork",
+    "suite": "workers",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_bed2592eb2157a8cd8b27b5d76c9b75a51b5e63262877bdf313d98a4bbb2ffef",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 381,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "model",
+            "effort",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 395,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a9447882cf180a29e (internal ID - do not mention to user. Use SendMessage with to: 'a9447882cf180a29e', summary: '<5-10 word rec",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 397,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 14,
+          "tools": [
+            "Agent",
+            "Bash",
+            "Read",
+            "SendMessage",
+            "TaskStop"
+          ],
+          "results": []
+        },
+        {
+          "ms": 1769,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a9447882cf180a29e (internal ID - do not mention to user. Use SendMessage with to: 'a9447882cf180a29e', summary: '<5-10 word rec",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ],
+        [
+          "init",
+          null,
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 395,
+          "parentResult": true
+        },
+        {
+          "ms": 397,
+          "child": true
+        },
+        {
+          "ms": 1747,
+          "childDone": true
+        },
+        {
+          "ms": 1769,
+          "parentResult": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1778
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 622,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "connector_ids",
+            "skill_ids",
+            "app_ids",
+            "expert_id",
+            "model",
+            "run_in_background",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 669,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 26,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate"
+          ],
+          "results": []
+        },
+        {
+          "ms": 2033,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"CHILD_DONE347\"},{\"type\":\"text\",\"text\":\"agentId: abf11713aa06c5f8a\\n<usage>total_tokens: 109\\ntool_uses: 0\\nduration_ms: 1375</usage>\"}]",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 669,
+          "child": true
+        },
+        {
+          "ms": 2021,
+          "childDone": true
+        },
+        {
+          "ms": 2033,
+          "parentResult": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2049
+    }
+  },
+  "generic-up-old": {
+    "scenario": "generic",
+    "suite": "workers",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_81e374b36e796ae93906e5f22b8f274c0f2f02289202c04821b412e438d2506a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 426,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "model",
+            "effort",
+            "run_in_background",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 442,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a2bcb2bcf60e71445 (internal ID - do not mention to user. Use SendMessage with to: 'a2bcb2bcf60e71445', summary: '<5-10 word rec",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 443,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 14,
+          "tools": [
+            "Agent",
+            "Bash",
+            "Read",
+            "SendMessage",
+            "TaskStop"
+          ],
+          "results": []
+        },
+        {
+          "ms": 1817,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a2bcb2bcf60e71445 (internal ID - do not mention to user. Use SendMessage with to: 'a2bcb2bcf60e71445', summary: '<5-10 word rec",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ],
+        [
+          "init",
+          null,
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 442,
+          "parentResult": true
+        },
+        {
+          "ms": 443,
+          "child": true
+        },
+        {
+          "ms": 1795,
+          "childDone": true
+        },
+        {
+          "ms": 1817,
+          "parentResult": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1827
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 639,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "connector_ids",
+            "skill_ids",
+            "app_ids",
+            "expert_id",
+            "model",
+            "run_in_background",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 691,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 26,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate"
+          ],
+          "results": []
+        },
+        {
+          "ms": 2057,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"CHILD_DONE347\"},{\"type\":\"text\",\"text\":\"agentId: a48ee79534095b36a\\n<usage>total_tokens: 109\\ntool_uses: 0\\nduration_ms: 1379</usage>\"}]",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 691,
+          "child": true
+        },
+        {
+          "ms": 2042,
+          "childDone": true
+        },
+        {
+          "ms": 2057,
+          "parentResult": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2072
+    }
+  },
+  "planH-up-old": {
+    "scenario": "planH",
+    "suite": "workers",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_fc9b2d316bb6b89eadabcd4c142d19c5444da76994ef0168dff43edf065db038",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 391,
+          "model": "claude-sonnet-5-5",
+          "stream": true,
+          "count": 21,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskStop"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "model",
+            "effort",
+            "run_in_background",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 402,
+          "model": "claude-sonnet-5-5",
+          "stream": true,
+          "count": 21,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskStop"
+          ],
+          "results": [
+            {
+              "error": true,
+              "out": "\"Auto mode is unavailable: its safety check does not run for this session, so Agent was not run. Other actions that need the check will be denied too, and retrying won't help. Finish what you can without them, then tell the user what is blocked and that they can switch to another permission mode.\"",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 402,
+          "parentResult": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": true,
+      "exits": [
+        {
+          "code": 1,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "ms": 413
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 626,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "connector_ids",
+            "skill_ids",
+            "app_ids",
+            "expert_id",
+            "model",
+            "run_in_background",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 681,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 26,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "issued": "Agent"
+        },
+        {
+          "ms": 689,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 26,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": true,
+              "out": "\"<tool_use_error>Error: No such tool available: Agent</tool_use_error>\\n\\n<system-reminder>\\nThe following skills are available for use with the Skill tool:\\n\\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.md、参考资料和必要脚本。适用于新增技能或维护既有技能；从当前会话提炼流程也可用 skillify，安装已有技能用 skill-installer。\\n- skill-installer: 查找、查看并安装已有 Moss 技能，支持 Moss Sk",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 701,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"grandchild-done\"},{\"type\":\"text\",\"text\":\"agentId: aebfb955955380e88\\n<usage>total_tokens: 109\\ntool_uses: 1\\nduration_ms: 37</usage>\"}]",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_progress",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 681,
+          "child": true
+        },
+        {
+          "ms": 701,
+          "parentResult": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": true,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 715
+    }
+  },
+  "planO-up-old": {
+    "scenario": "planO",
+    "suite": "workers",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_acc8f9a358aa6dbad3ca26faa99849ed511a0bcb5a5f3775fe90be144bcc08dc",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 417,
+          "model": "claude-opus-5-5",
+          "stream": true,
+          "count": 21,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskStop"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "model",
+            "effort",
+            "run_in_background",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 436,
+          "model": "claude-opus-5-5",
+          "stream": true,
+          "count": 21,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskStop"
+          ],
+          "results": [
+            {
+              "error": true,
+              "out": "\"Auto mode is unavailable: its safety check does not run for this session, so Agent was not run. Other actions that need the check will be denied too, and retrying won't help. Finish what you can without them, then tell the user what is blocked and that they can switch to another permission mode.\"",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 436,
+          "parentResult": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": true,
+      "exits": [
+        {
+          "code": 1,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 450
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 678,
+          "model": "claude-opus-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "connector_ids",
+            "skill_ids",
+            "app_ids",
+            "expert_id",
+            "model",
+            "run_in_background",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 728,
+          "model": "claude-opus-4-6",
+          "stream": true,
+          "count": 26,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "issued": "Agent"
+        },
+        {
+          "ms": 738,
+          "model": "claude-opus-4-6",
+          "stream": true,
+          "count": 26,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": true,
+              "out": "\"<tool_use_error>Error: No such tool available: Agent</tool_use_error>\\n\\n<system-reminder>\\nThe following skills are available for use with the Skill tool:\\n\\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.md、参考资料和必要脚本。适用于新增技能或维护既有技能；从当前会话提炼流程也可用 skillify，安装已有技能用 skill-installer。\\n- skill-installer: 查找、查看并安装已有 Moss 技能，支持 Moss Sk",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 751,
+          "model": "claude-opus-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"grandchild-done\"},{\"type\":\"text\",\"text\":\"agentId: af0aa894ad9c03184\\n<usage>total_tokens: 109\\ntool_uses: 1\\nduration_ms: 35</usage>\"}]",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_progress",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 728,
+          "child": true
+        },
+        {
+          "ms": 751,
+          "parentResult": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": true,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-4-6",
+        "claude-opus-4-6",
+        "claude-opus-4-6",
+        "claude-opus-4-6"
+      ],
+      "ms": 765
+    }
+  },
+  "read-up-old": {
+    "scenario": "read",
+    "suite": "workers",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_22f00149af303e966cc23a8d03a7cfd263f0c9dfa12ca0cb7ad4d0802b9e46c1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 404,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "model",
+            "effort",
+            "run_in_background",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 453,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a00de5793036b6510 (internal ID - do not mention to user. Use SendMessage with to: 'a00de5793036b6510', summary: '<5-10 word rec",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 456,
+          "model": "claude-haiku-5-5",
+          "stream": true,
+          "count": 14,
+          "tools": [
+            "Agent",
+            "Bash",
+            "Read",
+            "SendMessage",
+            "TaskStop"
+          ],
+          "results": [],
+          "issued": "Read"
+        },
+        {
+          "ms": 491,
+          "model": "claude-haiku-5-5",
+          "stream": true,
+          "count": 14,
+          "tools": [
+            "Agent",
+            "Bash",
+            "Read",
+            "SendMessage",
+            "TaskStop"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "\"1\\tfixture text\\n2\\t\"",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 518,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a00de5793036b6510 (internal ID - do not mention to user. Use SendMessage with to: 'a00de5793036b6510', summary: '<5-10 word rec",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_progress",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ],
+        [
+          "init",
+          null,
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 453,
+          "parentResult": true
+        },
+        {
+          "ms": 456,
+          "child": true
+        },
+        {
+          "ms": 518,
+          "parentResult": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-haiku-5-5",
+        "claude-haiku-5-5",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 529
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 693,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "connector_ids",
+            "skill_ids",
+            "app_ids",
+            "expert_id",
+            "model",
+            "run_in_background",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 748,
+          "model": "claude-haiku-4-5-20251001",
+          "stream": true,
+          "count": 26,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "issued": "Read"
+        },
+        {
+          "ms": 772,
+          "model": "claude-haiku-4-5-20251001",
+          "stream": true,
+          "count": 26,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "\"1\\tfixture text\\n2\\t\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer questions about the ",
+              "warning": true
+            }
+          ]
+        },
+        {
+          "ms": 784,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"ACK347\"},{\"type\":\"text\",\"text\":\"agentId: ae87084a664d24e16\\n<usage>total_tokens: 109\\ntool_uses: 1\\nduration_ms: 53</usage>\"}]",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_progress",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 748,
+          "child": true
+        },
+        {
+          "ms": 784,
+          "parentResult": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 799
+    }
+  },
+  "slowgit-up-direct": {
+    "scenario": "slowgit",
+    "suite": "workers",
+    "tags": "up,direct",
+    "head": "ef1d7f905",
+    "evidence_id": "ev_0405992da484feaa81c4b8c2ad5030d06f3269f4398fb118f3763a062c76d159",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 31512,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "model",
+            "effort",
+            "run_in_background",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 31759,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a88b722372a479ba3 (internal ID - do not mention to user. Use SendMessage with to: 'a88b722372a479ba3', summary: '<5-10 word rec",
+              "warning": false
+            }
+          ],
+          "issued": "Bash"
+        },
+        {
+          "ms": 31831,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a88b722372a479ba3 (internal ID - do not mention to user. Use SendMessage with to: 'a88b722372a479ba3', summary: '<5-10 word rec",
+              "warning": false
+            },
+            {
+              "error": false,
+              "out": "\"<fixture>/project\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\"",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 61764,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 14,
+          "tools": [
+            "Agent",
+            "Bash",
+            "Read",
+            "SendMessage",
+            "TaskStop"
+          ],
+          "results": [],
+          "issued": "Bash"
+        },
+        {
+          "ms": 61797,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 14,
+          "tools": [
+            "Agent",
+            "Bash",
+            "Read",
+            "SendMessage",
+            "TaskStop"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "\"<fixture>/project/.claude/worktrees/agent-a88b722372a479ba3\\ntests/eval\\nx/source\\n\\n<system-reminder>\\nAvailable agent types for the Agent tool:\\n- claude: Catch-all for any task that doesn't fit a more specific agent. FleetView's default when no agent name is typed. (Tools: *)\\n- Explore: Fast read-only search ",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 138105,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a88b722372a479ba3 (internal ID - do not mention to user. Use SendMessage with to: 'a88b722372a479ba3', summary: '<5-10 word rec",
+              "warning": false
+            },
+            {
+              "error": false,
+              "out": "\"<fixture>/project\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\"",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_progress",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ],
+        [
+          "init",
+          null,
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 31759,
+          "parentResult": true
+        },
+        {
+          "ms": 61764,
+          "child": true
+        }
+      ],
+      "git": 4,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 138121
+    },
+    "direct": {
+      "api": [
+        {
+          "ms": 30620,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "connector_ids",
+            "skill_ids",
+            "app_ids",
+            "expert_id",
+            "model",
+            "run_in_background",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 60790,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 26,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "issued": "Bash"
+        },
+        {
+          "ms": 60841,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 26,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "\"<fixture>/project/.moss/worktrees/agent-a34c9bf5\\ntests/eval\\nx/source\\n\\n<system-reminder>\\nThe following skills are available for use with the Skill tool:\\n\\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.md、参考资料和必要脚本。适用于新增技能或维护既有技能；从当前会话提炼流程也可用 skillify，安装已有技能用 skill-installer。\\n- skill-installer: 查找、查看并安装已有 Mo",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 98920,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"ACK347\"},{\"type\":\"text\",\"text\":\"agentId: a34c9bf5779b9a21e\\n<usage>total_tokens: 109\\ntool_uses: 1\\nduration_ms: 68264</usage>\"}]",
+              "warning": false
+            }
+          ],
+          "issued": "Bash"
+        },
+        {
+          "ms": 98940,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"ACK347\"},{\"type\":\"text\",\"text\":\"agentId: a34c9bf5779b9a21e\\n<usage>total_tokens: 109\\ntool_uses: 1\\nduration_ms: 68264</usage>\"}]",
+              "warning": false
+            },
+            {
+              "error": false,
+              "out": "\"<fixture>/project\"",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_progress",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 60790,
+          "child": true
+        },
+        {
+          "ms": 98920,
+          "parentResult": true
+        }
+      ],
+      "git": 3,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 98951
+    }
+  },
+  "stall-up-old": {
+    "scenario": "stall",
+    "suite": "workers",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_ed0c18a46dce7e82ae8d99274c57976debbe9eed29250cb1aa4a6eecd6be9646",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 387,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "model",
+            "effort",
+            "run_in_background",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 404,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a6911cc51abf296cb (internal ID - do not mention to user. Use SendMessage with to: 'a6911cc51abf296cb', summary: '<5-10 word rec",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 406,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 14,
+          "tools": [
+            "Agent",
+            "Bash",
+            "Read",
+            "SendMessage",
+            "TaskStop"
+          ],
+          "results": []
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 404,
+          "parentResult": true
+        },
+        {
+          "ms": 406,
+          "child": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": null,
+          "signal": "SIGKILL",
+          "expired": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 26016
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 618,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "connector_ids",
+            "skill_ids",
+            "app_ids",
+            "expert_id",
+            "model",
+            "run_in_background",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 667,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 26,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate"
+          ],
+          "results": []
+        },
+        {
+          "ms": 3174,
+          "model": "claude-sonnet-4-6",
+          "stream": false,
+          "count": 26,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate"
+          ],
+          "results": []
+        },
+        {
+          "ms": 3186,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"CHILD_DONE347\"},{\"type\":\"text\",\"text\":\"agentId: aa80efc6dbdd5d215\\n<usage>total_tokens: 109\\ntool_uses: 0\\nduration_ms: 2528</usage>\"}]",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 667,
+          "child": true
+        },
+        {
+          "ms": 3174,
+          "child": true
+        },
+        {
+          "ms": 3174,
+          "childDone": true
+        },
+        {
+          "ms": 3186,
+          "parentResult": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3198
+    }
+  },
+  "work-up-old": {
+    "scenario": "work",
+    "suite": "workers",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_9f5885d51bc815504e60106e4f7c75fabe84e26fbb81d289b524ab0b58e522d7",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 492,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "model",
+            "effort",
+            "run_in_background",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 713,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a699b8872cf917acd (internal ID - do not mention to user. Use SendMessage with to: 'a699b8872cf917acd', summary: '<5-10 word rec",
+              "warning": false
+            }
+          ],
+          "issued": "Bash"
+        },
+        {
+          "ms": 753,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a699b8872cf917acd (internal ID - do not mention to user. Use SendMessage with to: 'a699b8872cf917acd', summary: '<5-10 word rec",
+              "warning": false
+            },
+            {
+              "error": false,
+              "out": "\"<fixture>/project\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\"",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 770,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 14,
+          "tools": [
+            "Agent",
+            "Bash",
+            "Read",
+            "SendMessage",
+            "TaskStop"
+          ],
+          "results": [],
+          "issued": "Bash"
+        },
+        {
+          "ms": 785,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 14,
+          "tools": [
+            "Agent",
+            "Bash",
+            "Read",
+            "SendMessage",
+            "TaskStop"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "\"<fixture>/project/.claude/worktrees/agent-a699b8872cf917acd\\ntests/eval\\nx/source\\n\\n<system-reminder>\\nAvailable agent types for the Agent tool:\\n- claude: Catch-all for any task that doesn't fit a more specific agent. FleetView's default when no agent name is typed. (Tools: *)\\n- Explore: Fast read-only search ",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 1032,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 25,
+          "tools": [
+            "Agent",
+            "Bash",
+            "ListAgents",
+            "Read",
+            "SendMessage",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a699b8872cf917acd (internal ID - do not mention to user. Use SendMessage with to: 'a699b8872cf917acd', summary: '<5-10 word rec",
+              "warning": false
+            },
+            {
+              "error": false,
+              "out": "\"<fixture>/project\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\"",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_progress",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ],
+        [
+          "init",
+          null,
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 713,
+          "parentResult": true
+        },
+        {
+          "ms": 770,
+          "child": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1041
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 722,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "fields": [
+            "description",
+            "prompt",
+            "subagent_type",
+            "connector_ids",
+            "skill_ids",
+            "app_ids",
+            "expert_id",
+            "model",
+            "run_in_background",
+            "isolation"
+          ],
+          "issued": "Agent"
+        },
+        {
+          "ms": 926,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 26,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate"
+          ],
+          "results": [],
+          "issued": "Bash"
+        },
+        {
+          "ms": 981,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 26,
+          "tools": [
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "\"<fixture>/project/.moss/worktrees/agent-a55a590e\\ntests/eval\\nx/source\\n\\n<system-reminder>\\nThe following skills are available for use with the Skill tool:\\n\\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.md、参考资料和必要脚本。适用于新增技能或维护既有技能；从当前会话提炼流程也可用 skillify，安装已有技能用 skill-installer。\\n- skill-installer: 查找、查看并安装已有 Mo",
+              "warning": false
+            }
+          ]
+        },
+        {
+          "ms": 1064,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"ACK347\"},{\"type\":\"text\",\"text\":\"agentId: a55a590e19314246c\\n<usage>total_tokens: 109\\ntool_uses: 1\\nduration_ms: 304</usage>\"}]",
+              "warning": false
+            }
+          ],
+          "issued": "Bash"
+        },
+        {
+          "ms": 1084,
+          "model": "claude-sonnet-4-6",
+          "stream": true,
+          "count": 32,
+          "tools": [
+            "Agent",
+            "BackgroundTaskList",
+            "BackgroundTaskStop",
+            "Bash",
+            "ExitPlanMode",
+            "Read",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate"
+          ],
+          "results": [
+            {
+              "error": false,
+              "out": "[{\"type\":\"text\",\"text\":\"ACK347\"},{\"type\":\"text\",\"text\":\"agentId: a55a590e19314246c\\n<usage>total_tokens: 109\\ntool_uses: 1\\nduration_ms: 304</usage>\"}]",
+              "warning": false
+            },
+            {
+              "error": false,
+              "out": "\"<fixture>/project\"",
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "events": [
+        [
+          "init",
+          null,
+          null
+        ],
+        [
+          "task_started",
+          null,
+          null
+        ],
+        [
+          "task_progress",
+          null,
+          null
+        ],
+        [
+          "task_notification",
+          "completed",
+          null
+        ]
+      ],
+      "marks": [
+        {
+          "ms": 926,
+          "child": true
+        },
+        {
+          "ms": 1064,
+          "parentResult": true
+        }
+      ],
+      "git": 0,
+      "err": "",
+      "ack": true,
+      "error": false,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1096
+    }
+  }
+}

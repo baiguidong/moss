@@ -1,0 +1,81 @@
+{
+  "batch": 347,
+  "row": 628,
+  "item": "CC-119-a5fe079a7a",
+  "group": "远程连接与授权",
+  "origin": [
+    {
+      "version": "2.1.119",
+      "line": 10202,
+      "text": "Fixed SDK/bridge `read_file` not correctly enforcing size cap on growing files"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "已发现差异",
+  "summary": "官方 SDK read_file 对超过一百万字节的 ASCII 返回截断标记，Moss SDK 及直连均不支持该控制请求。",
+  "detail": "测试 32、999999、1000000、1000001、1111111 字节，另在 997000 字节读取后 0 至 3 ms 内追加 20 万字节。官方四次均返回原长度，不能证明追加发生在读取中途。普通 Read 不能代替桥接协议，未新增远程文件访问权限。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "bridgeRead-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sdk.json",
+      "evidence_id": "ev_d0c1dbc48d025e4023600809639be09662f6dac93d73e9d9d55c167717414923",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "bridgeGrow-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sdk.json",
+      "evidence_id": "ev_df8e96fe9fd886c0aafa96dc6398629004b6e1ec573d0561e7f9f2a9d116a85d",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "remote-local",
+      "method": "回环 HTTP 和 WebSocket",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/专项实测.json"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "batch": 347,
+  "row": 8391,
+  "item": "CC-333-a48fb5fe3b",
+  "group": "MCP 连接与工具发现",
+  "origin": [
+    {
+      "version": "2.1.333",
+      "line": 1319,
+      "text": "Fixed a remote MCP tool running twice when you move a session to the background while a background subagent waits for its task, on servers without custom headers"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "未加自定义头的 HTTP MCP 延迟 4.4 秒后返回，两端都仅收到一次调用。",
+  "detail": "普通前台路径工具结果进入第二次模型请求。缺后台子代理正等待任务时再切后台的组合条件。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "late-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-mcp.json",
+      "evidence_id": "ev_0cbf5e47be55b95805845a82bc9c68ec6da4b0e130336e97dbf31a4d84af6ed1",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

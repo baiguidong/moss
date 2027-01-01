@@ -1,0 +1,103 @@
+{
+  "batch": 347,
+  "row": 9115,
+  "item": "CC-337-bb1a5633d5",
+  "group": "网关与模型",
+  "origin": [
+    {
+      "version": "2.1.337",
+      "line": 564,
+      "text": "Fixed many cases of later messages being blocked because an earlier one in the conversation was flagged"
+    }
+  ],
+  "previousStatus": "已发现差异",
+  "status": "已发现差异",
+  "summary": "两种模拟拒绝均能继续发送下一条。原样的策略拒绝文案会让官方重试，Moss 当轮直接返回错误。",
+  "detail": "模拟 400，只有无害标记。指定原文且持续拒绝时，官方三次、Moss 一次后失败，下一轮双方仍携带前文并成功。另一条过滤文案两端均直接报错。未复现后续消息持续阻塞，保留首轮差异，不改模型策略。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "flagged-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sdk.json",
+      "evidence_id": "ev_1d0408c0139a8a7c1cc2072b13101a7f76e92a8a3a8af1f21ab3e657c3e3198c",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "flaggedExact-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sdk.json",
+      "evidence_id": "ev_ab34bf5dad13a8588de8a3632298f14b5a74b461ce1480bfa9ae024742aed2d5",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "flaggedDeny-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sdk.json",
+      "evidence_id": "ev_fdde24bf84f846d1621a78fcce770f52d1c81e72670bd579f16ac376f2f3749d",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

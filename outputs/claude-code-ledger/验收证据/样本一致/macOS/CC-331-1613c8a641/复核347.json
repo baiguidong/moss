@@ -1,0 +1,49 @@
+{
+  "batch": 347,
+  "row": 8043,
+  "item": "CC-331-1613c8a641",
+  "group": "代理与工作树",
+  "origin": [
+    {
+      "version": "2.1.331",
+      "line": 1673,
+      "text": "Fixed a permission rule on a subagent's model, such as `Agent(model:*)`, blocking Claude's follow-up message to a subagent started on this version with no model named"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "样本一致",
+  "summary": "Agent(model:*) 拒绝规则下启动未显式指定模型的代理，两端使用返回的真实 ID 发送后续消息均成功。",
+  "detail": "开启团队入口。官方回执为消息已排队，Moss 已完成任务从历史恢复。两端都未因模型规则拦截跟进。不同交付时机不计迁移。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "followRule-up-matched",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-workers.json",
+      "evidence_id": "ev_8d5e0c42b6e4b7700a8ccc554fe36197428cae38d8d80c8f7d4e75395c48e417",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "matched": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

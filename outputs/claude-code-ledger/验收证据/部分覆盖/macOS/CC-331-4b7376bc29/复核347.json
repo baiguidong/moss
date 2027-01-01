@@ -1,0 +1,31 @@
+{
+  "batch": 347,
+  "row": 8038,
+  "item": "CC-331-4b7376bc29",
+  "group": "会话恢复与历史",
+  "origin": [
+    {
+      "version": "2.1.331",
+      "line": 1668,
+      "text": "Fixed a rewind deleting files after a restore had failed"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "回退和路径跟踪 11 项通过，涵盖恢复失败后回滚、链接、缺失及不完整备份。保留 Moss 整轮回滚。",
+  "detail": "沿用原只读场景。官方保留已恢复文件，Moss 尝试恢复整轮原件并报错。两边均保留待删除文件。未在真实不可写卷上重复中途故障，不调整文件处置契约。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "test-rewind",
+      "method": "Bun test",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/模块回归.json",
+      "pass": 11,
+      "skip": 0,
+      "fail": 0,
+      "expect": 53
+    }
+  ]
+}

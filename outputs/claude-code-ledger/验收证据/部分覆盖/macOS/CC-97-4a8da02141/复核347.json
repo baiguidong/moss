@@ -1,0 +1,370 @@
+{
+  "batch": 347,
+  "row": 214,
+  "item": "CC-97-4a8da02141",
+  "group": "图片输入与会话恢复",
+  "origin": [
+    {
+      "version": "2.1.97",
+      "line": 10630,
+      "text": "Fixed `--resume` cache misses and lost mid-turn input from attachment messages not being saved to the transcript"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "部分覆盖",
+  "summary": "修复恢复后丢失主动 @ 引用图片的问题。排队及直接发送后删除源图，CLI 和桌面重启均保留图片。未测服务端缓存命中率。",
+  "detail": "旧版只保留文字文件。现在仅增加来源为 at-mention 的图片附件。新的 Electron 先发图，关闭、删除源图、重新启动原会话，两次网关均收到一张图，旧版第二轮为零。自动读取未进入历史。直接粘贴和 SDK 对照仍正常。",
+  "prior": [],
+  "commits": [
+    "cd67616f2"
+  ],
+  "regression": [
+    {
+      "hash": "cd67616f2",
+      "subject": "fix: retain explicitly mentioned images when restoring conversations",
+      "files": [
+        "src/utils/attachments.fileChanges.test.ts",
+        "src/utils/sessionStorage.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/utils/attachments.fileChanges.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 18,
+          "fail": 0,
+          "skip": 0,
+          "expect": 70
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "key": "queuedAt-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_27b01193bb2a1a99856da83e2de28bff92764ca23c556c11d32550a3ca27d00d",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "midStream-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_1c1d5fefe0758eff5dd7a9c5e44eca6f0f8f67c599ed4fc3532b9680b478eb25",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "queuedRemoved-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_b9f873a32aa8eed8a6024c1acef0ec64ef5859315f959f531eecddee5ec313c0",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "directRemoved-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_fa69be2ff80390cb5461ebbe7563ffc2ea1938ce37d8b13fb2165754bd78ac0c",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "queuedText-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_0a38a2c886c8ce9618668c5c1e6939a886163f2c6dcbebf332d8e17de7395dfd",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "queuedRemoved-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_a754dd2a85da5e157f74ab309c64fa44ca2f2359cadb8493a79cebd534cba854",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "directRemoved-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_1123c5fde6b241ab2c2679f76e90d48bbf35140f062db961d12622651d114163",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "queuedAt-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_632389f5e761247c251cafd1397cb6a2166948b86d3c0b1f7a271db6be02bc12",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "queuedImage-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_6cbf08d9bdad39dea02c0b7d6dae20bf61fdabfa14fb036fc3c5e82526ccddaa",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "queuedText-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_23adb7b83beb692c275c3bc9dd7af5c59f76361ef24819dd6c9ac7d18f25fc46",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "desktop-picture-pre",
+      "method": "Electron CDP",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/桌面回放.json",
+      "build": "0998fb0a9e1a372ce16c560085aec2637e68f2dd2a787b92ef21a54101c05d14",
+      "visible": true,
+      "closed": true
+    },
+    {
+      "key": "desktop-picture-new",
+      "method": "Electron CDP",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/桌面回放.json",
+      "build": "2be10edf438408f5820a10c05c63f469b40b16099650795754e0e80c1dc37b42",
+      "visible": true,
+      "closed": true
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "batch": 347,
+  "row": 253,
+  "item": "CC-98-1efd8b9fb7",
+  "group": "网关与模型",
+  "origin": [
+    {
+      "version": "2.1.98",
+      "line": 10565,
+      "text": "Fixed stalled streaming responses timing out instead of falling back to non-streaming mode"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "样本一致",
+  "summary": "默认时限真实静默约 5 分钟，两端各回退到非流式一次并成功。",
+  "detail": "网关发送 message_start 后停住，约 301 秒出现第二次请求。另设长时限并在 310 秒恢复，确认未提前重发。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "idleDefault-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-gateway.json",
+      "evidence_id": "ev_5c389788f3f5fc35ab81de5403e6cf211d5699cb5dc174cc065414e9bc95c90e",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "idle310-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-gateway.json",
+      "evidence_id": "ev_61233f049a08d0ec7ece96b00b32ca152abe1054256de2d497a28e300ef7ccef",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

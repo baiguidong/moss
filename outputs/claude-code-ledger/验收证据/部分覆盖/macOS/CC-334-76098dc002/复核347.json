@@ -1,0 +1,130 @@
+{
+  "batch": 347,
+  "row": 8628,
+  "item": "CC-334-76098dc002",
+  "group": "配置与诊断",
+  "origin": [
+    {
+      "version": "2.1.334",
+      "line": 1005,
+      "text": "Fixed files that start with a UTF-8 byte-order mark being misread: `.mcp.json` in `/team-onboarding`, custom themes, a plugin's `.lsp.json` and `claude gateway`'s managed settings"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "带 BOM 和无 BOM 的 .mcp.json 均成功发现独立项目服务。官方主题列出 Fixture347，Moss 只有内置主题。",
+  "detail": "官方 /team-onboarding 生成了模型请求，Moss 未找到该技能。运行普通 MCP 加载时验证 /team 完成握手及 tools/list，未以此代替引导、插件 LSP 或网关托管设置。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "doctorJson-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-diagnose.json",
+      "evidence_id": "ev_f94ebbcc2622977b5d82c461823132b04311e1cec5f0f0636475df02ee632542",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "doctorBom-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-diagnose.json",
+      "evidence_id": "ev_5a91850353b7fd6dfb93a4ca6db266ea35a43a6d80810c149eb9c0d74c66aa76",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "theme-up-check",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_e504f8b2003281cce464e546686f173019b23eb7e35536d84d274457d5d1f36b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "check": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "onboard-up-check",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_38f8171a56567420e33a6ddf4d2d3885a65a561caf063d94a16cfe3be93241b0",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "check": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

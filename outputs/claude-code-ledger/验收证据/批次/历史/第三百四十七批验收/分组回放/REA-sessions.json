@@ -1,0 +1,3389 @@
+{
+  "big-up-old": {
+    "scenario": "big",
+    "suite": "sessions",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_4b0237c34593460022dcd291437ad45a8e13bc3404426a380d51f86bd9eb1e9a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 404,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":13,\"stop_reason\":\"end_turn\",\"session_id\":\"de0aeb67-33c3-4abb-b2",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 1,
+        "err": "No conversation found with session ID: <uuid>\n",
+        "first": "",
+        "ack": false,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "api-request-route",
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "atis-latch",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "api-request-shape"
+        ],
+        "bytes": 6718738,
+        "nextMs": 101,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 1,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 550
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 652,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":157,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 1,
+        "err": "No conversation found with session ID: <uuid>\n",
+        "first": "",
+        "ack": false,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ],
+        "bytes": 6507102,
+        "nextMs": 518,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 1,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1262
+    }
+  },
+  "blocked-new": {
+    "scenario": "blocked",
+    "suite": "sessions",
+    "tags": "new",
+    "head": "8a33f0567",
+    "evidence_id": "ev_13cec16c9940921b6dd68acdd563747d543f37b9d1a6ea913ac8ef3548db441a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "api": [
+        {
+          "ms": 1278,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 1872,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "NEXT347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":827,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "Warning: Moss could not read the previous conversation (EACCES). Starting a new session. Check the permissions of your session directory.\n",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":106,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ],
+        "bytes": 4703,
+        "error": "Warning: Moss could not read the previous conversation (EACCES). Starting a new session. Check the permissions of your session directory.\n",
+        "nextMs": 591,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1925
+    }
+  },
+  "blocked-up-pre": {
+    "scenario": "blocked",
+    "suite": "sessions",
+    "tags": "up,pre",
+    "head": "8a33f0567",
+    "evidence_id": "ev_d121133d1fc916d35113f208174824bb41f3288d6f59411e6bf171bf4f4e765c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 456,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 710,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "NEXT347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":17,\"stop_reason\":\"end_turn\",\"session_id\":\"c8805c8b-97d2-40d8-91",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "les in it. If another user owns them, set CLAUDE_CONFIG_DIR to a folder that only this user can open. To run without saving and without this warning, use --no-session-persistence.\n",
+        "first": "{\"duration_api_ms\":23,\"stop_reason\":\"end_turn\",\"session_id\":\"c8805c8b-97d2-40d8-91",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "api-request-route",
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "atis-latch",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "api-request-shape"
+        ],
+        "bytes": 216338,
+        "error": "Warning: Claude Code couldn't save this session's transcript under <fixture>/cfg (permission denied, EACCES). If you resume this session, some or all of this conversation may be missing. Check that this system user can write to that folder and the folders and files in it. If another user owns them, set CLAUDE_CONFIG_DIR to a folder that only this user can open. To run without saving and without this warning, use --no-session-persistence.\n",
+        "nextMs": 255,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 734
+    },
+    "pre": {
+      "api": [
+        {
+          "ms": 760,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 1463,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "NEXT347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":158,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":132,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ],
+        "bytes": 4702,
+        "error": "",
+        "nextMs": 699,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1524
+    }
+  },
+  "bye-new": {
+    "scenario": "bye",
+    "suite": "sessions",
+    "tags": "new",
+    "head": "8a33f0567",
+    "evidence_id": "ev_88d05b275b3721fe551f1cb7cfa5132fe329d01fdafa910db804848a33db7632",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "api": [
+        {
+          "ms": 578,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 3547,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "NEXT347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":133,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":105,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ],
+        "atStart": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project ● 高强度 · /effort\n-\n❯ 试试：“fix lint errors”\n-\n  ? for shortcuts",
+        "natural": true,
+        "afterFiles": [
+          [
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "assistant",
+            "last-prompt",
+            "cost-state"
+          ]
+        ],
+        "error": "",
+        "nextMs": 605,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant",
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": 0,
+          "closed": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3600
+    }
+  },
+  "bye-up-old": {
+    "scenario": "bye",
+    "suite": "sessions",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_357c6376b9412f8018f67ad05a4fc2fc42cafadc2590dcfcc3b9babca2c6188b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 1338,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 3632,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347",
+            "NEXT347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":22,\"stop_reason\":\"end_turn\",\"session_id\":\"1506d87c-6bb5-49ee-ac",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":26,\"stop_reason\":\"end_turn\",\"session_id\":\"1506d87c-6bb5-49ee-ac",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "api-request-route",
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "atis-latch",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "api-request-shape"
+        ],
+        "atStart": "s now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for\n▎ risky actions and prompt injection before executing, runs the ones it assesses as lower-risk,\n▎ and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes ◐ medium · /effort\n-\n❯ \n-\n  ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents",
+        "natural": true,
+        "afterFiles": [
+          [
+            "api-request-blob",
+            "api-request",
+            "assistant",
+            "attachment",
+            "last-prompt",
+            "atis-latch",
+            "api-request-route",
+            "cost-state"
+          ]
+        ],
+        "nextMs": 120,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant",
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": 0,
+          "closed": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 3643
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 675,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 3798,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "NEXT347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":166,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":125,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ],
+        "atStart": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project ● 高强度 · /effort\n-\n❯ 试试：“fix typecheck errors”\n-\n  ? for shortcuts",
+        "natural": true,
+        "afterFiles": [
+          [
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "assistant",
+            "last-prompt",
+            "cost-state"
+          ]
+        ],
+        "nextMs": 685,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant",
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": 0,
+          "closed": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3865
+    }
+  },
+  "damage-new": {
+    "scenario": "damage",
+    "suite": "sessions",
+    "tags": "new",
+    "head": "8a33f0567",
+    "evidence_id": "ev_a753408d7027b9ffe78ce50447a34edc6330b9dca47f8a6249c248179ac83b38",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "api": [
+        {
+          "ms": 581,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 1314,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "NEXT347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":135,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":102,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ],
+        "error": "",
+        "nextMs": 732,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant",
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1491
+    }
+  },
+  "damage-up-old": {
+    "scenario": "damage",
+    "suite": "sessions",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_b03d73c55f26655ea6a7e0a27254b9fc281b92f5cf64f8403c1155ce138d9b67",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 394,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 562,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347",
+            "NEXT347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":12,\"stop_reason\":\"end_turn\",\"session_id\":\"eb2bb704-8b5a-4e9d-92",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":18,\"stop_reason\":\"end_turn\",\"session_id\":\"eb2bb704-8b5a-4e9d-92",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "api-request-route",
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "atis-latch",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "api-request-shape"
+        ],
+        "nextMs": 157,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant",
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 709
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 714,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 1539,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "NEXT347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":173,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":111,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ],
+        "nextMs": 811,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant",
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1725
+    }
+  },
+  "directory-new": {
+    "scenario": "directory",
+    "suite": "sessions",
+    "tags": "new",
+    "head": "8a33f0567",
+    "evidence_id": "ev_39ee7515b11e6458f8ef00115bb31c8c6d2ea36e24576043e3784f0859045b6b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "api": [
+        {
+          "ms": 579,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 1180,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "NEXT347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":133,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "Warning: Moss could not read the previous conversation (EACCES). Starting a new session. Check the permissions of your session directory.\n",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":107,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ],
+        "error": "Warning: Moss could not read the previous conversation (EACCES). Starting a new session. Check the permissions of your session directory.\n",
+        "nextMs": 599,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1233
+    }
+  },
+  "directory-up-pre": {
+    "scenario": "directory",
+    "suite": "sessions",
+    "tags": "up,pre",
+    "head": "8a33f0567",
+    "evidence_id": "ev_ab633a14d7b59543dbe416937637ba7505bcce9310b7ff501fa12051243af5c0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 393,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 516,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "NEXT347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":10,\"stop_reason\":\"end_turn\",\"session_id\":\"004a7150-2bf6-4285-8e",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "les in it. If another user owns them, set CLAUDE_CONFIG_DIR to a folder that only this user can open. To run without saving and without this warning, use --no-session-persistence.\n",
+        "first": "{\"duration_api_ms\":5,\"stop_reason\":\"end_turn\",\"session_id\":\"96f0f025-cdc2-443b-9b6",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "api-request-route",
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "atis-latch",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "api-request-shape"
+        ],
+        "error": "Warning: Claude Code couldn't save this session's transcript under <fixture>/cfg (permission denied, EACCES). If you resume this session, some or all of this conversation may be missing. Check that this system user can write to that folder and the folders and files in it. If another user owns them, set CLAUDE_CONFIG_DIR to a folder that only this user can open. To run without saving and without this warning, use --no-session-persistence.\n",
+        "nextMs": 115,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 525
+    },
+    "pre": {
+      "api": [
+        {
+          "ms": 623,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 1266,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "NEXT347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":148,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":123,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ],
+        "error": "",
+        "nextMs": 640,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1321
+    }
+  },
+  "edit-new": {
+    "scenario": "edit",
+    "suite": "sessions",
+    "tags": "new",
+    "head": "8a33f0567",
+    "evidence_id": "ev_617876b0d4eb23247906880a3b4014e6d6ebab1ff4ace8cd2dd89e8e028a9669",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "api": [
+        {
+          "ms": 586,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 630,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "READ347"
+          ],
+          "replies": [
+            [
+              false,
+              "\"1\\tREAD347\\n2\\t\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide anal"
+            ]
+          ]
+        },
+        {
+          "ms": 1204,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "NEXT347",
+            "READ347"
+          ],
+          "replies": [
+            [
+              false,
+              "\"1\\tREAD347\\n2\\t\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide anal"
+            ]
+          ]
+        },
+        {
+          "ms": 1247,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "NEXT347",
+            "READ347",
+            "AFTER347"
+          ],
+          "replies": [
+            [
+              false,
+              "\"1\\tREAD347\\n2\\t\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide anal"
+            ],
+            [
+              false,
+              "\"The file <fixture>/project/memo.txt has been updated successfully.\""
+            ]
+          ]
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":157,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":124,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "user",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ],
+        "error": "",
+        "nextMs": 616,
+        "file": "AFTER347\n",
+        "history": [
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1261
+    }
+  },
+  "edit-up-old": {
+    "scenario": "edit",
+    "suite": "sessions",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_802d70dc87d1640715611dff1264ade716d441b573aa793b9d7600ef7fea3764",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 1343,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 1393,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347",
+            "READ347"
+          ],
+          "replies": [
+            [
+              false,
+              "\"1\\tREAD347\\n2\\t\""
+            ]
+          ]
+        },
+        {
+          "ms": 1559,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347",
+            "NEXT347",
+            "READ347"
+          ],
+          "replies": [
+            [
+              false,
+              "\"1\\tREAD347\\n2\\t\""
+            ]
+          ]
+        },
+        {
+          "ms": 1588,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347",
+            "NEXT347",
+            "READ347",
+            "AFTER347"
+          ],
+          "replies": [
+            [
+              false,
+              "\"1\\tREAD347\\n2\\t\""
+            ],
+            [
+              false,
+              "\"The file <fixture>/project/memo.txt has been updated successfully. (file state is current in your context — no need to Read it back)\""
+            ]
+          ]
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":43,\"stop_reason\":\"end_turn\",\"session_id\":\"cdd51fda-44e2-4148-8c",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":53,\"stop_reason\":\"end_turn\",\"session_id\":\"cdd51fda-44e2-4148-8c",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "api-request-route",
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "atis-latch",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "api-request-shape"
+        ],
+        "nextMs": 191,
+        "file": "AFTER347\n",
+        "history": [
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 1601
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 651,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 701,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "READ347"
+          ],
+          "replies": [
+            [
+              false,
+              "\"1\\tREAD347\\n2\\t\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide anal"
+            ]
+          ]
+        },
+        {
+          "ms": 1320,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "NEXT347",
+            "READ347"
+          ],
+          "replies": [
+            [
+              false,
+              "\"1\\tREAD347\\n2\\t\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide anal"
+            ]
+          ]
+        },
+        {
+          "ms": 1366,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "NEXT347",
+            "READ347",
+            "AFTER347"
+          ],
+          "replies": [
+            [
+              false,
+              "\"1\\tREAD347\\n2\\t\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide anal"
+            ],
+            [
+              false,
+              "\"The file <fixture>/project/memo.txt has been updated successfully.\""
+            ]
+          ]
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":167,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":140,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "user",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ],
+        "nextMs": 667,
+        "file": "AFTER347\n",
+        "history": [
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1383
+    }
+  },
+  "fallback-new": {
+    "scenario": "fallback",
+    "suite": "sessions",
+    "tags": "new",
+    "head": "8a33f0567",
+    "evidence_id": "ev_7643326346f09d1c381bcc2a8696b22a444307e716eaf2349b87163fb4fe6367",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "api": [
+        {
+          "ms": 576,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "OLD347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 1174,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 1774,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "NEXT347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":108,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "Warning: Moss could not read the previous conversation (EACCES). Starting a new session. Check the permissions of your session directory.\n",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":105,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ],
+        "bytes": 4702,
+        "error": "Warning: Moss could not read the previous conversation (EACCES). Starting a new session. Check the permissions of your session directory.\n",
+        "nextMs": 598,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1827
+    }
+  },
+  "fallback-up-pre": {
+    "scenario": "fallback",
+    "suite": "sessions",
+    "tags": "up,pre",
+    "head": "8a33f0567",
+    "evidence_id": "ev_ebec18f5462f7b3323755090e1ba8dedee8d2ee1accff31f1b3176fedc34a679",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 463,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "OLD347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 599,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 759,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "NEXT347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":7,\"stop_reason\":\"end_turn\",\"session_id\":\"302bfa3c-4f6a-4ea2-86e",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "les in it. If another user owns them, set CLAUDE_CONFIG_DIR to a folder that only this user can open. To run without saving and without this warning, use --no-session-persistence.\n",
+        "first": "{\"duration_api_ms\":7,\"stop_reason\":\"end_turn\",\"session_id\":\"302bfa3c-4f6a-4ea2-86e",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "api-request-route",
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "atis-latch",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "api-request-shape"
+        ],
+        "bytes": 216336,
+        "error": "Warning: Claude Code couldn't save this session's transcript under <fixture>/cfg (permission denied, EACCES). If you resume this session, some or all of this conversation may be missing. Check that this system user can write to that folder and the folders and files in it. If another user owns them, set CLAUDE_CONFIG_DIR to a folder that only this user can open. To run without saving and without this warning, use --no-session-persistence.\n",
+        "nextMs": 158,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 771
+    },
+    "pre": {
+      "api": [
+        {
+          "ms": 636,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "OLD347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 1282,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 1932,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "NEXT347",
+            "OLD347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":121,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":113,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ],
+        "bytes": 4702,
+        "error": "",
+        "nextMs": 651,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1990
+    }
+  },
+  "kill-up-old": {
+    "scenario": "kill",
+    "suite": "sessions",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_a62e9810129d7590b00d39819631eac4cebc338650fca0adb0894c25d39e6f12",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 385,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 507,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347",
+            "KILL347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 1109,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347",
+            "NEXT347",
+            "KILL347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":11,\"stop_reason\":\"end_turn\",\"session_id\":\"f98edbfc-f801-43ec-8f",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":16,\"stop_reason\":\"end_turn\",\"session_id\":\"f98edbfc-f801-43ec-8f",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "api-request-route",
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "atis-latch",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "api-request-shape"
+        ],
+        "started": true,
+        "savedAfterKill": true,
+        "killed": "SIGKILL",
+        "nextMs": 119,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": null,
+          "signal": "SIGKILL",
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 1118
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 778,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 1566,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "KILL347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 2720,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "NEXT347",
+            "KILL347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":216,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":119,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ],
+        "started": true,
+        "savedAfterKill": true,
+        "killed": "SIGKILL",
+        "nextMs": 718,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": null,
+          "signal": "SIGKILL",
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2781
+    }
+  },
+  "manyRules-up-old": {
+    "scenario": "manyRules",
+    "suite": "sessions",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_bad3dcd45eb3b9659507bc58a2c005a8f7d1eb8a27170cd0610b83ccfb30184f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 439,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 617,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347",
+            "NEXT347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":9,\"stop_reason\":\"end_turn\",\"session_id\":\"fbf5e09a-d96c-49a9-b0c",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":40,\"stop_reason\":\"end_turn\",\"session_id\":\"fbf5e09a-d96c-49a9-b0",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "api-request-route",
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "atis-latch",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "api-request-shape"
+        ],
+        "nextMs": 197,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant",
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 657
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 675,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 1397,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "NEXT347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":145,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":116,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ],
+        "nextMs": 721,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant",
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1456
+    }
+  },
+  "model-up-old": {
+    "scenario": "model",
+    "suite": "sessions",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_ee9c1b5c0cb30f2f35e6e9933651d3db4d661ffb2c72eb45c0f859fbcd51a058",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 401,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 539,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "NEXT347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":10,\"stop_reason\":\"end_turn\",\"session_id\":\"72337900-af9c-4fe1-b5",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":15,\"stop_reason\":\"end_turn\",\"session_id\":\"72337900-af9c-4fe1-b5",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "api-request-route",
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "atis-latch",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment"
+        ],
+        "nextMs": 131,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant",
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 550
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 675,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 1358,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "NEXT347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":145,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "next": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":133,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ],
+        "nextMs": 694,
+        "file": "READ347\n",
+        "history": [
+          "user",
+          "assistant",
+          "user",
+          "assistant"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1427
+    }
+  },
+  "named-up-old": {
+    "scenario": "named",
+    "suite": "sessions",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_6aa2e66f617e70ebdc45d36c9132ab86556e5a1743d3dbf998d0a9109802dde5",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 453,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":11,\"stop_reason\":\"end_turn\",\"session_id\":\"88a25f28-478e-4cdc-af",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "api-request-route",
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "atis-latch",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "api-request-shape"
+        ],
+        "atStart": "-\n  Resume session\n  ⌕ می‌روم👨‍💻347\n  No sessions match \"می‌روم👨‍💻347\".\n  ctrl+a to show all projects · esc to clear",
+        "menu": "-\n  Resume session\n  ⌕ می‌روم👨‍💻347/rewind project\n  No sessions match \"می‌روم👨‍💻347/rewind\".\n  ctrl+a to show all projects · ctrl+b to only show current branch · esc to close",
+        "arrow": "-\n  Resume session\n  ⌕ می‌روم👨‍💻347/rewind project\n  No sessions match \"می‌روم👨‍💻347/rewind\".\n  ctrl+a to show all projects · ctrl+b to only show current branch · esc to close",
+        "afterFiles": [
+          [
+            "api-request",
+            "assistant",
+            "attachment",
+            "last-prompt",
+            "atis-latch",
+            "api-request-route",
+            "cost-state",
+            "custom-title"
+          ]
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 1,
+          "signal": 0,
+          "closed": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 9720
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 763,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 4111,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "AFTER347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 4174,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "AFTER347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":198,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ],
+        "atStart": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347-1 ● 高强度 · /effort\n-\n❯ 试试：“write a test for <filepath>”\n-\n  ? for shortcuts",
+        "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347-1\n-\n Rewind\n Restore the code and/or conversation to the point before…\n   FIRST347\n   ⚠ No code restore\n ❯ (current)\n Enter to continue · Esc to exit",
+        "arrow": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347-1\n-\n Rewind\n Restore the code and/or conversation to the point before…\n ❯ FIRST347\n   ⚠ No code restore\n   (current)\n Enter to continue · Esc to exit",
+        "afterFiles": [
+          [
+            "custom-title",
+            "file-history-snapshot",
+            "user",
+            "assistant",
+            "last-prompt",
+            "custom-title",
+            "gateway-model",
+            "mode"
+          ]
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 4873
+    }
+  },
+  "nested-up-old": {
+    "scenario": "nested",
+    "suite": "sessions",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_58aaeea0e823c7489da2f481ee5181832a584b903333eff13cd5c79b9b6c68eb",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 386,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":10,\"stop_reason\":\"end_turn\",\"session_id\":\"5bb6707d-f318-4fd5-b7",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "api-request-route",
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "atis-latch",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "api-request-shape"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 400
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 660,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":144,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 718
+    }
+  },
+  "overlay-up-old": {
+    "scenario": "overlay",
+    "suite": "sessions",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_9ce743f6c09f4b70be5d6a8c9784fdcacefcbcec4a6531b44d25ddf5ce409ea6",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 389,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 3003,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347",
+            "AFTER347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":10,\"stop_reason\":\"end_turn\",\"session_id\":\"9c5f4544-4b33-459b-af",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "api-request-route",
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "atis-latch",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "api-request-shape"
+        ],
+        "atStart": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ FIRST347\n⏺ ACK347-1 ◐ medium · /effort\n-\n❯ \n-\n  ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents",
+        "menu": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ FIRST347\n⏺ ACK347-1\n─\n  Rewind\n  Restore the code and/or conversation to the point before… FIRST347 ⚠ No code restore\n  ❯ (current)\n  ↑/↓ to navigate · enter to continue · esc to cancel",
+        "arrow": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ FIRST347\n⏺ ACK347-1\n─\n  Rewind\n  Restore the code and/or conversation to the point before…\n  ❯ FIRST347 ⚠ No code restore (current)\n  ↑/↓ to navigate · enter to continue · esc to cancel",
+        "afterFiles": [
+          [
+            "last-prompt",
+            "custom-title",
+            "mode",
+            "permission-mode",
+            "atis-latch",
+            "api-request-route",
+            "cost-state",
+            "cost-state"
+          ]
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 3852
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 698,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 3885,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "AFTER347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 3939,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "AFTER347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":162,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ],
+        "atStart": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347-1 ● 高强度 · /effort\n-\n❯ 试试：“refactor <filepath>”\n-\n  ? for shortcuts",
+        "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347-1\n-\n Rewind\n Restore the code and/or conversation to the point before…\n   FIRST347\n   ⚠ No code restore\n ❯ (current)\n Enter to continue · Esc to exit",
+        "arrow": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347-1\n-\n Rewind\n Restore the code and/or conversation to the point before…\n ❯ FIRST347\n   ⚠ No code restore\n   (current)\n Enter to continue · Esc to exit",
+        "afterFiles": [
+          [
+            "custom-title",
+            "file-history-snapshot",
+            "user",
+            "assistant",
+            "last-prompt",
+            "custom-title",
+            "gateway-model",
+            "mode"
+          ]
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 4662
+    }
+  },
+  "resumeCmd-up-old": {
+    "scenario": "resumeCmd",
+    "suite": "sessions",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_0c88f5e88ea7026e08ea05bf5d61806bf37f27803f6973ccadb92246323de7f9",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 375,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 3047,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "AFTER347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":9,\"stop_reason\":\"end_turn\",\"session_id\":\"2e9c0d8d-fef8-484b-b70",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "api-request-route",
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "atis-latch",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "api-request-shape"
+        ],
+        "atStart": "s now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for\n▎ risky actions and prompt injection before executing, runs the ones it assesses as lower-risk,\n▎ and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes ◐ medium · /effort\n-\n❯ \n-\n  ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents",
+        "menu": "g\n ▝▝   ▝▝   <fixture>/project\n▎ Auto mode is now Claude Code's default permission mode.\n▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for\n▎ risky actions and prompt injection before executing, runs the ones it assesses as lower-risk,\n▎ and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n❯ /resume می‌روم👨‍💻347\n  ⎿  Session می‌روم👨‍💻347 was not found.\n-\n❯ \n-\n  ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents",
+        "afterFiles": [
+          [
+            "api-request",
+            "assistant",
+            "attachment",
+            "last-prompt",
+            "atis-latch",
+            "api-request-route",
+            "cost-state",
+            "custom-title"
+          ],
+          [
+            "system",
+            "last-prompt",
+            "mode",
+            "permission-mode",
+            "atis-latch",
+            "api-request-route",
+            "cost-state",
+            "cost-state"
+          ]
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 4066
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 592,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 3845,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "AFTER347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 3896,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "AFTER347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":138,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ],
+        "atStart": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project ● 高强度 · /effort\n-\n❯ 试试：“fix typecheck errors”\n-\n  ? for shortcuts",
+        "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347-1 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "afterFiles": [
+          [
+            "custom-title",
+            "file-history-snapshot",
+            "user",
+            "assistant",
+            "last-prompt",
+            "custom-title",
+            "gateway-model",
+            "mode"
+          ]
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 4778
+    }
+  },
+  "stats-up-old": {
+    "scenario": "stats",
+    "suite": "sessions",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_aaa9a0bb0911fae53fe5f131a6b27babf5e62f06cd8893ff0d84836452c9629e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 369,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 2386,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347",
+            "AFTER347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":9,\"stop_reason\":\"end_turn\",\"session_id\":\"8874e7a0-7b16-4c86-966",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "api-request-route",
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "atis-latch",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "api-request-shape"
+        ],
+        "atStart": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ FIRST347\n⏺ ACK347-1 ◐ medium · /effort\n-\n❯ \n-\n  ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents",
+        "opened": true,
+        "timing": 692,
+        "page": "········█ ··················································· Less ░ ▒ ▓ █ More\n  All time · Last 7 days · Last 30 days\n  Favorite model: Opus 5.5 Total tokens: 109\n  Sessions: 1 Longest session: 0s\n  Active days: 1/1 Longest streak: 1 day\n  Most active day: Jan 1 Current streak: 1 day\n  Input 101 · Output 8 · Cache read 0 · Cache write 0\n  ↓ to navigate · ←/→ to switch · esc to close",
+        "alive": true,
+        "afterFiles": [
+          [
+            "system",
+            "last-prompt",
+            "mode",
+            "permission-mode",
+            "atis-latch",
+            "api-request-route",
+            "cost-state",
+            "cost-state"
+          ]
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 3357
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 595,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 3320,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "AFTER347"
+          ],
+          "replies": []
+        },
+        {
+          "ms": 3370,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347",
+            "AFTER347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":134,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ],
+        "atStart": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ FIRST347\n⏺ ACK347-1 ● 高强度 · /effort\n-\n❯ 试试：“fix lint errors”\n-\n  ? for shortcuts",
+        "opened": true,
+        "timing": 692,
+        "page": "··············································· ··················································· Less ░ ▒ ▓ █ More\n   All time · Last 7 days · Last 30 days\n   Favorite model: Sonnet 4.6 Total tokens: 109\n   Sessions: 1 Longest session: 0s\n   Active days: 1/1 Longest streak: 1 day\n   Most active day: Jan 1 Current streak: 0 days Esc to cancel · r to cycle dates · ctrl+s to copy",
+        "alive": true,
+        "afterFiles": [
+          [
+            "last-prompt",
+            "cost-state",
+            "file-history-snapshot",
+            "user",
+            "assistant",
+            "last-prompt",
+            "gateway-model",
+            "mode"
+          ]
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 4215
+    }
+  },
+  "titleOff-up-old": {
+    "scenario": "titleOff",
+    "suite": "sessions",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_262f6b1545e80868e64d2c5706a2f4ae0ef69fd1935f9c82de55517087e7c4c0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 407,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":11,\"stop_reason\":\"end_turn\",\"session_id\":\"b3a1c9ae-625d-4f8e-a7",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "api-request-route",
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "atis-latch",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "api-request-shape"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 425
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 621,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":143,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 678
+    }
+  },
+  "trafficOff-up-old": {
+    "scenario": "trafficOff",
+    "suite": "sessions",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_93b204919bf446c6d05230172c3cf518a32713304d9a71d6b2d762b13c9f5df8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "ms": 372,
+          "model": "claude-opus-5-5",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"duration_api_ms\":9,\"stop_reason\":\"end_turn\",\"session_id\":\"d6a8d262-a2ba-42be-a0e",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "api-request-route",
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "atis-latch",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "api-request-shape"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 386
+    },
+    "old": {
+      "api": [
+        {
+          "ms": 705,
+          "model": "claude-sonnet-4-6",
+          "inputs": [
+            "FIRST347"
+          ],
+          "replies": []
+        }
+      ],
+      "seed": {
+        "code": 0,
+        "err": "",
+        "first": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":185,\"duration_",
+        "ack": true,
+        "expired": false
+      },
+      "stats": {
+        "seedSaved": true,
+        "seedLines": [
+          "queue-operation",
+          "queue-operation",
+          "user",
+          "attachment",
+          "assistant",
+          "last-prompt",
+          "cost-state"
+        ]
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 771
+    }
+  }
+}

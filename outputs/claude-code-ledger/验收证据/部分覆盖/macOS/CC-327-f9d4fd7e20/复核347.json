@@ -1,0 +1,180 @@
+{
+  "batch": 347,
+  "row": 7524,
+  "item": "CC-327-f9d4fd7e20",
+  "group": "终端输入与记录搜索",
+  "origin": [
+    {
+      "version": "2.1.327",
+      "line": 2302,
+      "text": "Fixed the \"+N lines\" count being too high for command output with links or colors, and the transcript's `?` help hiding how to exit in a short window"
+    }
+  ],
+  "previousStatus": "已发现差异",
+  "status": "部分覆盖",
+  "summary": "已补全屏记录页的 ? 帮助和窄窗口退出键。彩色链接的折叠行数仍需单验。",
+  "detail": "34×7 仅留退出键，85×12 展开四行，? 再按关闭，q 退出，重新进入还原，搜索时 ? 作为查询。打印 20 行带颜色和 URL 的文本，两边都把命令合并为单条摘要，未显示 +N。",
+  "prior": [],
+  "commits": [
+    "92d06ce2b"
+  ],
+  "regression": [
+    {
+      "hash": "92d06ce2b",
+      "subject": "fix: keep transcript exit shortcuts visible in short terminals",
+      "files": [
+        "src/components/transcriptHelp.test.ts",
+        "src/components/transcriptHelp.ts",
+        "src/screens/REPL.tsx"
+      ],
+      "tests": [
+        {
+          "file": "src/components/transcriptHelp.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 2,
+          "fail": 0,
+          "skip": 0,
+          "expect": 7
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "key": "small-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_8f9785eec3c950409dc28b624c33c0104fd9150016ea6cbd04a3724e27bb9f2d",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "help-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_cb2f1e8c5595e49e5e1381c849afb6d5ed93262b1386140c47a8a9289440e6bc",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "small-up-final",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_2b5b0963d3b30d8ac7be7e0b7359473ecf428671c62d6fabd50a88aa01bcbce3",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "final": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "help-up-final",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_489242cab61c81ebfb21d12557febf994b1668ecec797b0e61635ac42bb36516",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "final": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "color-up-check",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_03145626f26211f0a2d5ea9ee3beafd8f27f4deeeab6503d673847643b88f67c",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "check": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

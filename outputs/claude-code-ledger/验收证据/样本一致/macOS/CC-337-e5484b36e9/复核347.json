@@ -1,0 +1,117 @@
+{
+  "batch": 347,
+  "row": 9116,
+  "item": "CC-337-e5484b36e9",
+  "group": "终端输入与记录搜索",
+  "origin": [
+    {
+      "version": "2.1.337",
+      "line": 565,
+      "text": "Fixed a crash when giving up a search in the transcript view (`ctrl+o`) that began deep in a long message"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "样本一致",
+  "summary": "从长回答内部定位命中后搜索不存在的词并取消，两端都能返回，再发消息成功。",
+  "detail": "Ctrl+O 在 180 行回复内定位第 33 行，搜索 absent347 并按 Esc。复查保留原查询和返回后的下一次请求。仅判该样本，搜索循环修复另计 B7516。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "search-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_ea61a441e7bcf1967424710b1b087268cdb28610c4a3dd7fd4f961ae553073ba",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "search-new1-new2-new3",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_6aa97e9ac22d6fe1c243c4a4a2745306b98b110e517d0ae3223ab449dc25d004",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new1": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "new2": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "new3": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "many-new1-new2-new3",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_2c438b44f5cc2e908d53fdc380b39fcdc74852cd8b3c7548b455de6a9f56e50b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new1": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "new2": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "new3": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

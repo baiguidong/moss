@@ -1,0 +1,991 @@
+{
+  "desktop-array-new": {
+    "name": "array",
+    "tag": "new",
+    "rpc": [
+      "initialize",
+      "tools/list",
+      "initialize",
+      "tools/list",
+      "tools/call"
+    ],
+    "calls": [
+      {
+        "name": "probe347",
+        "args": {
+          "items": [
+            3,
+            4
+          ],
+          "info": {
+            "n": 3
+          },
+          "label": "[1]"
+        }
+      }
+    ],
+    "log": [
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [],
+        "notice": false,
+        "rawError": false,
+        "results": []
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [
+          "mcp__fixture347__probe347"
+        ],
+        "notice": false,
+        "rawError": false,
+        "results": [
+          "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp__fixture347__probe347\\\"],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":3}\\nActivated tools: mcp__fixture347__probe347. Their schemas will be available in the next model turn.\""
+        ]
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [
+          "mcp__fixture347__probe347"
+        ],
+        "notice": false,
+        "rawError": false,
+        "results": [
+          "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp__fixture347__probe347\\\"],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":3}\\nActivated tools: mcp__fixture347__probe347. Their schemas will be available in the next model turn.\"",
+          "[{\"type\":\"text\",\"text\":\"tool347\"}]"
+        ]
+      }
+    ],
+    "build": "c85e6614c1958497dc275706c140976648930807692de24367c14867396116c4",
+    "visible": true,
+    "closed": true,
+    "received": true
+  },
+  "desktop-array-old": {
+    "name": "array",
+    "tag": "old",
+    "rpc": [
+      "initialize",
+      "tools/list",
+      "initialize",
+      "tools/list",
+      "tools/call"
+    ],
+    "calls": [
+      {
+        "name": "probe347",
+        "args": {
+          "items": "[3,4]",
+          "info": "{\"n\":3}",
+          "label": "[1]"
+        }
+      }
+    ],
+    "log": [
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [],
+        "notice": false,
+        "rawError": false,
+        "results": []
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [
+          "mcp__fixture347__probe347"
+        ],
+        "notice": false,
+        "rawError": false,
+        "results": [
+          "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp__fixture347__probe347\\\"],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":3}\\nActivated tools: mcp__fixture347__probe347. Their schemas will be available in the next model turn.\""
+        ]
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [
+          "mcp__fixture347__probe347"
+        ],
+        "notice": false,
+        "rawError": false,
+        "results": [
+          "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp__fixture347__probe347\\\"],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":3}\\nActivated tools: mcp__fixture347__probe347. Their schemas will be available in the next model turn.\"",
+          "[{\"type\":\"text\",\"text\":\"tool347\"}]"
+        ]
+      }
+    ],
+    "build": "b865407d67490476af1a704908c84bf26c53713e51192a647ebbba61abe96976",
+    "visible": true,
+    "closed": true,
+    "received": true
+  },
+  "desktop-array-render": {
+    "name": "array",
+    "tag": "render",
+    "rpc": [
+      "initialize",
+      "tools/list",
+      "initialize",
+      "tools/list",
+      "tools/call"
+    ],
+    "calls": [
+      {
+        "name": "probe347",
+        "args": {
+          "items": [
+            3,
+            4
+          ],
+          "info": {
+            "n": 3
+          },
+          "label": "[1]"
+        }
+      }
+    ],
+    "log": [
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [],
+        "notice": false,
+        "rawError": false,
+        "results": []
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [
+          "mcp__fixture347__probe347"
+        ],
+        "notice": false,
+        "rawError": false,
+        "results": [
+          "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp__fixture347__probe347\\\"],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":3}\\nActivated tools: mcp__fixture347__probe347. Their schemas will be available in the next model turn.\""
+        ]
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [
+          "mcp__fixture347__probe347"
+        ],
+        "notice": false,
+        "rawError": false,
+        "results": [
+          "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp__fixture347__probe347\\\"],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":3}\\nActivated tools: mcp__fixture347__probe347. Their schemas will be available in the next model turn.\"",
+          "[{\"type\":\"text\",\"text\":\"tool347\"}]"
+        ]
+      }
+    ],
+    "build": "373524432e1f2dfb19ef7e23885d9c5e9f8c31daf227ca048ae7800b87d938db",
+    "visible": true,
+    "closed": true,
+    "received": true
+  },
+  "desktop-compactBoth-new": {
+    "name": "compactBoth",
+    "tag": "new",
+    "rpc": [
+      "initialize",
+      "tools/list"
+    ],
+    "calls": [],
+    "log": [
+      {
+        "summary": false,
+        "compacting": false,
+        "relevant": true,
+        "len": 2002,
+        "full": false,
+        "part": false,
+        "end": false
+      },
+      {
+        "summary": false,
+        "compacting": false,
+        "relevant": true,
+        "len": 3829,
+        "full": false,
+        "part": false,
+        "end": false
+      },
+      {
+        "summary": false,
+        "compacting": false,
+        "relevant": true,
+        "len": 5631,
+        "full": false,
+        "part": false,
+        "end": false
+      },
+      {
+        "summary": false,
+        "compacting": false,
+        "relevant": true,
+        "len": 7433,
+        "full": false,
+        "part": false,
+        "end": false
+      },
+      {
+        "summary": false,
+        "compacting": false,
+        "relevant": true,
+        "len": 9235,
+        "full": false,
+        "part": false,
+        "end": false
+      },
+      {
+        "summary": true,
+        "compacting": true,
+        "relevant": true,
+        "len": 14241,
+        "full": false,
+        "part": false,
+        "end": false,
+        "attempt": 1
+      },
+      {
+        "summary": true,
+        "compacting": true,
+        "relevant": false,
+        "len": 5516,
+        "full": false,
+        "part": false,
+        "end": false,
+        "attempt": 2
+      },
+      {
+        "summary": true,
+        "compacting": true,
+        "relevant": false,
+        "len": 5803,
+        "full": false,
+        "part": true,
+        "end": false,
+        "attempt": 3
+      },
+      {
+        "summary": false,
+        "compacting": false,
+        "relevant": true,
+        "len": 3053,
+        "full": true,
+        "part": false,
+        "end": true
+      }
+    ],
+    "build": "d78e20102deea9fb3d4ac6cb8f4594adbd3d7404d64973e415182c108bcff5ca",
+    "visible": true,
+    "closed": true,
+    "received": true,
+    "before": [
+      {
+        "sub": false,
+        "fork": false,
+        "bytes": 18084,
+        "boundary": false,
+        "full": false
+      }
+    ],
+    "mid": "",
+    "after": [
+      {
+        "sub": false,
+        "fork": false,
+        "bytes": 28742,
+        "boundary": true,
+        "full": true
+      }
+    ],
+    "continued": true,
+    "boundary": 1
+  },
+  "desktop-compactBoth-pre": {
+    "name": "compactBoth",
+    "tag": "pre",
+    "rpc": [
+      "initialize",
+      "tools/list"
+    ],
+    "calls": [],
+    "log": [
+      {
+        "summary": false,
+        "compacting": false,
+        "relevant": true,
+        "len": 2002,
+        "full": false,
+        "part": false,
+        "end": false
+      },
+      {
+        "summary": false,
+        "compacting": false,
+        "relevant": true,
+        "len": 3829,
+        "full": false,
+        "part": false,
+        "end": false
+      },
+      {
+        "summary": false,
+        "compacting": false,
+        "relevant": true,
+        "len": 5631,
+        "full": false,
+        "part": false,
+        "end": false
+      },
+      {
+        "summary": false,
+        "compacting": false,
+        "relevant": true,
+        "len": 7433,
+        "full": false,
+        "part": false,
+        "end": false
+      },
+      {
+        "summary": false,
+        "compacting": false,
+        "relevant": true,
+        "len": 9235,
+        "full": false,
+        "part": false,
+        "end": false
+      },
+      {
+        "summary": true,
+        "compacting": true,
+        "relevant": true,
+        "len": 14241,
+        "full": false,
+        "part": false,
+        "end": false,
+        "attempt": 1
+      },
+      {
+        "summary": true,
+        "compacting": true,
+        "relevant": true,
+        "len": 13926,
+        "full": false,
+        "part": false,
+        "end": false,
+        "attempt": 2
+      },
+      {
+        "summary": false,
+        "compacting": false,
+        "relevant": true,
+        "len": 10061,
+        "full": false,
+        "part": false,
+        "end": true
+      }
+    ],
+    "build": "991ab4fb1dfbbe80c81a765a8f8a5bd8f86878904e705d132d73be804bec8712",
+    "visible": true,
+    "closed": true,
+    "received": true,
+    "before": [
+      {
+        "sub": false,
+        "fork": false,
+        "bytes": 18084,
+        "boundary": false,
+        "full": false
+      }
+    ],
+    "mid": "'s response exceeded the 20000 output token maximum. To configure this behavior, set the CLAUDE_CODE_MAX_OUTPUT_TOKENS environment variable.",
+    "after": [
+      {
+        "sub": false,
+        "fork": false,
+        "bytes": 20100,
+        "boundary": false,
+        "full": false
+      },
+      {
+        "sub": true,
+        "fork": true,
+        "bytes": 23908,
+        "boundary": false,
+        "full": false
+      }
+    ],
+    "continued": true,
+    "boundary": 0
+  },
+  "desktop-compactBoth-side": {
+    "name": "compactBoth",
+    "tag": "side",
+    "rpc": [
+      "initialize",
+      "tools/list"
+    ],
+    "calls": [],
+    "log": [
+      {
+        "summary": false,
+        "compacting": false,
+        "relevant": true,
+        "len": 2002,
+        "full": false,
+        "part": false,
+        "end": false
+      },
+      {
+        "summary": false,
+        "compacting": false,
+        "relevant": true,
+        "len": 3829,
+        "full": false,
+        "part": false,
+        "end": false
+      },
+      {
+        "summary": false,
+        "compacting": false,
+        "relevant": true,
+        "len": 5631,
+        "full": false,
+        "part": false,
+        "end": false
+      },
+      {
+        "summary": false,
+        "compacting": false,
+        "relevant": true,
+        "len": 7433,
+        "full": false,
+        "part": false,
+        "end": false
+      },
+      {
+        "summary": false,
+        "compacting": false,
+        "relevant": true,
+        "len": 9235,
+        "full": false,
+        "part": false,
+        "end": false
+      },
+      {
+        "summary": true,
+        "compacting": true,
+        "relevant": true,
+        "len": 14241,
+        "full": false,
+        "part": false,
+        "end": false,
+        "attempt": 1
+      },
+      {
+        "summary": true,
+        "compacting": true,
+        "relevant": true,
+        "len": 13926,
+        "full": false,
+        "part": false,
+        "end": false,
+        "attempt": 2
+      },
+      {
+        "summary": false,
+        "compacting": false,
+        "relevant": true,
+        "len": 10061,
+        "full": false,
+        "part": false,
+        "end": true
+      }
+    ],
+    "build": "b217b84ed067c5c7243e93a10fe6da4f738dcdc56df0ecc282c3d11df79a6f36",
+    "visible": true,
+    "closed": true,
+    "received": true,
+    "before": [
+      {
+        "sub": false,
+        "fork": false,
+        "bytes": 18084,
+        "boundary": false,
+        "full": false
+      }
+    ],
+    "mid": "'s response exceeded the 20000 output token maximum. To configure this behavior, set the CLAUDE_CODE_MAX_OUTPUT_TOKENS environment variable.",
+    "after": [
+      {
+        "sub": false,
+        "fork": false,
+        "bytes": 20100,
+        "boundary": false,
+        "full": false
+      }
+    ],
+    "continued": true,
+    "boundary": 0
+  },
+  "desktop-gitSlow-new": {
+    "name": "gitSlow",
+    "tag": "new",
+    "rpc": [
+      "initialize",
+      "tools/list"
+    ],
+    "calls": [],
+    "log": [
+      {
+        "at": 1798768753795,
+        "snapshot": false,
+        "unavailable": false
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [],
+        "notice": false,
+        "rawError": false,
+        "results": []
+      },
+      {
+        "at": 1798768754483,
+        "snapshot": false,
+        "unavailable": false
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [],
+        "notice": false,
+        "rawError": false,
+        "results": []
+      }
+    ],
+    "build": "d86ec915287ac1a4810993bf49a0f1e596323db4aaed780e0c373ebd0e25e86f",
+    "visible": true,
+    "closed": true,
+    "received": true,
+    "secondMs": 249,
+    "second": true,
+    "git": []
+  },
+  "desktop-gitSlow-pre": {
+    "name": "gitSlow",
+    "tag": "pre",
+    "rpc": [
+      "initialize",
+      "tools/list"
+    ],
+    "calls": [],
+    "log": [
+      {
+        "at": 1798768642591,
+        "snapshot": false,
+        "unavailable": false
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [],
+        "notice": false,
+        "rawError": false,
+        "results": []
+      },
+      {
+        "at": 1798768643457,
+        "snapshot": false,
+        "unavailable": false
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [],
+        "notice": false,
+        "rawError": false,
+        "results": []
+      }
+    ],
+    "build": "bbdd07abebe2808be8ff408bcec171f739d83b1ddc4bd2c7201328e6701e2823",
+    "visible": true,
+    "closed": true,
+    "received": true,
+    "secondMs": 268,
+    "second": true,
+    "git": []
+  },
+  "desktop-hooks-new": {
+    "name": "hooks",
+    "tag": "new",
+    "rpc": [
+      "initialize",
+      "tools/list"
+    ],
+    "calls": [],
+    "log": [
+      {
+        "which": "main",
+        "ok": [],
+        "tools": [
+          "Read"
+        ]
+      },
+      {
+        "which": "prompt",
+        "ok": [],
+        "tools": [
+          "Read"
+        ]
+      },
+      {
+        "which": "main",
+        "ok": [
+          true
+        ],
+        "tools": [
+          "Read"
+        ]
+      },
+      {
+        "which": "verifier",
+        "ok": [],
+        "tools": [
+          "Read",
+          "StructuredOutput"
+        ]
+      },
+      {
+        "which": "verifier",
+        "ok": [
+          true
+        ],
+        "tools": [
+          "Read",
+          "StructuredOutput"
+        ]
+      }
+    ],
+    "build": "89746435bc88efa4d717322298e5bf45edeecfdecd3b636a7e8bc023a7d7f040",
+    "visible": true,
+    "closed": true,
+    "received": true
+  },
+  "desktop-hooks-pre": {
+    "name": "hooks",
+    "tag": "pre",
+    "rpc": [
+      "initialize",
+      "tools/list"
+    ],
+    "calls": [],
+    "log": [
+      {
+        "which": "main",
+        "ok": [],
+        "tools": [
+          "Read"
+        ]
+      },
+      {
+        "which": "prompt",
+        "ok": [],
+        "tools": [
+          "Read"
+        ]
+      },
+      {
+        "which": "main",
+        "ok": [
+          true
+        ],
+        "tools": [
+          "Read"
+        ]
+      },
+      {
+        "which": "verifier",
+        "ok": [],
+        "tools": [
+          "Read",
+          "StructuredOutput"
+        ]
+      },
+      {
+        "which": "prompt",
+        "ok": [],
+        "tools": [
+          "Read",
+          "StructuredOutput"
+        ]
+      },
+      {
+        "which": "verifier",
+        "ok": [
+          true
+        ],
+        "tools": [
+          "Read",
+          "StructuredOutput"
+        ]
+      }
+    ],
+    "build": "2be10edf438408f5820a10c05c63f469b40b16099650795754e0e80c1dc37b42",
+    "visible": true,
+    "closed": true,
+    "received": true
+  },
+  "desktop-listEmpty-new": {
+    "name": "listEmpty",
+    "tag": "new",
+    "rpc": [
+      "initialize",
+      "tools/list"
+    ],
+    "calls": [],
+    "log": [
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [],
+        "notice": false,
+        "rawError": false,
+        "results": []
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [],
+        "notice": false,
+        "rawError": false,
+        "results": [
+          "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":2}\\nNo matching deferred tools found.\""
+        ]
+      }
+    ],
+    "build": "0501b74128a326db37dc1d666db18c5a0be6ec48707effffd6006a4a22f2078e",
+    "visible": true,
+    "closed": true,
+    "received": true
+  },
+  "desktop-listFail-new": {
+    "name": "listFail",
+    "tag": "new",
+    "rpc": [
+      "initialize",
+      "tools/list",
+      "tools/list",
+      "tools/list",
+      "tools/list"
+    ],
+    "calls": [],
+    "log": [
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [],
+        "notice": true,
+        "rawError": false,
+        "results": []
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [],
+        "notice": true,
+        "rawError": false,
+        "results": [
+          "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":2,\\\"failed_mcp_tool_lists\\\":[\\\"fixture347\\\"]}\\nNo matching deferred tools found. These MCP servers are connected, but their tools failed to load. The tools are temporarily unavailable. Do not assume the servers have no tools. Server names: [\\\"fixture347\\\"]\""
+        ]
+      }
+    ],
+    "build": "0501b74128a326db37dc1d666db18c5a0be6ec48707effffd6006a4a22f2078e",
+    "visible": true,
+    "closed": true,
+    "received": true
+  },
+  "desktop-listGood-new": {
+    "name": "listGood",
+    "tag": "new",
+    "rpc": [
+      "initialize",
+      "tools/list"
+    ],
+    "calls": [],
+    "log": [
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [],
+        "notice": false,
+        "rawError": false,
+        "results": []
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [
+          "mcp__fixture347__probe347"
+        ],
+        "notice": false,
+        "rawError": false,
+        "results": [
+          "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp__fixture347__probe347\\\"],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":3}\\nActivated tools: mcp__fixture347__probe347. Their schemas will be available in the next model turn.\""
+        ]
+      }
+    ],
+    "build": "0501b74128a326db37dc1d666db18c5a0be6ec48707effffd6006a4a22f2078e",
+    "visible": true,
+    "closed": true,
+    "received": true
+  },
+  "desktop-picture-new": {
+    "name": "picture",
+    "tag": "new",
+    "rpc": [
+      "initialize",
+      "tools/list",
+      "initialize",
+      "tools/list"
+    ],
+    "calls": [],
+    "log": [
+      {
+        "images": 1,
+        "resumed": false
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [],
+        "notice": false,
+        "rawError": false,
+        "results": []
+      },
+      {
+        "images": 1,
+        "resumed": true
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [],
+        "notice": false,
+        "rawError": false,
+        "results": []
+      }
+    ],
+    "build": "2be10edf438408f5820a10c05c63f469b40b16099650795754e0e80c1dc37b42",
+    "visible": true,
+    "closed": true,
+    "received": true,
+    "firstClosed": true,
+    "removed": true,
+    "stored": [
+      {
+        "image": true
+      }
+    ],
+    "second": true
+  },
+  "desktop-picture-pre": {
+    "name": "picture",
+    "tag": "pre",
+    "rpc": [
+      "initialize",
+      "tools/list",
+      "initialize",
+      "tools/list"
+    ],
+    "calls": [],
+    "log": [
+      {
+        "images": 1,
+        "resumed": false
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [],
+        "notice": false,
+        "rawError": false,
+        "results": []
+      },
+      {
+        "images": 0,
+        "resumed": true
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "search": true,
+        "probe": [],
+        "notice": false,
+        "rawError": false,
+        "results": []
+      }
+    ],
+    "build": "0998fb0a9e1a372ce16c560085aec2637e68f2dd2a787b92ef21a54101c05d14",
+    "visible": true,
+    "closed": true,
+    "received": true,
+    "firstClosed": true,
+    "removed": true,
+    "stored": [
+      {
+        "image": false
+      }
+    ],
+    "second": true
+  },
+  "desktop-review-before": {
+    "name": "review",
+    "tag": "before",
+    "rpc": [
+      "initialize",
+      "tools/list"
+    ],
+    "calls": [],
+    "log": [
+      {
+        "target": false,
+        "path": true,
+        "stop": false,
+        "hasFlag": true
+      }
+    ],
+    "build": "373524432e1f2dfb19ef7e23885d9c5e9f8c31daf227ca048ae7800b87d938db",
+    "visible": true,
+    "closed": true,
+    "received": true
+  },
+  "desktop-review-new": {
+    "name": "review",
+    "tag": "new",
+    "rpc": [
+      "initialize",
+      "tools/list"
+    ],
+    "calls": [],
+    "log": [
+      {
+        "target": true,
+        "path": false,
+        "stop": true,
+        "hasFlag": true
+      }
+    ],
+    "build": "96744750fa4edb01876ec1ec23f10ebb6f0e750992311c891497c9523c0318bd",
+    "visible": true,
+    "closed": true,
+    "received": true
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "batch": 347,
+  "row": 9293,
+  "item": "CC-340-2c919b9300",
+  "group": "MCP 连接与工具发现",
+  "origin": [
+    {
+      "version": "2.1.340",
+      "line": 308,
+      "text": "Fixed MCP tools staying unavailable after a slow reply from a remote server, calls hanging after a bad reply, and results with many images being cut short"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "延迟 4.4 秒、24 张图片、损坏 JSON 及无回复断流均能结束，24 张图全部进入模型。",
+  "detail": "无 GET 服务的错误响应不会重复执行工具。官方对损坏 JSON 重新握手，Moss 当次返回结果未知，未单验更慢的目录发现恢复。",
+  "prior": [
+    "511273987"
+  ],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "late-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-mcp.json",
+      "evidence_id": "ev_0cbf5e47be55b95805845a82bc9c68ec6da4b0e130336e97dbf31a4d84af6ed1",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "images-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-mcp.json",
+      "evidence_id": "ev_8552b4724c9eb6bbb1b2447408230670c74c03f4687fbca0da70f3c644867d73",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "bad-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-mcp.json",
+      "evidence_id": "ev_3b748b3db531c5fc297d8dd8b00f9b43e6fc975a601275b7726d6ee1af11489b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "emptySse-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-mcp.json",
+      "evidence_id": "ev_bd04f62f76e3f10746c288a2445722fc305b161a4587c8dab65dabdfcbf46081",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "disconnect-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-mcp.json",
+      "evidence_id": "ev_d03760a060d891945e706a5d2003b3dd85cc896271abf39bd7e5e3fa84a1dd67",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

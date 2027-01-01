@@ -1,0 +1,170 @@
+{
+  "batch": 347,
+  "row": 80,
+  "item": "CC-89-b7389f9e2c",
+  "group": "会话恢复与历史",
+  "origin": [
+    {
+      "version": "2.1.89",
+      "line": 10770,
+      "text": "Fixed `/stats` undercounting tokens by excluding subagent usage, and losing historical data beyond 30 days when the stats cache format changes"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "样本一致",
+  "summary": "跨月旧缓存与子代理的 /stats 总令牌数符合官方样本。有旧缓存 41.6k，移除子代理 36.1k，新缓存 7.0k。",
+  "detail": "从真实父子调用生成记录并把时间移到两天前，旧版 v1 和 v2 缓存含 55 天前 34567 个令牌。父会话 3000、子代理 4000，只新增一个会话。两端均保留旧模型汇总。缓存版本、逐日保留方式和消息条数不同，未作文件格式等同判断。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "statsV1-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-stats.json",
+      "evidence_id": "ev_05a5f1c98537125ceca0de8d61f4680c8c6c5e8b3320f58b13a1fded0bf6cd7d",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "statsV2-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-stats.json",
+      "evidence_id": "ev_649ac97440bf3dfcf6b8c977ccbbcff3dabcffa2013e9325da3a88d5ffce3893",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "statsFresh-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-stats.json",
+      "evidence_id": "ev_abde32a85992c4e071623505080e29be6c95db071e0929db38d6587edd3ad7c2",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "statsNoChild-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-stats.json",
+      "evidence_id": "ev_f65576124fe445fdaa0c347e3725ad3e9afaabf90034e4024b21fc43bd5c58ed",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

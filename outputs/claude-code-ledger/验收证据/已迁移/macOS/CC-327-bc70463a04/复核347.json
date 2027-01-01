@@ -1,0 +1,196 @@
+{
+  "batch": 347,
+  "row": 7516,
+  "item": "CC-327-bc70463a04",
+  "group": "终端输入与记录搜索",
+  "origin": [
+    {
+      "version": "2.1.327",
+      "line": 2294,
+      "text": "Fixed n and N in transcript search skipping matches"
+    }
+  ],
+  "previousStatus": "已发现差异",
+  "status": "已迁移",
+  "summary": "修复同一回复的首尾循环和跨回复挂载时跳过匹配。单条与双条长回复各复跑三次。",
+  "detail": "每条回复 180 行有 7 处命中。旧版单条停在第 7 处，跨条会误跳到另一条消息。修复版从最后一处按 n n n N N n 都依次落在 1、2、3、2、1、2，与官方相同。确认取消后能再次发送。",
+  "prior": [],
+  "commits": [
+    "d54c44ec4",
+    "910b24e37"
+  ],
+  "regression": [
+    {
+      "hash": "d54c44ec4",
+      "subject": "fix: wrap transcript search within a single matching message",
+      "files": [
+        "src/components/VirtualMessageList.tsx",
+        "src/utils/transcriptSearch.test.ts",
+        "src/utils/transcriptSearch.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/utils/transcriptSearch.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 2,
+          "fail": 0,
+          "skip": 0,
+          "expect": 8
+        }
+      ]
+    },
+    {
+      "hash": "910b24e37",
+      "subject": "fix: wait for deferred transcript rows before skipping matches",
+      "files": [
+        "src/components/VirtualMessageList.tsx"
+      ],
+      "tests": []
+    }
+  ],
+  "references": [
+    {
+      "key": "search-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_ea61a441e7bcf1967424710b1b087268cdb28610c4a3dd7fd4f961ae553073ba",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "search-new1-new2-new3",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_6aa97e9ac22d6fe1c243c4a4a2745306b98b110e517d0ae3223ab449dc25d004",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new1": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "new2": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "new3": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "many-up-final",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_2da8fb45d110e4379da6c33321c670a96b5fde4aaf068d006e9a09ef36090475",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "final": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "many-debug",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_492ae7f3686915473f029ead6b8e43ed53a4aebdc844e407c4874de0c24322b5",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "debug": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "many-new1-new2-new3",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_2c438b44f5cc2e908d53fdc380b39fcdc74852cd8b3c7548b455de6a9f56e50b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new1": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "new2": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "new3": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

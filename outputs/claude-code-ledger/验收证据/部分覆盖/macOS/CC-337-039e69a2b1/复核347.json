@@ -1,0 +1,76 @@
+{
+  "batch": 347,
+  "row": 9058,
+  "item": "CC-337-039e69a2b1",
+  "group": "代理与工作树",
+  "origin": [
+    {
+      "version": "2.1.337",
+      "line": 507,
+      "text": "Fixed worktree sessions and subagents refusing commands that name a path or branch such as `tests/eval` or `x/source`"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "隔离工作树子代理 Bash 已打印 tests/eval 和 x/source，父会话仍在原目录。",
+  "detail": "路径作为普通参数，使用 for 循环及 source /dev/null。没有改动分支，也未验证实际切换同名分支。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "work-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-workers.json",
+      "evidence_id": "ev_9f5885d51bc815504e60106e4f7c75fabe84e26fbb81d289b524ab0b58e522d7",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "slowgit-up-direct",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-workers.json",
+      "evidence_id": "ev_0405992da484feaa81c4b8c2ad5030d06f3269f4398fb118f3763a062c76d159",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "direct": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

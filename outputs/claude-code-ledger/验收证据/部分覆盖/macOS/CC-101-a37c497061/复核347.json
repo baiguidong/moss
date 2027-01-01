@@ -1,0 +1,116 @@
+{
+  "batch": 347,
+  "row": 296,
+  "item": "CC-101-a37c497061",
+  "group": "长连接与内存",
+  "origin": [
+    {
+      "version": "2.1.101",
+      "line": 10520,
+      "text": "Fixed a memory leak where long sessions retained dozens of historical copies of the message list in the virtual scroller"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "部分覆盖",
+  "summary": "36 轮每轮 82 行，9 次打开记录、翻页并搜索。Moss 末次显示 2952 个匹配，未见空屏。",
+  "detail": "强制 GC 取十轮堆与外部内存采样。无重试和有重试组的堆均随会话增长。未拆分正常保存的消息和渲染缓存，不能凭 RSS 排除历史列表副本。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "scrollClean-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-scroll.json",
+      "evidence_id": "ev_53f0474f17d36ec045d4297f7463308ef031854d66bc66255dc203655e78f3a0",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "scrollRetry-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-scroll.json",
+      "evidence_id": "ev_f43bef1174830ee686b40fcb6a3c6efa9e99db8e86a77085f46cbd49e559b842",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "scrollClean-gc",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-scroll.json",
+      "evidence_id": "ev_7c6af4862f669852cabe728f6d1fba30363fcd3aa7c3b22d9e75f64fbb9835a4",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "gc": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "scrollRetry-gc",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-scroll.json",
+      "evidence_id": "ev_c14efa8e06873168806508a7cb86b3d34d97e36dc80430bb8123f2235a74f35e",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "gc": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

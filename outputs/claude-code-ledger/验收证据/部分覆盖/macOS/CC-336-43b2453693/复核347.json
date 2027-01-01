@@ -1,0 +1,103 @@
+{
+  "batch": 347,
+  "row": 8931,
+  "item": "CC-336-43b2453693",
+  "group": "会话恢复与历史",
+  "origin": [
+    {
+      "version": "2.1.336",
+      "line": 678,
+      "text": "Fixed one-shot `claude -p` runs started inside a Desktop, cloud or Remote Control session waiting on a background status request before finishing"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "分别模拟桌面、云和 Remote Control 入口，六个一次性子进程均在一秒内返回。未观察到后台状态请求。",
+  "detail": "只注入入口变量和本地基址，对状态、会话、心跳和事件路径设置挂起。两端都访问消息端点，Moss 另访问模型列表，未命中状态请求。需要专用远程服务才能判断退出等待。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "entryDesktop-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-concurrency.json",
+      "evidence_id": "ev_d07d35917da839ef0ded14661c39675e57cb6ce1529461f641444e7790ee3d87",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "entryCloud-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-concurrency.json",
+      "evidence_id": "ev_14da58ccbdb4ca6b1fce4fb248638e9bc98c4972cb3361f8afdb31d47701837a",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "entryRemote-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-concurrency.json",
+      "evidence_id": "ev_0ad79ea22b51301524b1e87ebe4dbeaf9b359fbc7590038ef8cd75f4ec4a7051",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

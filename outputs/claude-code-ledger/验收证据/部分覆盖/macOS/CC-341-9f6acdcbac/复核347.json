@@ -1,0 +1,81 @@
+{
+  "batch": 347,
+  "row": 9340,
+  "item": "CC-341-9f6acdcbac",
+  "group": "远程连接与授权",
+  "origin": [
+    {
+      "version": "2.1.341",
+      "line": 202,
+      "text": "Fixed remote MCP servers asking you to sign in again after several sessions used them at once, and your answer to a server's question sometimes being lost"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "四个本地到期刷新共兑换一次。三个同时提前遭拒的 HTTP 会话发出三次兑换，均获响应。",
+  "detail": "内存存储与模拟授权端点允许三次兑换。未验证轮换后立即作废的服务。独立表单样本确认单次应答，尚未与多个远程会话争用期间的应答合测。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "auth-401",
+      "method": "内存存储与模拟 HTTP",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/专项实测.json"
+    },
+    {
+      "key": "auth-local",
+      "method": "内存存储与模拟 HTTP",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/专项实测.json"
+    },
+    {
+      "key": "test-auth",
+      "method": "Bun test",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/模块回归.json",
+      "pass": 10,
+      "skip": 0,
+      "fail": 0,
+      "expect": 38
+    },
+    {
+      "key": "formValid-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_54f16d5c661129ab989207dc89dfa198d3751339b9c1be26eaa2785b2d736a78",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "formDate-fixed",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_0fca5d4c26e3f36923341d4a973f7cce210a4bf13245eeb0ce52b57c991001f3",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "fixed": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

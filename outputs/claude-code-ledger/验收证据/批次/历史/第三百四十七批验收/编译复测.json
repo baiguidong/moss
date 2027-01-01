@@ -1,0 +1,542 @@
+{
+  "phase": "ES2022 及 SDK 类型复测",
+  "platform": "macOS arm64",
+  "basis": "0236d1d24",
+  "source": "2a97c8912",
+  "productEnd": "8f2f738d2",
+  "typecheck": {
+    "ts": "5.9.3",
+    "root": "TS2688，缺少 bun-types。对照时两版均临时载入 bun-types 1.3.10 和 ui 的 @types/react 19.2.14。",
+    "baseline": 3768,
+    "after": 3768,
+    "addedByFileAndCode": 0,
+    "removedByFileAndCode": 0
+  },
+  "REA": 18,
+  "CDP": 2,
+  "results": {
+    "onlyImage": {
+      "row": 605,
+      "suite": "pictures",
+      "head": "8f2f738d2",
+      "evidence_id": "ev_5983941a99d8573d32184f945069c9f8b763774f01ae4ebaa0802839b28bc91c",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "menu": "\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n \n [Image #1] \n No code changes \n \n ❯ (current) \n \n \n Enter to continue · Esc to exit"
+    },
+    "imageFirst": {
+      "row": 605,
+      "suite": "pictures",
+      "head": "8f2f738d2",
+      "evidence_id": "ev_ca3f36b320c93e7c8405f3602dfcc30a9b08fecfd3ed6a55479a720c2256f407",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "menu": "\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n \n [Image #1] QUEUE347 \n No code changes \n \n ❯ (current) \n \n \n Enter to continue · Esc to exit"
+    },
+    "imagePrompt": {
+      "row": 605,
+      "suite": "pictures",
+      "head": "8f2f738d2",
+      "evidence_id": "ev_748dc9eb27bb05383827b803346328629c280b6b1018e94b34969ba212eeaa66",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "menu": "\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n \n QUEUE347 [Image #1] \n No code changes \n \n ❯ (current) \n \n \n Enter to continue · Esc to exit"
+    },
+    "twoImages": {
+      "row": 605,
+      "suite": "pictures",
+      "head": "8f2f738d2",
+      "evidence_id": "ev_f9079946a40ba3b798575e593093c7d338ae1773d7bb48f35169588111f1a8c1",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "menu": "\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n \n [Image #1] [Image #2] \n No code changes \n \n ❯ (current) \n \n \n Enter to continue · Esc to exit"
+    },
+    "plainPrompt": {
+      "row": 605,
+      "suite": "pictures",
+      "head": "8f2f738d2",
+      "evidence_id": "ev_2f1eba1e452828401e7f2a2ebdb03384d3b963ed94c4f9b5ce1b63fc2427e3ec",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "menu": "\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n \n QUEUE347 \n No code changes \n \n ❯ (current) \n \n \n Enter to continue · Esc to exit"
+    },
+    "help": {
+      "row": 7524,
+      "suite": "terminal",
+      "head": "8f2f738d2",
+      "evidence_id": "ev_c84d98c5eaf6808b72b8726a708c3d9280113556bb66a79d5bdfd41b0424f2ec",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "help": "176 filler\n  line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  q/ctrl+o to exit                g/G to go to top/bottom   v to open in editor\n  ? to close                      / to search\n  ↑/↓/j/k to scroll               n/N to cycle matches\n  ctrl+u/d to move half a page    ctrl+b/f to move a page",
+      "closed": "ler\n  line180 filler\n  ACK347-1\n-\n  Showing detailed transcript · ctrl+o to toggle · ? for shortcuts",
+      "query": "ACK347-1\n-\n  /?                                                                      no matches"
+    },
+    "small": {
+      "row": 7524,
+      "suite": "terminal",
+      "head": "8f2f738d2",
+      "evidence_id": "ev_46705e294241417a1a2ca5968ae12069c57041c4d8bb9a952a30c5a5e64f5c51",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "help": "line177 filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  q/ctrl+o to exit",
+      "closed": "filler\n  line178 filler\n  line179 filler\n  line180 filler\n  ACK347-1\n-\n  q to exit · ? for shortcuts",
+      "query": "line178 filler\n  line179 filler\n  line180 filler\n-\n  /?                   no matches"
+    },
+    "listFail": {
+      "row": 7773,
+      "suite": "mcp",
+      "head": "8f2f738d2",
+      "evidence_id": "ev_e2796f69ca4cafbfa30fdcba916fc789827c992319b58782c1a6707678a9cc64",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "received": true,
+      "calls": 0,
+      "requests": 2,
+      "notice": true,
+      "rpc": [
+        "initialize",
+        "notifications/initialized",
+        "GET",
+        "tools/list",
+        "tools/list",
+        "tools/list",
+        "tools/list"
+      ]
+    },
+    "listEmpty": {
+      "row": 7773,
+      "suite": "mcp",
+      "head": "8f2f738d2",
+      "evidence_id": "ev_f41f58a7bc916d59f3ac55a74c26557fa13b95cbba9e3fbb7e84b71c2222129c",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "received": true,
+      "calls": 0,
+      "requests": 2,
+      "notice": false,
+      "rpc": [
+        "initialize",
+        "notifications/initialized",
+        "GET",
+        "tools/list"
+      ]
+    },
+    "listGood": {
+      "row": 7773,
+      "suite": "mcp",
+      "head": "8f2f738d2",
+      "evidence_id": "ev_1288d87e42c599eefafc8dd676cf969b7afac6ca215e7d91c8e66d4c5ead9ca0",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "received": true,
+      "calls": 0,
+      "requests": 2,
+      "notice": false,
+      "rpc": [
+        "initialize",
+        "notifications/initialized",
+        "GET",
+        "tools/list"
+      ]
+    },
+    "desktop-listFail": {
+      "row": 7773,
+      "name": "listFail",
+      "tag": "typed",
+      "rpc": [
+        "initialize",
+        "tools/list",
+        "tools/list",
+        "tools/list",
+        "tools/list"
+      ],
+      "calls": [],
+      "log": [
+        {
+          "model": "claude-sonnet-4-6",
+          "search": true,
+          "probe": [],
+          "notice": true,
+          "rawError": false,
+          "results": []
+        },
+        {
+          "model": "claude-sonnet-4-6",
+          "search": true,
+          "probe": [],
+          "notice": true,
+          "rawError": false,
+          "results": [
+            "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":2,\\\"failed_mcp_tool_lists\\\":[\\\"fixture347\\\"]}\\nNo matching deferred tools found. These MCP servers are connected, but their tools failed to load. The tools are temporarily unavailable. Do not assume the servers have no tools. Server names: [\\\"fixture347\\\"]\""
+          ]
+        }
+      ],
+      "build": "28290900c3ee9a405ae9b2c8af239e10a8b44e7b3be047b92eaa7a9e298f687b",
+      "visible": true,
+      "closed": true,
+      "received": true
+    },
+    "wide": {
+      "row": 8618,
+      "suite": "forms",
+      "head": "8f2f738d2",
+      "evidence_id": "ev_c87b25eeb344201db1a4ea8438aabaa792d032b2f9f4e6f3ec746da6c0763236",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "lines": [
+        "  ⎿  a   : First347",
+        "     项目: Wide347",
+        "     ガ  : Kana347",
+        "     more: Last347"
+      ],
+      "afterResize": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ ASK347 \n⏺ fixture347 - probe347 (MCP)\n ⎿  a : First347\n 项目: Wide347\n ガ : Kana347\n more: Last347\n 11:24 AM claude-sonnet-4-6\n⏺ ASK-ACK347\n-\n Showing detailed transcript · ctrl+o to toggle · ? for shortcuts",
+      "followUp": true
+    },
+    "blocks": {
+      "row": 8618,
+      "suite": "forms",
+      "head": "8f2f738d2",
+      "evidence_id": "ev_f9f992dc2069611130284a6eb9cf1700445669b14e1b3b4f696fdc43a3519dcb",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "lines": [],
+      "afterResize": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ ASK347 \n⏺ fixture347 - probe347 (MCP)\n ⎿  BLOCK347\n ⎿  [Image]\n 11:24 AM claude-sonnet-4-6\n⏺ ASK-ACK347\n-\n Showing detailed transcript · ctrl+o to toggle · ? for shortcuts",
+      "followUp": true
+    },
+    "desktop-array": {
+      "row": 8618,
+      "name": "array",
+      "tag": "typed",
+      "rpc": [
+        "initialize",
+        "tools/list",
+        "initialize",
+        "tools/list",
+        "tools/call"
+      ],
+      "calls": [
+        {
+          "name": "probe347",
+          "args": {
+            "items": [
+              3,
+              4
+            ],
+            "info": {
+              "n": 3
+            },
+            "label": "[1]"
+          }
+        }
+      ],
+      "log": [
+        {
+          "model": "claude-sonnet-4-6",
+          "search": true,
+          "probe": [],
+          "notice": false,
+          "rawError": false,
+          "results": []
+        },
+        {
+          "model": "claude-sonnet-4-6",
+          "search": true,
+          "probe": [
+            "mcp__fixture347__probe347"
+          ],
+          "notice": false,
+          "rawError": false,
+          "results": [
+            "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp__fixture347__probe347\\\"],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":3}\\nActivated tools: mcp__fixture347__probe347. Their schemas will be available in the next model turn.\""
+          ]
+        },
+        {
+          "model": "claude-sonnet-4-6",
+          "search": true,
+          "probe": [
+            "mcp__fixture347__probe347"
+          ],
+          "notice": false,
+          "rawError": false,
+          "results": [
+            "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp__fixture347__probe347\\\"],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":3}\\nActivated tools: mcp__fixture347__probe347. Their schemas will be available in the next model turn.\"",
+            "[{\"type\":\"text\",\"text\":\"tool347\"}]"
+          ]
+        }
+      ],
+      "build": "28290900c3ee9a405ae9b2c8af239e10a8b44e7b3be047b92eaa7a9e298f687b",
+      "visible": true,
+      "closed": true,
+      "received": true
+    },
+    "permitC": {
+      "row": 9184,
+      "suite": "interact",
+      "head": "8f2f738d2",
+      "evidence_id": "ev_824ede5eae48168644b590bbec657b033bc46df414ab8565ba2d48f9bd95ba2f",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "wrote": false,
+      "exited": false,
+      "hint": "Ctrl+C again to cancel"
+    },
+    "permitD": {
+      "row": 9184,
+      "suite": "interact",
+      "head": "8f2f738d2",
+      "evidence_id": "ev_d3b442f7fc1e6c5c48fde3d6b2127e7cf5f88a64866d55ba80285f09c367edcb",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "wrote": false,
+      "exited": false,
+      "hint": "Ctrl+D again to cancel"
+    },
+    "permitYes": {
+      "row": 9184,
+      "suite": "interact",
+      "head": "8f2f738d2",
+      "evidence_id": "ev_1ec7399768d319a52f0b88f11e0b218934a6514ab0e93e858e6cccee68bf153a",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "wrote": true,
+      "exited": false
+    },
+    "permitEsc": {
+      "row": 9184,
+      "suite": "interact",
+      "head": "8f2f738d2",
+      "evidence_id": "ev_2dcfbf35b55476dd2db6ae29b7c20064c3507329654355d782c66e576abefcbb",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "wrote": false,
+      "exited": false
+    },
+    "formC": {
+      "row": 9184,
+      "suite": "forms",
+      "head": "8f2f738d2",
+      "evidence_id": "ev_f22c3174dd15d285da919d129584b95fea2a04af9a4a13153d7d9cecc29b7d63",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "actions": [
+        "cancel"
+      ]
+    },
+    "formD": {
+      "row": 9184,
+      "suite": "forms",
+      "head": "8f2f738d2",
+      "evidence_id": "ev_a7d59fff6fff688fe7ae1bc1c999e6f8a133cac4cd2a642c0374077901dad523",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "actions": [
+        "cancel"
+      ]
+    }
+  }
+}

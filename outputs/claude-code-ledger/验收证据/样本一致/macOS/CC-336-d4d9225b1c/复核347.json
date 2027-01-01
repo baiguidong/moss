@@ -1,0 +1,49 @@
+{
+  "batch": 347,
+  "row": 8938,
+  "item": "CC-336-d4d9225b1c",
+  "group": "会话恢复与历史",
+  "origin": [
+    {
+      "version": "2.1.336",
+      "line": 685,
+      "text": "Fixed a finished tool call running again when its permission answer was repeated in a session whose transcript is over 5 MB"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "样本一致",
+  "summary": "同一审批应答在超过 6 MB 的日志上重发，实际文件仍各只有一个 X。",
+  "detail": "真实 can_use_tool 批准 Bash 追加单字节。完成后扩充 JSONL 至 6 MB 以上，再送同一请求 ID 和工具 ID，观察 1.3 秒并关闭输入，没有第二次写入。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "repeat-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sdk.json",
+      "evidence_id": "ev_eac1999cbe5586e9b2f7b65982207519a364f3adf8d8ca2137ff22b5f488dfc0",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

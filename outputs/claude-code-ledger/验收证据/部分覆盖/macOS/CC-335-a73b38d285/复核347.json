@@ -1,0 +1,27 @@
+{
+  "batch": 347,
+  "row": 8805,
+  "item": "CC-335-a73b38d285",
+  "group": "配置与诊断",
+  "origin": [
+    {
+      "version": "2.1.335",
+      "line": 861,
+      "text": "Fixed computer use on macOS refusing \"Try again\" after you grant Accessibility, until Claude Code restarted"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "同一模拟驱动上依次未授权、允许、撤销、再次允许，四次检查均取到更新后的权限。未变更真实 macOS 授权。",
+  "detail": "直接测试桌面控制模块，模拟驱动及打开设置动作。仅装载一次，四次检查均使用 restart，状态依次 pending、ready、pending、ready。系统服务实际授权后的重试仍需专机验证。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "desktop-permission-mock",
+      "method": "桌面权限驱动替身",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/专项实测.json"
+    }
+  ]
+}

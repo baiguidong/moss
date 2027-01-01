@@ -1,0 +1,76 @@
+{
+  "batch": 347,
+  "row": 542,
+  "item": "CC-117-170861a3f6",
+  "group": "MCP 连接与工具发现",
+  "origin": [
+    {
+      "version": "2.1.117",
+      "line": 10268,
+      "text": "Fixed SDK `reload_plugins` reconnecting all user MCP servers serially"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "已发现差异",
+  "summary": "官方 SDK reload_plugins 成功，Moss 暂无此控制入口。共同支持的 mcp_set_servers 重复提交同配置未重新握手。",
+  "detail": "给三个独立 HTTP 服务分别注入 480 ms 初始化延迟。官方重载返回命令、代理、插件与服务字段，Moss 明示不支持。两端之后的请求都可见三个工具。没有引入 Claude 插件专属运行时。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "reload-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sdk.json",
+      "evidence_id": "ev_57b84aa3b80f347a1e4ef5857eb666ee741141d5fbd5131ec7568fe777b69d2c",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "same-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sdk.json",
+      "evidence_id": "ev_8eab7fe338c463f7d02c32efb82868e145e3b41e7d0d38f8040850fc5908859b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

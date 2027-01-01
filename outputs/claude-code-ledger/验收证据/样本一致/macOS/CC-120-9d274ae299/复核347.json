@@ -1,0 +1,59 @@
+{
+  "batch": 347,
+  "row": 644,
+  "item": "CC-120-9d274ae299",
+  "group": "终端输入与记录搜索",
+  "origin": [
+    {
+      "version": "2.1.120",
+      "line": 10142,
+      "text": "Fixed `/rewind` and other interactive overlays not responding to keyboard input after launching with `claude --resume`"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "样本一致",
+  "summary": "--resume 恢复真实会话后，/rewind 菜单方向键能移动，Esc 关闭后可继续发送。",
+  "detail": "两端光标均由当前行上移到 FIRST347。取消后模型同时收到 FIRST347 和 AFTER347。未执行会改变文件的回退。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "overlay-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sessions.json",
+      "evidence_id": "ev_9ce743f6c09f4b70be5d6a8c9784fdcacefcbcec4a6531b44d25ddf5ce409ea6",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

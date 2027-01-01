@@ -1,0 +1,347 @@
+{
+  "batch": 347,
+  "row": 8785,
+  "item": "CC-335-9e6080234e",
+  "group": "MCP 表单与确认",
+  "origin": [
+    {
+      "version": "2.1.335",
+      "line": 841,
+      "text": "Fixed MCP forms that couldn't be accepted after an optional text field was filled in and emptied again"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "已迁移",
+  "summary": "可选文本清空后会清除旧错误。不满足最短长度的空值省略，普通文本保留显式空串。",
+  "detail": "原版 minLength 为 3 时输入 a 后退格会被旧错误拦截。修复后与官方均发出一次 accept 和空对象。未触碰、合法值、无约束文本、必填、非空无效值对照通过，后两者均没有提交。桌面表单走独立实现。",
+  "prior": [],
+  "commits": [
+    "f5b43e149"
+  ],
+  "regression": [
+    {
+      "hash": "f5b43e149",
+      "subject": "fix: clear stale MCP validation errors when optional text is erased",
+      "files": [
+        "src/components/mcp/ElicitationDialog.test.tsx",
+        "src/components/mcp/ElicitationDialog.tsx",
+        "src/utils/mcp/elicitationValidation.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/components/mcp/ElicitationDialog.test.tsx",
+          "status": 0,
+          "signal": null,
+          "pass": 4,
+          "fail": 0,
+          "skip": 0,
+          "expect": 80
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "key": "formErase-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_8e400d3f0aec0f66b3efccf1653d1a50423891fe316684f3af3f7e1919de5ce3",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "formBlank-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_8ba32e5b7090b50e1171d2979eba2b1638e6303cb81996dbf654ee530f644363",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "formValid-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_4a5bbf281c85458d2682a1dfca5cd4ab9899c489921ceecc6f78a77aada5fc23",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "formSimple-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_b2e69ce7af03b7b62738faafa2b75761bac7b7311ab12528fb6905cd06571655",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "formRequired-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_41674ef1f04fd77913daa2af2469f2edef934f9eb37d35036b8f3ff6131cfd76",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "formInvalid-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_7c3ef7eaef98ed93823ea17324aa9008a08926f1e5a3a3ef91eb19cd660d6716",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "formErase-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_e14ed61515966fd67750a24a111649be267669aec0b86ecb7b66a600feae74c4",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "formBlank-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_9361210f12ceb8b9a6b95df13ece5e1ea5a6fe17bdeca80c18487a3d29e1168b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "formValid-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_54f16d5c661129ab989207dc89dfa198d3751339b9c1be26eaa2785b2d736a78",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "formSimple-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_c952414e2ead4f20a10c5cd9ed9cc0b81b88a75d77573478f8fb2cfd911560d3",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "formRequired-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_57fbe809ac71b1182c7316145c9c40f89c80ebf007d20f2fb9467341dee95c9e",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "formInvalid-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_b5403f61ad4c8f0b83682560d2ae8b1c2e80c67c2af518de6842080372c89d7c",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "formErase-fixed",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_a0192b6017816d20d61907e3d7cbe75819c5def555727bc61c2b80aff79867f4",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "fixed": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

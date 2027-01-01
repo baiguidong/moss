@@ -1,0 +1,76 @@
+{
+  "batch": 347,
+  "row": 9291,
+  "item": "CC-340-fd2ceecc42",
+  "group": "网关与模型",
+  "origin": [
+    {
+      "version": "2.1.340",
+      "line": 306,
+      "text": "Fixed long waits with nothing on screen after an API error when telemetry is turned off"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "样本一致",
+  "summary": "禁用遥测后注入 429 和 529，官方首个重试提示在 63 和 62 ms 可见，Moss 在 65 和 32 ms 显示错误。",
+  "detail": "按 45 ms 间隔采样，均只重试一次且在下一次请求成功。文案不同。该时延是本机终端采样值。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "retry429-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_007bc9768898d785c001da67466471486f65b221fef7775e5b9fe0e16833b601",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "retry529-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_c64f51523554f049c61ef84db83507c9d155bd9598e20e2cebeaa10fdd5bec6b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,5235 @@
+{
+  "directRemoved-new": {
+    "scenario": "directRemoved",
+    "suite": "pictures",
+    "tags": "new",
+    "head": "92cdac2b0",
+    "evidence_id": "ev_1123c5fde6b241ab2c2679f76e90d48bbf35140f062db961d12622651d114163",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "at": 1414,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1800
+        },
+        {
+          "at": 3004,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 2296
+        },
+        {
+          "at": 3028,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 3553
+        },
+        {
+          "at": 7183,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 1,
+          "results": 0,
+          "bytes": 2426
+        }
+      ],
+      "marks": {
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯ QUEUE347 @pic347.png image \n-",
+        "busy": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 @pic347.png image \n ⎿  Read pic347.png (68 bytes)\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "whileBusy": [
+          {
+            "images": 1,
+            "queued": [
+              "user"
+            ],
+            "user": 2,
+            "attachments": 2
+          }
+        ],
+        "final": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 @pic347.png image \n ⎿  Read pic347.png (68 bytes)\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "rewind": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 @pic347.png image \n ⎿  Read pic347.png (68 bytes)\n⏺ ACK347-2\n-\n Rewind\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n \n QUEUE347 @pic347.png image \n No code changes ❯ (current) Enter to continue · Esc to exit",
+        "saved": [
+          {
+            "images": 1,
+            "queued": [
+              "user",
+              "last-prompt"
+            ],
+            "user": 2,
+            "attachments": 2
+          }
+        ],
+        "deleted": true,
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 7242
+    }
+  },
+  "directRemoved-up-pre": {
+    "scenario": "directRemoved",
+    "suite": "pictures",
+    "tags": "up,pre",
+    "head": "92cdac2b0",
+    "evidence_id": "ev_fa69be2ff80390cb5461ebbe7563ffc2ea1938ce37d8b13fb2165754bd78ac0c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "at": 1820,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 11398
+        },
+        {
+          "at": 3387,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 12010
+        },
+        {
+          "at": 7495,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 1,
+          "results": 0,
+          "bytes": 12512
+        }
+      ],
+      "marks": {
+        "typed": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Cogitated for 0s · done 10:26 AM\n ● high · /effort\n-\n❯ QUEUE347 @pic347.png image \n-\n ⏸ manual mode on",
+        "busy": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Cogitated for 0s · done 10:26 AM\n❯ QUEUE347 @pic347.png image \n ⎿  Read pic347.png (68 bytes)\n⏺ ACK347-2\n✻ Cooked for 0s · done 10:26 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "whileBusy": [
+          {
+            "images": 2,
+            "queued": [
+              "user",
+              "api-request-blob"
+            ],
+            "user": 2,
+            "attachments": 12
+          }
+        ],
+        "final": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Cogitated for 0s · done 10:26 AM\n❯ QUEUE347 @pic347.png image \n ⎿  Read pic347.png (68 bytes)\n⏺ ACK347-2\n✻ Cooked for 0s · done 10:26 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "rewind": "❯ FIRST347 \n⏺ ACK347-1\n✻ Cogitated for 0s · done 10:26 AM\n❯ QUEUE347 @pic347.png image \n ⎿  Read pic347.png (68 bytes)\n⏺ ACK347-2\n✻ Cooked for 0s · done 10:26 AM\n─\n Rewind\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n QUEUE347 @pic347.png image\n No code changes\n ❯ (current)\n ↑/↓ to navigate · enter to continue · esc to cancel",
+        "saved": [
+          {
+            "images": 2,
+            "queued": [
+              "user",
+              "api-request-blob",
+              "last-prompt"
+            ],
+            "user": 2,
+            "attachments": 12
+          }
+        ],
+        "deleted": true,
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 7604
+    },
+    "pre": {
+      "events": [
+        {
+          "at": 1614,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1800
+        },
+        {
+          "at": 3432,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 2296
+        },
+        {
+          "at": 3457,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 3553
+        },
+        {
+          "at": 7335,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 0,
+          "results": 0,
+          "bytes": 2052
+        }
+      ],
+      "marks": {
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯ QUEUE347 @pic347.png image \n-",
+        "busy": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 @pic347.png image \n ⎿  Read pic347.png (68 bytes)\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "whileBusy": [
+          {
+            "images": 0,
+            "queued": [
+              "user"
+            ],
+            "user": 2,
+            "attachments": 1
+          }
+        ],
+        "final": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 @pic347.png image \n ⎿  Read pic347.png (68 bytes)\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "rewind": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 @pic347.png image \n ⎿  Read pic347.png (68 bytes)\n⏺ ACK347-2\n-\n Rewind\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n \n QUEUE347 @pic347.png image \n No code changes ❯ (current) Enter to continue · Esc to exit",
+        "saved": [
+          {
+            "images": 0,
+            "queued": [
+              "user",
+              "last-prompt"
+            ],
+            "user": 2,
+            "attachments": 1
+          }
+        ],
+        "deleted": true,
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 7387
+    }
+  },
+  "imageFirst-new": {
+    "scenario": "imageFirst",
+    "suite": "pictures",
+    "tags": "new",
+    "head": "7d7feed72",
+    "evidence_id": "ev_e3a2f52c9e0df125dac8c98205e3d2284daa345647e6acfba2dedff1f23feff0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "at": 1360,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1800
+        },
+        {
+          "at": 3526,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 2197
+        },
+        {
+          "at": 3552,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 3454
+        },
+        {
+          "at": 7661,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 1,
+          "results": 0,
+          "bytes": 2327
+        }
+      ],
+      "marks": {
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯ [Image #1] QUEUE347 \n-",
+        "busy": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ [Image #1] QUEUE347 \n ⎿  [Image #1]\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "whileBusy": [
+          {
+            "images": 1,
+            "queued": [
+              "user"
+            ],
+            "user": 3,
+            "attachments": 1
+          }
+        ],
+        "final": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ [Image #1] QUEUE347 \n ⎿  [Image #1]\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "rewind": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ [Image #1] QUEUE347 \n ⎿  [Image #1]\n⏺ ACK347-2\n-\n Rewind\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n \n [Image #1] QUEUE347 \n No code changes ❯ (current) Enter to continue · Esc to exit",
+        "saved": [
+          {
+            "images": 1,
+            "queued": [
+              "user",
+              "last-prompt"
+            ],
+            "user": 3,
+            "attachments": 1
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 7714
+    }
+  },
+  "imageFirst-up-old": {
+    "scenario": "imageFirst",
+    "suite": "pictures",
+    "tags": "up,old",
+    "head": "7d7feed72",
+    "evidence_id": "ev_01497e744b12e595300d5c2a3247e6de0e98d49f3b80e7b51c2ec2995025f4ed",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "at": 1115,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 11398
+        },
+        {
+          "at": 3297,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 11911
+        },
+        {
+          "at": 7037,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 1,
+          "results": 0,
+          "bytes": 12413
+        }
+      ],
+      "marks": {
+        "typed": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Brewed for 0s · done 10:23 AM\n ● high · /effort\n-\n❯ [Image #1] QUEUE347 \n-\n ⏸ manual mode on",
+        "busy": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Brewed for 0s · done 10:23 AM\n❯ [Image #1] QUEUE347 \n ⎿  [Image #1]\n⏺ ACK347-2\n✻ Worked for 0s · done 10:23 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "whileBusy": [
+          {
+            "images": 2,
+            "queued": [
+              "user",
+              "api-request-blob"
+            ],
+            "user": 3,
+            "attachments": 11
+          }
+        ],
+        "final": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Brewed for 0s · done 10:23 AM\n❯ [Image #1] QUEUE347 \n ⎿  [Image #1]\n⏺ ACK347-2\n✻ Worked for 0s · done 10:23 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "rewind": "❯ FIRST347 \n⏺ ACK347-1\n✻ Brewed for 0s · done 10:23 AM\n❯ [Image #1] QUEUE347 \n ⎿  [Image #1]\n⏺ ACK347-2\n✻ Worked for 0s · done 10:23 AM\n─\n Rewind\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n [Image #1] QUEUE347\n No code changes\n ❯ (current)\n ↑/↓ to navigate · enter to continue · esc to cancel",
+        "saved": [
+          {
+            "images": 2,
+            "queued": [
+              "user",
+              "api-request-blob",
+              "last-prompt"
+            ],
+            "user": 3,
+            "attachments": 11
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 7046
+    },
+    "old": {
+      "events": [
+        {
+          "at": 1356,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1800
+        },
+        {
+          "at": 3515,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 2197
+        },
+        {
+          "at": 3537,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 3454
+        },
+        {
+          "at": 7650,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 1,
+          "results": 0,
+          "bytes": 2327
+        }
+      ],
+      "marks": {
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯ [Image #1] QUEUE347 \n-",
+        "busy": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ [Image #1] QUEUE347 \n ⎿  [Image #1]\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "whileBusy": [
+          {
+            "images": 1,
+            "queued": [
+              "user"
+            ],
+            "user": 3,
+            "attachments": 1
+          }
+        ],
+        "final": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ [Image #1] QUEUE347 \n ⎿  [Image #1]\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "rewind": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ [Image #1] QUEUE347 \n ⎿  [Image #1]\n⏺ ACK347-2\n-\n Rewind\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n \n (no prompt) \n No code changes ❯ (current) Enter to continue · Esc to exit",
+        "saved": [
+          {
+            "images": 1,
+            "queued": [
+              "user",
+              "last-prompt"
+            ],
+            "user": 3,
+            "attachments": 1
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 7702
+    }
+  },
+  "imagePrompt-new": {
+    "scenario": "imagePrompt",
+    "suite": "pictures",
+    "tags": "new",
+    "head": "7d7feed72",
+    "evidence_id": "ev_b7a5bcfb6de26262b8cdbb0b16e2229c5cc2eb9033f1e3f604de50b3d2a788bb",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "at": 1362,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1800
+        },
+        {
+          "at": 3489,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 2197
+        },
+        {
+          "at": 3511,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 3454
+        },
+        {
+          "at": 7621,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 1,
+          "results": 0,
+          "bytes": 2327
+        }
+      ],
+      "marks": {
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯ QUEUE347 [Image #1] \n-",
+        "busy": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 [Image #1] \n ⎿  [Image #1]\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "whileBusy": [
+          {
+            "images": 1,
+            "queued": [
+              "user"
+            ],
+            "user": 3,
+            "attachments": 1
+          }
+        ],
+        "final": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 [Image #1] \n ⎿  [Image #1]\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "rewind": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 [Image #1] \n ⎿  [Image #1]\n⏺ ACK347-2\n-\n Rewind\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n \n QUEUE347 [Image #1] \n No code changes ❯ (current) Enter to continue · Esc to exit",
+        "saved": [
+          {
+            "images": 1,
+            "queued": [
+              "user",
+              "last-prompt"
+            ],
+            "user": 3,
+            "attachments": 1
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 7675
+    }
+  },
+  "imagePrompt-up-old": {
+    "scenario": "imagePrompt",
+    "suite": "pictures",
+    "tags": "up,old",
+    "head": "7d7feed72",
+    "evidence_id": "ev_8be6361856c8754d30aabb68c838452346a5469fbd9e972d7ea60608e2046d6b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "at": 1107,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 11398
+        },
+        {
+          "at": 3257,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 11911
+        },
+        {
+          "at": 6983,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 1,
+          "results": 0,
+          "bytes": 12413
+        }
+      ],
+      "marks": {
+        "typed": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Worked for 0s · done 10:23 AM\n ● high · /effort\n-\n❯ QUEUE347 [Image #1] \n-\n ⏸ manual mode on",
+        "busy": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Worked for 0s · done 10:23 AM\n❯ QUEUE347 [Image #1] \n ⎿  [Image #1]\n⏺ ACK347-2\n✻ Churned for 0s · done 10:23 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "whileBusy": [
+          {
+            "images": 2,
+            "queued": [
+              "user",
+              "api-request-blob"
+            ],
+            "user": 3,
+            "attachments": 11
+          }
+        ],
+        "final": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Worked for 0s · done 10:23 AM\n❯ QUEUE347 [Image #1] \n ⎿  [Image #1]\n⏺ ACK347-2\n✻ Churned for 0s · done 10:23 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "rewind": "❯ FIRST347 \n⏺ ACK347-1\n✻ Worked for 0s · done 10:23 AM\n❯ QUEUE347 [Image #1] \n ⎿  [Image #1]\n⏺ ACK347-2\n✻ Churned for 0s · done 10:23 AM\n─\n Rewind\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n QUEUE347 [Image #1]\n No code changes\n ❯ (current)\n ↑/↓ to navigate · enter to continue · esc to cancel",
+        "saved": [
+          {
+            "images": 2,
+            "queued": [
+              "user",
+              "api-request-blob",
+              "last-prompt"
+            ],
+            "user": 3,
+            "attachments": 11
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6992
+    },
+    "old": {
+      "events": [
+        {
+          "at": 1349,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1800
+        },
+        {
+          "at": 3480,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 2197
+        },
+        {
+          "at": 3505,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 3454
+        },
+        {
+          "at": 7613,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 1,
+          "results": 0,
+          "bytes": 2327
+        }
+      ],
+      "marks": {
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯ QUEUE347 [Image #1] \n-",
+        "busy": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 [Image #1] \n ⎿  [Image #1]\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "whileBusy": [
+          {
+            "images": 1,
+            "queued": [
+              "user"
+            ],
+            "user": 3,
+            "attachments": 1
+          }
+        ],
+        "final": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 [Image #1] \n ⎿  [Image #1]\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "rewind": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 [Image #1] \n ⎿  [Image #1]\n⏺ ACK347-2\n-\n Rewind\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n \n (no prompt) \n No code changes ❯ (current) Enter to continue · Esc to exit",
+        "saved": [
+          {
+            "images": 1,
+            "queued": [
+              "user",
+              "last-prompt"
+            ],
+            "user": 3,
+            "attachments": 1
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 7666
+    }
+  },
+  "manyImages-up-old": {
+    "scenario": "manyImages",
+    "suite": "pictures",
+    "tags": "up,old",
+    "head": "7d7feed72",
+    "evidence_id": "ev_68e552c6250da1708d761221645ae38963ee0e8a58730f164f89b952074843bd",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "at": 374,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 3,
+          "results": 0,
+          "bytes": 11285
+        },
+        {
+          "at": 480,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 6,
+          "results": 0,
+          "bytes": 12491
+        },
+        {
+          "at": 616,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 9,
+          "results": 0,
+          "bytes": 13697
+        },
+        {
+          "at": 752,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 12,
+          "results": 0,
+          "bytes": 14906
+        },
+        {
+          "at": 890,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 15,
+          "results": 0,
+          "bytes": 16115
+        },
+        {
+          "at": 1025,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 18,
+          "results": 0,
+          "bytes": 17324
+        },
+        {
+          "at": 1158,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 21,
+          "results": 0,
+          "bytes": 18533
+        },
+        {
+          "at": 1294,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 24,
+          "results": 0,
+          "bytes": 19742
+        },
+        {
+          "at": 1433,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 27,
+          "results": 0,
+          "bytes": 20951
+        },
+        {
+          "at": 1567,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 30,
+          "results": 0,
+          "bytes": 22160
+        },
+        {
+          "at": 1704,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 33,
+          "results": 0,
+          "bytes": 23858
+        },
+        {
+          "at": 1838,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 36,
+          "results": 0,
+          "bytes": 25069
+        },
+        {
+          "at": 1975,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 39,
+          "results": 0,
+          "bytes": 26280
+        },
+        {
+          "at": 2111,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 42,
+          "results": 0,
+          "bytes": 27491
+        },
+        {
+          "at": 2248,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 45,
+          "results": 0,
+          "bytes": 28702
+        },
+        {
+          "at": 2387,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 48,
+          "results": 0,
+          "bytes": 29913
+        },
+        {
+          "at": 2523,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 51,
+          "results": 0,
+          "bytes": 31124
+        },
+        {
+          "at": 2659,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 54,
+          "results": 0,
+          "bytes": 32335
+        },
+        {
+          "at": 2798,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 57,
+          "results": 0,
+          "bytes": 33546
+        },
+        {
+          "at": 2932,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 60,
+          "results": 0,
+          "bytes": 34757
+        },
+        {
+          "at": 3069,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 63,
+          "results": 0,
+          "bytes": 36455
+        },
+        {
+          "at": 3206,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 66,
+          "results": 0,
+          "bytes": 37666
+        },
+        {
+          "at": 3342,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 69,
+          "results": 0,
+          "bytes": 38877
+        },
+        {
+          "at": 3479,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 72,
+          "results": 0,
+          "bytes": 40088
+        },
+        {
+          "at": 3613,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 75,
+          "results": 0,
+          "bytes": 41299
+        },
+        {
+          "at": 3756,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 78,
+          "results": 0,
+          "bytes": 42510
+        },
+        {
+          "at": 3886,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 81,
+          "results": 0,
+          "bytes": 43721
+        },
+        {
+          "at": 4022,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 84,
+          "results": 0,
+          "bytes": 44932
+        },
+        {
+          "at": 4162,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 87,
+          "results": 0,
+          "bytes": 46143
+        },
+        {
+          "at": 4293,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 90,
+          "results": 0,
+          "bytes": 47354
+        },
+        {
+          "at": 4429,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 93,
+          "results": 0,
+          "bytes": 49052
+        },
+        {
+          "at": 4566,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 96,
+          "results": 0,
+          "bytes": 50263
+        },
+        {
+          "at": 4704,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 99,
+          "results": 0,
+          "bytes": 51474
+        },
+        {
+          "at": 4850,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 81,
+          "results": 0,
+          "bytes": 49097
+        },
+        {
+          "at": 4977,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 84,
+          "results": 0,
+          "bytes": 50311
+        },
+        {
+          "at": 5111,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 87,
+          "results": 0,
+          "bytes": 51525
+        }
+      ],
+      "marks": {
+        "done": 36,
+        "error": "",
+        "saved": [
+          {
+            "images": 216,
+            "queued": [],
+            "user": 72,
+            "attachments": 48
+          }
+        ]
+      },
+      "mem": [
+        {
+          "seq": 1,
+          "rss": 174144,
+          "at": 384
+        },
+        {
+          "seq": 2,
+          "rss": 174672,
+          "at": 521
+        },
+        {
+          "seq": 3,
+          "rss": 175248,
+          "at": 658
+        },
+        {
+          "seq": 4,
+          "rss": 176048,
+          "at": 793
+        },
+        {
+          "seq": 5,
+          "rss": 176736,
+          "at": 930
+        },
+        {
+          "seq": 6,
+          "rss": 176768,
+          "at": 1065
+        },
+        {
+          "seq": 7,
+          "rss": 176848,
+          "at": 1201
+        },
+        {
+          "seq": 8,
+          "rss": 177552,
+          "at": 1338
+        },
+        {
+          "seq": 9,
+          "rss": 177600,
+          "at": 1474
+        },
+        {
+          "seq": 10,
+          "rss": 177600,
+          "at": 1609
+        },
+        {
+          "seq": 11,
+          "rss": 177872,
+          "at": 1744
+        },
+        {
+          "seq": 12,
+          "rss": 177904,
+          "at": 1880
+        },
+        {
+          "seq": 13,
+          "rss": 177936,
+          "at": 2017
+        },
+        {
+          "seq": 14,
+          "rss": 177952,
+          "at": 2153
+        },
+        {
+          "seq": 15,
+          "rss": 178000,
+          "at": 2291
+        },
+        {
+          "seq": 16,
+          "rss": 178480,
+          "at": 2428
+        },
+        {
+          "seq": 17,
+          "rss": 179024,
+          "at": 2565
+        },
+        {
+          "seq": 18,
+          "rss": 179072,
+          "at": 2701
+        },
+        {
+          "seq": 19,
+          "rss": 179072,
+          "at": 2838
+        },
+        {
+          "seq": 20,
+          "rss": 179072,
+          "at": 2973
+        },
+        {
+          "seq": 21,
+          "rss": 179088,
+          "at": 3111
+        },
+        {
+          "seq": 22,
+          "rss": 179104,
+          "at": 3247
+        },
+        {
+          "seq": 23,
+          "rss": 179344,
+          "at": 3384
+        },
+        {
+          "seq": 24,
+          "rss": 179472,
+          "at": 3519
+        },
+        {
+          "seq": 25,
+          "rss": 179472,
+          "at": 3655
+        },
+        {
+          "seq": 26,
+          "rss": 179472,
+          "at": 3792
+        },
+        {
+          "seq": 27,
+          "rss": 179856,
+          "at": 3927
+        },
+        {
+          "seq": 28,
+          "rss": 179888,
+          "at": 4063
+        },
+        {
+          "seq": 29,
+          "rss": 179936,
+          "at": 4199
+        },
+        {
+          "seq": 30,
+          "rss": 179952,
+          "at": 4334
+        },
+        {
+          "seq": 31,
+          "rss": 180128,
+          "at": 4471
+        },
+        {
+          "seq": 32,
+          "rss": 180256,
+          "at": 4608
+        },
+        {
+          "seq": 33,
+          "rss": 180256,
+          "at": 4744
+        },
+        {
+          "seq": 34,
+          "rss": 180352,
+          "at": 4880
+        },
+        {
+          "seq": 35,
+          "rss": 180544,
+          "at": 5016
+        },
+        {
+          "seq": 36,
+          "rss": 180544,
+          "at": 5153
+        }
+      ],
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5803
+    },
+    "old": {
+      "events": [
+        {
+          "at": 631,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 3,
+          "results": 0,
+          "bytes": 2314
+        },
+        {
+          "at": 811,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 6,
+          "results": 0,
+          "bytes": 2957
+        },
+        {
+          "at": 947,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 9,
+          "results": 0,
+          "bytes": 3600
+        },
+        {
+          "at": 1087,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 12,
+          "results": 0,
+          "bytes": 4243
+        },
+        {
+          "at": 1217,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 15,
+          "results": 0,
+          "bytes": 4886
+        },
+        {
+          "at": 1350,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 18,
+          "results": 0,
+          "bytes": 5529
+        },
+        {
+          "at": 1491,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 21,
+          "results": 0,
+          "bytes": 6172
+        },
+        {
+          "at": 1628,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 24,
+          "results": 0,
+          "bytes": 6815
+        },
+        {
+          "at": 1765,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 27,
+          "results": 0,
+          "bytes": 7458
+        },
+        {
+          "at": 1901,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 30,
+          "results": 0,
+          "bytes": 8101
+        },
+        {
+          "at": 2035,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 33,
+          "results": 0,
+          "bytes": 9294
+        },
+        {
+          "at": 2169,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 36,
+          "results": 0,
+          "bytes": 9939
+        },
+        {
+          "at": 2306,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 39,
+          "results": 0,
+          "bytes": 10584
+        },
+        {
+          "at": 2443,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 42,
+          "results": 0,
+          "bytes": 11229
+        },
+        {
+          "at": 2577,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 45,
+          "results": 0,
+          "bytes": 11874
+        },
+        {
+          "at": 2717,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 48,
+          "results": 0,
+          "bytes": 12519
+        },
+        {
+          "at": 2851,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 51,
+          "results": 0,
+          "bytes": 13164
+        },
+        {
+          "at": 2986,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 54,
+          "results": 0,
+          "bytes": 13809
+        },
+        {
+          "at": 3123,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 57,
+          "results": 0,
+          "bytes": 14454
+        },
+        {
+          "at": 3254,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 60,
+          "results": 0,
+          "bytes": 15099
+        },
+        {
+          "at": 3393,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 63,
+          "results": 0,
+          "bytes": 16292
+        },
+        {
+          "at": 3529,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 66,
+          "results": 0,
+          "bytes": 16937
+        },
+        {
+          "at": 3663,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 69,
+          "results": 0,
+          "bytes": 17582
+        },
+        {
+          "at": 3798,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 72,
+          "results": 0,
+          "bytes": 18227
+        },
+        {
+          "at": 3936,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 75,
+          "results": 0,
+          "bytes": 18872
+        },
+        {
+          "at": 4073,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 78,
+          "results": 0,
+          "bytes": 19517
+        },
+        {
+          "at": 4209,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 81,
+          "results": 0,
+          "bytes": 20162
+        },
+        {
+          "at": 4345,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 84,
+          "results": 0,
+          "bytes": 20807
+        },
+        {
+          "at": 4481,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 87,
+          "results": 0,
+          "bytes": 21452
+        },
+        {
+          "at": 4620,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 90,
+          "results": 0,
+          "bytes": 22097
+        },
+        {
+          "at": 4754,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 93,
+          "results": 0,
+          "bytes": 23290
+        },
+        {
+          "at": 4891,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 96,
+          "results": 0,
+          "bytes": 23935
+        },
+        {
+          "at": 5032,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 99,
+          "results": 0,
+          "bytes": 24580
+        },
+        {
+          "at": 5165,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 100,
+          "results": 0,
+          "bytes": 24883
+        },
+        {
+          "at": 5302,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 100,
+          "results": 0,
+          "bytes": 25015
+        },
+        {
+          "at": 5437,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 100,
+          "results": 0,
+          "bytes": 25147
+        }
+      ],
+      "marks": {
+        "done": 36,
+        "error": "",
+        "saved": [
+          {
+            "images": 108,
+            "queued": [],
+            "user": 36,
+            "attachments": 1
+          }
+        ]
+      },
+      "mem": [
+        {
+          "seq": 1,
+          "rss": 283936,
+          "at": 705
+        },
+        {
+          "seq": 2,
+          "rss": 284720,
+          "at": 842
+        },
+        {
+          "seq": 3,
+          "rss": 285632,
+          "at": 979
+        },
+        {
+          "seq": 4,
+          "rss": 286656,
+          "at": 1116
+        },
+        {
+          "seq": 5,
+          "rss": 287216,
+          "at": 1251
+        },
+        {
+          "seq": 6,
+          "rss": 287520,
+          "at": 1387
+        },
+        {
+          "seq": 7,
+          "rss": 287888,
+          "at": 1527
+        },
+        {
+          "seq": 8,
+          "rss": 290032,
+          "at": 1662
+        },
+        {
+          "seq": 9,
+          "rss": 292544,
+          "at": 1800
+        },
+        {
+          "seq": 10,
+          "rss": 296288,
+          "at": 1936
+        },
+        {
+          "seq": 11,
+          "rss": 296592,
+          "at": 2072
+        },
+        {
+          "seq": 12,
+          "rss": 296896,
+          "at": 2208
+        },
+        {
+          "seq": 13,
+          "rss": 297152,
+          "at": 2344
+        },
+        {
+          "seq": 14,
+          "rss": 295312,
+          "at": 2479
+        },
+        {
+          "seq": 15,
+          "rss": 295616,
+          "at": 2616
+        },
+        {
+          "seq": 16,
+          "rss": 289840,
+          "at": 2751
+        },
+        {
+          "seq": 17,
+          "rss": 290272,
+          "at": 2887
+        },
+        {
+          "seq": 18,
+          "rss": 290560,
+          "at": 3025
+        },
+        {
+          "seq": 19,
+          "rss": 290800,
+          "at": 3157
+        },
+        {
+          "seq": 20,
+          "rss": 291056,
+          "at": 3293
+        },
+        {
+          "seq": 21,
+          "rss": 291424,
+          "at": 3429
+        },
+        {
+          "seq": 22,
+          "rss": 291744,
+          "at": 3564
+        },
+        {
+          "seq": 23,
+          "rss": 293520,
+          "at": 3700
+        },
+        {
+          "seq": 24,
+          "rss": 292832,
+          "at": 3836
+        },
+        {
+          "seq": 25,
+          "rss": 287520,
+          "at": 3974
+        },
+        {
+          "seq": 26,
+          "rss": 262368,
+          "at": 4109
+        },
+        {
+          "seq": 27,
+          "rss": 247824,
+          "at": 4245
+        },
+        {
+          "seq": 28,
+          "rss": 195008,
+          "at": 4381
+        },
+        {
+          "seq": 29,
+          "rss": 194240,
+          "at": 4518
+        },
+        {
+          "seq": 30,
+          "rss": 194528,
+          "at": 4655
+        },
+        {
+          "seq": 31,
+          "rss": 194640,
+          "at": 4792
+        },
+        {
+          "seq": 32,
+          "rss": 194944,
+          "at": 4929
+        },
+        {
+          "seq": 33,
+          "rss": 195216,
+          "at": 5065
+        },
+        {
+          "seq": 34,
+          "rss": 195488,
+          "at": 5202
+        },
+        {
+          "seq": 35,
+          "rss": 197056,
+          "at": 5338
+        },
+        {
+          "seq": 36,
+          "rss": 197344,
+          "at": 5473
+        }
+      ],
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6130
+    }
+  },
+  "midStream-up-old": {
+    "scenario": "midStream",
+    "suite": "pictures",
+    "tags": "up,old",
+    "head": "7d7feed72",
+    "evidence_id": "ev_1c1d5fefe0758eff5dd7a9c5e44eca6f0f8f67c599ed4fc3532b9680b478eb25",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "at": 1530,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 10324
+        },
+        {
+          "at": 2456,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 10889
+        },
+        {
+          "at": 3209,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 1,
+          "results": 0,
+          "bytes": 11135
+        }
+      ],
+      "marks": {
+        "whileBusy": [
+          {
+            "images": 0,
+            "queued": [],
+            "user": 1,
+            "attachments": 9
+          }
+        ],
+        "done": 2,
+        "error": "",
+        "saved": [
+          {
+            "images": 2,
+            "queued": [
+              "user",
+              "api-request-blob",
+              "last-prompt"
+            ],
+            "user": 3,
+            "attachments": 11
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3218
+    },
+    "old": {
+      "events": [
+        {
+          "at": 608,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1800
+        },
+        {
+          "at": 1604,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 2100
+        },
+        {
+          "at": 2778,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 1,
+          "results": 0,
+          "bytes": 2230
+        }
+      ],
+      "marks": {
+        "whileBusy": [
+          {
+            "images": 0,
+            "queued": [],
+            "user": 1,
+            "attachments": 1
+          }
+        ],
+        "done": 2,
+        "error": "",
+        "saved": [
+          {
+            "images": 1,
+            "queued": [
+              "user",
+              "last-prompt"
+            ],
+            "user": 2,
+            "attachments": 1
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2832
+    }
+  },
+  "onlyImage-new": {
+    "scenario": "onlyImage",
+    "suite": "pictures",
+    "tags": "new",
+    "head": "7d7feed72",
+    "evidence_id": "ev_b5a12e114d2a78d3611274d1ef4d322663b8e49e31b4e7d12cc08cdcd562e48e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "at": 1891,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1800
+        },
+        {
+          "at": 3706,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 2188
+        },
+        {
+          "at": 3730,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 3445
+        },
+        {
+          "at": 7847,
+          "first": true,
+          "next": false,
+          "resume": true,
+          "images": 1,
+          "results": 0,
+          "bytes": 2318
+        }
+      ],
+      "marks": {
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯ [Image #1] \n-",
+        "busy": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ [Image #1] \n ⎿  [Image #1]\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "whileBusy": [
+          {
+            "images": 1,
+            "queued": [],
+            "user": 3,
+            "attachments": 1
+          }
+        ],
+        "final": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ [Image #1] \n ⎿  [Image #1]\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "rewind": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ [Image #1] \n ⎿  [Image #1]\n⏺ ACK347-2\n-\n Rewind\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n \n [Image #1] \n No code changes ❯ (current) Enter to continue · Esc to exit",
+        "saved": [
+          {
+            "images": 1,
+            "queued": [],
+            "user": 3,
+            "attachments": 1
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 7901
+    }
+  },
+  "onlyImage-up-old": {
+    "scenario": "onlyImage",
+    "suite": "pictures",
+    "tags": "up,old",
+    "head": "7d7feed72",
+    "evidence_id": "ev_d97e02b550fe65c90d4a43aa0ee2ea2069bd86f3aa398888d8ef5d9625505489",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "at": 1105,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 11398
+        },
+        {
+          "at": 2960,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 11902
+        },
+        {
+          "at": 6693,
+          "first": true,
+          "next": false,
+          "resume": true,
+          "images": 1,
+          "results": 0,
+          "bytes": 12404
+        }
+      ],
+      "marks": {
+        "typed": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Cooked for 0s · done 10:23 AM\n ● high · /effort\n-\n❯ [Image #1] \n-\n ⏸ manual mode on",
+        "busy": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Cooked for 0s · done 10:23 AM\n❯ [Image #1] \n ⎿  [Image #1]\n⏺ ACK347-2\n✻ Worked for 0s · done 10:23 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "whileBusy": [
+          {
+            "images": 2,
+            "queued": [],
+            "user": 3,
+            "attachments": 11
+          }
+        ],
+        "final": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Cooked for 0s · done 10:23 AM\n❯ [Image #1] \n ⎿  [Image #1]\n⏺ ACK347-2\n✻ Worked for 0s · done 10:23 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "rewind": "❯ FIRST347 \n⏺ ACK347-1\n✻ Cooked for 0s · done 10:23 AM\n❯ [Image #1] \n ⎿  [Image #1]\n⏺ ACK347-2\n✻ Worked for 0s · done 10:23 AM\n─\n Rewind\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n [Image #1]\n No code changes\n ❯ (current)\n ↑/↓ to navigate · enter to continue · esc to cancel",
+        "saved": [
+          {
+            "images": 2,
+            "queued": [],
+            "user": 3,
+            "attachments": 11
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6702
+    },
+    "old": {
+      "events": [
+        {
+          "at": 1396,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1800
+        },
+        {
+          "at": 3237,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 2188
+        },
+        {
+          "at": 3264,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 3445
+        },
+        {
+          "at": 7391,
+          "first": true,
+          "next": false,
+          "resume": true,
+          "images": 1,
+          "results": 0,
+          "bytes": 2318
+        }
+      ],
+      "marks": {
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯ [Image #1] \n-",
+        "busy": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ [Image #1] \n ⎿  [Image #1]\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "whileBusy": [
+          {
+            "images": 1,
+            "queued": [],
+            "user": 3,
+            "attachments": 1
+          }
+        ],
+        "final": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ [Image #1] \n ⎿  [Image #1]\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "rewind": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ [Image #1] \n ⎿  [Image #1]\n⏺ ACK347-2\n-\n Rewind\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n \n (no prompt) \n No code changes ❯ (current) Enter to continue · Esc to exit",
+        "saved": [
+          {
+            "images": 1,
+            "queued": [],
+            "user": 3,
+            "attachments": 1
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 7446
+    }
+  },
+  "plainPrompt-new": {
+    "scenario": "plainPrompt",
+    "suite": "pictures",
+    "tags": "new",
+    "head": "7d7feed72",
+    "evidence_id": "ev_2a06ca2e147171528e41e50a6f51a2dcccf2b63cc09f4ede63d5282e6bd889c6",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "at": 1464,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1800
+        },
+        {
+          "at": 2379,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1929
+        },
+        {
+          "at": 2408,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 3161
+        },
+        {
+          "at": 6625,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 0,
+          "results": 0,
+          "bytes": 2034
+        }
+      ],
+      "marks": {
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯ QUEUE347 \n-",
+        "busy": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 \n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "whileBusy": [
+          {
+            "images": 0,
+            "queued": [
+              "user"
+            ],
+            "user": 2,
+            "attachments": 1
+          }
+        ],
+        "final": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 \n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "rewind": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 \n⏺ ACK347-2\n-\n Rewind\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n \n QUEUE347 \n No code changes ❯ (current) Enter to continue · Esc to exit",
+        "saved": [
+          {
+            "images": 0,
+            "queued": [
+              "user",
+              "last-prompt"
+            ],
+            "user": 2,
+            "attachments": 1
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6694
+    }
+  },
+  "plainPrompt-up-old": {
+    "scenario": "plainPrompt",
+    "suite": "pictures",
+    "tags": "up,old",
+    "head": "7d7feed72",
+    "evidence_id": "ev_30339f44b664d21e4cc595cc643f48c018e5d66c4d001430bd3d76be09438f27",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "at": 1101,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 11398
+        },
+        {
+          "at": 2052,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 11643
+        },
+        {
+          "at": 5781,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 0,
+          "results": 0,
+          "bytes": 12145
+        }
+      ],
+      "marks": {
+        "typed": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Baked for 0s · done 10:24 AM\n ● high · /effort\n-\n❯ QUEUE347 \n-\n ⏸ manual mode on",
+        "busy": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Baked for 0s · done 10:24 AM\n❯ QUEUE347 \n⏺ ACK347-2\n✻ Brewed for 0s · done 10:24 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "whileBusy": [
+          {
+            "images": 0,
+            "queued": [
+              "user",
+              "api-request-blob"
+            ],
+            "user": 2,
+            "attachments": 11
+          }
+        ],
+        "final": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Baked for 0s · done 10:24 AM\n❯ QUEUE347 \n⏺ ACK347-2\n✻ Brewed for 0s · done 10:24 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "rewind": "▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Baked for 0s · done 10:24 AM\n❯ QUEUE347 \n⏺ ACK347-2\n✻ Brewed for 0s · done 10:24 AM\n─\n Rewind\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n QUEUE347\n No code changes\n ❯ (current)\n ↑/↓ to navigate · enter to continue · esc to cancel",
+        "saved": [
+          {
+            "images": 0,
+            "queued": [
+              "user",
+              "api-request-blob",
+              "last-prompt"
+            ],
+            "user": 2,
+            "attachments": 11
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5789
+    },
+    "old": {
+      "events": [
+        {
+          "at": 1353,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1800
+        },
+        {
+          "at": 2272,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1929
+        },
+        {
+          "at": 2296,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 3161
+        },
+        {
+          "at": 6416,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 0,
+          "results": 0,
+          "bytes": 2034
+        }
+      ],
+      "marks": {
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯ QUEUE347 \n-",
+        "busy": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 \n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "whileBusy": [
+          {
+            "images": 0,
+            "queued": [
+              "user"
+            ],
+            "user": 2,
+            "attachments": 1
+          }
+        ],
+        "final": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 \n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "rewind": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 \n⏺ ACK347-2\n-\n Rewind\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n \n QUEUE347 \n No code changes ❯ (current) Enter to continue · Esc to exit",
+        "saved": [
+          {
+            "images": 0,
+            "queued": [
+              "user",
+              "last-prompt"
+            ],
+            "user": 2,
+            "attachments": 1
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6470
+    }
+  },
+  "queuedAt-new": {
+    "scenario": "queuedAt",
+    "suite": "pictures",
+    "tags": "new",
+    "head": "92cdac2b0",
+    "evidence_id": "ev_632389f5e761247c251cafd1397cb6a2166948b86d3c0b1f7a271db6be02bc12",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "at": 1511,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1800
+        },
+        {
+          "at": 4280,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 2296
+        },
+        {
+          "at": 4312,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 3553
+        },
+        {
+          "at": 6106,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 1,
+          "results": 0,
+          "bytes": 2426
+        }
+      ],
+      "marks": {
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n✢ Envisionnng… \n ● 高强度 · /effort\n-\n❯ QUEUE347 @pic347.png image \n-",
+        "busy": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n✳ Envisoonnng… \n ❯ QUEUE347 @pic347.png image \n ● 高强度 · /effort\n-\n❯ Press up to edit queued messages\n-\n esc to interrupt",
+        "whileBusy": [
+          {
+            "images": 0,
+            "queued": [
+              "queue-operation"
+            ],
+            "user": 1,
+            "attachments": 1
+          }
+        ],
+        "final": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 @pic347.png image \n ⎿  Read pic347.png (68 bytes)\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "saved": [
+          {
+            "images": 1,
+            "queued": [
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "last-prompt"
+            ],
+            "user": 2,
+            "attachments": 2
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6162
+    }
+  },
+  "queuedAt-up-old": {
+    "scenario": "queuedAt",
+    "suite": "pictures",
+    "tags": "up,old",
+    "head": "7d7feed72",
+    "evidence_id": "ev_27b01193bb2a1a99856da83e2de28bff92764ca23c556c11d32550a3ca27d00d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "at": 1057,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 11398
+        },
+        {
+          "at": 3669,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 12010
+        },
+        {
+          "at": 4937,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 1,
+          "results": 0,
+          "bytes": 12512
+        }
+      ],
+      "marks": {
+        "typed": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n✢ Flambéing… \n ● high · /effort\n-\n❯ QUEUE347 @pic347.png image \n-\n ⏸ manual mode on",
+        "busy": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n❯ QUEUE347 @pic347.png image \n ⎿ Queued · ctrl+x ctrl+s to send now\n✽ Flambéing… \n ● high · /effort\n-\n❯ Press up to edit queued messages\n-\n ⏸ manual mode on · esc to interrupt · ← for agents",
+        "whileBusy": [
+          {
+            "images": 0,
+            "queued": [
+              "queue-operation"
+            ],
+            "user": 1,
+            "attachments": 9
+          }
+        ],
+        "final": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Sautéed for 2s · done 10:23 AM\n❯ QUEUE347 @pic347.png image \n ⎿  Read pic347.png (68 bytes)\n⏺ ACK347-2\n✻ Brewed for 0s · done 10:23 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "saved": [
+          {
+            "images": 2,
+            "queued": [
+              "queue-operation",
+              "user",
+              "api-request-blob",
+              "last-prompt"
+            ],
+            "user": 2,
+            "attachments": 12
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 4946
+    },
+    "old": {
+      "events": [
+        {
+          "at": 1356,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1800
+        },
+        {
+          "at": 3932,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 2296
+        },
+        {
+          "at": 3958,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 3553
+        },
+        {
+          "at": 5683,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 0,
+          "results": 0,
+          "bytes": 2052
+        }
+      ],
+      "marks": {
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n✢ Sketching… \n ● 高强度 · /effort\n-\n❯ QUEUE347 @pic347.png image \n-",
+        "busy": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n✳ Sketchigg… \n ❯ QUEUE347 @pic347.png image \n ● 高强度 · /effort\n-\n❯ Press up to edit queued messages \n-\n esc to interrupt",
+        "whileBusy": [
+          {
+            "images": 0,
+            "queued": [
+              "queue-operation"
+            ],
+            "user": 1,
+            "attachments": 1
+          }
+        ],
+        "final": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 @pic347.png image \n ⎿  Read pic347.png (68 bytes)\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "saved": [
+          {
+            "images": 0,
+            "queued": [
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "last-prompt"
+            ],
+            "user": 2,
+            "attachments": 1
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5737
+    }
+  },
+  "queuedImage-new": {
+    "scenario": "queuedImage",
+    "suite": "pictures",
+    "tags": "new",
+    "head": "92cdac2b0",
+    "evidence_id": "ev_6cbf08d9bdad39dea02c0b7d6dae20bf61fdabfa14fb036fc3c5e82526ccddaa",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "at": 1458,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1800
+        },
+        {
+          "at": 4557,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 2197
+        },
+        {
+          "at": 4580,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 3454
+        },
+        {
+          "at": 6290,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 1,
+          "results": 0,
+          "bytes": 2327
+        }
+      ],
+      "marks": {
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n✽ Vibing… \n ● 高强度 · /effort\n-\n❯ QUEUE347 [Image #1] \n-",
+        "busy": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n✢ Vibing… \n ❯ QUEUE347 [Image #1] \n ● 高强度 · /effort\n-\n❯ Press up to edit queued messages\n-\n esc to interrupt",
+        "whileBusy": [
+          {
+            "images": 0,
+            "queued": [
+              "queue-operation"
+            ],
+            "user": 1,
+            "attachments": 1
+          }
+        ],
+        "final": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 [Image #1] \n ⎿  [Image #1]\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "saved": [
+          {
+            "images": 1,
+            "queued": [
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "last-prompt"
+            ],
+            "user": 3,
+            "attachments": 1
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6342
+    }
+  },
+  "queuedImage-up-old": {
+    "scenario": "queuedImage",
+    "suite": "pictures",
+    "tags": "up,old",
+    "head": "7d7feed72",
+    "evidence_id": "ev_9a92c6e3151edf0d8d09a083c1f19e7d6a5fccb121c02204f1269837c93878ca",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "at": 2599,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 11398
+        },
+        {
+          "at": 5677,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 11911
+        },
+        {
+          "at": 6955,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 1,
+          "results": 0,
+          "bytes": 12413
+        }
+      ],
+      "marks": {
+        "typed": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n✽ Gesticulating… \n ● high · /effort\n-\n❯ QUEUE347 [Image #1] \n-\n ⏸ manual mode on",
+        "busy": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n❯ QUEUE347 [Image #1] \n ⎿ Queued · ctrl+x ctrl+s to send now\n· Gesticulating… \n ● high · /effort\n-\n❯ Press up to edit queued messages\n-\n ⏸ manual mode on · esc to interrupt · ← for agents",
+        "whileBusy": [
+          {
+            "images": 0,
+            "queued": [
+              "queue-operation"
+            ],
+            "user": 1,
+            "attachments": 9
+          }
+        ],
+        "final": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Brewed for 3s · done 10:23 AM\n❯ QUEUE347 [Image #1] \n ⎿  [Image #1]\n⏺ ACK347-2\n✻ Sautéed for 0s · done 10:23 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "saved": [
+          {
+            "images": 2,
+            "queued": [
+              "queue-operation",
+              "user",
+              "api-request-blob",
+              "last-prompt"
+            ],
+            "user": 3,
+            "attachments": 11
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6963
+    },
+    "old": {
+      "events": [
+        {
+          "at": 1403,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1800
+        },
+        {
+          "at": 4504,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 2197
+        },
+        {
+          "at": 4528,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 3454
+        },
+        {
+          "at": 6244,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 1,
+          "results": 0,
+          "bytes": 2327
+        }
+      ],
+      "marks": {
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n✽ Channelig…… \n ● 高强度 · /effort\n-\n❯ QUEUE347 [Image #1] \n-",
+        "busy": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n✢ Channelnng… \n ❯ QUEUE347 [Image #1] \n ● 高强度 · /effort\n-\n❯ Press up to edit queued messages \n-\n esc to interrupt",
+        "whileBusy": [
+          {
+            "images": 0,
+            "queued": [
+              "queue-operation"
+            ],
+            "user": 1,
+            "attachments": 1
+          }
+        ],
+        "final": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 [Image #1] \n ⎿  [Image #1]\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "saved": [
+          {
+            "images": 1,
+            "queued": [
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "last-prompt"
+            ],
+            "user": 3,
+            "attachments": 1
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6303
+    }
+  },
+  "queuedRemoved-new": {
+    "scenario": "queuedRemoved",
+    "suite": "pictures",
+    "tags": "new",
+    "head": "92cdac2b0",
+    "evidence_id": "ev_a754dd2a85da5e157f74ab309c64fa44ca2f2359cadb8493a79cebd534cba854",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "at": 1769,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1800
+        },
+        {
+          "at": 4488,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 2296
+        },
+        {
+          "at": 4514,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 3553
+        },
+        {
+          "at": 6254,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 1,
+          "results": 0,
+          "bytes": 2426
+        }
+      ],
+      "marks": {
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n✶ Frosting… \n ● 高强度 · /effort\n-\n❯ QUEUE347 @pic347.png image \n-",
+        "busy": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n· Frosting… \n ❯ QUEUE347 @pic347.png image \n ● 高强度 · /effort\n-\n❯ Press up to edit queued messages\n-\n esc to interrupt",
+        "whileBusy": [
+          {
+            "images": 0,
+            "queued": [
+              "queue-operation"
+            ],
+            "user": 1,
+            "attachments": 1
+          }
+        ],
+        "final": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 @pic347.png image \n ⎿  Read pic347.png (68 bytes)\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "saved": [
+          {
+            "images": 1,
+            "queued": [
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "last-prompt"
+            ],
+            "user": 2,
+            "attachments": 2
+          }
+        ],
+        "deleted": true,
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6308
+    }
+  },
+  "queuedRemoved-up-pre": {
+    "scenario": "queuedRemoved",
+    "suite": "pictures",
+    "tags": "up,pre",
+    "head": "7d7feed72",
+    "evidence_id": "ev_b9f873a32aa8eed8a6024c1acef0ec64ef5859315f959f531eecddee5ec313c0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "at": 1405,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 11398
+        },
+        {
+          "at": 4280,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 12010
+        },
+        {
+          "at": 6672,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 1,
+          "results": 0,
+          "bytes": 12512
+        }
+      ],
+      "marks": {
+        "typed": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n✢ Percolating… \n ● high · /effort\n-\n❯ QUEUE347 @pic347.png image \n-\n ⏸ manual mode on",
+        "busy": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n❯ QUEUE347 @pic347.png image \n ⎿ Queued · ctrl+x ctrl+s to send now\n✽ Percolating… \n ● high · /effort\n-\n❯ Press up to edit queued messages\n-\n ⏸ manual mode on · esc to interrupt · ← for agents",
+        "whileBusy": [
+          {
+            "images": 0,
+            "queued": [
+              "queue-operation"
+            ],
+            "user": 1,
+            "attachments": 9
+          }
+        ],
+        "final": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Churned for 2s · done 10:25 AM\n❯ QUEUE347 @pic347.png image \n ⎿  Read pic347.png (68 bytes)\n⏺ ACK347-2\n✻ Sautéed for 0s · done 10:25 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "saved": [
+          {
+            "images": 2,
+            "queued": [
+              "queue-operation",
+              "last-prompt",
+              "user",
+              "api-request-blob"
+            ],
+            "user": 2,
+            "attachments": 12
+          }
+        ],
+        "deleted": true,
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6689
+    },
+    "pre": {
+      "events": [
+        {
+          "at": 1471,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1800
+        },
+        {
+          "at": 4137,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 2296
+        },
+        {
+          "at": 4161,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 1,
+          "results": 0,
+          "bytes": 3553
+        },
+        {
+          "at": 5948,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 0,
+          "results": 0,
+          "bytes": 2052
+        }
+      ],
+      "marks": {
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n· Fermentin…… \n ● 高强度 · /effort\n-\n❯ QUEUE347 @pic347.png image \n-",
+        "busy": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n✶ Fermenting… \n ❯ QUEUE347 @pic347.png image \n ● 高强度 · /effort\n-\n❯ Press up to edit queued messages \n-\n esc to interrupt",
+        "whileBusy": [
+          {
+            "images": 0,
+            "queued": [
+              "queue-operation"
+            ],
+            "user": 1,
+            "attachments": 1
+          }
+        ],
+        "final": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 @pic347.png image \n ⎿  Read pic347.png (68 bytes)\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "saved": [
+          {
+            "images": 0,
+            "queued": [
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "last-prompt"
+            ],
+            "user": 2,
+            "attachments": 1
+          }
+        ],
+        "deleted": true,
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6018
+    }
+  },
+  "queuedText-new": {
+    "scenario": "queuedText",
+    "suite": "pictures",
+    "tags": "new",
+    "head": "92cdac2b0",
+    "evidence_id": "ev_23adb7b83beb692c275c3bc9dd7af5c59f76361ef24819dd6c9ac7d18f25fc46",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "at": 1367,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1800
+        },
+        {
+          "at": 3855,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 2574
+        },
+        {
+          "at": 3878,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 3831
+        },
+        {
+          "at": 5575,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 0,
+          "results": 0,
+          "bytes": 2704
+        }
+      ],
+      "marks": {
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n· Scamperigg… \n ● 高强度 · /effort\n-\n❯ QUEUE347 @t347.md text \n-",
+        "busy": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n✶ Scampering… \n ❯ QUEUE347 @t347.md text \n ● 高强度 · /effort\n-\n❯ Press up to edit queued messages \n-\n esc to interrupt",
+        "whileBusy": [
+          {
+            "images": 0,
+            "queued": [
+              "queue-operation"
+            ],
+            "user": 1,
+            "attachments": 1
+          }
+        ],
+        "final": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 @t347.md text \n ⎿  Read t347.md (1 line)\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "saved": [
+          {
+            "images": 0,
+            "queued": [
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "last-prompt"
+            ],
+            "user": 2,
+            "attachments": 2
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5628
+    }
+  },
+  "queuedText-up-pre": {
+    "scenario": "queuedText",
+    "suite": "pictures",
+    "tags": "up,pre",
+    "head": "92cdac2b0",
+    "evidence_id": "ev_0a38a2c886c8ce9618668c5c1e6939a886163f2c6dcbebf332d8e17de7395dfd",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "at": 1589,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 11398
+        },
+        {
+          "at": 4111,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 11941
+        },
+        {
+          "at": 5399,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 0,
+          "results": 0,
+          "bytes": 12443
+        }
+      ],
+      "marks": {
+        "typed": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n· Marinating… \n ● high · /effort\n-\n❯ QUEUE347 @t347.md text \n-\n ⏸ manual mode on",
+        "busy": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n❯ QUEUE347 @t347.md text \n ⎿ Queued · ctrl+x ctrl+s to send now\n✽ Marinating… \n ● high · /effort\n-\n❯ Press up to edit queued messages\n-\n ⏸ manual mode on · esc to interrupt · ← for agents",
+        "whileBusy": [
+          {
+            "images": 0,
+            "queued": [
+              "queue-operation"
+            ],
+            "user": 1,
+            "attachments": 9
+          }
+        ],
+        "final": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Sautéed for 2s · done 10:26 AM\n❯ QUEUE347 @t347.md text \n ⎿  Read t347.md (1 line)\n⏺ ACK347-2\n✻ Sautéed for 0s · done 10:26 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "saved": [
+          {
+            "images": 0,
+            "queued": [
+              "queue-operation",
+              "user",
+              "api-request-blob",
+              "last-prompt"
+            ],
+            "user": 2,
+            "attachments": 12
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5407
+    },
+    "pre": {
+      "events": [
+        {
+          "at": 1358,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1800
+        },
+        {
+          "at": 3848,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 2574
+        },
+        {
+          "at": 3872,
+          "first": true,
+          "next": true,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 3831
+        },
+        {
+          "at": 5608,
+          "first": true,
+          "next": true,
+          "resume": true,
+          "images": 0,
+          "results": 0,
+          "bytes": 2704
+        }
+      ],
+      "marks": {
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n· Swirling… \n ● 高强度 · /effort\n-\n❯ QUEUE347 @t347.md text \n-",
+        "busy": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n✶ Swirling… \n ❯ QUEUE347 @t347.md text \n ● 高强度 · /effort\n-\n❯ Press up to edit queued messages\n-\n esc to interrupt",
+        "whileBusy": [
+          {
+            "images": 0,
+            "queued": [
+              "queue-operation"
+            ],
+            "user": 1,
+            "attachments": 1
+          }
+        ],
+        "final": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ QUEUE347 @t347.md text \n ⎿  Read t347.md (1 line)\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "saved": [
+          {
+            "images": 0,
+            "queued": [
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "last-prompt"
+            ],
+            "user": 2,
+            "attachments": 2
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5660
+    }
+  },
+  "textOnly-up-old": {
+    "scenario": "textOnly",
+    "suite": "pictures",
+    "tags": "up,old",
+    "head": "7d7feed72",
+    "evidence_id": "ev_76f13dbe90596bbd05189358ab7b16c6dbb08cac212f123b8aef35a974f86576",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "at": 377,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 10325
+        },
+        {
+          "at": 523,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 10571
+        },
+        {
+          "at": 657,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 10817
+        },
+        {
+          "at": 796,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 11063
+        },
+        {
+          "at": 935,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 11309
+        },
+        {
+          "at": 1071,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 11555
+        },
+        {
+          "at": 1207,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 11801
+        },
+        {
+          "at": 1344,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 12047
+        },
+        {
+          "at": 1483,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 12293
+        },
+        {
+          "at": 1618,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 12539
+        },
+        {
+          "at": 1755,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 13274
+        },
+        {
+          "at": 1891,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 13522
+        },
+        {
+          "at": 2025,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 13770
+        },
+        {
+          "at": 2161,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 14018
+        },
+        {
+          "at": 2298,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 14266
+        },
+        {
+          "at": 2435,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 14514
+        },
+        {
+          "at": 2572,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 14762
+        },
+        {
+          "at": 2709,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 15010
+        },
+        {
+          "at": 2845,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 15258
+        },
+        {
+          "at": 2982,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 15506
+        },
+        {
+          "at": 3119,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 16241
+        },
+        {
+          "at": 3253,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 16489
+        },
+        {
+          "at": 3391,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 16737
+        },
+        {
+          "at": 3527,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 16985
+        },
+        {
+          "at": 3662,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 17233
+        },
+        {
+          "at": 3800,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 17481
+        },
+        {
+          "at": 3932,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 17729
+        },
+        {
+          "at": 4068,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 17977
+        },
+        {
+          "at": 4204,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 18225
+        },
+        {
+          "at": 4338,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 18473
+        },
+        {
+          "at": 4477,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 19208
+        },
+        {
+          "at": 4612,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 19456
+        },
+        {
+          "at": 4748,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 19704
+        },
+        {
+          "at": 4883,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 19952
+        },
+        {
+          "at": 5021,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 20200
+        },
+        {
+          "at": 5157,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 20448
+        }
+      ],
+      "marks": {
+        "done": 36,
+        "error": "",
+        "saved": [
+          {
+            "images": 0,
+            "queued": [],
+            "user": 36,
+            "attachments": 48
+          }
+        ]
+      },
+      "mem": [
+        {
+          "seq": 1,
+          "rss": 174048,
+          "at": 429
+        },
+        {
+          "seq": 2,
+          "rss": 174448,
+          "at": 565
+        },
+        {
+          "seq": 3,
+          "rss": 174896,
+          "at": 702
+        },
+        {
+          "seq": 4,
+          "rss": 175504,
+          "at": 839
+        },
+        {
+          "seq": 5,
+          "rss": 175792,
+          "at": 978
+        },
+        {
+          "seq": 6,
+          "rss": 175808,
+          "at": 1115
+        },
+        {
+          "seq": 7,
+          "rss": 175840,
+          "at": 1251
+        },
+        {
+          "seq": 8,
+          "rss": 175872,
+          "at": 1389
+        },
+        {
+          "seq": 9,
+          "rss": 176144,
+          "at": 1525
+        },
+        {
+          "seq": 10,
+          "rss": 176288,
+          "at": 1662
+        },
+        {
+          "seq": 11,
+          "rss": 176432,
+          "at": 1797
+        },
+        {
+          "seq": 12,
+          "rss": 176448,
+          "at": 1933
+        },
+        {
+          "seq": 13,
+          "rss": 176448,
+          "at": 2069
+        },
+        {
+          "seq": 14,
+          "rss": 176464,
+          "at": 2206
+        },
+        {
+          "seq": 15,
+          "rss": 176512,
+          "at": 2342
+        },
+        {
+          "seq": 16,
+          "rss": 176592,
+          "at": 2480
+        },
+        {
+          "seq": 17,
+          "rss": 176800,
+          "at": 2616
+        },
+        {
+          "seq": 18,
+          "rss": 176816,
+          "at": 2752
+        },
+        {
+          "seq": 19,
+          "rss": 176816,
+          "at": 2889
+        },
+        {
+          "seq": 20,
+          "rss": 176832,
+          "at": 3026
+        },
+        {
+          "seq": 21,
+          "rss": 176832,
+          "at": 3162
+        },
+        {
+          "seq": 22,
+          "rss": 176832,
+          "at": 3297
+        },
+        {
+          "seq": 23,
+          "rss": 177072,
+          "at": 3434
+        },
+        {
+          "seq": 24,
+          "rss": 177088,
+          "at": 3569
+        },
+        {
+          "seq": 25,
+          "rss": 177088,
+          "at": 3706
+        },
+        {
+          "seq": 26,
+          "rss": 177120,
+          "at": 3840
+        },
+        {
+          "seq": 27,
+          "rss": 177120,
+          "at": 3977
+        },
+        {
+          "seq": 28,
+          "rss": 177136,
+          "at": 4111
+        },
+        {
+          "seq": 29,
+          "rss": 177152,
+          "at": 4245
+        },
+        {
+          "seq": 30,
+          "rss": 177600,
+          "at": 4382
+        },
+        {
+          "seq": 31,
+          "rss": 177664,
+          "at": 4519
+        },
+        {
+          "seq": 32,
+          "rss": 177792,
+          "at": 4656
+        },
+        {
+          "seq": 33,
+          "rss": 177808,
+          "at": 4792
+        },
+        {
+          "seq": 34,
+          "rss": 177856,
+          "at": 4928
+        },
+        {
+          "seq": 35,
+          "rss": 178064,
+          "at": 5065
+        },
+        {
+          "seq": 36,
+          "rss": 178080,
+          "at": 5201
+        }
+      ],
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5853
+    },
+    "old": {
+      "events": [
+        {
+          "at": 735,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1801
+        },
+        {
+          "at": 864,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1931
+        },
+        {
+          "at": 994,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 2061
+        },
+        {
+          "at": 1130,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 2191
+        },
+        {
+          "at": 1264,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 2321
+        },
+        {
+          "at": 1398,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 2451
+        },
+        {
+          "at": 1535,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 2581
+        },
+        {
+          "at": 1671,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 2711
+        },
+        {
+          "at": 1810,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 2841
+        },
+        {
+          "at": 1944,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 2971
+        },
+        {
+          "at": 2078,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 3651
+        },
+        {
+          "at": 2211,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 3783
+        },
+        {
+          "at": 2348,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 3915
+        },
+        {
+          "at": 2486,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 4047
+        },
+        {
+          "at": 2623,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 4179
+        },
+        {
+          "at": 2764,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 4311
+        },
+        {
+          "at": 2896,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 4443
+        },
+        {
+          "at": 3032,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 4575
+        },
+        {
+          "at": 3168,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 4707
+        },
+        {
+          "at": 3309,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 4839
+        },
+        {
+          "at": 3441,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 5519
+        },
+        {
+          "at": 3576,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 5651
+        },
+        {
+          "at": 3712,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 5783
+        },
+        {
+          "at": 3848,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 5915
+        },
+        {
+          "at": 3985,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 6047
+        },
+        {
+          "at": 4120,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 6179
+        },
+        {
+          "at": 4257,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 6311
+        },
+        {
+          "at": 4394,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 6443
+        },
+        {
+          "at": 4529,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 6575
+        },
+        {
+          "at": 4667,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 6707
+        },
+        {
+          "at": 4803,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 7387
+        },
+        {
+          "at": 4939,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 7519
+        },
+        {
+          "at": 5079,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 7651
+        },
+        {
+          "at": 5212,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 7783
+        },
+        {
+          "at": 5347,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 7915
+        },
+        {
+          "at": 5488,
+          "first": false,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 8047
+        }
+      ],
+      "marks": {
+        "done": 36,
+        "error": "",
+        "saved": [
+          {
+            "images": 0,
+            "queued": [],
+            "user": 36,
+            "attachments": 1
+          }
+        ]
+      },
+      "mem": [
+        {
+          "seq": 1,
+          "rss": 271504,
+          "at": 755
+        },
+        {
+          "seq": 2,
+          "rss": 272320,
+          "at": 893
+        },
+        {
+          "seq": 3,
+          "rss": 273216,
+          "at": 1029
+        },
+        {
+          "seq": 4,
+          "rss": 274224,
+          "at": 1165
+        },
+        {
+          "seq": 5,
+          "rss": 275664,
+          "at": 1300
+        },
+        {
+          "seq": 6,
+          "rss": 277584,
+          "at": 1436
+        },
+        {
+          "seq": 7,
+          "rss": 279504,
+          "at": 1572
+        },
+        {
+          "seq": 8,
+          "rss": 281712,
+          "at": 1708
+        },
+        {
+          "seq": 9,
+          "rss": 284240,
+          "at": 1844
+        },
+        {
+          "seq": 10,
+          "rss": 287488,
+          "at": 1979
+        },
+        {
+          "seq": 11,
+          "rss": 287776,
+          "at": 2114
+        },
+        {
+          "seq": 12,
+          "rss": 288032,
+          "at": 2250
+        },
+        {
+          "seq": 13,
+          "rss": 288272,
+          "at": 2387
+        },
+        {
+          "seq": 14,
+          "rss": 288528,
+          "at": 2522
+        },
+        {
+          "seq": 15,
+          "rss": 288816,
+          "at": 2658
+        },
+        {
+          "seq": 16,
+          "rss": 289104,
+          "at": 2796
+        },
+        {
+          "seq": 17,
+          "rss": 290784,
+          "at": 2933
+        },
+        {
+          "seq": 18,
+          "rss": 291104,
+          "at": 3069
+        },
+        {
+          "seq": 19,
+          "rss": 291344,
+          "at": 3205
+        },
+        {
+          "seq": 20,
+          "rss": 291824,
+          "at": 3342
+        },
+        {
+          "seq": 21,
+          "rss": 292112,
+          "at": 3476
+        },
+        {
+          "seq": 22,
+          "rss": 292352,
+          "at": 3613
+        },
+        {
+          "seq": 23,
+          "rss": 294320,
+          "at": 3749
+        },
+        {
+          "seq": 24,
+          "rss": 294560,
+          "at": 3885
+        },
+        {
+          "seq": 25,
+          "rss": 294800,
+          "at": 4022
+        },
+        {
+          "seq": 26,
+          "rss": 295024,
+          "at": 4158
+        },
+        {
+          "seq": 27,
+          "rss": 295248,
+          "at": 4295
+        },
+        {
+          "seq": 28,
+          "rss": 295520,
+          "at": 4431
+        },
+        {
+          "seq": 29,
+          "rss": 295744,
+          "at": 4567
+        },
+        {
+          "seq": 30,
+          "rss": 297392,
+          "at": 4704
+        },
+        {
+          "seq": 31,
+          "rss": 297616,
+          "at": 4841
+        },
+        {
+          "seq": 32,
+          "rss": 297872,
+          "at": 4979
+        },
+        {
+          "seq": 33,
+          "rss": 298192,
+          "at": 5114
+        },
+        {
+          "seq": 34,
+          "rss": 298416,
+          "at": 5249
+        },
+        {
+          "seq": 35,
+          "rss": 298672,
+          "at": 5386
+        },
+        {
+          "seq": 36,
+          "rss": 300304,
+          "at": 5522
+        }
+      ],
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6172
+    }
+  },
+  "twoImages-new": {
+    "scenario": "twoImages",
+    "suite": "pictures",
+    "tags": "new",
+    "head": "7d7feed72",
+    "evidence_id": "ev_a53e6fdf2bd95a2677c7d3f8faeca6db9a179d86b87f1c91ca15d9b7af179692",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "at": 1364,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1800
+        },
+        {
+          "at": 4311,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 2,
+          "results": 0,
+          "bytes": 2456
+        },
+        {
+          "at": 4342,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 2,
+          "results": 0,
+          "bytes": 3713
+        },
+        {
+          "at": 9015,
+          "first": true,
+          "next": false,
+          "resume": true,
+          "images": 2,
+          "results": 0,
+          "bytes": 2586
+        }
+      ],
+      "marks": {
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯ [Image #1] [Image #2] \n-",
+        "busy": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ [Image #1] [Image #2] \n ⎿  [Image #1]\n ⎿  [Image #2]\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "whileBusy": [
+          {
+            "images": 2,
+            "queued": [],
+            "user": 3,
+            "attachments": 1
+          }
+        ],
+        "final": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ [Image #1] [Image #2] \n ⎿  [Image #1]\n ⎿  [Image #2]\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "rewind": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ [Image #1] [Image #2] \n ⎿  [Image #1]\n ⎿  [Image #2]\n⏺ ACK347-2\n-\n Rewind\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n \n [Image #1] [Image #2] \n No code changes ❯ (current) Enter to continue · Esc to exit",
+        "saved": [
+          {
+            "images": 2,
+            "queued": [],
+            "user": 3,
+            "attachments": 1
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 9102
+    }
+  },
+  "twoImages-up-old": {
+    "scenario": "twoImages",
+    "suite": "pictures",
+    "tags": "up,old",
+    "head": "7d7feed72",
+    "evidence_id": "ev_3f1040a56387ea2dd07cfbe8b7cd5ab190de307a424220131a7134eb83b67d6b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "at": 1106,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 11398
+        },
+        {
+          "at": 4065,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 2,
+          "results": 0,
+          "bytes": 12170
+        },
+        {
+          "at": 7798,
+          "first": true,
+          "next": false,
+          "resume": true,
+          "images": 2,
+          "results": 0,
+          "bytes": 12672
+        }
+      ],
+      "marks": {
+        "typed": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Crunched for 0s · done 10:24 AM\n ● high · /effort\n-\n❯ [Image #1] [Image #2] \n-\n ⏸ manual mode on",
+        "busy": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Crunched for 0s · done 10:24 AM\n❯ [Image #1] [Image #2] \n ⎿  [Image #1]\n ⎿  [Image #2]\n⏺ ACK347-2\n✻ Cooked for 0s · done 10:24 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "whileBusy": [
+          {
+            "images": 4,
+            "queued": [],
+            "user": 3,
+            "attachments": 11
+          }
+        ],
+        "final": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Crunched for 0s · done 10:24 AM\n❯ [Image #1] [Image #2] \n ⎿  [Image #1]\n ⎿  [Image #2]\n⏺ ACK347-2\n✻ Cooked for 0s · done 10:24 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "rewind": "❯ FIRST347 \n⏺ ACK347-1\n✻ Crunched for 0s · done 10:24 AM\n❯ [Image #1] [Image #2] \n ⎿  [Image #1]\n ⎿  [Image #2]\n⏺ ACK347-2\n✻ Cooked for 0s · done 10:24 AM\n─\n Rewind\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n [Image #1] [Image #2]\n No code changes\n ❯ (current)\n ↑/↓ to navigate · enter to continue · esc to cancel",
+        "saved": [
+          {
+            "images": 4,
+            "queued": [],
+            "user": 3,
+            "attachments": 11
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 7806
+    },
+    "old": {
+      "events": [
+        {
+          "at": 1356,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 0,
+          "results": 0,
+          "bytes": 1800
+        },
+        {
+          "at": 4294,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 2,
+          "results": 0,
+          "bytes": 2456
+        },
+        {
+          "at": 4321,
+          "first": true,
+          "next": false,
+          "resume": false,
+          "images": 2,
+          "results": 0,
+          "bytes": 3713
+        },
+        {
+          "at": 8424,
+          "first": true,
+          "next": false,
+          "resume": true,
+          "images": 2,
+          "results": 0,
+          "bytes": 2586
+        }
+      ],
+      "marks": {
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯ [Image #1] [Image #2] \n-",
+        "busy": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ [Image #1] [Image #2] \n ⎿  [Image #1]\n ⎿  [Image #2]\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "whileBusy": [
+          {
+            "images": 2,
+            "queued": [],
+            "user": 3,
+            "attachments": 1
+          }
+        ],
+        "final": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ [Image #1] [Image #2] \n ⎿  [Image #1]\n ⎿  [Image #2]\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "rewind": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ [Image #1] [Image #2] \n ⎿  [Image #1]\n ⎿  [Image #2]\n⏺ ACK347-2\n-\n Rewind\n Restore the code and/or conversation to the point before…\n FIRST347\n No code changes\n \n (no prompt) \n No code changes ❯ (current) Enter to continue · Esc to exit",
+        "saved": [
+          {
+            "images": 2,
+            "queued": [],
+            "user": 3,
+            "attachments": 1
+          }
+        ],
+        "restored": true
+      },
+      "mem": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        },
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 8475
+    }
+  }
+}

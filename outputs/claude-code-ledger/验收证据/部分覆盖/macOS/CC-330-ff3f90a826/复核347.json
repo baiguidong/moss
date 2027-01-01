@@ -1,0 +1,36 @@
+{
+  "batch": 347,
+  "row": 7924,
+  "item": "CC-330-ff3f90a826",
+  "group": "长连接与内存",
+  "origin": [
+    {
+      "version": "2.1.330",
+      "line": 1833,
+      "text": "Fixed running Monitors keeping the earlier conversation in memory until they end"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "Bun 下 Monitor 运行期间，原先 400 条消息的列表可以回收。强引用对照在释放之前持续存活。",
+  "detail": "真实 MonitorTool.call 启动两个只输出两行的临时任务，12 次强制 GC 均在任务运行中，普通组首轮已不可达，强引用对照从第 7 轮才不可达。两个任务正常结束，另有 7 项回归。未覆盖整机渲染和 Electron 的对象引用。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "monitor-ref",
+      "method": "Bun WeakRef 与强制 GC",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/专项实测.json"
+    },
+    {
+      "key": "test-monitor",
+      "method": "Bun test",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/模块回归.json",
+      "pass": 7,
+      "skip": 0,
+      "fail": 0,
+      "expect": 27
+    }
+  ]
+}

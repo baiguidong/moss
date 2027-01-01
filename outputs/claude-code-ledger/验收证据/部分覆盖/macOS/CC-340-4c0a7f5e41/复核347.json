@@ -1,0 +1,71 @@
+{
+  "batch": 347,
+  "row": 9284,
+  "item": "CC-340-4c0a7f5e41",
+  "group": "会话恢复与历史",
+  "origin": [
+    {
+      "version": "2.1.340",
+      "line": 299,
+      "text": "Fixed messages sometimes missing from a resumed conversation after Claude Code was killed in the middle of a response"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "真实中断流式回答后，两端都能从原 ID 找回首轮和被中断轮的用户输入。",
+  "detail": "发送部分回答后约 450 毫秒强制结束测试进程。下一次恢复含 FIRST347、KILL347 和 NEXT347。未证明任意断点的未完成回答块均可恢复。",
+  "prior": [
+    "bc1a28b9c"
+  ],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "kill-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sessions.json",
+      "evidence_id": "ev_a62e9810129d7590b00d39819631eac4cebc338650fca0adb0894c25d39e6f12",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": null,
+            "signal": "SIGKILL",
+            "expired": false
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": null,
+            "signal": "SIGKILL",
+            "expired": false
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

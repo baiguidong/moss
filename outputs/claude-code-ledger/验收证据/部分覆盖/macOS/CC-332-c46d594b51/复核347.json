@@ -1,0 +1,76 @@
+{
+  "batch": 347,
+  "row": 8179,
+  "item": "CC-332-c46d594b51",
+  "group": "代理与工作树",
+  "origin": [
+    {
+      "version": "2.1.332",
+      "line": 1523,
+      "text": "Fixed Ctrl+C at the prompt starting a new turn, and a double Ctrl+C not exiting, when a background agent it stopped had an unread subagent report"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "等待后台代理完成并回到空闲提示后，双 Ctrl+C 双端均退出，两次按键均未触发新请求。",
+  "detail": "初测 Moss 仍在工作时未退出。重测确认没有 esc to interrupt，再记录按前、按一次和按两次的模型请求数。官方均为 4，Moss 均为 6，双方退出 0。未锁定已停止但报告未读的竞态。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "agentStop-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_e4d066968486f7b7224d47c5781e8b731028a3a5053bfd410d6000de19e4e13f",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": 0,
+            "closed": false
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "agentStop-up-ready",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_e925472985b0f1ab1f4bd8e8e10ff49d5b48b01bb655f7e6b05bb72440da604e",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": 0,
+            "closed": false
+          }
+        ],
+        "ready": [
+          {
+            "code": 0,
+            "signal": 0,
+            "closed": false
+          }
+        ]
+      }
+    }
+  ]
+}

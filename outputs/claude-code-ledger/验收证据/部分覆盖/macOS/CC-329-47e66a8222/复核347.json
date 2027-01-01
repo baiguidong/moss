@@ -1,0 +1,33 @@
+{
+  "batch": 347,
+  "row": 7749,
+  "item": "CC-329-47e66a8222",
+  "group": "配置与诊断",
+  "origin": [
+    {
+      "version": "2.1.329",
+      "line": 1931,
+      "text": "Fixed `~/.claude.json` sometimes being reset to defaults when a network stall or file lock made it unreadable and cleared during a save"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "占锁、读失败、损坏、重试和偏好共 16 项回归通过，保留原配置保护。真实网络盘断续未验。",
+  "detail": "复查自动写入、显式写入、首次启动和重新读取，确认读取失败不覆盖原件，后续可以重试。复用原双端证据，未重现网络文件系统长时阻塞。",
+  "prior": [
+    "62323723b"
+  ],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "test-config",
+      "method": "Bun test",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/模块回归.json",
+      "pass": 16,
+      "skip": 0,
+      "fail": 0,
+      "expect": 79
+    }
+  ]
+}

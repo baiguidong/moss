@@ -1,0 +1,49 @@
+{
+  "batch": 347,
+  "row": 8425,
+  "item": "CC-333-175fe3e773",
+  "group": "终端输入与记录搜索",
+  "origin": [
+    {
+      "version": "2.1.333",
+      "line": 1353,
+      "text": "Fixed a bare `@` hiding file suggestions after `/code-review` or another named subagent had run; type a first letter to complete a subagent's name"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "已实际运行名为 named347 的代理，裸 @ 两端仍列出 candidate347.txt，键入 n 后也可见代理名。",
+  "detail": "从临时 agents 目录载入命名代理，本地模型确认子请求。裸 @ 下两端仍会列出部分代理，未重现原文中候选完全消失的条件。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "atAgent-up-check",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_323b412d57684f63ab1ebd9309f21e68d4b19d2b8501ae0634d2403a16347739",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "check": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

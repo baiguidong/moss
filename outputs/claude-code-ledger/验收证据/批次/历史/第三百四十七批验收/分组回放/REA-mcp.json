@@ -1,0 +1,3035 @@
+{
+  "bad-up-old": {
+    "scenario": "bad",
+    "suite": "mcp",
+    "tags": "up,old",
+    "head": "d14e93e31",
+    "evidence_id": "ev_3b748b3db531c5fc297d8dd8b00f9b43e6fc975a601275b7726d6ee1af11489b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "rpc": [
+        {
+          "ms": 414,
+          "method": "server/discover"
+        },
+        {
+          "ms": 421,
+          "method": "initialize"
+        },
+        {
+          "ms": 427,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 428,
+          "method": "GET"
+        },
+        {
+          "ms": 430,
+          "method": "tools/list"
+        },
+        {
+          "ms": 471,
+          "method": "tools/call"
+        },
+        {
+          "ms": 488,
+          "method": "server/discover"
+        },
+        {
+          "ms": 495,
+          "method": "initialize"
+        },
+        {
+          "ms": 502,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 504,
+          "method": "GET"
+        },
+        {
+          "ms": 505,
+          "method": "tools/list"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        },
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [
+        "probe347"
+      ],
+      "apiLog": [
+        {
+          "at": 460,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 492,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [
+            "ult\",\"content\":\"The connection to MCP server \\\"fixture347\\\" was closed because a message from the server was too large or could not be parsed, so the result of tool \\\"probe347\\\" was not read. The tool may have run: check whether it did before running it again. If its result may have been too large, ask for less data when you run it again."
+          ],
+          "results": [
+            [
+              true,
+              "\"The connection to MCP server \\\"fixture347\\\" was closed because a message from the server was too large or could not be parsed, so the result of tool \\\"probe347\\\" was not read. The tool may have run: check whether it did before running it again. If its result may have been too large, ask for less data when you run it again.\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\"",
+              418
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 520
+    },
+    "old": {
+      "rpc": [
+        {
+          "ms": 816,
+          "method": "initialize"
+        },
+        {
+          "ms": 828,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 831,
+          "method": "GET"
+        },
+        {
+          "ms": 835,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1043,
+          "method": "tools/call"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [
+        "probe347"
+      ],
+      "apiLog": [
+        {
+          "at": 1009,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 1056,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [
+            ":\"tool_use\",\"id\":\"toolu_347\",\"name\":\"mcp__fixture347__probe347\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"content\":\"MCP error -32603: No matching MCP tool result could be read. The outcome is unknown. Check for changes before retrying.\",\"is_error\":true,\"tool_use_id\":\"toolu_347\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+          ],
+          "results": [
+            [
+              true,
+              "\"MCP error -32603: No matching MCP tool result could be read. The outcome is unknown. Check for changes before retrying.\"",
+              121
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1078
+    }
+  },
+  "disconnect-up-old": {
+    "scenario": "disconnect",
+    "suite": "mcp",
+    "tags": "up,old",
+    "head": "d14e93e31",
+    "evidence_id": "ev_d03760a060d891945e706a5d2003b3dd85cc896271abf39bd7e5e3fa84a1dd67",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "rpc": [
+        {
+          "ms": 380,
+          "method": "server/discover"
+        },
+        {
+          "ms": 385,
+          "method": "initialize"
+        },
+        {
+          "ms": 386,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 387,
+          "method": "GET"
+        },
+        {
+          "ms": 390,
+          "method": "tools/list"
+        },
+        {
+          "ms": 422,
+          "method": "tools/call"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [
+        "probe347"
+      ],
+      "apiLog": [
+        {
+          "at": 417,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 1737,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [
+            "pe\":\"tool_use\",\"id\":\"toolu_347\",\"name\":\"mcp__fixture347__probe347\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"content\":\"MCP server \\\"fixture347\\\" never answered tool \\\"probe347\\\". The outcome is unknown: the call may have finished, may still be running, or may never have started. Check what it did before you repeat it."
+          ],
+          "results": [
+            [
+              true,
+              "\"MCP server \\\"fixture347\\\" never answered tool \\\"probe347\\\". The outcome is unknown: the call may have finished, may still be running, or may never have started. Check what it did before you repeat it.\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\"",
+              294
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1750
+    },
+    "old": {
+      "rpc": [
+        {
+          "ms": 1010,
+          "method": "initialize"
+        },
+        {
+          "ms": 1024,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 1027,
+          "method": "GET"
+        },
+        {
+          "ms": 1029,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1297,
+          "method": "tools/call"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [
+        "probe347"
+      ],
+      "apiLog": [
+        {
+          "at": 1249,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 1616,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [
+            "\"tool_use\",\"id\":\"toolu_347\",\"name\":\"mcp__fixture347__probe347\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"content\":\"MCP error -32603: The MCP tool stream closed without a reply. The outcome is unknown. Check for changes before retrying.\",\"is_error\":true,\"tool_use_id\":\"toolu_347\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+          ],
+          "results": [
+            [
+              true,
+              "\"MCP error -32603: The MCP tool stream closed without a reply. The outcome is unknown. Check for changes before retrying.\"",
+              122
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1636
+    }
+  },
+  "emptySse-up-old": {
+    "scenario": "emptySse",
+    "suite": "mcp",
+    "tags": "up,old",
+    "head": "0236d1d24",
+    "evidence_id": "ev_bd04f62f76e3f10746c288a2445722fc305b161a4587c8dab65dabdfcbf46081",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "rpc": [
+        {
+          "ms": 417,
+          "method": "server/discover"
+        },
+        {
+          "ms": 421,
+          "method": "initialize"
+        },
+        {
+          "ms": 422,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 424,
+          "method": "GET"
+        },
+        {
+          "ms": 424,
+          "method": "tools/list"
+        },
+        {
+          "ms": 452,
+          "method": "tools/call"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [
+        "probe347"
+      ],
+      "apiLog": [
+        {
+          "at": 446,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 1463,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [
+            "pe\":\"tool_use\",\"id\":\"toolu_347\",\"name\":\"mcp__fixture347__probe347\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"content\":\"MCP server \\\"fixture347\\\" never answered tool \\\"probe347\\\". The outcome is unknown: the call may have finished, may still be running, or may never have started. Check what it did before you repeat it."
+          ],
+          "results": [
+            [
+              true,
+              "\"MCP server \\\"fixture347\\\" never answered tool \\\"probe347\\\". The outcome is unknown: the call may have finished, may still be running, or may never have started. Check what it did before you repeat it.\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\"",
+              294
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1474
+    },
+    "old": {
+      "rpc": [
+        {
+          "ms": 952,
+          "method": "initialize"
+        },
+        {
+          "ms": 962,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 964,
+          "method": "GET"
+        },
+        {
+          "ms": 967,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1191,
+          "method": "tools/call"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [
+        "probe347"
+      ],
+      "apiLog": [
+        {
+          "at": 1154,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 1206,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [
+            "\"tool_use\",\"id\":\"toolu_347\",\"name\":\"mcp__fixture347__probe347\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"content\":\"MCP error -32603: The MCP tool stream closed without a reply. The outcome is unknown. Check for changes before retrying.\",\"is_error\":true,\"tool_use_id\":\"toolu_347\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+          ],
+          "results": [
+            [
+              true,
+              "\"MCP error -32603: The MCP tool stream closed without a reply. The outcome is unknown. Check for changes before retrying.\"",
+              122
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1235
+    }
+  },
+  "images-up-old": {
+    "scenario": "images",
+    "suite": "mcp",
+    "tags": "up,old",
+    "head": "d14e93e31",
+    "evidence_id": "ev_8552b4724c9eb6bbb1b2447408230670c74c03f4687fbca0da70f3c644867d73",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "rpc": [
+        {
+          "ms": 371,
+          "method": "server/discover"
+        },
+        {
+          "ms": 374,
+          "method": "initialize"
+        },
+        {
+          "ms": 376,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 377,
+          "method": "GET"
+        },
+        {
+          "ms": 377,
+          "method": "tools/list"
+        },
+        {
+          "ms": 406,
+          "method": "tools/call"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [
+        "probe347"
+      ],
+      "apiLog": [
+        {
+          "at": 400,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 418,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [
+            "se64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\"}},{\"type\":\"text\",\"text\":\"[Image: source: <fixture>/cfg/projects/<fixture>/<uuid>/tool-results/mcp-fixture347-blob-1798766329134-eplvvx.png]"
+          ],
+          "results": [
+            [
+              false,
+              "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\"}},{\"type\":\"text\",\"text\":\"[Image: source: <fixture>/cfg/projects/<fixture>/<uuid>/tool-results/mcp-fixture347-blob-1798766329134-294w9q.png]\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_t",
+              9213
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "images": [
+        0,
+        24
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 429
+    },
+    "old": {
+      "rpc": [
+        {
+          "ms": 769,
+          "method": "initialize"
+        },
+        {
+          "ms": 779,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 781,
+          "method": "GET"
+        },
+        {
+          "ms": 783,
+          "method": "tools/list"
+        },
+        {
+          "ms": 967,
+          "method": "tools/call"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [
+        "probe347"
+      ],
+      "apiLog": [
+        {
+          "at": 936,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 1065,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [
+            "media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\"}},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\"}}],\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+          ],
+          "results": [
+            [
+              false,
+              "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\"}},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\"}},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoA",
+              4105
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected"
+        }
+      ],
+      "images": [
+        0,
+        24
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1083
+    }
+  },
+  "late-up-old": {
+    "scenario": "late",
+    "suite": "mcp",
+    "tags": "up,old",
+    "head": "0236d1d24",
+    "evidence_id": "ev_0cbf5e47be55b95805845a82bc9c68ec6da4b0e130336e97dbf31a4d84af6ed1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "rpc": [
+        {
+          "ms": 416,
+          "method": "server/discover"
+        },
+        {
+          "ms": 422,
+          "method": "initialize"
+        },
+        {
+          "ms": 426,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 428,
+          "method": "GET"
+        },
+        {
+          "ms": 430,
+          "method": "tools/list"
+        },
+        {
+          "ms": 469,
+          "method": "tools/call"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [
+        "probe347"
+      ],
+      "apiLog": [
+        {
+          "at": 459,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 4884,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [
+            "\"},{\"type\":\"text\",\"text\":\"FIRST347\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_347\",\"name\":\"mcp__fixture347__probe347\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"toolu_347\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"TOOL_OK_347"
+          ],
+          "results": [
+            [
+              false,
+              "[{\"type\":\"text\",\"text\":\"TOOL_OK_347\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\"}]",
+              154
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 4898
+    },
+    "old": {
+      "rpc": [
+        {
+          "ms": 914,
+          "method": "initialize"
+        },
+        {
+          "ms": 923,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 926,
+          "method": "GET"
+        },
+        {
+          "ms": 929,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1166,
+          "method": "tools/call"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [
+        "probe347"
+      ],
+      "apiLog": [
+        {
+          "at": 1125,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 5581,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [
+            "\"},{\"type\":\"text\",\"text\":\"FIRST347\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_347\",\"name\":\"mcp__fixture347__probe347\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"toolu_347\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"TOOL_OK_347\"}],\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+          ],
+          "results": [
+            [
+              false,
+              "[{\"type\":\"text\",\"text\":\"TOOL_OK_347\"}]",
+              38
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5603
+    }
+  },
+  "listEmpty-new": {
+    "scenario": "listEmpty",
+    "suite": "mcp",
+    "tags": "new",
+    "head": "910b24e37",
+    "evidence_id": "ev_407f96444cbc6ffc03805723d9b435fe836dedddf21688ef25302bb7bc8fe1b2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "rpc": [
+        {
+          "ms": 743,
+          "method": "initialize"
+        },
+        {
+          "ms": 751,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 754,
+          "method": "GET"
+        },
+        {
+          "ms": 756,
+          "method": "tools/list"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [],
+      "apiLog": [
+        {
+          "at": 886,
+          "search": true,
+          "catalog": [],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 926,
+          "search": true,
+          "catalog": [],
+          "context": [
+            "ant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_347\",\"name\":\"ToolSearch\",\"input\":{\"query\":\"select:mcp__fixture347__probe347\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"toolu_347\",\"content\":\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":2}"
+          ],
+          "results": [
+            [
+              false,
+              "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":2}\\nNo matching deferred tools found.\"",
+              164
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 943
+    }
+  },
+  "listEmpty-up-old": {
+    "scenario": "listEmpty",
+    "suite": "mcp",
+    "tags": "up,old",
+    "head": "0236d1d24",
+    "evidence_id": "ev_cd0abb391729127b94c579ba0406a5a965e74e4aea7b095910906bcd489be290",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "rpc": [
+        {
+          "ms": 404,
+          "method": "server/discover"
+        },
+        {
+          "ms": 408,
+          "method": "initialize"
+        },
+        {
+          "ms": 409,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 410,
+          "method": "GET"
+        },
+        {
+          "ms": 411,
+          "method": "tools/list"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [],
+      "apiLog": [
+        {
+          "at": 441,
+          "search": true,
+          "catalog": [],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 451,
+          "search": true,
+          "catalog": [],
+          "context": [
+            "\"},{\"type\":\"text\",\"text\":\"FIRST347\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_347\",\"name\":\"ToolSearch\",\"input\":{\"query\":\"select:mcp__fixture347__probe347\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"toolu_347\",\"content\":\"No matching deferred tools found"
+          ],
+          "results": [
+            [
+              false,
+              "\"No matching deferred tools found\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\"",
+              126
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 462
+    },
+    "old": {
+      "rpc": [
+        {
+          "ms": 904,
+          "method": "initialize"
+        },
+        {
+          "ms": 917,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 920,
+          "method": "GET"
+        },
+        {
+          "ms": 923,
+          "method": "tools/list"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [],
+      "apiLog": [
+        {
+          "at": 1101,
+          "search": true,
+          "catalog": [],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 1145,
+          "search": true,
+          "catalog": [],
+          "context": [
+            "ant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_347\",\"name\":\"ToolSearch\",\"input\":{\"query\":\"select:mcp__fixture347__probe347\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"toolu_347\",\"content\":\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":2}"
+          ],
+          "results": [
+            [
+              false,
+              "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":2}\\nNo matching deferred tools found.\"",
+              164
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1176
+    }
+  },
+  "listFail-new": {
+    "scenario": "listFail",
+    "suite": "mcp",
+    "tags": "new",
+    "head": "910b24e37",
+    "evidence_id": "ev_c0536de6b368b7e673cdfe7125cd073635194e0d15e147771d15568bb7ff2186",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "rpc": [
+        {
+          "ms": 939,
+          "method": "initialize"
+        },
+        {
+          "ms": 948,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 950,
+          "method": "GET"
+        },
+        {
+          "ms": 952,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1208,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1713,
+          "method": "tools/list"
+        },
+        {
+          "ms": 2717,
+          "method": "tools/list"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [],
+      "apiLog": [
+        {
+          "at": 3334,
+          "search": true,
+          "catalog": [],
+          "context": [
+            "These MCP servers are connected, but their tools failed to load. The tools are temporarily unavailable. Do not assume the servers have no tools. Server names: [\\\"fixture347\\\"]"
+          ],
+          "results": []
+        },
+        {
+          "at": 3374,
+          "search": true,
+          "catalog": [],
+          "context": [
+            "These MCP servers are connected, but their tools failed to load. The tools are temporarily unavailable. Do not assume the servers have no tools. Server names: [\\\"fixture347\\\"]",
+            "olu_347\",\"name\":\"ToolSearch\",\"input\":{\"query\":\"select:mcp__fixture347__probe347\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"toolu_347\",\"content\":\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":2,\\\"failed_mcp_tool_lists\\\":[\\\"fixture347\\\"]}",
+            "No matching deferred tools found. These MCP servers are connected, but their tools failed to load. The tools are temporarily unavailable. Do not assume the servers have no tools. Server names: [\\\"fixture347\\\"]\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+          ],
+          "results": [
+            [
+              false,
+              "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":2,\\\"failed_mcp_tool_lists\\\":[\\\"fixture347\\\"]}\\nNo matching deferred tools found. These MCP servers are connected, but their tools failed to load. The tools are temporarily unavailable. Do not assume the servers have no tools. Server names: [\\\"fixture347\\\"]\"",
+              383
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3394
+    }
+  },
+  "listFail-up-old": {
+    "scenario": "listFail",
+    "suite": "mcp",
+    "tags": "up,old",
+    "head": "0236d1d24",
+    "evidence_id": "ev_6181c818c0f128f01f6cafc8c473f08be98d26dbcea9fb938bfb7357beb243d5",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "rpc": [
+        {
+          "ms": 518,
+          "method": "server/discover"
+        },
+        {
+          "ms": 533,
+          "method": "initialize"
+        },
+        {
+          "ms": 536,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 539,
+          "method": "GET"
+        },
+        {
+          "ms": 542,
+          "method": "tools/list"
+        },
+        {
+          "ms": 796,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1299,
+          "method": "tools/list"
+        },
+        {
+          "ms": 2302,
+          "method": "tools/list"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [],
+      "apiLog": [
+        {
+          "at": 2323,
+          "search": true,
+          "catalog": [],
+          "context": [
+            "fixture347"
+          ],
+          "results": []
+        },
+        {
+          "at": 2338,
+          "search": true,
+          "catalog": [],
+          "context": [
+            "fixture347",
+            "obe347\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"toolu_347\",\"content\":\"No matching deferred tools found. Note: these MCP servers are connected, but listing their tools failed, so their tools are unavailable for now: fixture347. Treat this as a failure to load their tools — do not conclude the server has no tools."
+          ],
+          "results": [
+            [
+              false,
+              "\"No matching deferred tools found. Note: these MCP servers are connected, but listing their tools failed, so their tools are unavailable for now: fixture347. Treat this as a failure to load their tools — do not conclude the server has no tools.\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\"",
+              337
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2357
+    },
+    "old": {
+      "rpc": [
+        {
+          "ms": 1166,
+          "method": "initialize"
+        },
+        {
+          "ms": 1176,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 1178,
+          "method": "GET"
+        },
+        {
+          "ms": 1182,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1440,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1945,
+          "method": "tools/list"
+        },
+        {
+          "ms": 2950,
+          "method": "tools/list"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [],
+      "apiLog": [
+        {
+          "at": 3150,
+          "search": true,
+          "catalog": [],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 3223,
+          "search": true,
+          "catalog": [],
+          "context": [
+            "ant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_347\",\"name\":\"ToolSearch\",\"input\":{\"query\":\"select:mcp__fixture347__probe347\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"toolu_347\",\"content\":\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":2}"
+          ],
+          "results": [
+            [
+              false,
+              "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":2}\\nNo matching deferred tools found.\"",
+              164
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "failed"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3257
+    }
+  },
+  "listGood-new": {
+    "scenario": "listGood",
+    "suite": "mcp",
+    "tags": "new",
+    "head": "910b24e37",
+    "evidence_id": "ev_a555bc4b08395bf351967c6610cc97d93693c50e3b3480ea474bcc69488115f3",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "rpc": [
+        {
+          "ms": 772,
+          "method": "initialize"
+        },
+        {
+          "ms": 781,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 783,
+          "method": "GET"
+        },
+        {
+          "ms": 785,
+          "method": "tools/list"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [],
+      "apiLog": [
+        {
+          "at": 936,
+          "search": true,
+          "catalog": [],
+          "context": [
+            "mcp__fixture347__probe347"
+          ],
+          "results": []
+        },
+        {
+          "at": 977,
+          "search": true,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [
+            "mcp__fixture347__probe347",
+            "_use\",\"id\":\"toolu_347\",\"name\":\"ToolSearch\",\"input\":{\"query\":\"select:mcp__fixture347__probe347\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"toolu_347\",\"content\":\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp__fixture347__probe347\\\"],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":3}",
+            "Activated tools: mcp__fixture347__probe347. Their schemas will be available in the next model turn.\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+          ],
+          "results": [
+            [
+              false,
+              "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp__fixture347__probe347\\\"],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":3}\\nActivated tools: mcp__fixture347__probe347. Their schemas will be available in the next model turn.\"",
+              259
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 992
+    }
+  },
+  "listGood-up-old": {
+    "scenario": "listGood",
+    "suite": "mcp",
+    "tags": "up,old",
+    "head": "0236d1d24",
+    "evidence_id": "ev_93d632ca40a2dda867ce5fee6b84d8531883c308ad016b057f76f657481100d3",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "rpc": [
+        {
+          "ms": 385,
+          "method": "server/discover"
+        },
+        {
+          "ms": 394,
+          "method": "initialize"
+        },
+        {
+          "ms": 396,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 397,
+          "method": "GET"
+        },
+        {
+          "ms": 398,
+          "method": "tools/list"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [],
+      "apiLog": [
+        {
+          "at": 420,
+          "search": true,
+          "catalog": [],
+          "context": [
+            "mcp__fixture347__probe347"
+          ],
+          "results": []
+        },
+        {
+          "at": 428,
+          "search": true,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [
+            "mcp__fixture347__probe347",
+            "ype\":\"tool_use\",\"id\":\"toolu_347\",\"name\":\"ToolSearch\",\"input\":{\"query\":\"select:mcp__fixture347__probe347\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"toolu_347\",\"content\":[{\"type\":\"tool_reference\",\"tool_name\":\"mcp__fixture347__probe347\"}]},{\"type\":\"text\",\"text\":\"Tool loaded.\"},{\"type\":\"text\",\"text\":\"<system-reminder>"
+          ],
+          "results": [
+            [
+              false,
+              "[{\"type\":\"tool_reference\",\"tool_name\":\"mcp__fixture347__probe347\"}]",
+              67
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 446
+    },
+    "old": {
+      "rpc": [
+        {
+          "ms": 820,
+          "method": "initialize"
+        },
+        {
+          "ms": 830,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 833,
+          "method": "GET"
+        },
+        {
+          "ms": 835,
+          "method": "tools/list"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [],
+      "apiLog": [
+        {
+          "at": 1028,
+          "search": true,
+          "catalog": [],
+          "context": [
+            "mcp__fixture347__probe347"
+          ],
+          "results": []
+        },
+        {
+          "at": 1074,
+          "search": true,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [
+            "mcp__fixture347__probe347",
+            "_use\",\"id\":\"toolu_347\",\"name\":\"ToolSearch\",\"input\":{\"query\":\"select:mcp__fixture347__probe347\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"toolu_347\",\"content\":\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp__fixture347__probe347\\\"],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":3}",
+            "Activated tools: mcp__fixture347__probe347. Their schemas will be available in the next model turn.\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+          ],
+          "results": [
+            [
+              false,
+              "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp__fixture347__probe347\\\"],\\\"query\\\":\\\"select:mcp__fixture347__probe347\\\",\\\"total_deferred_tools\\\":3}\\nActivated tools: mcp__fixture347__probe347. Their schemas will be available in the next model turn.\"",
+              259
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1095
+    }
+  },
+  "listOff-new": {
+    "scenario": "listOff",
+    "suite": "mcp",
+    "tags": "new",
+    "head": "910b24e37",
+    "evidence_id": "ev_916dda9ea4273c735e58d29d4bb365f5e0e67bcb9065fab2a2fd4287f2cbc590",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "rpc": [
+        {
+          "ms": 782,
+          "method": "initialize"
+        },
+        {
+          "ms": 790,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 792,
+          "method": "GET"
+        },
+        {
+          "ms": 794,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1048,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1552,
+          "method": "tools/list"
+        },
+        {
+          "ms": 2556,
+          "method": "tools/list"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [],
+      "apiLog": [
+        {
+          "at": 2686,
+          "search": false,
+          "catalog": [],
+          "context": [],
+          "results": []
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected"
+        }
+      ],
+      "images": [
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2742
+    }
+  },
+  "listOff-up-pre": {
+    "scenario": "listOff",
+    "suite": "mcp",
+    "tags": "up,pre",
+    "head": "910b24e37",
+    "evidence_id": "ev_7f8ad69e018536a3c6d1678d572f3e47a91bc3c4e612b8b41951487ae0d443c8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "rpc": [
+        {
+          "ms": 389,
+          "method": "server/discover"
+        },
+        {
+          "ms": 393,
+          "method": "initialize"
+        },
+        {
+          "ms": 394,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 396,
+          "method": "GET"
+        },
+        {
+          "ms": 397,
+          "method": "tools/list"
+        },
+        {
+          "ms": 650,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1152,
+          "method": "tools/list"
+        },
+        {
+          "ms": 2156,
+          "method": "tools/list"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [],
+      "apiLog": [
+        {
+          "at": 2176,
+          "search": false,
+          "catalog": [],
+          "context": [],
+          "results": []
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "images": [
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2188
+    },
+    "pre": {
+      "rpc": [
+        {
+          "ms": 784,
+          "method": "initialize"
+        },
+        {
+          "ms": 794,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 796,
+          "method": "GET"
+        },
+        {
+          "ms": 799,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1053,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1557,
+          "method": "tools/list"
+        },
+        {
+          "ms": 2561,
+          "method": "tools/list"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [],
+      "apiLog": [
+        {
+          "at": 2700,
+          "search": false,
+          "catalog": [],
+          "context": [],
+          "results": []
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "failed"
+        }
+      ],
+      "images": [
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2762
+    }
+  },
+  "listWord-new": {
+    "scenario": "listWord",
+    "suite": "mcp",
+    "tags": "new",
+    "head": "910b24e37",
+    "evidence_id": "ev_faf0b0af0cf645c79bf08a0962b45f1904d15155943078bffd54d37a7b05c0f8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "rpc": [
+        {
+          "ms": 760,
+          "method": "initialize"
+        },
+        {
+          "ms": 769,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 771,
+          "method": "GET"
+        },
+        {
+          "ms": 774,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1027,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1532,
+          "method": "tools/list"
+        },
+        {
+          "ms": 2538,
+          "method": "tools/list"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [],
+      "apiLog": [
+        {
+          "at": 2680,
+          "search": true,
+          "catalog": [],
+          "context": [
+            "These MCP servers are connected, but their tools failed to load. The tools are temporarily unavailable. Do not assume the servers have no tools. Server names: [\\\"fixture347\\\"]"
+          ],
+          "results": []
+        },
+        {
+          "at": 2720,
+          "search": true,
+          "catalog": [],
+          "context": [
+            "These MCP servers are connected, but their tools failed to load. The tools are temporarily unavailable. Do not assume the servers have no tools. Server names: [\\\"fixture347\\\"]",
+            "ssistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_347\",\"name\":\"ToolSearch\",\"input\":{\"query\":\"probe347\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"toolu_347\",\"content\":\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[],\\\"query\\\":\\\"probe347\\\",\\\"total_deferred_tools\\\":2,\\\"failed_mcp_tool_lists\\\":[\\\"fixture347\\\"]}",
+            "No matching deferred tools found. These MCP servers are connected, but their tools failed to load. The tools are temporarily unavailable. Do not assume the servers have no tools. Server names: [\\\"fixture347\\\"]\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+          ],
+          "results": [
+            [
+              false,
+              "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[],\\\"query\\\":\\\"probe347\\\",\\\"total_deferred_tools\\\":2,\\\"failed_mcp_tool_lists\\\":[\\\"fixture347\\\"]}\\nNo matching deferred tools found. These MCP servers are connected, but their tools failed to load. The tools are temporarily unavailable. Do not assume the servers have no tools. Server names: [\\\"fixture347\\\"]\"",
+              359
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2742
+    }
+  },
+  "listWord-up-pre": {
+    "scenario": "listWord",
+    "suite": "mcp",
+    "tags": "up,pre",
+    "head": "910b24e37",
+    "evidence_id": "ev_49e467a967ce492d225a8356294dce39c9212801756091d1877524889066e228",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "rpc": [
+        {
+          "ms": 1565,
+          "method": "server/discover"
+        },
+        {
+          "ms": 1571,
+          "method": "initialize"
+        },
+        {
+          "ms": 1573,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 1574,
+          "method": "GET"
+        },
+        {
+          "ms": 1574,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1828,
+          "method": "tools/list"
+        },
+        {
+          "ms": 2331,
+          "method": "tools/list"
+        },
+        {
+          "ms": 3334,
+          "method": "tools/list"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [],
+      "apiLog": [
+        {
+          "at": 3501,
+          "search": true,
+          "catalog": [],
+          "context": [
+            "The following MCP servers are connected, but listing their tools failed — their tools (typically named mcp__<server>__*) are unavailable for now:",
+            "fixture347"
+          ],
+          "results": []
+        },
+        {
+          "at": 3546,
+          "search": true,
+          "catalog": [],
+          "context": [
+            "The following MCP servers are connected, but listing their tools failed — their tools (typically named mcp__<server>__*) are unavailable for now:",
+            "fixture347",
+            "obe347\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"toolu_347\",\"content\":\"No matching deferred tools found. Note: these MCP servers are connected, but listing their tools failed, so their tools are unavailable for now: fixture347. Treat this as a failure to load their tools — do not conclude the server has no tools."
+          ],
+          "results": [
+            [
+              false,
+              "\"No matching deferred tools found. Note: these MCP servers are connected, but listing their tools failed, so their tools are unavailable for now: fixture347. Treat this as a failure to load their tools — do not conclude the server has no tools.\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\"",
+              337
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3568
+    },
+    "pre": {
+      "rpc": [
+        {
+          "ms": 755,
+          "method": "initialize"
+        },
+        {
+          "ms": 764,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 767,
+          "method": "GET"
+        },
+        {
+          "ms": 769,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1022,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1526,
+          "method": "tools/list"
+        },
+        {
+          "ms": 2530,
+          "method": "tools/list"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [],
+      "apiLog": [
+        {
+          "at": 2704,
+          "search": true,
+          "catalog": [],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 2742,
+          "search": true,
+          "catalog": [],
+          "context": [
+            "ype\":\"text\",\"text\":\"FIRST347\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_347\",\"name\":\"ToolSearch\",\"input\":{\"query\":\"probe347\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"toolu_347\",\"content\":\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[],\\\"query\\\":\\\"probe347\\\",\\\"total_deferred_tools\\\":2}"
+          ],
+          "results": [
+            [
+              false,
+              "\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[],\\\"query\\\":\\\"probe347\\\",\\\"total_deferred_tools\\\":2}\\nNo matching deferred tools found.\"",
+              140
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "failed"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2761
+    }
+  },
+  "task1024-up-old": {
+    "scenario": "task1024",
+    "suite": "mcp",
+    "tags": "up,old",
+    "head": "d14e93e31",
+    "evidence_id": "ev_29287e711ff92cf5a1e3bbe34f43a85b43ca7abfbd4c1b587cbadc19333608bc",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "rpc": [
+        {
+          "ms": 455,
+          "method": "server/discover"
+        },
+        {
+          "ms": 463,
+          "method": "initialize"
+        },
+        {
+          "ms": 465,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 469,
+          "method": "GET"
+        },
+        {
+          "ms": 472,
+          "method": "tools/list"
+        },
+        {
+          "ms": 509,
+          "method": "tools/call"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [
+        "probe347"
+      ],
+      "apiLog": [
+        {
+          "at": 502,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 518,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [
+            "\"},{\"type\":\"text\",\"text\":\"FIRST347\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_347\",\"name\":\"mcp__fixture347__probe347\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"content\":\"MCP server \\\"fixture347\\\" returned a malformed result that failed schema validation: Invalid result for tools/call: ["
+          ],
+          "results": [
+            [
+              true,
+              "\"MCP server \\\"fixture347\\\" returned a malformed result that failed schema validation: Invalid result for tools/call: [\\n  {\\n    \\\"code\\\": \\\"custom\\\",\\n    \\\"message\\\": \\\"content is required when the body carries 'task' — another result family cannot default into an empty tools/call success\\\",\\n    \\\"path\\\": []\\n  }\\n]\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\"",
+              413
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 539
+    },
+    "old": {
+      "rpc": [
+        {
+          "ms": 919,
+          "method": "initialize"
+        },
+        {
+          "ms": 928,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 931,
+          "method": "GET"
+        },
+        {
+          "ms": 934,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1165,
+          "method": "tools/call"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [
+        "probe347"
+      ],
+      "apiLog": [
+        {
+          "at": 1125,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 1179,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [
+            "\"},{\"type\":\"text\",\"text\":\"FIRST347\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_347\",\"name\":\"mcp__fixture347__probe347\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"toolu_347\",\"type\":\"tool_result\",\"content\":\"(mcp__fixture347__probe347 completed with no output)\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+          ],
+          "results": [
+            [
+              false,
+              "\"(mcp__fixture347__probe347 completed with no output)\"",
+              54
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1197
+    }
+  },
+  "task1025-up-old": {
+    "scenario": "task1025",
+    "suite": "mcp",
+    "tags": "up,old",
+    "head": "d14e93e31",
+    "evidence_id": "ev_b50ced484fa16e8e01d274de7ea658047b766ff33cdb0bcbed092f0d1d8c9139",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "rpc": [
+        {
+          "ms": 396,
+          "method": "server/discover"
+        },
+        {
+          "ms": 401,
+          "method": "initialize"
+        },
+        {
+          "ms": 405,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 409,
+          "method": "GET"
+        },
+        {
+          "ms": 409,
+          "method": "tools/list"
+        },
+        {
+          "ms": 447,
+          "method": "tools/call"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [
+        "probe347"
+      ],
+      "apiLog": [
+        {
+          "at": 440,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 455,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [
+            "\"},{\"type\":\"text\",\"text\":\"FIRST347\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_347\",\"name\":\"mcp__fixture347__probe347\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"content\":\"MCP server \\\"fixture347\\\" returned a malformed result that failed schema validation: Invalid result for tools/call: ["
+          ],
+          "results": [
+            [
+              true,
+              "\"MCP server \\\"fixture347\\\" returned a malformed result that failed schema validation: Invalid result for tools/call: [\\n  {\\n    \\\"code\\\": \\\"custom\\\",\\n    \\\"message\\\": \\\"content is required when the body carries 'task' — another result family cannot default into an empty tools/call success\\\",\\n    \\\"path\\\": []\\n  }\\n]\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\"",
+              413
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 468
+    },
+    "old": {
+      "rpc": [
+        {
+          "ms": 805,
+          "method": "initialize"
+        },
+        {
+          "ms": 814,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 817,
+          "method": "GET"
+        },
+        {
+          "ms": 821,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1023,
+          "method": "tools/call"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [
+        "probe347"
+      ],
+      "apiLog": [
+        {
+          "at": 988,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 1039,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [
+            "\"},{\"type\":\"text\",\"text\":\"FIRST347\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_347\",\"name\":\"mcp__fixture347__probe347\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"toolu_347\",\"type\":\"tool_result\",\"content\":\"(mcp__fixture347__probe347 completed with no output)\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+          ],
+          "results": [
+            [
+              false,
+              "\"(mcp__fixture347__probe347 completed with no output)\"",
+              54
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1058
+    }
+  },
+  "task128-up-old": {
+    "scenario": "task128",
+    "suite": "mcp",
+    "tags": "up,old",
+    "head": "0236d1d24",
+    "evidence_id": "ev_d3f49633a48f6a4bbde60d47620c52657af8b120a49733f68bc5fb15b9578d30",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "rpc": [
+        {
+          "ms": 378,
+          "method": "server/discover"
+        },
+        {
+          "ms": 382,
+          "method": "initialize"
+        },
+        {
+          "ms": 385,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 386,
+          "method": "GET"
+        },
+        {
+          "ms": 386,
+          "method": "tools/list"
+        },
+        {
+          "ms": 415,
+          "method": "tools/call"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [
+        "probe347"
+      ],
+      "apiLog": [
+        {
+          "at": 409,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 444,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [
+            "\"},{\"type\":\"text\",\"text\":\"FIRST347\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_347\",\"name\":\"mcp__fixture347__probe347\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"content\":\"MCP server \\\"fixture347\\\" returned a malformed result that failed schema validation: Invalid result for tools/call: ["
+          ],
+          "results": [
+            [
+              true,
+              "\"MCP server \\\"fixture347\\\" returned a malformed result that failed schema validation: Invalid result for tools/call: [\\n  {\\n    \\\"code\\\": \\\"custom\\\",\\n    \\\"message\\\": \\\"content is required when the body carries 'task' — another result family cannot default into an empty tools/call success\\\",\\n    \\\"path\\\": []\\n  }\\n]\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\"",
+              413
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 456
+    },
+    "old": {
+      "rpc": [
+        {
+          "ms": 822,
+          "method": "initialize"
+        },
+        {
+          "ms": 832,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 836,
+          "method": "GET"
+        },
+        {
+          "ms": 839,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1102,
+          "method": "tools/call"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [
+        "probe347"
+      ],
+      "apiLog": [
+        {
+          "at": 1054,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 1119,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [
+            "\"},{\"type\":\"text\",\"text\":\"FIRST347\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_347\",\"name\":\"mcp__fixture347__probe347\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"toolu_347\",\"type\":\"tool_result\",\"content\":\"(mcp__fixture347__probe347 completed with no output)\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+          ],
+          "results": [
+            [
+              false,
+              "\"(mcp__fixture347__probe347 completed with no output)\"",
+              54
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1151
+    }
+  },
+  "task180-up-old": {
+    "scenario": "task180",
+    "suite": "mcp",
+    "tags": "up,old",
+    "head": "0236d1d24",
+    "evidence_id": "ev_47df3331858bbac60e3ecda565b672957a26a2bcabfca7b154c9c78f344db20d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "rpc": [
+        {
+          "ms": 417,
+          "method": "server/discover"
+        },
+        {
+          "ms": 426,
+          "method": "initialize"
+        },
+        {
+          "ms": 429,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 432,
+          "method": "GET"
+        },
+        {
+          "ms": 434,
+          "method": "tools/list"
+        },
+        {
+          "ms": 471,
+          "method": "tools/call"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [
+        "probe347"
+      ],
+      "apiLog": [
+        {
+          "at": 463,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 484,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [
+            "\"},{\"type\":\"text\",\"text\":\"FIRST347\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_347\",\"name\":\"mcp__fixture347__probe347\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"content\":\"MCP server \\\"fixture347\\\" returned a malformed result that failed schema validation: Invalid result for tools/call: ["
+          ],
+          "results": [
+            [
+              true,
+              "\"MCP server \\\"fixture347\\\" returned a malformed result that failed schema validation: Invalid result for tools/call: [\\n  {\\n    \\\"code\\\": \\\"custom\\\",\\n    \\\"message\\\": \\\"content is required when the body carries 'task' — another result family cannot default into an empty tools/call success\\\",\\n    \\\"path\\\": []\\n  }\\n]\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\"",
+              413
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 508
+    },
+    "old": {
+      "rpc": [
+        {
+          "ms": 971,
+          "method": "initialize"
+        },
+        {
+          "ms": 981,
+          "method": "notifications/initialized"
+        },
+        {
+          "ms": 984,
+          "method": "GET"
+        },
+        {
+          "ms": 986,
+          "method": "tools/list"
+        },
+        {
+          "ms": 1209,
+          "method": "tools/call"
+        }
+      ],
+      "inputs": [
+        {
+          "protocol": "2025-11-25"
+        }
+      ],
+      "calls": [
+        "probe347"
+      ],
+      "apiLog": [
+        {
+          "at": 1174,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [],
+          "results": []
+        },
+        {
+          "at": 1223,
+          "search": false,
+          "catalog": [
+            "mcp__fixture347__probe347"
+          ],
+          "context": [
+            "\"},{\"type\":\"text\",\"text\":\"FIRST347\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_347\",\"name\":\"mcp__fixture347__probe347\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"toolu_347\",\"type\":\"tool_result\",\"content\":\"(mcp__fixture347__probe347 completed with no output)\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+          ],
+          "results": [
+            [
+              false,
+              "\"(mcp__fixture347__probe347 completed with no output)\"",
+              54
+            ]
+          ]
+        }
+      ],
+      "init": [
+        {
+          "name": "fixture347",
+          "status": "connected"
+        }
+      ],
+      "images": [
+        0,
+        0
+      ],
+      "ack": true,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1251
+    }
+  }
+}

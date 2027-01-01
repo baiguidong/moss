@@ -1,0 +1,76 @@
+{
+  "batch": 347,
+  "row": 416,
+  "item": "CC-110-abc87c6891",
+  "group": "会话恢复与历史",
+  "origin": [
+    {
+      "version": "2.1.110",
+      "line": 10421,
+      "text": "Fixed headless/SDK session auto-title firing an extra Haiku request when `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` or `CLAUDE_CODE_DISABLE_TERMINAL_TITLE` is set"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "部分覆盖",
+  "summary": "单独禁用非必要流量或终端标题，双方的 -p 各只发一个模型请求。",
+  "detail": "确认无附加 Haiku 请求。尚缺两者都开启时可以稳定触发自动标题的正对照。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "trafficOff-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sessions.json",
+      "evidence_id": "ev_93b204919bf446c6d05230172c3cf518a32713304d9a71d6b2d762b13c9f5df8",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "titleOff-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sessions.json",
+      "evidence_id": "ev_262f6b1545e80868e64d2c5706a2f4ae0ef69fd1935f9c82de55517087e7c4c0",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

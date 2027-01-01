@@ -1,0 +1,105 @@
+{
+  "batch": 347,
+  "row": 8396,
+  "item": "CC-333-94af5b0b84",
+  "group": "会话恢复与历史",
+  "origin": [
+    {
+      "version": "2.1.333",
+      "line": 1324,
+      "text": "Fixed most prompts typed while Claude was working being lost from history when Claude Code exited before sending them"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "已迁移",
+  "summary": "已复验两条排队输入在强杀、正常中断退出和放行后三种情况下均写入 Moss 历史。",
+  "detail": "网关拦住首轮后连续输入 A、B。SIGKILL 时只有首轮发出，双方项目记录均含 A 和 B，官方全局历史只有首轮，Moss 已有三条。正常退出和放行后两端全局均有三条。保留 Moss 已有的及时写盘机制。",
+  "prior": [
+    "2a0533e75"
+  ],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "queueKill-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_8b75a9c22e436bcc3f1b34bfe237793f849ebfd48ada9ee4bfbbbcea45cda774",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": 9,
+            "closed": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": 9,
+            "closed": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "queueExit-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_a0031438218fa546c707b2302820a700bbae03272d01dfdede81592ba185a28e",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": 0,
+            "closed": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": 0,
+            "closed": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "queueSend-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_ebe70e460049e64b9c63304c61574ee2a658b002d7d250d6c2478f8f0ce9cb1a",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

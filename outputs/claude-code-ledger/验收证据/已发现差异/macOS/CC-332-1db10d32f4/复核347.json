@@ -1,0 +1,130 @@
+{
+  "batch": 347,
+  "row": 8189,
+  "item": "CC-332-1db10d32f4",
+  "group": "代理与工作树",
+  "origin": [
+    {
+      "version": "2.1.332",
+      "line": 1533,
+      "text": "Fixed headless and cloud sessions reporting a foreground fork's Agent call as finished the moment the fork started"
+    }
+  ],
+  "previousStatus": "已发现差异",
+  "status": "已发现差异",
+  "summary": "显式后台两端均异步。省略类型或加 fork 环境标记后官方先发异步回执，Moss 等待子回复。",
+  "detail": "固定子回复延迟 1.35 秒，记录启动、通知和工具回执顺序。无法证明官方启用的是前台 fork。环境变量模拟不作云主机验证。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "generic-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-workers.json",
+      "evidence_id": "ev_81e374b36e796ae93906e5f22b8f274c0f2f02289202c04821b412e438d2506a",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "fork-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-workers.json",
+      "evidence_id": "ev_bed2592eb2157a8cd8b27b5d76c9b75a51b5e63262877bdf313d98a4bbb2ffef",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "cloud-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-workers.json",
+      "evidence_id": "ev_7e7ac0d62ff4ee292c9ab3e2df87a502477dcade2a0c0079a09bb4e1c8ce72d0",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "background-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-workers.json",
+      "evidence_id": "ev_6de18090254e4fe1135b58f92772de25661a072be66026b6c605655fc7771128",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

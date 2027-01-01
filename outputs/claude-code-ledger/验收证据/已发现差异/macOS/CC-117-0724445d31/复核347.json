@@ -1,0 +1,49 @@
+{
+  "batch": 347,
+  "row": 545,
+  "item": "CC-117-0724445d31",
+  "group": "代理与工作树",
+  "origin": [
+    {
+      "version": "2.1.117",
+      "line": 10271,
+      "text": "Fixed subagents running a different model than the main agent incorrectly flagging file reads with a malware warning"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "已发现差异",
+  "summary": "Sonnet 父轮与 Haiku 子轮读取相同普通文本，Moss 给读结果附加安全提醒，官方子轮没有。",
+  "detail": "同一固定文本，工具调用已命中。两边 Haiku 的实际代际不同，未证实提醒由主子模型不一致导致，保留现有安全提示。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "read-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-workers.json",
+      "evidence_id": "ev_22f00149af303e966cc23a8d03a7cfd263f0c9dfa12ca0cb7ad4d0802b9e46c1",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

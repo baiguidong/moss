@@ -1,0 +1,49 @@
+{
+  "batch": 347,
+  "row": 9091,
+  "item": "CC-337-46ed4b7fe8",
+  "group": "会话恢复与历史",
+  "origin": [
+    {
+      "version": "2.1.337",
+      "line": 540,
+      "text": "Fixed conversations being lost at exit when `claude` ran in a terminal opened by another Claude Code session"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "携带父会话环境标记时首轮可完成，双方均能写出含用户输入的会话。",
+  "detail": "这次用独立子进程设置 CLAUDECODE，未实测外层终端被关闭时的进程组信号。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "nested-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sessions.json",
+      "evidence_id": "ev_58aaeea0e823c7489da2f481ee5181832a584b903333eff13cd5c79b9b6c68eb",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

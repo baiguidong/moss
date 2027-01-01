@@ -1,0 +1,327 @@
+{
+  "batch": 347,
+  "row": 7230,
+  "item": "CC-326-245e8066fe",
+  "group": "终端输入与记录搜索",
+  "origin": [
+    {
+      "version": "2.1.326",
+      "line": 2547,
+      "text": "Fixed holding Esc over typed text opening Rewind after the text was cleared"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "已迁移",
+  "summary": "清空草稿后持续按 Esc 不再误开回退。空输入的正常双击仍可用。",
+  "detail": "首键后等 410 ms，按 33、65、95 ms 连发，旧版逐帧均曾出现回退菜单，官方和修复版均未出现。160 ms 三端都能打开。边界组 38 至 140 ms 抑制连发，150 ms 恢复，原本为空的七种双击都有效。仅复现终端按键流。",
+  "prior": [],
+  "commits": [
+    "d14e93e31"
+  ],
+  "regression": [
+    {
+      "hash": "d14e93e31",
+      "subject": "fix: ignore held Escape repeats after clearing a draft",
+      "files": [
+        "src/components/PromptInput/PromptInput.tsx",
+        "src/components/PromptInput/rewindEscape.test.ts",
+        "src/components/PromptInput/rewindEscape.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/components/PromptInput/rewindEscape.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 2,
+          "fail": 0,
+          "skip": 0,
+          "expect": 67
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "key": "esc33-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_ff6874720473e23fab1b3c52d9cfde88ea4652f3b0b58d0de3eecdd2831f3207",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "esc33-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_df9b4c03c8d2102ffcbc97d541f230408688923fbd3f258cbff8c087a323dd60",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "esc65-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_2e74e7f25d92e19e23c3f3a01aa23e5c7eff67a6133f2439372adbdd0cc43447",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "esc65-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_97a014b48c0e7b46b341c3a90330eb41809eb20db0b3bdd5acb6e2ec338f512b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "esc95-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_75339938ea3cff798f615b052fd5cf769001b0e9a9fa0aee987b8f1156e0febb",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "esc95-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_e6e67530ef15444399ba03dd0cf3a11f8c245895ebd7b1c64592f749769c57a9",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "esc160-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_becfa7496f43be9baebc3521f46b0d2a58a1b49272d5af2cd087c421666441f6",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "esc160-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_c3464b7f736e24b0bd8cc37e3301d23df16a1775dce706eaa826c1f02506c81a",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "burst-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_b345a2d6eb6584a5cece00a552a8d2e183e86483fe13626c3cf3c636bbe61d1f",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "burst-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_5f3ee557e1db51cef6043a950457eb61438a15efb1d38c2b8efbec652b51bb4a",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "empty-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_360e458977ce0a91fdf6f92848cd81d5a7075c30b519ad772185183c8b0e149f",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "empty-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_1e171a32f292130167332241f9c329bee04de14e1387a7f4011be63a75c513a2",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

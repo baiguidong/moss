@@ -1,0 +1,49 @@
+{
+  "batch": 347,
+  "row": 677,
+  "item": "CC-121-585900bf41",
+  "group": "MCP 连接与工具发现",
+  "origin": [
+    {
+      "version": "2.1.121",
+      "line": 10111,
+      "text": "Fixed memory leak when long-running tools fail to emit a clear progress event"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "部分覆盖",
+  "summary": "工具连续上报 160 次进度后直接返回，未单发清除事件。两端都可继续输入，均收到了下一轮回复。",
+  "detail": "每 30 ms 发送进度，连续采样进程 RSS 和最后可见进度。只测单次约 5 秒的工具，未核定多轮长任务的内存引用或对象回收。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "progress-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_63b2e5a4474f7222bf4c738404e9054c76f9d461ede3debde70d556c2c55ec20",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

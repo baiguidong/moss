@@ -1,0 +1,49 @@
+{
+  "batch": 347,
+  "row": 7465,
+  "item": "CC-327-b1a8204acd",
+  "group": "网关与模型",
+  "origin": [
+    {
+      "version": "2.1.327",
+      "line": 2239,
+      "text": "Fixed `claude -p` hanging before its first request when the fetch of a model's settings stalled, such as at a proxy; it now goes on without them after 10 seconds"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "本地模型目录不响应，Moss 约 5.6 秒发出首轮请求。官方自定义网关没有访问该目录。",
+  "detail": "GET /models 未回包，两端都收到 ACK347。官方内建单模型设置的 10 秒超时条件未命中。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "models-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-gateway.json",
+      "evidence_id": "ev_333e874829eee01dc402d0286b8c2edd90665b4be1ce5c5d83c3a7f6aa622cd3",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

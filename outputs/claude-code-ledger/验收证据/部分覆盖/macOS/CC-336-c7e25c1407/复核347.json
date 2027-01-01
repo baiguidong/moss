@@ -1,0 +1,49 @@
+{
+  "batch": 347,
+  "row": 8922,
+  "item": "CC-336-c7e25c1407",
+  "group": "会话恢复与历史",
+  "origin": [
+    {
+      "version": "2.1.336",
+      "line": 669,
+      "text": "Fixed a rare case where a session stopped answering prompts without showing an error (regression in 2.1.335)"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "同一 SDK 会话连续完成两轮，收到两个成功结果。",
+  "detail": "首轮完成后再送第二次用户消息，两个进程都正常退出。官方未披露导致停答的输入组合，不能据此排除罕见故障。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "twice-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sdk.json",
+      "evidence_id": "ev_1ce7351d1d2f8162f1761fc61cb270adce11b802f75471ffcdd2c0399b868e7d",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

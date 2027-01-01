@@ -1,0 +1,84 @@
+{
+  "batch": 347,
+  "row": 9348,
+  "item": "CC-341-be9a0e5480",
+  "group": "会话恢复与历史",
+  "origin": [
+    {
+      "version": "2.1.341",
+      "line": 210,
+      "text": "Fixed resumed sessions sometimes missing earlier messages in `claude -p`, and refusing edits to files that hadn't changed"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "样本一致",
+  "summary": "读取后恢复原会话，再编辑未变化文件。两端都保留首轮输入和读结果，文件写为 AFTER347。",
+  "detail": "同一 ID 下先读 memo.txt，恢复再发 Edit，不额外 Read，检查模型上下文、工具错误及实际文件。没有复现丢失记录或误拒提交。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "edit-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sessions.json",
+      "evidence_id": "ev_802d70dc87d1640715611dff1264ade716d441b573aa793b9d7600ef7fea3764",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "edit-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sessions.json",
+      "evidence_id": "ev_617876b0d4eb23247906880a3b4014e6d6ebab1ff4ace8cd2dd89e8e028a9669",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

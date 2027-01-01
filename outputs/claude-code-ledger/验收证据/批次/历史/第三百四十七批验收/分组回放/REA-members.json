@@ -1,0 +1,1967 @@
+{
+  "childDown-up-pre": {
+    "scenario": "childDown",
+    "suite": "members",
+    "tags": "up,pre",
+    "head": "eed63f94c",
+    "evidence_id": "ev_22f8e4611ad6958769c336fc642659e064557cb9ad7a6c4ca664716562342d5a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "seen": [
+        {
+          "at": 1548,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [],
+          "use": "Agent"
+        },
+        {
+          "at": 1565,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part "
+            }
+          ]
+        },
+        {
+          "at": 1566,
+          "lead": false,
+          "child": true,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": []
+        },
+        {
+          "at": 5412,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": true,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part "
+            }
+          ]
+        },
+        {
+          "at": 6560,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": true,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part "
+            }
+          ]
+        }
+      ],
+      "screens": {
+        "start": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "active": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents · ↓ to manage\n ⏺ main\n ◯ general-purpose Team member 2s",
+        "selected": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n ● high · /effort\n-\n❯ \n-\n ↑/↓ to select\n❯ ⏺ main\n ◯ general-purpose Team member 2s",
+        "detail": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n ● high · /effort\n-\n❯ \n-\n ↑/↓ to select\n❯ ⏺ main\n ◯ general-purpose Team member 3s",
+        "typed": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n❯ TOCHILD347 \n⏺ ACK347-4\n✻ Waiting for 1 background agent to finish\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents · ↓ to manage\n ⏺ main\n ◯ general-purpose Team member 4s",
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n❯ TOCHILD347 \n⏺ ACK347-4\n✻ Waiting for 1 background agent to finish\n⏺ Agent \"Team member\" finished · 4s\n⏺ ACK347-5\n✻ Churned for 5s · done 10:48 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · /tasks to see subagents · ← for agents"
+      },
+      "log": [
+        {
+          "sub": false,
+          "user": [
+            {
+              "follow": false,
+              "child": false,
+              "lead": true
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": true,
+              "child": true,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            }
+          ]
+        },
+        {
+          "sub": true,
+          "user": [
+            {
+              "follow": false,
+              "child": true,
+              "lead": false
+            }
+          ]
+        }
+      ],
+      "team": false,
+      "written": false,
+      "elapsed": 9610,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 9655
+    },
+    "pre": {
+      "seen": [
+        {
+          "at": 1799,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [],
+          "use": "Agent"
+        },
+        {
+          "at": 1890,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: ac4caeab1c90ca40d (internal ID - do not mention to user. Use "
+            }
+          ]
+        },
+        {
+          "at": 1919,
+          "lead": false,
+          "child": true,
+          "hasAgent": false,
+          "hasTeam": false,
+          "follow": false,
+          "res": []
+        },
+        {
+          "at": 1920,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: ac4caeab1c90ca40d (internal ID - do not mention to user. Use "
+            }
+          ]
+        },
+        {
+          "at": 6698,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: ac4caeab1c90ca40d (internal ID - do not mention to user. Use "
+            }
+          ]
+        },
+        {
+          "at": 6719,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: ac4caeab1c90ca40d (internal ID - do not mention to user. Use "
+            }
+          ]
+        }
+      ],
+      "screens": {
+        "start": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n ● 高强度 · /effort\n-\n❯ 试试：“how do I log an error?”\n-\n ? for shortcuts",
+        "active": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n \n ● 高强度 · /effort\n-\n❯  \n-\n 1 local agent · ctrl+x ctrl+k to stop agents · ↓ to manage",
+        "selected": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n \n ● 高强度 · /effort\n-\n❯  \n-\n 1 local agent · ctrl+x ctrl+k to stop agents · Enter to view tasks",
+        "detail": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n-\n general-purpose › Team member\n 2s Prompt \n CHILD347 ← to go back · Esc/Enter/Space to close · x to stop",
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n 1 local agent · ctrl+x ctrl+k to stop agents · ↓ to manage",
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n⏺ ACK347-5 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "log": [
+        {
+          "sub": false,
+          "user": [
+            {
+              "follow": false,
+              "child": false,
+              "lead": true
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            }
+          ]
+        },
+        {
+          "sub": true,
+          "user": [
+            {
+              "follow": false,
+              "child": true,
+              "lead": false
+            }
+          ]
+        }
+      ],
+      "team": false,
+      "written": false,
+      "elapsed": 9741,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 9786
+    }
+  },
+  "childPick-up-pre": {
+    "scenario": "childPick",
+    "suite": "members",
+    "tags": "up,pre",
+    "head": "eed63f94c",
+    "evidence_id": "ev_8bfe37362ef9e8398db35ea9f7ca0be1926c4bf8a3f8da88eda388841bb4c5b1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "seen": [
+        {
+          "at": 2688,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [],
+          "use": "Agent"
+        },
+        {
+          "at": 2757,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part "
+            }
+          ]
+        },
+        {
+          "at": 2759,
+          "lead": false,
+          "child": true,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": []
+        },
+        {
+          "at": 8256,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part "
+            }
+          ]
+        },
+        {
+          "at": 8264,
+          "lead": false,
+          "child": true,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": true,
+          "res": []
+        },
+        {
+          "at": 8277,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part "
+            }
+          ]
+        }
+      ],
+      "screens": {
+        "start": "███▛█▄ Claude Code v2.1.346\n█████▘ Sonnet 4.6 · API Usage Billing\n ▝▝ <fixture>/project\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "active": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents · ↓ to manage\n ⏺ main\n ◯ general-purpose Team member 2s",
+        "selected": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n ● high · /effort\n-\n❯ \n-\n enter to view · x to stop\n ⏺ main\n❯ ◯ general-purpose Team member 3s",
+        "detail": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n› From main\n❯ CHILD347 \n✳ Transmogrifying… \n ⎿  Tip: Use Plan Mode to prepare for a complex request before making changes · shift+tab twice to enable\n ● high · /effort\n- Team member -\n❯ Message @general-purpose…\n-\n ↑/↓ to select\n ◯ main\n❯ ⏺ general-purpose Team member 4s",
+        "entering": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n› From main\n❯ CHILD347 \n✳ Transmogrifying… \n ⎿  Tip: Use Plan Mode to prepare for a complex request before making changes · shift+tab twice to enable\n ● high · /effort\n- Team member -\n❯ Message @general-purpose…\n-\n ↑/↓ to select\n ◯ main\n❯ ⏺ general-purpose Team member 4s",
+        "typed": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n› From main\n❯ CHILD347 \n❯ TOCHILD347 \n✻ Transmogrifying… \n ⎿  Tip: Use Plan Mode to prepare for a complex request before making changes · shift+tab twice to enable\n ● high · /effort\n- Team member -\n❯ Message @general-purpose…\n-\n ⏸ manual mode on · esc to stop · ← for agents · ↓ to manage\n ◯ main\n ⏺ general-purpose Team member 5s · 1 queued",
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n› From main\n❯ CHILD347 \n❯ TOCHILD347 \n⏺ CHILD_COMPLETE347\n⏺ CHILD_DONE347\n ● high · /effort\n- Team member -\n❯ Message @general-purpose…\n-\n ⏸ manual mode on · ? for shortcuts · ← for agents · ↓ to manage\n ◯ main\n ⏺ general-purpose Team member 5s · ↑ 109 tokens"
+      },
+      "log": [
+        {
+          "sub": false,
+          "user": [
+            {
+              "follow": false,
+              "child": false,
+              "lead": true
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            }
+          ]
+        },
+        {
+          "sub": true,
+          "user": [
+            {
+              "follow": false,
+              "child": true,
+              "lead": false
+            },
+            {
+              "follow": true,
+              "child": true,
+              "lead": false
+            }
+          ]
+        }
+      ],
+      "team": false,
+      "written": false,
+      "elapsed": 11330,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 11376
+    },
+    "pre": {
+      "seen": [
+        {
+          "at": 1928,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [],
+          "use": "Agent"
+        },
+        {
+          "at": 2028,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: ab91ce23690b703f7 (internal ID - do not mention to user. Use "
+            }
+          ]
+        },
+        {
+          "at": 2030,
+          "lead": false,
+          "child": true,
+          "hasAgent": false,
+          "hasTeam": false,
+          "follow": false,
+          "res": []
+        },
+        {
+          "at": 2065,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: ab91ce23690b703f7 (internal ID - do not mention to user. Use "
+            }
+          ]
+        },
+        {
+          "at": 6173,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": true,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: ab91ce23690b703f7 (internal ID - do not mention to user. Use "
+            }
+          ]
+        },
+        {
+          "at": 6196,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": true,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: ab91ce23690b703f7 (internal ID - do not mention to user. Use "
+            }
+          ]
+        },
+        {
+          "at": 7281,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": true,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: ab91ce23690b703f7 (internal ID - do not mention to user. Use "
+            }
+          ]
+        },
+        {
+          "at": 7300,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": true,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: ab91ce23690b703f7 (internal ID - do not mention to user. Use "
+            }
+          ]
+        }
+      ],
+      "screens": {
+        "start": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n ● 高强度 · /effort\n-\n❯ 试试：“create a util logging.py that...”\n-\n ? for shortcuts",
+        "active": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n \n ● 高强度 · /effort\n-\n❯  \n-\n 1 local agent · ctrl+x ctrl+k to stop agents · ↓ to manage",
+        "selected": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n \n ● 高强度 · /effort\n-\n❯  \n-\n 1 local agent · ctrl+x ctrl+k to stop agents · Enter to view tasks",
+        "detail": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n-\n general-purpose › Team member\n 2s Prompt \n CHILD347 ← to go back · Esc/Enter/Space to close · x to stop",
+        "entering": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n 1 local agent · ctrl+x ctrl+k to stop agents · ↓ to manage",
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n❯ TOCHILD347 \n⏺ ACK347-5 ● 高强度 · /effort\n-\n❯  \n-\n 1 local agent · ctrl+x ctrl+k to stop agents · ↓ to manage",
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n❯ TOCHILD347 \n⏺ ACK347-5\n⏺ ACK347-7 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "log": [
+        {
+          "sub": false,
+          "user": [
+            {
+              "follow": false,
+              "child": false,
+              "lead": true
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": true,
+              "child": true,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            }
+          ]
+        },
+        {
+          "sub": true,
+          "user": [
+            {
+              "follow": false,
+              "child": true,
+              "lead": false
+            }
+          ]
+        }
+      ],
+      "team": false,
+      "written": false,
+      "elapsed": 10318,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 10364
+    }
+  },
+  "childTasks-up-pre": {
+    "scenario": "childTasks",
+    "suite": "members",
+    "tags": "up,pre",
+    "head": "eed63f94c",
+    "evidence_id": "ev_f0bf5151c0b91de18137ba233df8f733db82959796ac25da282ee52375868404",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "seen": [
+        {
+          "at": 2647,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [],
+          "use": "Agent"
+        },
+        {
+          "at": 2710,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part "
+            }
+          ]
+        },
+        {
+          "at": 2712,
+          "lead": false,
+          "child": true,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": []
+        },
+        {
+          "at": 6905,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": true,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part "
+            }
+          ]
+        },
+        {
+          "at": 8036,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": true,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part "
+            }
+          ]
+        }
+      ],
+      "screens": {
+        "start": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "active": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents · ↓ to manage\n ⏺ main\n ◯ general-purpose Team member 2s",
+        "selected": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n-\n Team member\n general-purpose · 2s · Sonnet 4.6\n Prompt\n CHILD347\n \n ← to go back · x to stop · f to foreground · enter/space to close · esc to close",
+        "detail": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents · ↓ to manage\n ⏺ main\n ◯ general-purpose Team member 3s",
+        "typed": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n❯ TOCHILD347 \n⏺ ACK347-4\n✻ Waiting for 1 background agent to finish\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents · ↓ to manage\n ⏺ main\n ◯ general-purpose Team member 5s",
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n❯ TOCHILD347 \n⏺ ACK347-4\n✻ Waiting for 1 background agent to finish\n⏺ Agent \"Team member\" finished · 5s\n⏺ ACK347-5\n✻ Sautéed for 5s · done 10:48 AM\n-\n❯  \n-\n ⏸ manual mode on · /tasks to see subagents · ← for agents"
+      },
+      "log": [
+        {
+          "sub": false,
+          "user": [
+            {
+              "follow": false,
+              "child": false,
+              "lead": true
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": true,
+              "child": true,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            }
+          ]
+        },
+        {
+          "sub": true,
+          "user": [
+            {
+              "follow": false,
+              "child": true,
+              "lead": false
+            }
+          ]
+        }
+      ],
+      "team": false,
+      "written": false,
+      "elapsed": 11108,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 11156
+    },
+    "pre": {
+      "seen": [
+        {
+          "at": 1846,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [],
+          "use": "Agent"
+        },
+        {
+          "at": 1969,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: ab2bf2e2d689d190d (internal ID - do not mention to user. Use "
+            }
+          ]
+        },
+        {
+          "at": 2012,
+          "lead": false,
+          "child": true,
+          "hasAgent": false,
+          "hasTeam": false,
+          "follow": false,
+          "res": []
+        },
+        {
+          "at": 2014,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: ab2bf2e2d689d190d (internal ID - do not mention to user. Use "
+            }
+          ]
+        },
+        {
+          "at": 6197,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": true,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: ab2bf2e2d689d190d (internal ID - do not mention to user. Use "
+            }
+          ]
+        },
+        {
+          "at": 6222,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": true,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: ab2bf2e2d689d190d (internal ID - do not mention to user. Use "
+            }
+          ]
+        },
+        {
+          "at": 7318,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": true,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: ab2bf2e2d689d190d (internal ID - do not mention to user. Use "
+            }
+          ]
+        },
+        {
+          "at": 7339,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": true,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: ab2bf2e2d689d190d (internal ID - do not mention to user. Use "
+            }
+          ]
+        }
+      ],
+      "screens": {
+        "start": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n ● 高强度 · /effort\n-\n❯ 试试：“fix typecheck errors”\n-\n ? for shortcuts",
+        "active": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n \n ● 高强度 · /effort\n-\n❯  \n-\n 1 local agent · ctrl+x ctrl+k to stop agents · ↓ to manage",
+        "selected": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n-\n general-purpose › Team member\n 2s Prompt \n CHILD347 ← to go back · Esc/Enter/Space to close · x to stop",
+        "detail": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n❯ /tasks \n ⎿ (no content) ● 高强度 · /effort\n-\n❯  \n-\n 1 local agent · ctrl+x ctrl+k to stop agents · ↓ to manage",
+        "typed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n❯ /tasks \n ⎿ (no content)\n❯ TOCHILD347 \n⏺ ACK347-5 ● 高强度 · /effort\n-\n❯  \n-\n 1 local agent · ctrl+x ctrl+k to stop agents · ↓ to manage",
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n❯ /tasks \n ⎿ (no content)\n❯ TOCHILD347 \n⏺ ACK347-5\n⏺ ACK347-7 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "log": [
+        {
+          "sub": false,
+          "user": [
+            {
+              "follow": false,
+              "child": false,
+              "lead": true
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": true,
+              "child": true,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            }
+          ]
+        },
+        {
+          "sub": true,
+          "user": [
+            {
+              "follow": false,
+              "child": true,
+              "lead": false
+            }
+          ]
+        }
+      ],
+      "team": false,
+      "written": false,
+      "elapsed": 10344,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 10391
+    }
+  },
+  "childTeam-up-base": {
+    "scenario": "childTeam",
+    "suite": "members",
+    "tags": "up,base",
+    "head": "fe0cde72e",
+    "evidence_id": "ev_80ec9700bef287f19fa1fa9ca03872e18b4b3f0c31cb066d354a6b2b9fc32cc3",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "seen": [
+        {
+          "at": 1985,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [],
+          "use": "Agent"
+        },
+        {
+          "at": 2056,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part "
+            }
+          ]
+        },
+        {
+          "at": 2058,
+          "lead": false,
+          "child": true,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": []
+        },
+        {
+          "at": 7518,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part "
+            }
+          ]
+        },
+        {
+          "at": 7533,
+          "lead": false,
+          "child": true,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": true,
+          "res": []
+        },
+        {
+          "at": 7556,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part "
+            }
+          ]
+        }
+      ],
+      "screens": {
+        "start": "███▛█▄ Claude Code v2.1.346\n█████▘ Sonnet 4.6 · API Usage Billing\n ▝▝ <fixture>/project\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "active": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents · ↓ to manage\n ⏺ main\n ◯ general-purpose Team member 2s",
+        "selected": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n ● high · /effort\n-\n❯ \n-\n enter to view · x to stop\n ⏺ main\n❯ ◯ general-purpose Team member 3s",
+        "detail": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n› From main\n❯ CHILD347 \n✳ Brewing… \n ⎿  Tip: Use Plan Mode to prepare for a complex request before making changes · shift+tab twice to enable\n ● high · /effort\n- Team member -\n❯ Message @general-purpose…\n-\n ↑/↓ to select\n ◯ main\n❯ ⏺ general-purpose Team member 4s",
+        "entering": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n› From main\n❯ CHILD347 \n✳ Brewing… \n ⎿  Tip: Use Plan Mode to prepare for a complex request before making changes · shift+tab twice to enable\n ● high · /effort\n- Team member -\n❯ Message @general-purpose…\n-\n ↑/↓ to select\n ◯ main\n❯ ⏺ general-purpose Team member 4s",
+        "typed": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n› From main\n❯ CHILD347 \n❯ TOCHILD347 \n✻ Brewing… \n ⎿  Tip: Use Plan Mode to prepare for a complex request before making changes · shift+tab twice to enable\n ● high · /effort\n- Team member -\n❯ Message @general-purpose…\n-\n ⏸ manual mode on · esc to stop · ← for agents · ↓ to manage\n ◯ main\n ⏺ general-purpose Team member 5s · 1 queued",
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n› From main\n❯ CHILD347 \n❯ TOCHILD347 \n⏺ CHILD_COMPLETE347\n⏺ CHILD_DONE347\n ● high · /effort\n- Team member -\n❯ Message @general-purpose…\n-\n ⏸ manual mode on · ? for shortcuts · ← for agents · ↓ to manage\n ◯ main\n ⏺ general-purpose Team member 5s · ↑ 109 tokens"
+      },
+      "log": [
+        {
+          "sub": false,
+          "user": [
+            {
+              "follow": false,
+              "child": false,
+              "lead": true
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            }
+          ]
+        },
+        {
+          "sub": true,
+          "user": [
+            {
+              "follow": false,
+              "child": true,
+              "lead": false
+            },
+            {
+              "follow": true,
+              "child": true,
+              "lead": false
+            }
+          ]
+        }
+      ],
+      "team": false,
+      "written": false,
+      "elapsed": 10548,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 10595
+    },
+    "base": {
+      "seen": [
+        {
+          "at": 2427,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [],
+          "use": "TeamCreate"
+        },
+        {
+          "at": 2607,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"fixtureteam\\\",\\\"team_file_path\\\":\\\"<fixture>/cfg/teams/fixtureteam/config."
+            }
+          ],
+          "use": "Agent"
+        },
+        {
+          "at": 2751,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"fixtureteam\\\",\\\"team_file_path\\\":\\\"<fixture>/cfg/teams/fixtureteam/config."
+            },
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Spawned successfully.\\nagent_id: worker347@fixtureteam\\nname: worker347\\nteam_name: fixtureteam\\nThe agent"
+            }
+          ]
+        },
+        {
+          "at": 2805,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"fixtureteam\\\",\\\"team_file_path\\\":\\\"<fixture>/cfg/teams/fixtureteam/config."
+            },
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Spawned successfully.\\nagent_id: worker347@fixtureteam\\nname: worker347\\nteam_name: fixtureteam\\nThe agent"
+            }
+          ]
+        },
+        {
+          "at": 2865,
+          "lead": false,
+          "child": true,
+          "hasAgent": false,
+          "hasTeam": false,
+          "follow": false,
+          "res": []
+        },
+        {
+          "at": 7841,
+          "lead": false,
+          "child": true,
+          "hasAgent": false,
+          "hasTeam": false,
+          "follow": true,
+          "res": []
+        },
+        {
+          "at": 8946,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"fixtureteam\\\",\\\"team_file_path\\\":\\\"<fixture>/cfg/teams/fixtureteam/config."
+            },
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Spawned successfully.\\nagent_id: worker347@fixtureteam\\nname: worker347\\nteam_name: fixtureteam\\nThe agent"
+            }
+          ]
+        },
+        {
+          "at": 8969,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"fixtureteam\\\",\\\"team_file_path\\\":\\\"<fixture>/cfg/teams/fixtureteam/config."
+            },
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Spawned successfully.\\nagent_id: worker347@fixtureteam\\nname: worker347\\nteam_name: fixtureteam\\nThe agent"
+            }
+          ]
+        }
+      ],
+      "screens": {
+        "start": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n ● 高强度 · /effort\n-\n❯ 试试：“how do I log an error?”\n-\n ? for shortcuts",
+        "active": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n \n⏺ ACK347-3\n✻ Idle · teammates running \n ● 高强度 · /effort\n-\n❯  \n-\n @main @worker347 · shift + ↓ to expand \n ctrl+t to show tasks",
+        "selected": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n \n⏺ ACK347-3\n✻ Idle · teammates running \n ● 高强度 · /effort\n-\n❯  \n-\n @main @worker347 · shift + ↓ to expand \n ctrl+t to show tasks",
+        "detail": "Viewing @worker347 · esc to return\nCHILD347 \n \nYour shared team task is #1. Work only on this assignment, report the result to team-lead, explicitly mark the task completed\n only after the assignment is finished, and do not repeat it after reporting. \n▛▖ ▗▜ Moss v0.1.78 \n▌▜▄▛▐ Sonnet 4.6 \n▌ ▀ ▐ <fixture>/project\n@team-lead❯ Team member\n· Prestidigitating… (esc to interrupt worker347)\n ⎿  Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable.\n ● 高强度 · /effort\n- @worker347 -\n❯ Message @worker347… \n-\n @main @worker347 · shift + ↓ to expand \n ctrl+t to show tasks",
+        "entering": "Viewing @worker347 · esc to return\nCHILD347 \n \nYour shared team task is #1. Work only on this assignment, report the result to team-lead, explicitly mark the task completed\n only after the assignment is finished, and do not repeat it after reporting. \n▛▖ ▗▜ Moss v0.1.78 \n▌▜▄▛▐ Sonnet 4.6 \n▌ ▀ ▐ <fixture>/project\n@team-lead❯ Team member\n· Prestidigitating… (esc to interrupt worker347)\n ⎿  Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable.\n ● 高强度 · /effort\n- @worker347 -\n❯ Message @worker347… \n-\n @main @worker347 · shift + ↓ to expand \n ctrl+t to show tasks",
+        "typed": "Viewing @worker347 · esc to return\nCHILD347 \n \nYour shared team task is #1. Work only on this assignment, report the result to team-lead, explicitly mark the task completed\n only after the assignment is finished, and do not repeat it after reporting. \n▛▖ ▗▜ Moss v0.1.78 \n▌▜▄▛▐ Sonnet 4.6 \n▌ ▀ ▐ <fixture>/project\n@team-lead❯ Team member\n❯ TOCHILD347 \n✢ Prestidigitating… (esc to interrupt worker347)\n ⎿  Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable.\n ● 高强度 · /effort\n- @worker347 -\n❯ Message @worker347… \n-\n @main @worker347 · shift + ↓ to expand \n ctrl+t to show tasks",
+        "end": "Viewing @worker347 · esc to return\nCHILD347 \n \nYour shared team task is #1. Work only on this assignment, report the result to team-lead, explicitly mark the task completed\n only after the assignment is finished, and do not repeat it after reporting. \n▛▖ ▗▜ Moss v0.1.78 \n▌▜▄▛▐ Sonnet 4.6 \n▌ ▀ ▐ <fixture>/project\n@team-lead❯ Team member\n❯ TOCHILD347 \n⏺ CHILD_COMPLETE347\n⏺ CHILD_DONE347\n \n✻ Worked for 6s \n ● 高强度 · /effort\n- @worker347 -\n❯ Message @worker347… \n-\n @main @worker347 · shift + ↓ to expand \n ctrl+t to show tasks"
+      },
+      "log": [
+        {
+          "sub": false,
+          "user": [
+            {
+              "follow": false,
+              "child": false,
+              "lead": true
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            }
+          ]
+        },
+        {
+          "sub": true,
+          "user": [
+            {
+              "follow": false,
+              "child": true,
+              "lead": false
+            }
+          ]
+        },
+        {
+          "sub": true,
+          "user": [
+            {
+              "follow": false,
+              "child": true,
+              "lead": false
+            },
+            {
+              "follow": true,
+              "child": true,
+              "lead": false
+            }
+          ]
+        }
+      ],
+      "team": true,
+      "written": false,
+      "elapsed": 10802,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-opus-4-6",
+        "claude-opus-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 10895
+    }
+  },
+  "teamAsk-up-pre": {
+    "scenario": "teamAsk",
+    "suite": "members",
+    "tags": "up,pre",
+    "head": "eed63f94c",
+    "evidence_id": "ev_751dddc81cc3f93b1b49fe9ac163bd8240f9e1e0f44ffe14baef83416f801154",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "seen": [
+        {
+          "at": 1553,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [],
+          "use": "Agent"
+        },
+        {
+          "at": 1567,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part "
+            }
+          ]
+        },
+        {
+          "at": 1568,
+          "lead": false,
+          "child": true,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [],
+          "use": "Bash"
+        },
+        {
+          "at": 3940,
+          "lead": false,
+          "child": true,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [
+            {
+              "ok": false,
+              "data": "\"Permission for this tool use was denied. The tool use was rejected (eg. if it was a file edit, the new_string was NOT written to "
+            }
+          ]
+        },
+        {
+          "at": 3965,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part "
+            }
+          ]
+        }
+      ],
+      "screens": {
+        "start": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "active": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n-\n Bash command · from the general-purpose agent\n Run shell command\n-\n printf ok > member347.txt\n-\n Do you want to proceed?\n ❯ 1. Yes\n 2. Yes, and always allow access to <fixture>/project from this project\n 3. Yes, and switch to auto mode · auto mode handles these prompts for you\n 4. No\n \n tab to amend · ctrl+x ctrl+k twice to stop background agents · esc to cancel",
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n⏺ Agent \"Team member\" finished · 2s\n⏺ ACK347-5\n✻ Worked for 2s · done 10:48 AM\n-\n❯  \n-\n ⏸ manual mode on · /tasks to see subagents · ← for agents"
+      },
+      "log": [
+        {
+          "sub": false,
+          "user": [
+            {
+              "follow": false,
+              "child": false,
+              "lead": true
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            }
+          ]
+        },
+        {
+          "sub": true,
+          "user": [
+            {
+              "follow": false,
+              "child": true,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            }
+          ]
+        }
+      ],
+      "team": false,
+      "written": false,
+      "elapsed": 6629,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6677
+    },
+    "pre": {
+      "seen": [
+        {
+          "at": 1850,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [],
+          "use": "TeamCreate"
+        },
+        {
+          "at": 1932,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"fixtureteam\\\",\\\"team_file_path\\\":\\\"<fixture>/cfg/teams/fixtureteam/config."
+            }
+          ],
+          "use": "Agent"
+        },
+        {
+          "at": 2009,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"fixtureteam\\\",\\\"team_file_path\\\":\\\"<fixture>/cfg/teams/fixtureteam/config."
+            },
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Spawned successfully.\\nagent_id: worker347@fixtureteam\\nname: worker347\\nteam_name: fixtureteam\\nThe agent"
+            }
+          ]
+        },
+        {
+          "at": 2054,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"fixtureteam\\\",\\\"team_file_path\\\":\\\"<fixture>/cfg/teams/fixtureteam/config."
+            },
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Spawned successfully.\\nagent_id: worker347@fixtureteam\\nname: worker347\\nteam_name: fixtureteam\\nThe agent"
+            }
+          ]
+        },
+        {
+          "at": 2069,
+          "lead": false,
+          "child": true,
+          "hasAgent": false,
+          "hasTeam": false,
+          "follow": false,
+          "res": [],
+          "use": "Bash"
+        },
+        {
+          "at": 4145,
+          "lead": false,
+          "child": true,
+          "hasAgent": false,
+          "hasTeam": false,
+          "follow": false,
+          "res": [
+            {
+              "ok": false,
+              "data": "\"Permission for this tool use was denied. The tool use was rejected (eg. if it was a file edit, the new_string was NOT written to "
+            }
+          ]
+        },
+        {
+          "at": 5207,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"fixtureteam\\\",\\\"team_file_path\\\":\\\"<fixture>/cfg/teams/fixtureteam/config."
+            },
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Spawned successfully.\\nagent_id: worker347@fixtureteam\\nname: worker347\\nteam_name: fixtureteam\\nThe agent"
+            }
+          ]
+        },
+        {
+          "at": 5231,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"fixtureteam\\\",\\\"team_file_path\\\":\\\"<fixture>/cfg/teams/fixtureteam/config."
+            },
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Spawned successfully.\\nagent_id: worker347@fixtureteam\\nname: worker347\\nteam_name: fixtureteam\\nThe agent"
+            }
+          ]
+        }
+      ],
+      "screens": {
+        "start": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n ● 高强度 · /effort\n-\n❯ 试试：“edit <filepath> to...”\n-\n ? for shortcuts",
+        "active": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n \n⏺ ACK347-3\n-\n Bash command · @worker347\n printf ok > member347.txt\n Run shell command\n \n Do you want to proceed? \n ❯ 1. Yes \n 2. Yes, and always allow access to project/ from this project \n 3. No Esc to cancel · Tab to amend · ctrl+e to explain",
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n \n⏺ ACK347-3\n⏺ ACK347-7 ✻ Idle \n ● 高强度 · /effort\n-\n❯  \n-\n @main @worker347 · shift + ↓ to expand \n ctrl+t to show tasks"
+      },
+      "log": [
+        {
+          "sub": false,
+          "user": [
+            {
+              "follow": false,
+              "child": false,
+              "lead": true
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            }
+          ]
+        },
+        {
+          "sub": true,
+          "user": [
+            {
+              "follow": false,
+              "child": true,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            }
+          ]
+        }
+      ],
+      "team": true,
+      "written": false,
+      "elapsed": 6810,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-opus-4-6",
+        "claude-opus-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6857
+    }
+  },
+  "teamBypass-up-pre": {
+    "scenario": "teamBypass",
+    "suite": "members",
+    "tags": "up,pre",
+    "head": "eed63f94c",
+    "evidence_id": "ev_ca884d506dcb8df87d34e51f63f9f1a580944521bdd382d4c7e7399118236f43",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "seen": [
+        {
+          "at": 2929,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [],
+          "use": "Agent"
+        },
+        {
+          "at": 2986,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part "
+            }
+          ]
+        },
+        {
+          "at": 2988,
+          "lead": false,
+          "child": true,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [],
+          "use": "Bash"
+        },
+        {
+          "at": 3096,
+          "lead": false,
+          "child": true,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "\"(Bash completed with no output)\\n\\n<system-reminder>\\nAvailable agent types for the Agent tool:\\n- claude: Catch-all for any task"
+            }
+          ]
+        },
+        {
+          "at": 3125,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": false,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part "
+            }
+          ]
+        }
+      ],
+      "screens": {
+        "start": "███▛█▄ Claude Code v2.1.346\n█████▘ Sonnet 4.6 · API Usage Billing\n ▝▝ <fixture>/project\n ● high · /effort\n-\n❯  \n-\n ⏵⏵ bypass permissions on (shift+tab to cycle) · ← for agents",
+        "active": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n⏺ Agent \"Team member\" finished · 0s\n⏺ ACK347-5\n✻ Crunched for 0s · done 10:48 AM\n ● high · /effort\n-\n❯  \n-\n ⏵⏵ bypass permissions on (shift+tab to cycle) · /tasks to see subagents · ← for agents",
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n⏺ Agent \"Team member\" finished · 0s\n⏺ ACK347-5\n✻ Crunched for 0s · done 10:48 AM\n ● high · /effort\n-\n❯  \n-\n ⏵⏵ bypass permissions on (shift+tab to cycle) · /tasks to see subagents · ← for agents"
+      },
+      "log": [
+        {
+          "sub": false,
+          "user": [
+            {
+              "follow": false,
+              "child": false,
+              "lead": true
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            }
+          ]
+        },
+        {
+          "sub": true,
+          "user": [
+            {
+              "follow": false,
+              "child": true,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            }
+          ]
+        }
+      ],
+      "team": false,
+      "written": true,
+      "elapsed": 6310,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6359
+    },
+    "pre": {
+      "seen": [
+        {
+          "at": 1896,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [],
+          "use": "TeamCreate"
+        },
+        {
+          "at": 1980,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"fixtureteam\\\",\\\"team_file_path\\\":\\\"<fixture>/cfg/teams/fixtureteam/config."
+            }
+          ],
+          "use": "Agent"
+        },
+        {
+          "at": 2066,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"fixtureteam\\\",\\\"team_file_path\\\":\\\"<fixture>/cfg/teams/fixtureteam/config."
+            },
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Spawned successfully.\\nagent_id: worker347@fixtureteam\\nname: worker347\\nteam_name: fixtureteam\\nThe agent"
+            }
+          ]
+        },
+        {
+          "at": 2115,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"fixtureteam\\\",\\\"team_file_path\\\":\\\"<fixture>/cfg/teams/fixtureteam/config."
+            },
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Spawned successfully.\\nagent_id: worker347@fixtureteam\\nname: worker347\\nteam_name: fixtureteam\\nThe agent"
+            }
+          ]
+        },
+        {
+          "at": 2126,
+          "lead": false,
+          "child": true,
+          "hasAgent": false,
+          "hasTeam": false,
+          "follow": false,
+          "res": [],
+          "use": "Bash"
+        },
+        {
+          "at": 2195,
+          "lead": false,
+          "child": true,
+          "hasAgent": false,
+          "hasTeam": false,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "\"(Bash completed with no output)\\n\\n<system-reminder>\\nThe following skills are available for use with the Skill tool:\\n\\n- skill-"
+            }
+          ]
+        },
+        {
+          "at": 3256,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"fixtureteam\\\",\\\"team_file_path\\\":\\\"<fixture>/cfg/teams/fixtureteam/config."
+            },
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Spawned successfully.\\nagent_id: worker347@fixtureteam\\nname: worker347\\nteam_name: fixtureteam\\nThe agent"
+            }
+          ]
+        },
+        {
+          "at": 3281,
+          "lead": true,
+          "child": false,
+          "hasAgent": true,
+          "hasTeam": true,
+          "follow": false,
+          "res": [
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"fixtureteam\\\",\\\"team_file_path\\\":\\\"<fixture>/cfg/teams/fixtureteam/config."
+            },
+            {
+              "ok": true,
+              "data": "[{\"type\":\"text\",\"text\":\"Spawned successfully.\\nagent_id: worker347@fixtureteam\\nname: worker347\\nteam_name: fixtureteam\\nThe agent"
+            }
+          ]
+        }
+      ],
+      "screens": {
+        "start": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n ● 高强度 · /effort\n-\n❯ 试试：“refactor <filepath>”\n-\n ⏵⏵ 绕过权限 已开启 (shift+tab 可切换模式)",
+        "active": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n \n⏺ ACK347-3\n⏺ ACK347-7\n \n✻ Idle \n ● 高强度 · /effort\n-\n❯  \n-\n @main @worker347 · shift + ↓ to expand \n ⏵⏵ 绕过权限 已开启 · ctrl+t to show tasks",
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ LEAD347 \n⏺ Agent(Team member)\n \n⏺ ACK347-3\n⏺ ACK347-7\n \n✻ Idle \n ● 高强度 · /effort\n-\n❯  \n-\n @main @worker347 · shift + ↓ to expand \n ⏵⏵ 绕过权限 已开启 · ctrl+t to show tasks"
+      },
+      "log": [
+        {
+          "sub": false,
+          "user": [
+            {
+              "follow": false,
+              "child": false,
+              "lead": true
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            }
+          ]
+        },
+        {
+          "sub": true,
+          "user": [
+            {
+              "follow": false,
+              "child": true,
+              "lead": false
+            },
+            {
+              "follow": false,
+              "child": false,
+              "lead": false
+            }
+          ]
+        }
+      ],
+      "team": true,
+      "written": true,
+      "elapsed": 5263,
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-opus-4-6",
+        "claude-opus-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5310
+    }
+  }
+}

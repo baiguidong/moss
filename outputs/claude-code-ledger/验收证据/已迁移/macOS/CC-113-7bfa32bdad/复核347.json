@@ -1,0 +1,165 @@
+{
+  "batch": 347,
+  "row": 476,
+  "item": "CC-113-7bfa32bdad",
+  "group": "会话恢复与历史",
+  "origin": [
+    {
+      "version": "2.1.113",
+      "line": 10329,
+      "text": "Fixed session recap auto-firing while composing unsent text in the prompt"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "已迁移",
+  "summary": "终端失焦超过五分钟，有草稿时不再自动生成回顾。草稿保留，空输入时 Moss 仍能生成一次。",
+  "detail": "先发送两轮，输入 DRAFT347 后失焦 315 秒。官方日志明确因草稿跳过，旧 Moss 在约 305 秒请求并写入回顾，修复后零次。三方都没有把草稿发给模型。空输入时新旧 Moss 都生成一次，官方空输入未触发，本项仅核对草稿条件。",
+  "prior": [],
+  "commits": [
+    "8f2f738d2"
+  ],
+  "regression": [
+    {
+      "hash": "8f2f738d2",
+      "subject": "fix: skip automatic session recaps while composing a draft",
+      "files": [
+        "src/hooks/useAwaySummary.test.ts",
+        "src/hooks/useAwaySummary.ts",
+        "src/screens/REPL.tsx"
+      ],
+      "tests": [
+        {
+          "file": "src/hooks/useAwaySummary.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 2,
+          "fail": 0,
+          "skip": 0,
+          "expect": 7
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "key": "blurDraft-upDebug",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-access.json",
+      "evidence_id": "ev_68949a71552f8145204d7482ff45586bc0af875e8c61103bc5fb3fceb981a3b0",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "upDebug": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "blurEmpty-upDebug",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-access.json",
+      "evidence_id": "ev_5fe511a8638dab3ff21dc6bdcea1d627f878efd207e27c50169f9399fc04d895",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "upDebug": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "blurDraft-mossOn",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-access.json",
+      "evidence_id": "ev_aca092c0b2da8222e0049e4ef197c72b1d437cba9931e3455f961bf8dc468b63",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "mossOn": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "blurEmpty-mossOn",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-access.json",
+      "evidence_id": "ev_fdf23ea100297eab23c62b0d4f6dcb7d721ecbf0098b84dd93b4ab16b0ceccfb",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "mossOn": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "blurDraft-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-access.json",
+      "evidence_id": "ev_04d72e5f748471f87a5d03466e6291b2586544a7eabcfca5d6eb42d6533fc00f",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "blurEmpty-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-access.json",
+      "evidence_id": "ev_3c3b47c6152dab9e2f5767b82be1ba77c7c10cbfcc257097ed59a8d03aa9421d",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

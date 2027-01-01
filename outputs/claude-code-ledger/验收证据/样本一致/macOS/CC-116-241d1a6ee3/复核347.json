@@ -1,0 +1,112 @@
+{
+  "batch": 347,
+  "row": 516,
+  "item": "CC-116-241d1a6ee3",
+  "group": "网关与模型",
+  "origin": [
+    {
+      "version": "2.1.116",
+      "line": 10298,
+      "text": "Fixed an intermittent API 400 error related to cache control TTL ordering that could occur when a parallel request completed during request setup"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "样本一致",
+  "summary": "三路并发子请求交错完成。官方 30 次、Moss 33 次请求均无短期缓存排在长期缓存之前的情况。",
+  "detail": "网关按工具、系统、消息顺序检查。混合期限为 1h、1h、5m，主长子短及全长也符合设置，未见 400。该实验未直接暂停请求构建过程，结论限于已测时序。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "ttlMixed-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-concurrency.json",
+      "evidence_id": "ev_fced7626bfd8e4efb91b57569c5f5414b4eb41c59bfe7eaa23fedea879db9a1f",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "ttlShort-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-concurrency.json",
+      "evidence_id": "ev_70397b8855477a4436ba2b0caa7ebac90f5c1f5f3ab6f9630fe4d7c0f8e9b0b0",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "ttlLong-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-concurrency.json",
+      "evidence_id": "ev_00f6606233554322fb9ba07e4eaa85ca7da23684b27373e98c72efe6e554140e",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "test-usage",
+      "method": "Bun test",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/模块回归.json",
+      "pass": 28,
+      "skip": 0,
+      "fail": 0,
+      "expect": 199
+    }
+  ]
+}

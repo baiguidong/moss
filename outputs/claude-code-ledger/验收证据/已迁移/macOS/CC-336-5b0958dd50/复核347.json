@@ -1,0 +1,372 @@
+{
+  "batch": 347,
+  "row": 8888,
+  "item": "CC-336-5b0958dd50",
+  "group": "代理与工作树",
+  "origin": [
+    {
+      "version": "2.1.336",
+      "line": 635,
+      "text": "Fixed subagents and `/clear` each waiting 30 seconds before their first request in folders where `git status` is very slow"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "已迁移",
+  "summary": "同一仓库 status 超时后，后续 /clear 等待从约 31 秒缩至约 6 秒。每轮仍查询，成功后恢复原预算。",
+  "detail": "首次 30 秒上限。持续超时两次清空，官方用时 6004、5998 ms，旧 Moss 30975、31016 ms，新版 6016、6013 ms。普通失败、慢成功、恢复成功后 8 秒查询和跨目录回归通过。独立 Electron CDP 两会话均有回复，未触发 Git 查询。保留只读代理的原提交。",
+  "prior": [
+    "cab20c9a"
+  ],
+  "commits": [
+    "2fa06e7b9"
+  ],
+  "regression": [
+    {
+      "hash": "2fa06e7b9",
+      "subject": "fix: shorten repeated git status waits after a repository times out",
+      "files": [
+        "src/context.gitStatus.test.ts",
+        "src/context.ts",
+        "src/utils/execFileNoThrow.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/context.gitStatus.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 5,
+          "fail": 0,
+          "skip": 0,
+          "expect": 0
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "key": "clear-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_c54ad521b7086f63894e6f2c059aca5775d6999f7502c5bdbeffc18f7d4a28a2",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "clearSlow-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_252132783490cf9048614ed29c7b42b1fc8455acfbe6836ca8b5be2dc9db970b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "clearSlow-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_4537e14fc002f92e8c37c8f49d1557492ff7a173d22584d7e2d7b9661921520e",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "clearAfter-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_dc45a83bf8a1d9eed280e3252cb3b69cdb9f3b575a0284c820aad53336afcc24",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "clearAfter-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_14ff8f6be69aec25effb7ff3101b94a7d02275a2380f08c7b9ca546a2c896cd4",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "clearFast-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_ffbff69c169dccbdd3d19f3598c2be18903d12f5d6be47cefecc2bd64a49ea64",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "clearFast-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_1e896700df306d9038867f7fb52f5d455bf8266fa07004f391f632a85ceaaa31",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "clearMedium-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_a76d05e288619a0b2745b85da4ca85af25b2f36737eea66071c8daca89faed79",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "clearMedium-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_2af3e245f48ee60f860c22814356c26dc497e7462f8c2aadcd64b50c6e60a8cd",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "clearFail-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_2f72848d0e19ce29c0304ec7099c24659b3dd2aa1adb2e8f8931213be2a606e3",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "clearFail-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_84ef9daf549a471fb5b76639689fe48afe15721037deb76dfe80a00aaa40f780",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "clearRecover-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_28c9f3d3d6a858d9e159600ca38417749207148103e9a3df468c29071ad7f4b4",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "clearRecover-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_60e395321698bc9d4387e6d1ebc0d1455d2504c715009e5099e7f2ee7809d3d8",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "desktop-gitSlow-pre",
+      "method": "Electron CDP",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/桌面回放.json",
+      "build": "bbdd07abebe2808be8ff408bcec171f739d83b1ddc4bd2c7201328e6701e2823",
+      "visible": true,
+      "closed": true
+    },
+    {
+      "key": "desktop-gitSlow-new",
+      "method": "Electron CDP",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/桌面回放.json",
+      "build": "d86ec915287ac1a4810993bf49a0f1e596323db4aaed780e0c373ebd0e25e86f",
+      "visible": true,
+      "closed": true
+    }
+  ]
+}

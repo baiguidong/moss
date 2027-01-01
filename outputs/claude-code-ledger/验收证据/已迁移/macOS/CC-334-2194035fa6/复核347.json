@@ -1,0 +1,326 @@
+{
+  "batch": 347,
+  "row": 8668,
+  "item": "CC-334-2194035fa6",
+  "group": "工具输出与终端显示",
+  "origin": [
+    {
+      "version": "2.1.334",
+      "line": 1049,
+      "text": "Fixed a freeze when opening the transcript after tool output with very deeply nested JSON"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "已迁移",
+  "summary": "限制终端 JSON 缩进深度，保留深层原文。400 层 Bash 输出从无法继续输入恢复到能看见内容并发送下一轮。",
+  "detail": "1800 层数组的函数回放从 3601 字符放大至 6487201，修复后按原文返回。Bash 5、170 与 400 层均能继续使用。恢复 MCP 正文显示后，400 和 1800 层能找到中间标记，10000 层可见末尾括号且继续发送成功，未确认中心区域。",
+  "prior": [],
+  "commits": [
+    "5b2d37203"
+  ],
+  "regression": [
+    {
+      "hash": "5b2d37203",
+      "subject": "fix: bound JSON indentation depth in terminal tool output",
+      "files": [
+        "src/components/shell/OutputLine.test.ts",
+        "src/components/shell/OutputLine.tsx"
+      ],
+      "tests": [
+        {
+          "file": "src/components/shell/OutputLine.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 2,
+          "fail": 0,
+          "skip": 0,
+          "expect": 7
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "key": "bash5-up-display",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_064e010b137f4f4440aec777d91a4b1911b68af286dd16aea64de344dcff2ec0",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "display": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "bash170-up-display",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_9113f3f9480261a6c8063a84a1eb903286bef376824d304b68a3e60b1b5a4873",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "display": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "bash400-up-display",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_6ca717ea6ce98e5f7840a58e46c0c7207dcc2803447b8984d671b24b0df03609",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "display": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "bash5-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_ae52f758fc62ab224589ea1f7ebb4814d36b76ee59ca02ddb64b0e9f6c4f06b3",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "bash170-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_7d24ff4f3e7f7b4401c9d638173319d96a755d426da30955c7c32e906f94b0b3",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "bash400-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_3727d1315e4f969b023bb43a4552e6557753a2a06ff2c570ec451ea7850c31ba",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "deep400-up-display",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_def403ee050df56f071927bc68db3cf45fd5795922d8a2a41bf166a44cceb765",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "display": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "deep1800-up-display",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_e730781098c5311dfce74f9bd1e0a54aedf6aa0654c93f5dbcd8c7bbc58de394",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "display": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "deep-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_30c2f4f2a28d3f14e038ba7592658019125aced1ee917ab80c0db7be233f4c37",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "deep400-render",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_0b599cfec440cfc7ceaa29b0fad9fee6ecf8aecd22d9d81c1b1cb5bcab800c19",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "render": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "deep1800-render",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_c6d93d3652498fad4e8f612c00288fb0ca276bd1463044d4cc5958178b0cc931",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "render": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "deep-render",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_e524e687c9fb02fee35b9fa117b36f248e090bce09dcef910d07e0565333b1b7",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "render": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

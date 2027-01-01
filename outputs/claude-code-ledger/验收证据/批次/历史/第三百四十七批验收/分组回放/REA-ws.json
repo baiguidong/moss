@@ -1,0 +1,292 @@
+{
+  "wsNormal-up-pre": {
+    "scenario": "wsNormal",
+    "suite": "ws",
+    "tags": "up,pre",
+    "head": "cd67616f2",
+    "evidence_id": "ev_85c0d2961787a9cd761e78dcf1530c2d483b50a6b8e2c096d67a0239ad949b9c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 994,
+          "fixtureStop": true
+        }
+      ],
+      "api": [],
+      "ended": false,
+      "seq": 0,
+      "err": "Error: --sdk-url rejected: host \"127.0.0.1\" is not an approved Anthropic endpoint. This flag is reserved for Remote Control worker processes connecting to Anthropic's backend.\n",
+      "out": "",
+      "executed": false,
+      "settingsUnchanged": true,
+      "exits": [
+        {
+          "code": 1,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [],
+      "ms": 995
+    },
+    "pre": {
+      "events": [
+        {
+          "ms": 509,
+          "upgrade": true
+        },
+        {
+          "ms": 511,
+          "connected": 1
+        },
+        {
+          "ms": 626,
+          "seq": 1,
+          "type": "system",
+          "subtype": "init",
+          "uuid": true,
+          "duplicate": false,
+          "ack": false
+        },
+        {
+          "ms": 703,
+          "seq": 1,
+          "type": "assistant",
+          "uuid": true,
+          "duplicate": false,
+          "ack": false
+        },
+        {
+          "ms": 719,
+          "seq": 1,
+          "type": "control_request",
+          "subtype": "can_use_tool",
+          "uuid": false,
+          "duplicate": false,
+          "ack": false
+        },
+        {
+          "ms": 719,
+          "sentDeny": true,
+          "seq": 1
+        },
+        {
+          "ms": 723,
+          "seq": 1,
+          "type": "user",
+          "uuid": true,
+          "duplicate": false,
+          "ack": false
+        },
+        {
+          "ms": 734,
+          "seq": 1,
+          "type": "assistant",
+          "uuid": true,
+          "duplicate": false,
+          "ack": true
+        },
+        {
+          "ms": 738,
+          "seq": 1,
+          "type": "result",
+          "subtype": "success",
+          "uuid": true,
+          "duplicate": false,
+          "ack": true
+        }
+      ],
+      "api": [
+        {
+          "i": 1,
+          "model": "claude-opus-4-6",
+          "before": true,
+          "results": []
+        },
+        {
+          "i": 2,
+          "model": "claude-opus-4-6",
+          "before": true,
+          "results": [
+            [
+              true,
+              "\"denied347\""
+            ]
+          ]
+        }
+      ],
+      "ended": true,
+      "seq": 1,
+      "err": "",
+      "out": "",
+      "executed": false,
+      "settingsUnchanged": true,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-4-6",
+        "claude-opus-4-6"
+      ],
+      "ms": 1402
+    }
+  },
+  "wsRestart-up-pre": {
+    "scenario": "wsRestart",
+    "suite": "ws",
+    "tags": "up,pre",
+    "head": "cd67616f2",
+    "evidence_id": "ev_8ae28f0b87edaa314ce988af5a86cf2b1550a468a41a8cede4d65c6f5cf4bcec",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 1041,
+          "fixtureStop": true
+        }
+      ],
+      "api": [],
+      "ended": false,
+      "seq": 0,
+      "err": "Error: --sdk-url rejected: host \"127.0.0.1\" is not an approved Anthropic endpoint. This flag is reserved for Remote Control worker processes connecting to Anthropic's backend.\n",
+      "out": "",
+      "executed": false,
+      "settingsUnchanged": true,
+      "exits": [
+        {
+          "code": 1,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [],
+      "ms": 1042
+    },
+    "pre": {
+      "events": [
+        {
+          "ms": 507,
+          "upgrade": true
+        },
+        {
+          "ms": 509,
+          "connected": 1
+        },
+        {
+          "ms": 579,
+          "seq": 1,
+          "type": "system",
+          "subtype": "init",
+          "uuid": true,
+          "duplicate": false,
+          "ack": false
+        },
+        {
+          "ms": 654,
+          "seq": 1,
+          "type": "assistant",
+          "uuid": true,
+          "duplicate": false,
+          "ack": false
+        },
+        {
+          "ms": 678,
+          "seq": 1,
+          "type": "control_request",
+          "subtype": "can_use_tool",
+          "uuid": false,
+          "duplicate": false,
+          "ack": false
+        },
+        {
+          "ms": 1943,
+          "upgrade": true
+        },
+        {
+          "ms": 3345,
+          "connected": 2
+        },
+        {
+          "ms": 4246,
+          "sentDeny": true,
+          "seq": 2
+        },
+        {
+          "ms": 4248,
+          "seq": 2,
+          "type": "user",
+          "uuid": true,
+          "duplicate": false,
+          "ack": false
+        },
+        {
+          "ms": 4258,
+          "seq": 2,
+          "type": "assistant",
+          "uuid": true,
+          "duplicate": false,
+          "ack": true
+        },
+        {
+          "ms": 4262,
+          "seq": 2,
+          "type": "result",
+          "subtype": "success",
+          "uuid": true,
+          "duplicate": false,
+          "ack": true
+        }
+      ],
+      "api": [
+        {
+          "i": 1,
+          "model": "claude-opus-4-6",
+          "before": true,
+          "results": []
+        },
+        {
+          "i": 2,
+          "model": "claude-opus-4-6",
+          "before": true,
+          "results": [
+            [
+              true,
+              "\"denied347\""
+            ]
+          ]
+        }
+      ],
+      "ended": true,
+      "seq": 2,
+      "err": "",
+      "out": "",
+      "executed": false,
+      "settingsUnchanged": true,
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-opus-4-6",
+        "claude-opus-4-6"
+      ],
+      "ms": 4943
+    }
+  }
+}

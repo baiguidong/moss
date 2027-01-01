@@ -1,0 +1,78 @@
+{
+  "batch": 347,
+  "row": 8353,
+  "item": "CC-333-7288969d8a",
+  "group": "网关与模型",
+  "origin": [
+    {
+      "version": "2.1.333",
+      "line": 1280,
+      "text": "Fixed `/model` and SDK model switches failing at the first \"overloaded\" answer from the API: the model check now retries for up to 2.5 seconds"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "已迁移",
+  "summary": "SDK 和终端 /model 首次校验遇 529 都在约 0.5 秒后重试，新模型收到后续请求。",
+  "detail": "SDK 首轮成功后切换至 model347-test。校验重试间隔官方 591 ms，Moss 504 ms。终端为 513 与 507 ms。两端末次请求均使用新模型。本次复验原提交，持续失败时的预算由原提交回归覆盖。",
+  "prior": [
+    "2d84c8098"
+  ],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "switch-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sdk.json",
+      "evidence_id": "ev_fac81002b3c6fc002a9818ba71cb759572074aac3eae0637a72e4f631a21f242",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "switchTty-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_64015b5f4a5cd14fec093a8c530107ee996558ea78560d1722ecdfcd9196f55e",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

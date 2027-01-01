@@ -1,0 +1,76 @@
+{
+  "batch": 347,
+  "row": 9201,
+  "item": "CC-339-38dc676399",
+  "group": "代理与工作树",
+  "origin": [
+    {
+      "version": "2.1.339",
+      "line": 404,
+      "text": "Fixed Claude not being told when a message it sent to another session on the same computer was lost because that session ended before reading it"
+    }
+  ],
+  "previousStatus": "已发现差异",
+  "status": "已发现差异",
+  "summary": "已可向同进程代理发送后续消息。官方列出 ListAgents，Moss 在团队环境可用 SendMessage，入口仍不同。",
+  "detail": "同机子代理回执成功，但未建立另一个可独立结束的会话，也未触发接收前退出的丢失回执。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "followRule-up-matched",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-workers.json",
+      "evidence_id": "ev_8d5e0c42b6e4b7700a8ccc554fe36197428cae38d8d80c8f7d4e75395c48e417",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "matched": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "followCwd-up-matched",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-workers.json",
+      "evidence_id": "ev_bb5e087b306444a9efdacb8e2f4150f52217bbc7b64e5b0b9e43b1ad1ed83ee2",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "matched": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "batch": 347,
+  "row": 577,
+  "item": "CC-118-9e2e5d8f2a",
+  "group": "远程连接与授权",
+  "origin": [
+    {
+      "version": "2.1.118",
+      "line": 10238,
+      "text": "Fixed connecting to a remote session overwriting your local `model` setting in `~/.claude/settings.json`"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "部分覆盖",
+  "summary": "Moss 直连收到不同远端模型，正常、断开和重连后本地 settings.json 均逐字不变。官方远程端点受限。",
+  "detail": "在直接连接管理器回调观察远程 init，不包含整个交互界面。另用 SDK WebSocket 启动不同模型，正常与重连均未写回本地模型。未连接官方远程服务。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "remote-local",
+      "method": "回环 HTTP 和 WebSocket",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/专项实测.json"
+    },
+    {
+      "key": "wsNormal-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-ws.json",
+      "evidence_id": "ev_85c0d2961787a9cd761e78dcf1530c2d483b50a6b8e2c096d67a0239ad949b9c",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 1,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "wsRestart-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-ws.json",
+      "evidence_id": "ev_8ae28f0b87edaa314ce988af5a86cf2b1550a468a41a8cede4d65c6f5cf4bcec",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 1,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "test-remote",
+      "method": "Bun test",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/模块回归.json",
+      "pass": 12,
+      "skip": 0,
+      "fail": 0,
+      "expect": 36
+    }
+  ]
+}

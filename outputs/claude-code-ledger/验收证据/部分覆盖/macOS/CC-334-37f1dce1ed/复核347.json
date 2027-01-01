@@ -1,0 +1,44 @@
+{
+  "batch": 347,
+  "row": 8612,
+  "item": "CC-334-37f1dce1ed",
+  "group": "长连接与内存",
+  "origin": [
+    {
+      "version": "2.1.334",
+      "line": 988,
+      "text": "Fixed MCP servers causing high CPU use when they ask for a zero retry delay and keep closing their event stream, and memory growing each time a connection drops and reconnects"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "重试间隔为零时，60 秒内官方和 Moss 分别有 2340、2228 次 GET。另做一小时断流测试，终点 RSS 没有高于起点。",
+  "detail": "本次为隔离 CLI 直测。零间隔每次等 12 ms 后断开，CPU 时间增量约 2.41 和 5.06 秒。间隔 1 秒、100 ms 后断开的长测各有 61 次采样，峰值并发均为 1，工具均只执行一次。RSS 有波动，未分离常驻缓冲对象，保留原修复范围。",
+  "prior": [
+    "17fbca6c"
+  ],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "throughput-up-60",
+      "method": "CLI 进程采样",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/专项实测.json"
+    },
+    {
+      "key": "throughput-moss-60",
+      "method": "CLI 进程采样",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/专项实测.json"
+    },
+    {
+      "key": "throughput-up-3600",
+      "method": "CLI 进程采样",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/专项实测.json"
+    },
+    {
+      "key": "throughput-moss-3600",
+      "method": "CLI 进程采样",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/专项实测.json"
+    }
+  ]
+}

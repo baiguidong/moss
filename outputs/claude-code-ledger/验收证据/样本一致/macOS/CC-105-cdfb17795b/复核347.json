@@ -1,0 +1,183 @@
+{
+  "batch": 347,
+  "row": 339,
+  "item": "CC-105-cdfb17795b",
+  "group": "图片输入与会话恢复",
+  "origin": [
+    {
+      "version": "2.1.105",
+      "line": 10477,
+      "text": "Fixed images attached to queued messages (sent while Claude is working) being dropped"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "样本一致",
+  "summary": "模型首轮仍未返回时追加图片，终端粘贴、@ 引用和流式输入均送达下一轮。",
+  "detail": "首轮由本地网关暂扣，确认队列中已有输入后放行。每个有 QUEUE347 的下一轮请求均有一张图。@ 图片在会话恢复时丢失另计 B214。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "queuedImage-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_9a92c6e3151edf0d8d09a083c1f19e7d6a5fccb121c02204f1269837c93878ca",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "midStream-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_1c1d5fefe0758eff5dd7a9c5e44eca6f0f8f67c599ed4fc3532b9680b478eb25",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "queuedAt-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_27b01193bb2a1a99856da83e2de28bff92764ca23c556c11d32550a3ca27d00d",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "queuedImage-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_6cbf08d9bdad39dea02c0b7d6dae20bf61fdabfa14fb036fc3c5e82526ccddaa",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "queuedAt-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_632389f5e761247c251cafd1397cb6a2166948b86d3c0b1f7a271db6be02bc12",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

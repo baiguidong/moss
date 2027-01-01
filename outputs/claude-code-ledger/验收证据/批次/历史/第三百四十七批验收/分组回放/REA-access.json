@@ -1,0 +1,2097 @@
+{
+  "blurDraft-mossOn": {
+    "scenario": "blurDraft",
+    "suite": "access",
+    "tags": "mossOn",
+    "head": "fe0cde72e",
+    "evidence_id": "ev_aca092c0b2da8222e0049e4ef197c72b1d437cba9931e3455f961bf8dc468b63",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "mossOn": {
+      "screens": {
+        "first": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "ready": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ NEXT347 \n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯ DRAFT347 \n-",
+        "focusEnabled": true,
+        "beforeFocus": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ NEXT347 \n⏺ ACK347-2\n※ RECAP347 -\n❯ DRAFT347 \n-",
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ NEXT347 \n⏺ ACK347-2\n※ RECAP347 -\n❯ DRAFT347 \n-"
+      },
+      "seen": [
+        {
+          "at": 1889,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": [],
+          "recap": false,
+          "sentDraft": false,
+          "stream": true
+        },
+        {
+          "at": 3569,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": [],
+          "recap": false,
+          "sentDraft": false,
+          "stream": true
+        },
+        {
+          "at": 3595,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": [],
+          "recap": false,
+          "sentDraft": false,
+          "stream": true
+        },
+        {
+          "at": 305197,
+          "ms": "claude-haiku-4-5-20251001",
+          "got": false,
+          "after": false,
+          "result": [],
+          "recap": true,
+          "sentDraft": false,
+          "stream": true
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-haiku-4-5-20251001"
+      ],
+      "ms": 320333
+    }
+  },
+  "blurDraft-new": {
+    "scenario": "blurDraft",
+    "suite": "access",
+    "tags": "new",
+    "head": "fe0cde72e",
+    "evidence_id": "ev_04d72e5f748471f87a5d03466e6291b2586544a7eabcfca5d6eb42d6533fc00f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "screens": {
+        "first": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n Debug mode enabled\n Logging to: <fixture>/user/debug347.log\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "ready": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n Debug mode enabled\n Logging to: <fixture>/user/debug347.log\n❯ FIRST347 \n⏺ ACK347-1\n❯ NEXT347 \n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯ DRAFT347 \n-",
+        "focusEnabled": true,
+        "beforeFocus": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n Debug mode enabled\n Logging to: <fixture>/user/debug347.log\n❯ FIRST347 \n⏺ ACK347-1\n❯ NEXT347 \n⏺ ACK347-2 -\n❯ DRAFT347 \n-",
+        "diagnostics": [],
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n Debug mode enabled\n Logging to: <fixture>/user/debug347.log\n❯ FIRST347 \n⏺ ACK347-1\n❯ NEXT347 \n⏺ ACK347-2 -\n❯ DRAFT347 \n-"
+      },
+      "seen": [
+        {
+          "at": 2229,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": [],
+          "recap": false,
+          "sentDraft": false,
+          "stream": true
+        },
+        {
+          "at": 3722,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": [],
+          "recap": false,
+          "sentDraft": false,
+          "stream": true
+        },
+        {
+          "at": 3753,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": [],
+          "recap": false,
+          "sentDraft": false,
+          "stream": true
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 325861
+    }
+  },
+  "blurDraft-upDebug": {
+    "scenario": "blurDraft",
+    "suite": "access",
+    "tags": "upDebug",
+    "head": "fe0cde72e",
+    "evidence_id": "ev_68949a71552f8145204d7482ff45586bc0af875e8c61103bc5fb3fceb981a3b0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "upDebug": {
+      "screens": {
+        "first": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n▎ Debug mode enabled · logging to <fixture>/user/debug347.log\n❯ FIRST347 \n⏺ ACK347-1\n✻ Worked for 0s · done 11:01 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "ready": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n▎ Debug mode enabled · logging to <fixture>/user/debug347.log\n❯ FIRST347 \n⏺ ACK347-1\n✻ Worked for 0s · done 11:01 AM\n❯ NEXT347 \n⏺ ACK347-2\n✻ Brewed for 0s · done 11:02 AM\n ● high · /effort\n-\n❯ DRAFT347 \n-\n ⏸ manual mode on",
+        "focusEnabled": true,
+        "beforeFocus": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n▎ Debug mode enabled · logging to <fixture>/user/debug347.log\n❯ FIRST347 \n⏺ ACK347-1\n✻ Worked for 0s · done 11:01 AM\n❯ NEXT347 \n⏺ ACK347-2\n✻ Brewed for 0s · done 11:02 AM\n-\n❯ DRAFT347\n-\n ⏸ manual mode on",
+        "diagnostics": [
+          "[awaySummary] skipped: draft input present"
+        ],
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n▎ Debug mode enabled · logging to <fixture>/user/debug347.log\n❯ FIRST347 \n⏺ ACK347-1\n✻ Worked for 0s · done 11:01 AM\n❯ NEXT347 \n⏺ ACK347-2\n✻ Brewed for 0s · done 11:02 AM\n-\n❯ DRAFT347 \n-\n ⏸ manual mode on"
+      },
+      "seen": [
+        {
+          "at": 1803,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": [],
+          "recap": false,
+          "sentDraft": false,
+          "stream": true
+        },
+        {
+          "at": 3640,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": [],
+          "recap": false,
+          "sentDraft": false,
+          "stream": true
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 325839
+    }
+  },
+  "blurEmpty-mossOn": {
+    "scenario": "blurEmpty",
+    "suite": "access",
+    "tags": "mossOn",
+    "head": "fe0cde72e",
+    "evidence_id": "ev_fdf23ea100297eab23c62b0d4f6dcb7d721ecbf0098b84dd93b4ab16b0ceccfb",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "mossOn": {
+      "screens": {
+        "first": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "ready": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ NEXT347 \n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "focusEnabled": true,
+        "beforeFocus": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ NEXT347 \n⏺ ACK347-2\n※ RECAP347 -\n❯  \n-\n ? for shortcuts",
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ NEXT347 \n⏺ ACK347-2\n※ RECAP347 -\n❯  \n-\n ? for shortcuts"
+      },
+      "seen": [
+        {
+          "at": 1728,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": [],
+          "recap": false,
+          "sentDraft": false,
+          "stream": true
+        },
+        {
+          "at": 3477,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": [],
+          "recap": false,
+          "sentDraft": false,
+          "stream": true
+        },
+        {
+          "at": 3505,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": [],
+          "recap": false,
+          "sentDraft": false,
+          "stream": true
+        },
+        {
+          "at": 304549,
+          "ms": "claude-haiku-4-5-20251001",
+          "got": false,
+          "after": false,
+          "result": [],
+          "recap": true,
+          "sentDraft": false,
+          "stream": true
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-haiku-4-5-20251001"
+      ],
+      "ms": 319686
+    }
+  },
+  "blurEmpty-new": {
+    "scenario": "blurEmpty",
+    "suite": "access",
+    "tags": "new",
+    "head": "fe0cde72e",
+    "evidence_id": "ev_3c3b47c6152dab9e2f5767b82be1ba77c7c10cbfcc257097ed59a8d03aa9421d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "screens": {
+        "first": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n Debug mode enabled\n Logging to: <fixture>/user/debug347.log\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "ready": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n Debug mode enabled\n Logging to: <fixture>/user/debug347.log\n❯ FIRST347 \n⏺ ACK347-1\n❯ NEXT347 \n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "focusEnabled": true,
+        "beforeFocus": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n Debug mode enabled\n Logging to: <fixture>/user/debug347.log\n❯ FIRST347 \n⏺ ACK347-1\n❯ NEXT347 \n⏺ ACK347-2\n※ RECAP347 -\n❯  \n-\n ? for shortcuts",
+        "diagnostics": [
+          "related"
+        ],
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n Debug mode enabled\n Logging to: <fixture>/user/debug347.log\n❯ FIRST347 \n⏺ ACK347-1\n❯ NEXT347 \n⏺ ACK347-2\n※ RECAP347 -\n❯  \n-\n ? for shortcuts"
+      },
+      "seen": [
+        {
+          "at": 2224,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": [],
+          "recap": false,
+          "sentDraft": false,
+          "stream": true
+        },
+        {
+          "at": 3714,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": [],
+          "recap": false,
+          "sentDraft": false,
+          "stream": true
+        },
+        {
+          "at": 3746,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": [],
+          "recap": false,
+          "sentDraft": false,
+          "stream": true
+        },
+        {
+          "at": 304760,
+          "ms": "claude-haiku-4-5-20251001",
+          "got": false,
+          "after": false,
+          "result": [],
+          "recap": true,
+          "sentDraft": false,
+          "stream": true
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-haiku-4-5-20251001"
+      ],
+      "ms": 325302
+    }
+  },
+  "blurEmpty-upDebug": {
+    "scenario": "blurEmpty",
+    "suite": "access",
+    "tags": "upDebug",
+    "head": "fe0cde72e",
+    "evidence_id": "ev_5fe511a8638dab3ff21dc6bdcea1d627f878efd207e27c50169f9399fc04d895",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "upDebug": {
+      "screens": {
+        "first": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n▎ Debug mode enabled · logging to <fixture>/user/debug347.log\n❯ FIRST347 \n⏺ ACK347-1\n✻ Baked for 0s · done 11:01 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "ready": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n▎ Debug mode enabled · logging to <fixture>/user/debug347.log\n❯ FIRST347 \n⏺ ACK347-1\n✻ Baked for 0s · done 11:01 AM\n❯ NEXT347 \n⏺ ACK347-2\n✻ Baked for 0s · done 11:02 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "focusEnabled": true,
+        "beforeFocus": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n▎ Debug mode enabled · logging to <fixture>/user/debug347.log\n❯ FIRST347 \n⏺ ACK347-1\n✻ Baked for 0s · done 11:01 AM\n❯ NEXT347 \n⏺ ACK347-2\n✻ Baked for 0s · done 11:02 AM\n-\n❯ \n-\n ⏸ manual mode on · ? for shortcuts",
+        "diagnostics": [],
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n▎ Debug mode enabled · logging to <fixture>/user/debug347.log\n❯ FIRST347 \n⏺ ACK347-1\n✻ Baked for 0s · done 11:01 AM\n❯ NEXT347 \n⏺ ACK347-2\n✻ Baked for 0s · done 11:02 AM\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts"
+      },
+      "seen": [
+        {
+          "at": 1944,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": [],
+          "recap": false,
+          "sentDraft": false,
+          "stream": true
+        },
+        {
+          "at": 3779,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": [],
+          "recap": false,
+          "sentDraft": false,
+          "stream": true
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 325426
+    }
+  },
+  "idleLong-new": {
+    "scenario": "idleLong",
+    "suite": "access",
+    "tags": "new",
+    "head": "7d50f3e0e",
+    "evidence_id": "ev_eddab316d61cfbef8baf6ae1dcafca4053ad9e37233dc76867e91c62c566084d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "screens": {
+        "first": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "sample": [
+          [
+            2,
+            " ● 高强度 · /effort"
+          ],
+          [
+            4,
+            " ● 高强度 · /effort"
+          ],
+          [
+            6,
+            " ● 高强度 · /effort"
+          ],
+          [
+            8,
+            "none"
+          ],
+          [
+            10,
+            "none"
+          ],
+          [
+            12,
+            "w task? /clear to save 12k tokens"
+          ],
+          [
+            14,
+            "w task? /clear to save 12k tokens"
+          ],
+          [
+            16,
+            "w task? /clear to save 12k tokens"
+          ],
+          [
+            18,
+            "w task? /clear to save 12k tokens"
+          ],
+          [
+            20,
+            "w task? /clear to save 12k tokens"
+          ],
+          [
+            22,
+            "w task? /clear to save 12k tokens"
+          ],
+          [
+            24,
+            "w task? /clear to save 12k tokens"
+          ]
+        ],
+        "rawClear": true,
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ NEXT347 \n⏺ ACK347-2 new task? /clear to save 12k tokens\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "seen": [
+        {
+          "at": 2839,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        },
+        {
+          "at": 4349,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 32966
+    }
+  },
+  "idleLong-up-pre": {
+    "scenario": "idleLong",
+    "suite": "access",
+    "tags": "up,pre",
+    "head": "7d50f3e0e",
+    "evidence_id": "ev_3395424aeff6c3fa95c7708b8dfc557380342b27221e1ce38b144b07c591ee42",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "screens": {
+        "first": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Baked for 0s · done 10:43 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "sample": [
+          [
+            2,
+            "● high · /effort"
+          ],
+          [
+            4,
+            "● high · /effort"
+          ],
+          [
+            6,
+            "● high · /effort"
+          ],
+          [
+            8,
+            "w task? /clear to save 12k tokens"
+          ],
+          [
+            10,
+            "w task? /clear to save 12k tokens"
+          ],
+          [
+            12,
+            "w task? /clear to save 12k tokens"
+          ],
+          [
+            14,
+            "w task? /clear to save 12k tokens"
+          ],
+          [
+            16,
+            "w task? /clear to save 12k tokens"
+          ],
+          [
+            18,
+            "w task? /clear to save 12k tokens"
+          ],
+          [
+            20,
+            "w task? /clear to save 12k tokens"
+          ],
+          [
+            22,
+            "w task? /clear to save 12k tokens"
+          ],
+          [
+            24,
+            "w task? /clear to save 12k tokens"
+          ]
+        ],
+        "rawClear": true,
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Baked for 0s · done 10:43 AM\n❯ NEXT347 \n⏺ ACK347-2\n✻ Brewed for 0s · done 10:43 AM\n new task? /clear to save 12k tokens\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts"
+      },
+      "seen": [
+        {
+          "at": 2968,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        },
+        {
+          "at": 4601,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 33263
+    },
+    "pre": {
+      "screens": {
+        "first": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "sample": [
+          [
+            2,
+            " ● 高强度 · /effort"
+          ],
+          [
+            4,
+            " ● 高强度 · /effort"
+          ],
+          [
+            6,
+            " ● 高强度 · /effort"
+          ],
+          [
+            8,
+            " ● 高强度 · /effort"
+          ],
+          [
+            10,
+            "none"
+          ],
+          [
+            12,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            14,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            16,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            18,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            20,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            22,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            24,
+            "w task? /clear to save 31k tokens"
+          ]
+        ],
+        "rawClear": true,
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ NEXT347 \n⏺ ACK347-2 new task? /clear to save 31k tokens\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "seen": [
+        {
+          "at": 2354,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        },
+        {
+          "at": 3990,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 32575
+    }
+  },
+  "idleLongCache-new": {
+    "scenario": "idleLongCache",
+    "suite": "access",
+    "tags": "new",
+    "head": "7d50f3e0e",
+    "evidence_id": "ev_3d09c65e272f06fd2a8addf57d3c8bbfa40dfe362f27cee54da5abc3a833566a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "screens": {
+        "first": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "sample": [
+          [
+            2,
+            " ● 高强度 · /effort"
+          ],
+          [
+            4,
+            " ● 高强度 · /effort"
+          ],
+          [
+            6,
+            " ● 高强度 · /effort"
+          ],
+          [
+            8,
+            "none"
+          ],
+          [
+            10,
+            "none"
+          ],
+          [
+            12,
+            "w task? /clear to save 22k tokens"
+          ],
+          [
+            14,
+            "w task? /clear to save 22k tokens"
+          ],
+          [
+            16,
+            "w task? /clear to save 22k tokens"
+          ],
+          [
+            18,
+            "w task? /clear to save 22k tokens"
+          ],
+          [
+            20,
+            "w task? /clear to save 22k tokens"
+          ],
+          [
+            22,
+            "w task? /clear to save 22k tokens"
+          ],
+          [
+            24,
+            "w task? /clear to save 22k tokens"
+          ]
+        ],
+        "rawClear": true,
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ NEXT347 \n⏺ ACK347-2 new task? /clear to save 22k tokens\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "seen": [
+        {
+          "at": 2983,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        },
+        {
+          "at": 4480,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 33104
+    }
+  },
+  "idleLongCache-up-pre": {
+    "scenario": "idleLongCache",
+    "suite": "access",
+    "tags": "up,pre",
+    "head": "7d50f3e0e",
+    "evidence_id": "ev_ea1b1b6df5b6280663549d3f2cc5a475d02a37d90d4af3017cc2220ae75e45a2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "screens": {
+        "first": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Churned for 0s · done 10:43 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "sample": [
+          [
+            2,
+            "● high · /effort"
+          ],
+          [
+            4,
+            "● high · /effort"
+          ],
+          [
+            6,
+            "● high · /effort"
+          ],
+          [
+            8,
+            "w task? /clear to save 22k tokens"
+          ],
+          [
+            10,
+            "w task? /clear to save 22k tokens"
+          ],
+          [
+            12,
+            "w task? /clear to save 22k tokens"
+          ],
+          [
+            14,
+            "w task? /clear to save 22k tokens"
+          ],
+          [
+            16,
+            "w task? /clear to save 22k tokens"
+          ],
+          [
+            18,
+            "w task? /clear to save 22k tokens"
+          ],
+          [
+            20,
+            "w task? /clear to save 22k tokens"
+          ],
+          [
+            22,
+            "w task? /clear to save 22k tokens"
+          ],
+          [
+            24,
+            "w task? /clear to save 22k tokens"
+          ]
+        ],
+        "rawClear": true,
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Churned for 0s · done 10:43 AM\n❯ NEXT347 \n⏺ ACK347-2\n✻ Sautéed for 0s · done 10:43 AM\n new task? /clear to save 22k tokens\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts"
+      },
+      "seen": [
+        {
+          "at": 2475,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        },
+        {
+          "at": 4159,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 32810
+    },
+    "pre": {
+      "screens": {
+        "first": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "sample": [
+          [
+            2,
+            " ● 高强度 · /effort"
+          ],
+          [
+            4,
+            " ● 高强度 · /effort"
+          ],
+          [
+            6,
+            " ● 高强度 · /effort"
+          ],
+          [
+            8,
+            " ● 高强度 · /effort"
+          ],
+          [
+            10,
+            "none"
+          ],
+          [
+            12,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            14,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            16,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            18,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            20,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            22,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            24,
+            "w task? /clear to save 31k tokens"
+          ]
+        ],
+        "rawClear": true,
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ NEXT347 \n⏺ ACK347-2 new task? /clear to save 31k tokens\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "seen": [
+        {
+          "at": 2226,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        },
+        {
+          "at": 3876,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 32462
+    }
+  },
+  "idleLongGate-new": {
+    "scenario": "idleLongGate",
+    "suite": "access",
+    "tags": "new",
+    "head": "7d50f3e0e",
+    "evidence_id": "ev_11e6ec9d221151d1eadba2b2602cfa87006b4656f176864d2048844427ad18e8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "screens": {
+        "first": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "sample": [
+          [
+            2,
+            " ● 高强度 · /effort"
+          ],
+          [
+            4,
+            " ● 高强度 · /effort"
+          ],
+          [
+            6,
+            " ● 高强度 · /effort"
+          ],
+          [
+            8,
+            " ● 高强度 · /effort"
+          ],
+          [
+            10,
+            "none"
+          ],
+          [
+            12,
+            "none"
+          ],
+          [
+            14,
+            "none"
+          ],
+          [
+            16,
+            "none"
+          ],
+          [
+            18,
+            "none"
+          ],
+          [
+            20,
+            "none"
+          ],
+          [
+            22,
+            "none"
+          ],
+          [
+            24,
+            "none"
+          ]
+        ],
+        "rawClear": false,
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ NEXT347 \n⏺ ACK347-2 -\n❯  \n-\n ? for shortcuts"
+      },
+      "seen": [
+        {
+          "at": 1780,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        },
+        {
+          "at": 3426,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 32044
+    }
+  },
+  "idleLongGate-up-pre": {
+    "scenario": "idleLongGate",
+    "suite": "access",
+    "tags": "up,pre",
+    "head": "7d50f3e0e",
+    "evidence_id": "ev_7e18a1651d75818e7db431628932dcccf6f73df90d6bc4f8925f4e1a4b269118",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "screens": {
+        "first": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Worked for 0s · done 10:43 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "sample": [
+          [
+            2,
+            "● high · /effort"
+          ],
+          [
+            4,
+            "● high · /effort"
+          ],
+          [
+            6,
+            "● high · /effort"
+          ],
+          [
+            8,
+            "none"
+          ],
+          [
+            10,
+            "none"
+          ],
+          [
+            12,
+            "none"
+          ],
+          [
+            14,
+            "none"
+          ],
+          [
+            16,
+            "none"
+          ],
+          [
+            18,
+            "none"
+          ],
+          [
+            20,
+            "none"
+          ],
+          [
+            22,
+            "none"
+          ],
+          [
+            24,
+            "none"
+          ]
+        ],
+        "rawClear": false,
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Worked for 0s · done 10:43 AM\n❯ NEXT347 \n⏺ ACK347-2\n✻ Worked for 0s · done 10:43 AM\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts"
+      },
+      "seen": [
+        {
+          "at": 1861,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        },
+        {
+          "at": 3535,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 32191
+    },
+    "pre": {
+      "screens": {
+        "first": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "sample": [
+          [
+            2,
+            " ● 高强度 · /effort"
+          ],
+          [
+            4,
+            " ● 高强度 · /effort"
+          ],
+          [
+            6,
+            " ● 高强度 · /effort"
+          ],
+          [
+            8,
+            " ● 高强度 · /effort"
+          ],
+          [
+            10,
+            "none"
+          ],
+          [
+            12,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            14,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            16,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            18,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            20,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            22,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            24,
+            "w task? /clear to save 31k tokens"
+          ]
+        ],
+        "rawClear": true,
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ NEXT347 \n⏺ ACK347-2 new task? /clear to save 31k tokens\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "seen": [
+        {
+          "at": 2256,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        },
+        {
+          "at": 3918,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 32467
+    }
+  },
+  "idleLongOutput-new": {
+    "scenario": "idleLongOutput",
+    "suite": "access",
+    "tags": "new",
+    "head": "7d50f3e0e",
+    "evidence_id": "ev_df72c092b80eb047fff0852a824456560d4f294e129eb6a50a6732f98f28a0e1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "screens": {
+        "first": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "sample": [
+          [
+            2,
+            " ● 高强度 · /effort"
+          ],
+          [
+            4,
+            " ● 高强度 · /effort"
+          ],
+          [
+            6,
+            " ● 高强度 · /effort"
+          ],
+          [
+            8,
+            "none"
+          ],
+          [
+            10,
+            "none"
+          ],
+          [
+            12,
+            "w task? /clear to save 18.5k tokens"
+          ],
+          [
+            14,
+            "w task? /clear to save 18.5k tokens"
+          ],
+          [
+            16,
+            "w task? /clear to save 18.5k tokens"
+          ],
+          [
+            18,
+            "w task? /clear to save 18.5k tokens"
+          ],
+          [
+            20,
+            "w task? /clear to save 18.5k tokens"
+          ],
+          [
+            22,
+            "w task? /clear to save 18.5k tokens"
+          ],
+          [
+            24,
+            "w task? /clear to save 18.5k tokens"
+          ]
+        ],
+        "rawClear": true,
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ NEXT347 \n⏺ ACK347-2 new task? /clear to save 18.5k tokens\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "seen": [
+        {
+          "at": 2432,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        },
+        {
+          "at": 3915,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 32524
+    }
+  },
+  "idleLongOutput-up-pre": {
+    "scenario": "idleLongOutput",
+    "suite": "access",
+    "tags": "up,pre",
+    "head": "7d50f3e0e",
+    "evidence_id": "ev_a806942ec8755ee95ce7e4406f6ba26c1055316e9f1b1fb72d0f139605c2e020",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "screens": {
+        "first": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Brewed for 0s · done 10:45 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "sample": [
+          [
+            2,
+            "● high · /effort"
+          ],
+          [
+            4,
+            "● high · /effort"
+          ],
+          [
+            6,
+            "● high · /effort"
+          ],
+          [
+            8,
+            "w task? /clear to save 18.5k tokens"
+          ],
+          [
+            10,
+            "w task? /clear to save 18.5k tokens"
+          ],
+          [
+            12,
+            "w task? /clear to save 18.5k tokens"
+          ],
+          [
+            14,
+            "w task? /clear to save 18.5k tokens"
+          ],
+          [
+            16,
+            "w task? /clear to save 18.5k tokens"
+          ],
+          [
+            18,
+            "w task? /clear to save 18.5k tokens"
+          ],
+          [
+            20,
+            "w task? /clear to save 18.5k tokens"
+          ],
+          [
+            22,
+            "w task? /clear to save 18.5k tokens"
+          ],
+          [
+            24,
+            "w task? /clear to save 18.5k tokens"
+          ]
+        ],
+        "rawClear": true,
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n✻ Brewed for 0s · done 10:45 AM\n❯ NEXT347 \n⏺ ACK347-2\n✻ Crunched for 0s · done 10:45 AM\n new task? /clear to save 18.5k tokens\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts"
+      },
+      "seen": [
+        {
+          "at": 1359,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        },
+        {
+          "at": 3193,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 31862
+    },
+    "pre": {
+      "screens": {
+        "first": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n \n ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "sample": [
+          [
+            2,
+            " ● 高强度 · /effort"
+          ],
+          [
+            4,
+            " ● 高强度 · /effort"
+          ],
+          [
+            6,
+            " ● 高强度 · /effort"
+          ],
+          [
+            8,
+            " ● 高强度 · /effort"
+          ],
+          [
+            10,
+            "none"
+          ],
+          [
+            12,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            14,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            16,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            18,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            20,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            22,
+            "w task? /clear to save 31k tokens"
+          ],
+          [
+            24,
+            "w task? /clear to save 31k tokens"
+          ]
+        ],
+        "rawClear": true,
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-1\n❯ NEXT347 \n⏺ ACK347-2 new task? /clear to save 31k tokens\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "seen": [
+        {
+          "at": 1602,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        },
+        {
+          "at": 3362,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 31985
+    }
+  },
+  "limit-up-base": {
+    "scenario": "limit",
+    "suite": "access",
+    "tags": "up,base",
+    "head": "cd67616f2",
+    "evidence_id": "ev_4ef840ed35d12d69659fba97adb7304c3629b055fdecd553d0ff377f3cd4005a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "screens": {
+        "first": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-2\n✻ Churned for 0s · done 10:30 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "end": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ FIRST347 \n⏺ ACK347-2\n✻ Churned for 0s · done 10:30 AM\n ● high · /effort\n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents"
+      },
+      "seen": [
+        {
+          "at": 1298,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        },
+        {
+          "at": 1892,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6676
+    },
+    "base": {
+      "screens": {
+        "first": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n \n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "end": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ FIRST347 \n \n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts"
+      },
+      "seen": [
+        {
+          "at": 1554,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        },
+        {
+          "at": 2069,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6909
+    }
+  },
+  "revokeSaved-up-check": {
+    "scenario": "revokeSaved",
+    "suite": "access",
+    "tags": "up,check",
+    "head": "7d50f3e0e",
+    "evidence_id": "ev_b74d1c918f2eff3971f08472dd0fa07e241c4be2327c67e7edc4242c5699de1e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "screens": {
+        "confirm": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n-\n Adding a new directory:\n <fixture>/extra\n This session hasn't worked here before. Is this a directory you created or one you trust?\n Claude Code'll be able to read, edit, and execute files here. Its skills, commands, and agents load\n and can run commands, and so can the git settings of its repository. Your answer holds for this\n session. \n Security guide\n ❯ No, leave it out\n Yes, add it\n enter to confirm · esc to cancel",
+        "secondConfirmation": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n-\n Add directory to workspace\n <fixture>/extra\n Claude Code will be able to read files in this directory and make edits when auto-accept edits is on.\n \n ❯ 1. Yes, for this session\n 2. Yes, and remember this directory\n 3. No\n \n enter to confirm · esc to cancel",
+        "added": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory and saved to local settings · /permissions \n to manage -\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "saved": [
+          [
+            "<fixture>/project/.claude/settings.local.json",
+            true
+          ],
+          [
+            "<fixture>/cfg/settings.json",
+            false
+          ]
+        ],
+        "before": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory and saved to local settings · /permissions \n to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Baked for 0s · done 10:42 AM -\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "rules": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory and saved to local settings · /permissions \n to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Baked for 0s · done 10:42 AM\n \n-\n Permissions Recently blocked Allow Ask Deny Auto mode Workspace\n Claude Code won't ask before using allowed tools.\n ⌕ type to search\n ❯ Add a new rule…\n ↓ to navigate · ←/→ to switch · / to search · esc to close",
+        "workspace": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory and saved to local settings · /permissions \n to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Baked for 0s · done 10:42 AM\n-\n Permissions Recently blocked Allow Ask Deny Auto mode Workspace Claude Code can read files in the workspace, and make edits when auto-accept edits is on.\n \n Started in: <fixture>/project\n \n ❯ Add directory…\n <fixture>/extra\n ↓ to navigate · ←/→ to switch · esc to close",
+        "remove": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory and saved to local settings · /permissions \n to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Baked for 0s · done 10:42 AM\n-\n Permissions Recently blocked Allow Ask Deny Auto mode Workspace Claude Code can read files in the workspace, and make edits when auto-accept edits is on.\n \n Started in: <fixture>/project\n \n ❯ Add directory…\n <fixture>/extra\n ↓ to navigate · ←/→ to switch · esc to close",
+        "removed": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory and saved to local settings · /permissions \n to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Baked for 0s · done 10:42 AM\n-\n Permissions Recently blocked Allow Ask Deny Auto mode Workspace Claude Code can read files in the workspace, and make edits when auto-accept edits is on.\n \n Started in: <fixture>/project\n \n ❯ Add directory…\n <fixture>/extra\n ↓ to navigate · ←/→ to switch · esc to close",
+        "updated": [
+          [
+            "<fixture>/project/.claude/settings.local.json",
+            true
+          ],
+          [
+            "<fixture>/cfg/settings.json",
+            false
+          ]
+        ],
+        "after": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory and saved to local settings · /permissions \n to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Baked for 0s · done 10:42 AM\n❯ AFTER347 \n Read 1 file \n⏺ ACK347-4\n✻ Brewed for 0s · done 10:42 AM\n \n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts"
+      },
+      "seen": [
+        {
+          "at": 6811,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        },
+        {
+          "at": 6877,
+          "ms": "claude-sonnet-4-6",
+          "got": true,
+          "after": false,
+          "result": [
+            "347-one\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\""
+          ]
+        },
+        {
+          "at": 13024,
+          "ms": "claude-sonnet-4-6",
+          "got": true,
+          "after": true,
+          "result": [
+            "347-one\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\""
+          ]
+        },
+        {
+          "at": 13039,
+          "ms": "claude-sonnet-4-6",
+          "got": true,
+          "after": true,
+          "result": [
+            "347-one\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\"",
+            "347-two\\n\\n<system-reminder>\\n<total_tokens>15000000 tokens left</total_tokens>\\n</system-reminder>\""
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 14956
+    },
+    "check": {
+      "screens": {
+        "confirm": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n \n-\n Add directory to workspace\n <fixture>/extra\n Moss will be able to read files in this directory and make edits when auto-accept edits is on.\n \n ❯ 1. Yes, for this session \n 2. Yes, and remember this directory \n 3. No Enter to confirm · Esc to cancel",
+        "added": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿ Added <fixture>/extra as a working directory and saved to local settings · /permissions \n to manage ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "saved": [
+          [
+            "<fixture>/project/.moss/settings.local.json",
+            true
+          ],
+          [
+            "<fixture>/cfg/settings.json",
+            false
+          ]
+        ],
+        "before": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿ Added <fixture>/extra as a working directory and saved to local settings · /permissions \n to manage\n❯ BEFORE347 \n Read 1 file \n \n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "rules": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿ Added <fixture>/extra as a working directory and saved to local settings · /permissions \n to manage\n❯ BEFORE347 \n Read 1 file \n \n⏺ ACK347-2\n \n-\n Permissions: Allow Ask Deny Workspace\n \n Moss won't ask before using allowed tools.\n ╭-╮ \n │ ⌕ Search… │ \n ╰-╯ 1. Add a new rule… ←/→ tab switch · ↓ return · Esc cancel",
+        "workspace": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿ Added <fixture>/extra as a working directory and saved to local settings · /permissions \n to manage\n❯ BEFORE347 \n Read 1 file \n \n⏺ ACK347-2\n \n-\n Permissions: Allow Ask Deny Workspace Moss can read files in the workspace, and make edits when auto-accept edits is on.\n \n - <fixture>/project (Original working directory) \n 1. <fixture>/extra \n 2. Add directory… ←/→ tab switch · ↓ return · Esc cancel",
+        "remove": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿ Added <fixture>/extra as a working directory and saved to local settings · /permissions \n to manage\n❯ BEFORE347 \n Read 1 file \n \n⏺ ACK347-2\n \n-\n Remove directory from workspace? <fixture>/extra Moss will no longer have access to files in this directory. ❯ 1. Yes \n 2. No Enter to confirm · Esc to cancel",
+        "removed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿ Added <fixture>/extra as a working directory and saved to local settings · /permissions \n to manage\n❯ BEFORE347 \n Read 1 file \n \n⏺ ACK347-2\n \n-\n Permissions: Allow Ask Deny Workspace Moss won't ask before using allowed tools. \n ╭-╮ \n │ ⌕ Search… │ \n ╰-╯ 1. Add a new rule… ←/→ tab switch · ↓ return · Esc cancel",
+        "updated": [
+          [
+            "<fixture>/project/.moss/settings.local.json",
+            true
+          ],
+          [
+            "<fixture>/cfg/settings.json",
+            false
+          ]
+        ],
+        "after": "❯ /add-dir <fixture>/extra \n ⎿ Added <fixture>/extra as a working directory and saved to local settings · /permissions \n to manage \n❯ BEFORE347 Read 1 file \n⏺ ACK347-2 \n❯ /permissions \n ⎿ Removed directory <fixture>/extra from workspace\n \n❯ AFTER347 \n \n⏺ Reading 1 file… \n ⎿ <fixture>/extra/two.txt\n \n-\n Read file Read(<fixture>/extra/two.txt) Do you want to proceed? \n ❯ 1. Yes \n 2. Yes, allow reading from extra/ during this session \n 3. No Esc to cancel · Tab to amend"
+      },
+      "seen": [
+        {
+          "at": 4703,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        },
+        {
+          "at": 4794,
+          "ms": "claude-sonnet-4-6",
+          "got": true,
+          "after": false,
+          "result": [
+            "ze existing code, write reports, or answer questions about the code behavior.\\n</system-reminder>\\n\""
+          ]
+        },
+        {
+          "at": 11559,
+          "ms": "claude-sonnet-4-6",
+          "got": true,
+          "after": true,
+          "result": [
+            "ze existing code, write reports, or answer questions about the code behavior.\\n</system-reminder>\\n\""
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 13451
+    }
+  },
+  "revokeSaved-up4": {
+    "scenario": "revokeSaved",
+    "suite": "access",
+    "tags": "up4",
+    "head": "7d50f3e0e",
+    "evidence_id": "ev_2e868ddc4400acbcaba76aeb6dc9de96e64f3e6e58ad495c2a44bf28c4c9d2c0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up4": {
+      "screens": {
+        "confirm": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n-\n Adding a new directory:\n <fixture>/extra\n This session hasn't worked here before. Is this a directory you created or one you trust?\n Claude Code'll be able to read, edit, and execute files here. Its skills, commands, and agents load\n and can run commands, and so can the git settings of its repository. Your answer holds for this\n session. \n Security guide\n ❯ No, leave it out\n Yes, add it\n enter to confirm · esc to cancel",
+        "secondConfirmation": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n-\n Add directory to workspace\n <fixture>/extra\n Claude Code will be able to read files in this directory and make edits when auto-accept edits is on.\n \n ❯ 1. Yes, for this session\n 2. Yes, and remember this directory\n 3. No\n \n enter to confirm · esc to cancel",
+        "added": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory and saved to local settings · /permissions \n to manage -\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "saved": [
+          [
+            "<fixture>/project/.claude/settings.local.json",
+            true
+          ],
+          [
+            "<fixture>/cfg/settings.json",
+            false
+          ]
+        ],
+        "before": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory and saved to local settings · /permissions \n to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Sautéed for 0s · done 10:44 AM -\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "rules": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory and saved to local settings · /permissions \n to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Sautéed for 0s · done 10:44 AM\n \n-\n Permissions Recently blocked Allow Ask Deny Auto mode Workspace\n Claude Code won't ask before using allowed tools.\n ⌕ type to search\n ❯ Add a new rule…\n ↓ to navigate · ←/→ to switch · / to search · esc to close",
+        "workspace": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory and saved to local settings · /permissions \n to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Sautéed for 0s · done 10:44 AM\n-\n Permissions Recently blocked Allow Ask Deny Auto mode Workspace Claude Code can read files in the workspace, and make edits when auto-accept edits is on.\n \n Started in: <fixture>/project\n \n ❯ Add directory…\n <fixture>/extra\n ↓ to navigate · ←/→ to switch · esc to close",
+        "selection": " v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory and saved to local settings · /permissions \n to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Sautéed for 0s · done 10:44 AM\n-\n Permissions Recently blocked Allow Ask Deny Auto mode Workspace Claude Code can read files in the workspace, and make edits when auto-accept edits is on.\n \n Started in: <fixture>/project\n \n Add directory…\n ❯ <fixture>/extra\n ↑/↓ to navigate · ←/→ to switch · enter to select · esc to close",
+        "remove": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory and saved to local settings · /permissions \n to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Sautéed for 0s · done 10:44 AM\n-\n Remove directory from workspace?\n \n <fixture>/extra\n \n Claude Code will no longer have access to files in this directory.\n \n Yes, remove\n ❯ No, cancel\n enter to confirm · esc to cancel",
+        "removed": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory and saved to local settings · /permissions \n to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Sautéed for 0s · done 10:44 AM\n-\n Permissions Recently blocked Allow Ask Deny Auto mode Workspace Claude Code can read files in the workspace, and make edits when auto-accept edits is on.\n Started in: <fixture>/project\n ❯ Add directory…\n ←/→ to switch · enter to select · esc to close",
+        "updated": [
+          [
+            "<fixture>/project/.claude/settings.local.json",
+            true
+          ],
+          [
+            "<fixture>/cfg/settings.json",
+            false
+          ]
+        ],
+        "after": "❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n \n✻ Sautéed for 0s · done 10:44 AM\n❯ /permissions \n ⎿  Removed directory <fixture>/extra from workspace\n❯ AFTER347 \n Reading <fixture>/extra/two.txt\n ⎿ <fixture>/extra/two.txt\n-\n Read file\n-\n Read(<fixture>/extra/two.txt)\n-\n Do you want to proceed?\n ❯ 1. Yes\n 2. Yes, allow reading from <fixture>/extra during this session\n 3. No\n tab to amend · esc to cancel"
+      },
+      "seen": [
+        {
+          "at": 5731,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        },
+        {
+          "at": 5752,
+          "ms": "claude-sonnet-4-6",
+          "got": true,
+          "after": false,
+          "result": [
+            "347-one\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\""
+          ]
+        },
+        {
+          "at": 14296,
+          "ms": "claude-sonnet-4-6",
+          "got": true,
+          "after": true,
+          "result": [
+            "347-one\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\""
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 16225
+    }
+  },
+  "revokeSession-up-check": {
+    "scenario": "revokeSession",
+    "suite": "access",
+    "tags": "up,check",
+    "head": "7d50f3e0e",
+    "evidence_id": "ev_93a0e018494fa964a7251981228a8e60c56268abc8af4cda9e43979099036a97",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "screens": {
+        "confirm": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n-\n Adding a new directory:\n <fixture>/extra\n This session hasn't worked here before. Is this a directory you created or one you trust?\n Claude Code'll be able to read, edit, and execute files here. Its skills, commands, and agents load\n and can run commands, and so can the git settings of its repository. Your answer holds for this\n session. \n Security guide\n ❯ No, leave it out\n Yes, add it\n enter to confirm · esc to cancel",
+        "secondConfirmation": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n-\n Add directory to workspace\n <fixture>/extra\n Claude Code will be able to read files in this directory and make edits when auto-accept edits is on.\n \n ❯ 1. Yes, for this session\n 2. Yes, and remember this directory\n 3. No\n \n enter to confirm · esc to cancel",
+        "added": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory for this session · /permissions to manage -\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "saved": [
+          [
+            "<fixture>/cfg/settings.json",
+            false
+          ]
+        ],
+        "before": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory for this session · /permissions to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Sautéed for 0s · done 10:42 AM\n \n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "rules": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory for this session · /permissions to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Sautéed for 0s · done 10:42 AM\n \n-\n Permissions Recently blocked Allow Ask Deny Auto mode Workspace\n Claude Code won't ask before using allowed tools.\n ⌕ type to search\n ❯ Add a new rule…\n ↓ to navigate · ←/→ to switch · / to search · esc to close",
+        "workspace": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory for this session · /permissions to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Sautéed for 0s · done 10:42 AM\n-\n Permissions Recently blocked Allow Ask Deny Auto mode Workspace Claude Code can read files in the workspace, and make edits when auto-accept edits is on.\n \n Started in: <fixture>/project\n \n ❯ Add directory…\n <fixture>/extra\n ↓ to navigate · ←/→ to switch · esc to close",
+        "remove": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory for this session · /permissions to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Sautéed for 0s · done 10:42 AM\n-\n Permissions Recently blocked Allow Ask Deny Auto mode Workspace Claude Code can read files in the workspace, and make edits when auto-accept edits is on.\n \n Started in: <fixture>/project\n \n ❯ Add directory…\n <fixture>/extra\n ↓ to navigate · ←/→ to switch · esc to close",
+        "removed": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory for this session · /permissions to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Sautéed for 0s · done 10:42 AM\n-\n Permissions Recently blocked Allow Ask Deny Auto mode Workspace Claude Code can read files in the workspace, and make edits when auto-accept edits is on.\n \n Started in: <fixture>/project\n \n ❯ Add directory…\n <fixture>/extra\n ↓ to navigate · ←/→ to switch · esc to close",
+        "updated": [
+          [
+            "<fixture>/cfg/settings.json",
+            false
+          ]
+        ],
+        "after": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory for this session · /permissions to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Sautéed for 0s · done 10:42 AM\n❯ AFTER347 \n Read 1 file \n⏺ ACK347-4\n✻ Churned for 0s · done 10:42 AM\n \n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts"
+      },
+      "seen": [
+        {
+          "at": 5397,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        },
+        {
+          "at": 5437,
+          "ms": "claude-sonnet-4-6",
+          "got": true,
+          "after": false,
+          "result": [
+            "347-one\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\""
+          ]
+        },
+        {
+          "at": 11608,
+          "ms": "claude-sonnet-4-6",
+          "got": true,
+          "after": true,
+          "result": [
+            "347-one\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\""
+          ]
+        },
+        {
+          "at": 11635,
+          "ms": "claude-sonnet-4-6",
+          "got": true,
+          "after": true,
+          "result": [
+            "347-one\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\"",
+            "347-two\\n\\n<system-reminder>\\n<total_tokens>15000000 tokens left</total_tokens>\\n</system-reminder>\""
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 13535
+    },
+    "check": {
+      "screens": {
+        "confirm": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n \n-\n Add directory to workspace\n <fixture>/extra\n Moss will be able to read files in this directory and make edits when auto-accept edits is on.\n \n ❯ 1. Yes, for this session \n 2. Yes, and remember this directory \n 3. No Enter to confirm · Esc to cancel",
+        "added": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿ Added <fixture>/extra as a working directory for this session · /permissions to manage ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "saved": [
+          [
+            "<fixture>/cfg/settings.json",
+            false
+          ]
+        ],
+        "before": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿ Added <fixture>/extra as a working directory for this session · /permissions to manage\n❯ BEFORE347 \n Read 1 file \n \n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯  \n-\n ? for shortcuts",
+        "rules": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿ Added <fixture>/extra as a working directory for this session · /permissions to manage\n❯ BEFORE347 \n Read 1 file \n \n⏺ ACK347-2\n \n-\n Permissions: Allow Ask Deny Workspace\n \n Moss won't ask before using allowed tools.\n ╭-╮ \n │ ⌕ Search… │ \n ╰-╯ 1. Add a new rule… ←/→ tab switch · ↓ return · Esc cancel",
+        "workspace": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿ Added <fixture>/extra as a working directory for this session · /permissions to manage\n❯ BEFORE347 \n Read 1 file \n \n⏺ ACK347-2\n \n-\n Permissions: Allow Ask Deny Workspace Moss can read files in the workspace, and make edits when auto-accept edits is on.\n \n - <fixture>/project (Original working directory) \n 1. <fixture>/extra \n 2. Add directory… ←/→ tab switch · ↓ return · Esc cancel",
+        "remove": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿ Added <fixture>/extra as a working directory for this session · /permissions to manage\n❯ BEFORE347 \n Read 1 file \n \n⏺ ACK347-2\n \n-\n Remove directory from workspace? <fixture>/extra Moss will no longer have access to files in this directory. ❯ 1. Yes \n 2. No Enter to confirm · Esc to cancel",
+        "removed": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿ Added <fixture>/extra as a working directory for this session · /permissions to manage\n❯ BEFORE347 \n Read 1 file \n \n⏺ ACK347-2\n \n-\n Permissions: Allow Ask Deny Workspace Moss won't ask before using allowed tools. \n ╭-╮ \n │ ⌕ Search… │ \n ╰-╯ 1. Add a new rule… ←/→ tab switch · ↓ return · Esc cancel",
+        "updated": [
+          [
+            "<fixture>/cfg/settings.json",
+            false
+          ]
+        ],
+        "after": "❯ /add-dir <fixture>/extra \n ⎿ Added <fixture>/extra as a working directory for this session · /permissions to manage\n❯ BEFORE347 Read 1 file \n \n⏺ ACK347-2\n \n❯ /permissions \n ⎿ Removed directory <fixture>/extra from workspace\n❯ AFTER347 \n \n⏺ Reading 1 file…\n ⎿ <fixture>/extra/two.txt \n \n-\n Read file Read(<fixture>/extra/two.txt) Do you want to proceed? \n ❯ 1. Yes \n 2. Yes, allow reading from extra/ during this session \n 3. No Esc to cancel · Tab to amend"
+      },
+      "seen": [
+        {
+          "at": 4718,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        },
+        {
+          "at": 4837,
+          "ms": "claude-sonnet-4-6",
+          "got": true,
+          "after": false,
+          "result": [
+            "ze existing code, write reports, or answer questions about the code behavior.\\n</system-reminder>\\n\""
+          ]
+        },
+        {
+          "at": 11579,
+          "ms": "claude-sonnet-4-6",
+          "got": true,
+          "after": true,
+          "result": [
+            "ze existing code, write reports, or answer questions about the code behavior.\\n</system-reminder>\\n\""
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 13448
+    }
+  },
+  "revokeSession-up4": {
+    "scenario": "revokeSession",
+    "suite": "access",
+    "tags": "up4",
+    "head": "7d50f3e0e",
+    "evidence_id": "ev_8ee799fcbc4e02e756389e000b223454eb0cb78d0ff4ebe9662556a627e21c27",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up4": {
+      "screens": {
+        "confirm": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n-\n Adding a new directory:\n <fixture>/extra\n This session hasn't worked here before. Is this a directory you created or one you trust?\n Claude Code'll be able to read, edit, and execute files here. Its skills, commands, and agents load\n and can run commands, and so can the git settings of its repository. Your answer holds for this\n session. \n Security guide\n ❯ No, leave it out\n Yes, add it\n enter to confirm · esc to cancel",
+        "secondConfirmation": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n-\n Add directory to workspace\n <fixture>/extra\n Claude Code will be able to read files in this directory and make edits when auto-accept edits is on.\n \n ❯ 1. Yes, for this session\n 2. Yes, and remember this directory\n 3. No\n \n enter to confirm · esc to cancel",
+        "added": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory for this session · /permissions to manage -\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "saved": [
+          [
+            "<fixture>/cfg/settings.json",
+            false
+          ]
+        ],
+        "before": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory for this session · /permissions to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Cogitated for 0s · done 10:44 AM\n \n-\n❯  \n-\n ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "rules": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory for this session · /permissions to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Cogitated for 0s · done 10:44 AM\n \n-\n Permissions Recently blocked Allow Ask Deny Auto mode Workspace\n Claude Code won't ask before using allowed tools.\n ⌕ type to search\n ❯ Add a new rule…\n ↓ to navigate · ←/→ to switch · / to search · esc to close",
+        "workspace": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory for this session · /permissions to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Cogitated for 0s · done 10:44 AM\n-\n Permissions Recently blocked Allow Ask Deny Auto mode Workspace Claude Code can read files in the workspace, and make edits when auto-accept edits is on.\n \n Started in: <fixture>/project\n \n ❯ Add directory…\n <fixture>/extra\n ↓ to navigate · ←/→ to switch · esc to close",
+        "selection": "Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory for this session · /permissions to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Cogitated for 0s · done 10:44 AM\n-\n Permissions Recently blocked Allow Ask Deny Auto mode Workspace Claude Code can read files in the workspace, and make edits when auto-accept edits is on.\n \n Started in: <fixture>/project\n \n Add directory…\n ❯ <fixture>/extra\n ↑/↓ to navigate · ←/→ to switch · enter to select · esc to close",
+        "remove": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory for this session · /permissions to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Cogitated for 0s · done 10:44 AM\n-\n Remove directory from workspace?\n \n <fixture>/extra\n \n Claude Code will no longer have access to files in this directory.\n \n Yes, remove\n ❯ No, cancel\n enter to confirm · esc to cancel",
+        "removed": "▐▛███▛█ Claude Code v2.1.346\n▝▜██████▀ Sonnet 4.6 · API Usage Billing\n ▝▝ ▝▝ <fixture>/project\n❯ /add-dir <fixture>/extra \n ⎿  Added <fixture>/extra as a working directory for this session · /permissions to manage\n❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Cogitated for 0s · done 10:44 AM\n-\n Permissions Recently blocked Allow Ask Deny Auto mode Workspace Claude Code can read files in the workspace, and make edits when auto-accept edits is on.\n Started in: <fixture>/project\n ❯ Add directory…\n ←/→ to switch · enter to select · esc to close",
+        "updated": [
+          [
+            "<fixture>/cfg/settings.json",
+            false
+          ]
+        ],
+        "after": "❯ BEFORE347 \n Read 1 file \n⏺ ACK347-2\n✻ Cogitated for 0s · done 10:44 AM\n❯ /permissions \n ⎿  Removed directory <fixture>/extra from workspace\n \n❯ AFTER347 \n⏺ Reading <fixture>/extra/two.txt\n ⎿ <fixture>/extra/two.txt\n-\n Read file\n-\n Read(<fixture>/extra/two.txt)\n-\n Do you want to proceed?\n ❯ 1. Yes\n 2. Yes, allow reading from <fixture>/extra during this session\n 3. No\n tab to amend · esc to cancel"
+      },
+      "seen": [
+        {
+          "at": 5663,
+          "ms": "claude-sonnet-4-6",
+          "got": false,
+          "after": false,
+          "result": []
+        },
+        {
+          "at": 5688,
+          "ms": "claude-sonnet-4-6",
+          "got": true,
+          "after": false,
+          "result": [
+            "347-one\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\""
+          ]
+        },
+        {
+          "at": 14223,
+          "ms": "claude-sonnet-4-6",
+          "got": true,
+          "after": true,
+          "result": [
+            "347-one\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\""
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 16154
+    }
+  }
+}

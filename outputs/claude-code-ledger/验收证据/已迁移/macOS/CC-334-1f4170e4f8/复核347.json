@@ -1,0 +1,196 @@
+{
+  "batch": 347,
+  "row": 8618,
+  "item": "CC-334-1f4170e4f8",
+  "group": "工具输出与终端显示",
+  "origin": [
+    {
+      "version": "2.1.334",
+      "line": 994,
+      "text": "Fixed Markdown table borders out of line when a cell holds a tab, an ideographic space or a no-break space, and MCP tool results out of line when their keys have wide characters"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "已迁移",
+  "summary": "MCP 文本和图文结果可在终端显示。按实际列宽补空格，四个中日英文键的冒号均从第 10 列开始。",
+  "detail": "模型原来已收到内容，但旧输出校验仅接受字符串，终端不见数组正文。修复校验并保留图片占位，拒绝损坏块。官方也显示完整对象，具体格式不同。真实 Electron CDP 复跑动态工具，只调用一次且收到回复。原 Markdown 分支沿用已登记提交。",
+  "prior": [
+    "545ae3e5"
+  ],
+  "commits": [
+    "e626e27ae"
+  ],
+  "regression": [
+    {
+      "hash": "e626e27ae",
+      "subject": "fix: render MCP content blocks and align keys by terminal width",
+      "files": [
+        "src/tools/MCPTool/MCPTool.ts",
+        "src/tools/MCPTool/UI.tsx",
+        "src/tools/MCPTool/output.test.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/tools/MCPTool/output.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 1,
+          "fail": 0,
+          "skip": 0,
+          "expect": 10
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "key": "plain-up-display",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_e15e012f6ddec1434d11b3bc78dfebd7b75b6e4466357e077673e496e3adb7f8",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "display": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "blocks-up-display",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_f249cea8ac02e6173ff2abcf7ddb93ddcb03e59be10dda4b979c1d4db678501b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "display": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "wide-up-display",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_0b432a815c95f58b7383352d86066418bfb3977926acb233e0d10d84bab67b83",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "display": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "plain-render",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_f0c4b66d83ac0b44de639461bf9885f49d0eacadcefc051d42e9e1057bdee3cc",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "render": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "blocks-render",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_f53646fdb93eaccb3f32e73f09703e87c3f7758a08e3222f91ef68436eefec82",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "render": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "wide-render",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_e423f697e05238b668e8649e828c989194e1849b1027d596f7750ebe0b71bcfe",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "render": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "desktop-array-render",
+      "method": "Electron CDP",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/桌面回放.json",
+      "build": "373524432e1f2dfb19ef7e23885d9c5e9f8c31daf227ca048ae7800b87d938db",
+      "visible": true,
+      "closed": true
+    }
+  ]
+}

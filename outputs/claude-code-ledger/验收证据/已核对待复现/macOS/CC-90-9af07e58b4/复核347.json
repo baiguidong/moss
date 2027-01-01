@@ -1,0 +1,76 @@
+{
+  "batch": 347,
+  "row": 121,
+  "item": "CC-90-9af07e58b4",
+  "group": "网关与模型",
+  "origin": [
+    {
+      "version": "2.1.90",
+      "line": 10737,
+      "text": "Fixed an infinite loop where the rate-limit options dialog would repeatedly auto-open after hitting your usage limit, eventually crashing the session"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "已核对待复现",
+  "summary": "本地网关的 429 额度文案均重试成功，未触发反复自动打开选项的窗口。",
+  "detail": "模拟普通速率限制和额度重置提示，第二次请求成功，界面继续响应。尚缺实际账号额度与交互选项联动。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "limit-up-base",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-access.json",
+      "evidence_id": "ev_4ef840ed35d12d69659fba97adb7304c3629b055fdecd553d0ff377f3cd4005a",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "base": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "retry429-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_007bc9768898d785c001da67466471486f65b221fef7775e5b9fe0e16833b601",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "batch": 347,
+  "row": 8032,
+  "item": "CC-331-fbe511f8c8",
+  "group": "代理与工作树",
+  "origin": [
+    {
+      "version": "2.1.331",
+      "line": 1661,
+      "text": "Fixed turns and subagents failing in cloud sessions, or timing out on long replies elsewhere, when a reply went silent while Claude was still thinking; Claude Code now tries the request once more"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "显式开启空闲监测并设置 2.5 秒，Moss 子请求静默后重试返回，官方在探针 26 秒上限内未完成。",
+  "detail": "首个子回复停在 message_start。另测默认 5 分钟的普通流回退，两端成功。云会话、真实长思考以及官方子代理默认超时未等同验证。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "stall-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-workers.json",
+      "evidence_id": "ev_ed0c18a46dce7e82ae8d99274c57976debbe9eed29250cb1aa4a6eecd6be9646",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": null,
+            "signal": "SIGKILL",
+            "expired": true
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "idleDefault-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-gateway.json",
+      "evidence_id": "ev_5c389788f3f5fc35ab81de5403e6cf211d5699cb5dc174cc065414e9bc95c90e",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

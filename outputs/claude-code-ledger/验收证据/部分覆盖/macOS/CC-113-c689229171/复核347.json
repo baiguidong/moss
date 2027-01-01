@@ -1,0 +1,130 @@
+{
+  "batch": 347,
+  "row": 478,
+  "item": "CC-113-c689229171",
+  "group": "代理与工作树",
+  "origin": [
+    {
+      "version": "2.1.113",
+      "line": 10331,
+      "text": "Fixed messages typed while viewing a running subagent being hidden from its transcript and misattributed to the parent AI"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "部分覆盖",
+  "summary": "在正在运行的代理输入框里追问，两端都在子记录找到该输入，主会话没有。Moss 实测入口为进程内成员。",
+  "detail": "先检查普通任务详情页，该页不提供聊天输入。再用方向键进入 Message @worker347，官方进入 Message @general-purpose。确认追问只在子请求及子记录中。两端代理类型有别，未判所有后台代理均通过。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "childTasks-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-members.json",
+      "evidence_id": "ev_f0bf5151c0b91de18137ba233df8f733db82959796ac25da282ee52375868404",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "childDown-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-members.json",
+      "evidence_id": "ev_22f8e4611ad6958769c336fc642659e064557cb9ad7a6c4ca664716562342d5a",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "childPick-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-members.json",
+      "evidence_id": "ev_8bfe37362ef9e8398db35ea9f7ca0be1926c4bf8a3f8da88eda388841bb4c5b1",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "childTeam-up-base",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-members.json",
+      "evidence_id": "ev_80ec9700bef287f19fa1fa9ca03872e18b4b3f0c31cb066d354a6b2b9fc32cc3",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "base": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "batch": 347,
+  "row": 7643,
+  "item": "CC-328-e338ff4c22",
+  "group": "远程连接与授权",
+  "origin": [
+    {
+      "version": "2.1.328",
+      "line": 2102,
+      "text": "Fixed a waiting permission prompt being lost, and its answer ignored, when a remote session restarted while the service was slow"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "已发现差异",
+  "summary": "慢重连中拒绝时，Moss 直连客户端没有送达回执。重发同一请求后再拒绝可送达一次。官方不允许本机远程端点。",
+  "detail": "直连服务 1012 断开，二次附着延迟 1450 ms。断开中答复仅调用一次，重发后未自动送达。SDK 服务端方向另测重连后拒绝，原操作没有执行。官方 --sdk-url 拒绝回环，未取得同方向审批重放规范，不能自动补发旧授权。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "remote-local",
+      "method": "回环 HTTP 和 WebSocket",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/专项实测.json"
+    },
+    {
+      "key": "wsNormal-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-ws.json",
+      "evidence_id": "ev_85c0d2961787a9cd761e78dcf1530c2d483b50a6b8e2c096d67a0239ad949b9c",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 1,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "wsRestart-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-ws.json",
+      "evidence_id": "ev_8ae28f0b87edaa314ce988af5a86cf2b1550a468a41a8cede4d65c6f5cf4bcec",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 1,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "test-remote",
+      "method": "Bun test",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/模块回归.json",
+      "pass": 12,
+      "skip": 0,
+      "fail": 0,
+      "expect": 36
+    }
+  ]
+}

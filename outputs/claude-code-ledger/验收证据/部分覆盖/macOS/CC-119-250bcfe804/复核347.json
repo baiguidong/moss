@@ -1,0 +1,184 @@
+{
+  "batch": 347,
+  "row": 630,
+  "item": "CC-119-250bcfe804",
+  "group": "配置与诊断",
+  "origin": [
+    {
+      "version": "2.1.119",
+      "line": 10204,
+      "text": "Fixed `/doctor` warning about MCP server entries overridden by a higher-precedence scope"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "部分覆盖",
+  "summary": "同名 local 取代 user 后，Moss 只连接 local。用户项缺失变量时两端 doctor 命令仍都报告该变量。",
+  "detail": "对比合法同名、仅有无效用户项、无效用户项被有效 local 覆盖。Moss /doctor 也显示变量告警。官方交互式 /doctor 在当前测试环境转为模型请求，CLI doctor 未连接 MCP。保留入口差异。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "doctor-up-check",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_3ffee2c3cf2fae2c9aa73f6050b62650430ec8932490701328a356e171f312ba",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "check": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "doctorPlain-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-diagnose.json",
+      "evidence_id": "ev_bc9ed5d8b4913c62d5039420b45e1eb98eff26b048bef23b6fa06e145592909f",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": 0,
+            "closed": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "doctorInvalid-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-diagnose.json",
+      "evidence_id": "ev_5054c5a24d22d86dce8e26dc6469c05182a69834a2951d384dccf38831d784f0",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": 0,
+            "closed": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "doctorOverride-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-diagnose.json",
+      "evidence_id": "ev_126bd0567279e4bdd3dfd2b410435078adebb25c19bdb24dcfc39994d8f141a0",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": 0,
+            "closed": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "doctorJson-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-diagnose.json",
+      "evidence_id": "ev_f94ebbcc2622977b5d82c461823132b04311e1cec5f0f0636475df02ee632542",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "doctorBom-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-diagnose.json",
+      "evidence_id": "ev_5a91850353b7fd6dfb93a4ca6db266ea35a43a6d80810c149eb9c0d74c66aa76",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

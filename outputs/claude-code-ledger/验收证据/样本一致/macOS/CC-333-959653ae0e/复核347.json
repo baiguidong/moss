@@ -1,0 +1,103 @@
+{
+  "batch": 347,
+  "row": 8402,
+  "item": "CC-333-959653ae0e",
+  "group": "网关与模型",
+  "origin": [
+    {
+      "version": "2.1.333",
+      "line": 1330,
+      "text": "Fixed streamed responses ending in a decompression error behind some proxies"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "样本一致",
+  "summary": "正常 gzip、缺尾部 8 字节及错误标注 gzip 的明文三组均成功，最后一组均回退一次。",
+  "detail": "前两种单次流式完成。代理已解压却保留编码头时第二次请求为非流式。未连接外部代理。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "gzip-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-gateway.json",
+      "evidence_id": "ev_10ba8c14711183512122e675a9bab3b762bb64db66ab7e3d22221e13da5a638c",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "gzipShort-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-gateway.json",
+      "evidence_id": "ev_be94997f773aa3fc06d9508055dd7e267616dab5af765d288d9ef88327b35fef",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "gzipTwice-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-gateway.json",
+      "evidence_id": "ev_7f2272822d09c613f15455c4c47998aeba4456992d8510e72a2e5c2959729e7d",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

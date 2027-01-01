@@ -1,0 +1,41 @@
+{
+  "batch": 347,
+  "row": 568,
+  "item": "CC-118-6e083669c5",
+  "group": "远程连接与授权",
+  "origin": [
+    {
+      "version": "2.1.118",
+      "line": 10229,
+      "text": "Fixed OAuth token refresh failing when the server revokes a token before its local expiry time"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "部分覆盖",
+  "summary": "SDK HTTP 传输收到提前撤销的 401 后刷新一次，用新值重发成功。持续拒绝仅两次请求，未无限重试。",
+  "detail": "令牌本地仍有一小时。直接调用刷新判断会返回旧值，实际 SDK 传输会启动另一条认证流程。模拟 fetch 和内存存储，含正常请求不刷新对照。未使用真实 OAuth 服务。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "auth-401",
+      "method": "内存存储与模拟 HTTP",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/专项实测.json"
+    },
+    {
+      "key": "auth-local",
+      "method": "内存存储与模拟 HTTP",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/专项实测.json"
+    },
+    {
+      "key": "test-auth",
+      "method": "Bun test",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/模块回归.json",
+      "pass": 10,
+      "skip": 0,
+      "fail": 0,
+      "expect": 38
+    }
+  ]
+}

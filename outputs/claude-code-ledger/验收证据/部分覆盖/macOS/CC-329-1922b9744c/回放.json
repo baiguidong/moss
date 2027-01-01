@@ -1,0 +1,29 @@
+{
+  "item": "CC-329-1922b9744c",
+  "previous": "../../../批次/历史/第五十六批验收/验收记录.md",
+  "review": "复核347.json",
+  "batch": 347,
+  "evidence": [
+    "review-up-check",
+    "reviewFail-up-check",
+    "reviewFix-up-check",
+    "reviewFirst-up-args",
+    "reviewFix-up-args",
+    "reviewHash-up-args",
+    "reviewURL-up-args",
+    "reviewBad-up-args",
+    "reviewPath-up-args",
+    "reviewDecline-up-args",
+    "reviewBranch-up-args",
+    "reviewFix-new",
+    "reviewFirst-new",
+    "reviewHash-new",
+    "reviewURL-new",
+    "reviewFail-new",
+    "reviewPath-new",
+    "reviewDecline-new",
+    "reviewBranch-new",
+    "desktop-review-before",
+    "desktop-review-new"
+  ]
+}

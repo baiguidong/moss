@@ -1,0 +1,16 @@
+{
+  "item": "CC-334-e985ac4eeb",
+  "previous": "../../../批次/历史/第一百二十五批验收/验收记录.md",
+  "review": "复核347.json",
+  "batch": 347,
+  "evidence": [
+    "blocked-up-pre",
+    "fallback-up-pre",
+    "directory-up-pre",
+    "blocked-new",
+    "fallback-new",
+    "directory-new",
+    "bye-new",
+    "damage-new"
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "batch": 347,
+  "row": 574,
+  "item": "CC-118-f165dca8e5",
+  "group": "代理与工作树",
+  "origin": [
+    {
+      "version": "2.1.118",
+      "line": 10235,
+      "text": "Fixed `prompt` hooks re-firing on tool calls made by an agent-hook verifier subagent"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "已迁移",
+  "summary": "修复验证代理重复执行 prompt 钩子。CLI 和 Electron 均从两次变为一次，验证读取和命令阻断仍有效。",
+  "detail": "主会话读 m.txt，Stop 验证代理读 v.txt 并回传 StructuredOutput。两处读取都成功。前后置单测在旧版失败，修复后普通子代理保留钩子，验证代理跳过模型钩子，命令仍可阻断。单独移除任一钩子作对照。",
+  "prior": [],
+  "commits": [
+    "7d50f3e0e"
+  ],
+  "regression": [
+    {
+      "hash": "7d50f3e0e",
+      "subject": "fix: skip prompt hooks during agent hook verification",
+      "files": [
+        "src/utils/hooks.exitCode.test.ts",
+        "src/utils/hooks.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/utils/hooks.exitCode.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 11,
+          "fail": 0,
+          "skip": 2,
+          "expect": 67
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "key": "hookBoth-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-concurrency.json",
+      "evidence_id": "ev_af62305435afc6e45bdb5b36ccb467a347224552507174e8bbcb9e5cc3cc2933",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "hookNoVerifier-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-concurrency.json",
+      "evidence_id": "ev_bbcaab3c100dcfd5ccd7ee76222a195cafcc831d52e56ac118ecb79d55646876",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "hookNoPrompt-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-concurrency.json",
+      "evidence_id": "ev_41ed843d818a06ff8a8cc28fb5772f964863119023a5e3d2b5aca829a3c07a79",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "pre": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "hookBoth-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-concurrency.json",
+      "evidence_id": "ev_d70a30cc6a1c3a977eac4f615bf2c0ef7eb3e9250f48db2dab693f2d9a997ac1",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "hookNoVerifier-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-concurrency.json",
+      "evidence_id": "ev_7785ca4c1aaf87674fd3ba42d537098e21cbaef3cfab489a595b96a97c97f96c",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "hookNoPrompt-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-concurrency.json",
+      "evidence_id": "ev_133724b99c0446b083beb5be53dcb6941e97dd3ae83745c95440ce4b9e9577ec",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "desktop-hooks-pre",
+      "method": "Electron CDP",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/桌面回放.json",
+      "build": "2be10edf438408f5820a10c05c63f469b40b16099650795754e0e80c1dc37b42",
+      "visible": true,
+      "closed": true
+    },
+    {
+      "key": "desktop-hooks-new",
+      "method": "Electron CDP",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/桌面回放.json",
+      "build": "89746435bc88efa4d717322298e5bf45edeecfdecd3b636a7e8bc023a7d7f040",
+      "visible": true,
+      "closed": true
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "batch": 347,
+  "row": 495,
+  "item": "CC-114-ed2b1a785c",
+  "group": "代理与工作树",
+  "origin": [
+    {
+      "version": "2.1.114",
+      "line": 10306,
+      "text": "Fixed a crash in the permission dialog when an agent teams teammate requested tool permission"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "部分覆盖",
+  "summary": "Moss 成员 worker347 触发 Bash 审批，窗口正常显示，Esc 取消后没有写入文件，命令回执返回。",
+  "detail": "真实终端创建进程内团队。对照显式跳过权限的成功写入。官方仅以普通后台代理复现弹窗，未验证 tmux 后端、多个成员同时审批或官方团队实例。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "teamAsk-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-members.json",
+      "evidence_id": "ev_751dddc81cc3f93b1b49fe9ac163bd8240f9e1e0f44ffe14baef83416f801154",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "teamBypass-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-members.json",
+      "evidence_id": "ev_ca884d506dcb8df87d34e51f63f9f1a580944521bdd382d4c7e7399118236f43",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "test-permission",
+      "method": "Bun test",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/模块回归.json",
+      "pass": 20,
+      "skip": 0,
+      "fail": 0,
+      "expect": 74
+    }
+  ]
+}

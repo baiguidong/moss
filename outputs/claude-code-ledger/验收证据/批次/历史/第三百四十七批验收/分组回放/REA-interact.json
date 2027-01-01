@@ -1,0 +1,4678 @@
+{
+  "agentStop-up-old": {
+    "scenario": "agentStop",
+    "suite": "interact",
+    "tags": "up,old",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_e4d066968486f7b7224d47c5781e8b731028a3a5053bfd410d6000de19e4e13f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 1130,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 1170,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 1,
+          "child": true
+        },
+        {
+          "ms": 1171,
+          "model": "claude-opus-5-5",
+          "main": false,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": true
+        },
+        {
+          "ms": 2499,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 1,
+          "child": true
+        }
+      ],
+      "marks": {
+        "before": "d)\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n⏺ Agent \"Fixture\" finished · 1s\n⏺ ACK347-4\n✻ Churned for 1s · done 9:47 AM ◐ medium · /effort\n-\n❯ \n-\n  ⏸ manual mode on · /tasks to see subagents · ← for agents",
+        "count0": 4,
+        "count1": 4,
+        "count2": 4,
+        "exited": true
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": 0,
+          "closed": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 4266
+    },
+    "old": {
+      "events": [
+        {
+          "ms": 1486,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 1593,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 1,
+          "child": true
+        },
+        {
+          "ms": 1636,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 1,
+          "child": true
+        },
+        {
+          "ms": 1645,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": true
+        }
+      ],
+      "marks": {
+        "before": " to manage · ctrl+o to expand)\n⏺ ACK347-2\n✢ Propagating…\n  ⎿  Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. ● 高强度 · /effort\n-\n❯ \n-\n  esc to interrupt",
+        "count0": 4,
+        "count1": 4,
+        "count2": 4,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 4718
+    }
+  },
+  "agentStop-up-ready": {
+    "scenario": "agentStop",
+    "suite": "interact",
+    "tags": "up,ready",
+    "head": "f5b43e149",
+    "evidence_id": "ev_e925472985b0f1ab1f4bd8e8e10ff49d5b48b01bb655f7e6b05bb72440da604e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 1187,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 1221,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 1,
+          "child": true
+        },
+        {
+          "ms": 1222,
+          "model": "claude-opus-5-5",
+          "main": false,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": true
+        },
+        {
+          "ms": 2561,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 1,
+          "child": true
+        }
+      ],
+      "marks": {
+        "before": ")\n⏺ ACK347-2\n✻ Waiting for 1 background agent to finish\n⏺ Agent \"Fixture\" finished · 1s\n⏺ ACK347-4\n✻ Churned for 1s · done 10:08 AM ◐ medium · /effort\n-\n❯ \n-\n  ⏸ manual mode on · /tasks to see subagents · ← for agents",
+        "count0": 4,
+        "count1": 4,
+        "count2": 4,
+        "exited": true
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": 0,
+          "closed": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 5284
+    },
+    "ready": {
+      "events": [
+        {
+          "ms": 1471,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 1565,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 1,
+          "child": true
+        },
+        {
+          "ms": 1593,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": true
+        },
+        {
+          "ms": 1594,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 1,
+          "child": true
+        },
+        {
+          "ms": 2954,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 1,
+          "child": true
+        },
+        {
+          "ms": 2975,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 1,
+          "child": true
+        }
+      ],
+      "marks": {
+        "before": "Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ Agent(Fixture)\n  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)\n⏺ ACK347-2\n⏺ ACK347-5 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "count0": 6,
+        "count1": 6,
+        "count2": 6,
+        "exited": true
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": 0,
+          "closed": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5643
+    }
+  },
+  "branch-up-pre": {
+    "scenario": "branch",
+    "suite": "interact",
+    "tags": "up,pre",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_ee3af0f95a743e6fc2fb1ec077ae3836a882abdce9be5de4bd54fc82c7b42e1e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 1175,
+          "model": "claude-opus-5-5",
+          "main": false,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 3485,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "fork": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ OLD347\n⏺ ACK347-1\n✻ Churned for 0s · done 9:52 AM\n❯ /fork\n  ⎿  session waiting for a prompt · cc80827f\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "firstDone": "   <fixture>/project\n❯ OLD347\n⏺ ACK347-1\n✻ Churned for 0s · done 9:52 AM\n❯ /fork\n  ⎿  session waiting for a prompt · cc80827f\n❯ ASK347\n⏺ ACK347-2\n✻ Brewed for 0s · done 9:52 AM\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "files": [
+          {
+            "bytes": 246877,
+            "old": true,
+            "pointer": false
+          },
+          {
+            "bytes": 158663,
+            "old": true,
+            "pointer": false
+          }
+        ]
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 3607
+    },
+    "pre": {
+      "events": [
+        {
+          "ms": 1711,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 3949,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 3975,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "fork": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ OLD347\n⏺ ACK347-1\n❯ /branch\n  ⎿  Branched conversation. You are now in the branch. To resume the original: moss -r <uuid> ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "firstDone": "7\n✻ Determining…\n  ⎿  Tip: Run /terminal-setup to enable convenient terminal integration like Shift + Enter for new line and more ● 高强度 · /effort\n-\n❯ \n-\n  esc to interrupt",
+        "files": [
+          {
+            "bytes": 4034,
+            "old": true,
+            "pointer": false
+          },
+          {
+            "bytes": 4369,
+            "old": true,
+            "pointer": true
+          }
+        ]
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 4012
+    }
+  },
+  "clear-up-old": {
+    "scenario": "clear",
+    "suite": "interact",
+    "tags": "up,old",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_c54ad521b7086f63894e6f2c059aca5775d6999f7502c5bdbeffc18f7d4a28a2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 33065,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 39044,
+          "model": "claude-opus-5-5",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "first": 1798768062192,
+        "firstDone": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ ASK347\n⏺ ACK347-1\n✻ Crunched for 30s · done 9:47 AM\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts",
+        "afterMs": 5973,
+        "status": 2,
+        "cleared": "Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ /clear\n❯ AFTER347\n✻ Smooshing…\n  ⎿  Tip: Use /memory to view and manage Claude memory\n-\n❯ \n-\n  ⏸ manual mode on · esc to interrupt"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 39100
+    },
+    "old": {
+      "events": [
+        {
+          "ms": 30640,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 61713,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "first": 1798768099044,
+        "firstDone": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ ACK347-1\n-\n❯ \n-\n  ? for shortcuts",
+        "afterMs": 31015,
+        "status": 2,
+        "cleared": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ /clear\n  ⎿  (no content)\n❯ AFTER347\n⏺ ACK347-2\n✻ Crunched for 30s\n-\n❯ \n-\n  ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 61805
+    }
+  },
+  "clearAfter-new": {
+    "scenario": "clearAfter",
+    "suite": "interact",
+    "tags": "new",
+    "head": "6374199cb",
+    "evidence_id": "ev_14ff8f6be69aec25effb7ff3101b94a7d02275a2380f08c7b9ca546a2c896cd4",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "ms": 1508,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 32565,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 39168,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "git": [
+          {
+            "git": true,
+            "status": "Status:\\n(clean)",
+            "before": true
+          },
+          {
+            "git": true,
+            "status": "Status:\\n(unavailable)",
+            "before": false
+          },
+          {
+            "git": true,
+            "status": "Status:\\n(unavailable)",
+            "before": false
+          }
+        ],
+        "firstDone": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ ACK347-1 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "rounds": [
+          [
+            31001,
+            2
+          ],
+          [
+            6001,
+            3
+          ]
+        ],
+        "afterMs": 6001,
+        "status": 3,
+        "cleared": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ /clear\n  ⎿  (no content)\n❯ AFTER347-1\n⏺ ACK347-3\n-\n❯ \n-\n  ? for shortcuts",
+        "queryLog": [
+          "1798768777 --no-optional-locks -c color.status=false status --short",
+          "1798768778 --no-optional-locks -c color.status=false status --short",
+          "1798768810 --no-optional-locks -c color.status=false status --short"
+        ]
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 39852
+    }
+  },
+  "clearAfter-up-pre": {
+    "scenario": "clearAfter",
+    "suite": "interact",
+    "tags": "up,pre",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_dc45a83bf8a1d9eed280e3252cb3b69cdb9f3b575a0284c820aad53336afcc24",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 1753,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 32770,
+          "model": "claude-opus-5-5",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 39342,
+          "model": "claude-opus-5-5",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "git": [
+          {
+            "git": false,
+            "before": true
+          },
+          {
+            "git": false,
+            "before": false
+          },
+          {
+            "git": false,
+            "before": false
+          }
+        ],
+        "firstDone": "ing\n·▜██████·  <fixture>/project\n❯ ASK347\n⏺ ACK347-1\n✻ Churned for 0s · done 9:52 AM ◐ medium · /effort\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "rounds": [
+          [
+            30969,
+            2
+          ],
+          [
+            5968,
+            3
+          ]
+        ],
+        "afterMs": 5968,
+        "status": 3,
+        "cleared": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ /clear\n❯ AFTER347-1\n⏺ ACK347-3\n✻ Churned for 5s · done 9:52 AM\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts",
+        "queryLog": [
+          "1798768331 -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.p […] hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c color.status=false --no-optional-locks status --short --ignore-submodules=dirty",
+          "1798768333 -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.p […] hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c color.status=false --no-optional-locks status --short --ignore-submodules=dirty",
+          "1798768364 -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.p […] hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c color.status=false --no-optional-locks status --short --ignore-submodules=dirty"
+        ]
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 40003
+    },
+    "pre": {
+      "events": [
+        {
+          "ms": 1550,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 32610,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 64200,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "git": [
+          {
+            "git": true,
+            "status": "Status:\\n(clean)",
+            "before": true
+          },
+          {
+            "git": true,
+            "status": "Status:\\n(unavailable)",
+            "before": false
+          },
+          {
+            "git": true,
+            "status": "Status:\\n(unavailable)",
+            "before": false
+          }
+        ],
+        "firstDone": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ ACK347-1 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "rounds": [
+          [
+            30994,
+            2
+          ],
+          [
+            31014,
+            3
+          ]
+        ],
+        "afterMs": 31014,
+        "status": 3,
+        "cleared": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ /clear\n  ⎿  (no content)\n❯ AFTER347-1\n⏺ ACK347-3\n✻ Cogitated for 30s\n-\n❯ \n-\n  ? for shortcuts",
+        "queryLog": [
+          "1798768371 --no-optional-locks -c color.status=false status --short",
+          "1798768372 --no-optional-locks -c color.status=false status --short",
+          "1798768404 --no-optional-locks -c color.status=false status --short"
+        ]
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 64894
+    }
+  },
+  "clearFail-new": {
+    "scenario": "clearFail",
+    "suite": "interact",
+    "tags": "new",
+    "head": "6374199cb",
+    "evidence_id": "ev_84ef9daf549a471fb5b76639689fe48afe15721037deb76dfe80a00aaa40f780",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "ms": 1790,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 10932,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 20655,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "git": [
+          {
+            "git": true,
+            "status": "Status:\\n(unavailable)",
+            "before": true
+          },
+          {
+            "git": true,
+            "status": "Status:\\n?? change0.txt",
+            "before": false
+          },
+          {
+            "git": true,
+            "status": "Status:\\n?? change0.txt",
+            "before": false
+          }
+        ],
+        "firstDone": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ ACK347-1 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "rounds": [
+          [
+            9055,
+            2
+          ],
+          [
+            9114,
+            3
+          ]
+        ],
+        "afterMs": 9114,
+        "status": 3,
+        "cleared": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ /clear\n  ⎿  (no content)\n❯ AFTER347-1\n⏺ ACK347-3\n-\n❯ \n-\n  ? for shortcuts",
+        "queryLog": [
+          "1798768862 --no-optional-locks -c color.status=false status --short",
+          "1798768864 --no-optional-locks -c color.status=false status --short",
+          "1798768873 --no-optional-locks -c color.status=false status --short"
+        ]
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 21312
+    }
+  },
+  "clearFail-up-pre": {
+    "scenario": "clearFail",
+    "suite": "interact",
+    "tags": "up,pre",
+    "head": "6374199cb",
+    "evidence_id": "ev_2f72848d0e19ce29c0304ec7099c24659b3dd2aa1adb2e8f8931213be2a606e3",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 1579,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 10654,
+          "model": "claude-opus-5-5",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 20279,
+          "model": "claude-opus-5-5",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "git": [
+          {
+            "git": false,
+            "before": true
+          },
+          {
+            "git": false,
+            "before": false
+          },
+          {
+            "git": false,
+            "before": false
+          }
+        ],
+        "firstDone": "ng ▝▝    <fixture>/project\n❯ ASK347\n⏺ ACK347-1\n✻ Crunched for 0s · done 9:55 AM ◐ medium · /effort\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "rounds": [
+          [
+            9031,
+            2
+          ],
+          [
+            9047,
+            3
+          ]
+        ],
+        "afterMs": 9047,
+        "status": 3,
+        "cleared": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ /clear\n❯ AFTER347-1\n⏺ ACK347-3\n✻ Cogitated for 8s · done 9:55 AM\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts",
+        "queryLog": [
+          "1798768540 -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.p […] hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c color.status=false --no-optional-locks status --short --ignore-submodules=dirty",
+          "1798768541 -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.p […] hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c color.status=false --no-optional-locks status --short --ignore-submodules=dirty",
+          "1798768551 -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.p […] hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c color.status=false --no-optional-locks status --short --ignore-submodules=dirty"
+        ]
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 20969
+    },
+    "pre": {
+      "events": [
+        {
+          "ms": 1499,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 10595,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 20227,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "git": [
+          {
+            "git": true,
+            "status": "Status:\\n(unavailable)",
+            "before": true
+          },
+          {
+            "git": true,
+            "status": "Status:\\n?? change0.txt",
+            "before": false
+          },
+          {
+            "git": true,
+            "status": "Status:\\n?? change0.txt",
+            "before": false
+          }
+        ],
+        "firstDone": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ ACK347-1 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "rounds": [
+          [
+            9038,
+            2
+          ],
+          [
+            9003,
+            3
+          ]
+        ],
+        "afterMs": 9003,
+        "status": 3,
+        "cleared": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ /clear\n  ⎿  (no content)\n❯ AFTER347-1\n⏺ ACK347-3\n-\n❯ \n-\n  ? for shortcuts",
+        "queryLog": [
+          "1798768561 --no-optional-locks -c color.status=false status --short",
+          "1798768562 --no-optional-locks -c color.status=false status --short",
+          "1798768572 --no-optional-locks -c color.status=false status --short"
+        ]
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 20877
+    }
+  },
+  "clearFast-new": {
+    "scenario": "clearFast",
+    "suite": "interact",
+    "tags": "new",
+    "head": "6374199cb",
+    "evidence_id": "ev_1e896700df306d9038867f7fb52f5d455bf8266fa07004f391f632a85ceaaa31",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "ms": 1960,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 3097,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 4937,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "git": [
+          {
+            "git": true,
+            "status": "Status:\\n(clean)",
+            "before": true
+          },
+          {
+            "git": true,
+            "status": "Status:\\n?? change0.txt",
+            "before": false
+          },
+          {
+            "git": true,
+            "status": "Status:\\n?? change0.txt",
+            "before": false
+          }
+        ],
+        "firstDone": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ ACK347-1 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "rounds": [
+          [
+            1239,
+            2
+          ],
+          [
+            1233,
+            3
+          ]
+        ],
+        "afterMs": 1233,
+        "status": 3,
+        "cleared": "0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ /clear\n  ⎿  (no content)\n❯ AFTER347-1\n⏺ ACK347-3 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "queryLog": [
+          "1798768886 --no-optional-locks -c color.status=false status --short",
+          "1798768887 --no-optional-locks -c color.status=false status --short",
+          "1798768889 --no-optional-locks -c color.status=false status --short"
+        ]
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5752
+    }
+  },
+  "clearFast-up-pre": {
+    "scenario": "clearFast",
+    "suite": "interact",
+    "tags": "up,pre",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_ffbff69c169dccbdd3d19f3598c2be18903d12f5d6be47cefecc2bd64a49ea64",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 1765,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 2817,
+          "model": "claude-opus-5-5",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 4663,
+          "model": "claude-opus-5-5",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "git": [
+          {
+            "git": false,
+            "before": true
+          },
+          {
+            "git": false,
+            "before": false
+          },
+          {
+            "git": false,
+            "before": false
+          }
+        ],
+        "firstDone": "ing\n ▝▝   ▝▝   <fixture>/project\n❯ ASK347\n⏺ ACK347-1\n✻ Churned for 0s · done 9:51 AM ◐ medium · /effort\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "rounds": [
+          [
+            1234,
+            2
+          ],
+          [
+            1235,
+            3
+          ]
+        ],
+        "afterMs": 1235,
+        "status": 3,
+        "cleared": "zNZy/project\n❯ /clear\n❯ AFTER347-1\n⏺ ACK347-3\n✻ Cogitated for 0s · done 9:52 AM ◐ medium · /effort\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "queryLog": [
+          "1798768319 -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.p […] hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c color.status=false --no-optional-locks status --short --ignore-submodules=dirty",
+          "1798768320 -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.p […] hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c color.status=false --no-optional-locks status --short --ignore-submodules=dirty",
+          "1798768322 -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.p […] hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c color.status=false --no-optional-locks status --short --ignore-submodules=dirty"
+        ]
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 5538
+    },
+    "pre": {
+      "events": [
+        {
+          "ms": 1637,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 2806,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 4634,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "git": [
+          {
+            "git": true,
+            "status": "Status:\\n(clean)",
+            "before": true
+          },
+          {
+            "git": true,
+            "status": "Status:\\n?? change0.txt",
+            "before": false
+          },
+          {
+            "git": true,
+            "status": "Status:\\n?? change0.txt",
+            "before": false
+          }
+        ],
+        "firstDone": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ ACK347-1 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "rounds": [
+          [
+            1238,
+            2
+          ],
+          [
+            1234,
+            3
+          ]
+        ],
+        "afterMs": 1234,
+        "status": 3,
+        "cleared": "0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ /clear\n  ⎿  (no content)\n❯ AFTER347-1\n⏺ ACK347-3 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "queryLog": [
+          "1798768324 --no-optional-locks -c color.status=false status --short",
+          "1798768326 --no-optional-locks -c color.status=false status --short",
+          "1798768328 --no-optional-locks -c color.status=false status --short"
+        ]
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5477
+    }
+  },
+  "clearMedium-new": {
+    "scenario": "clearMedium",
+    "suite": "interact",
+    "tags": "new",
+    "head": "6374199cb",
+    "evidence_id": "ev_2af3e245f48ee60f860c22814356c26dc497e7462f8c2aadcd64b50c6e60a8cd",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "ms": 8393,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 17523,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 27163,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "git": [
+          {
+            "git": true,
+            "status": "Status:\\n(clean)",
+            "before": true
+          },
+          {
+            "git": true,
+            "status": "Status:\\n?? change0.txt",
+            "before": false
+          },
+          {
+            "git": true,
+            "status": "Status:\\n?? change0.txt",
+            "before": false
+          }
+        ],
+        "firstDone": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ ACK347-1 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "rounds": [
+          [
+            9070,
+            2
+          ],
+          [
+            9018,
+            3
+          ]
+        ],
+        "afterMs": 9018,
+        "status": 3,
+        "cleared": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ /clear\n  ⎿  (no content)\n❯ AFTER347-1\n⏺ ACK347-3\n-\n❯ \n-\n  ? for shortcuts",
+        "queryLog": [
+          "1798768892 --no-optional-locks -c color.status=false status --short",
+          "1798768900 --no-optional-locks -c color.status=false status --short",
+          "1798768910 --no-optional-locks -c color.status=false status --short"
+        ]
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 27832
+    }
+  },
+  "clearMedium-up-pre": {
+    "scenario": "clearMedium",
+    "suite": "interact",
+    "tags": "up,pre",
+    "head": "6374199cb",
+    "evidence_id": "ev_a76d05e288619a0b2745b85da4ca85af25b2f36737eea66071c8daca89faed79",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 8024,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 17093,
+          "model": "claude-opus-5-5",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 26747,
+          "model": "claude-opus-5-5",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "git": [
+          {
+            "git": false,
+            "before": true
+          },
+          {
+            "git": false,
+            "before": false
+          },
+          {
+            "git": false,
+            "before": false
+          }
+        ],
+        "firstDone": "lling\n ▝▝   ▝▝   <fixture>/project\n❯ ASK347\n⏺ ACK347-1\n✻ Baked for 6s · done 9:54 AM ◐ medium · /effort\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "rounds": [
+          [
+            9066,
+            2
+          ],
+          [
+            9060,
+            3
+          ]
+        ],
+        "afterMs": 9060,
+        "status": 3,
+        "cleared": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ /clear\n❯ AFTER347-1\n⏺ ACK347-3\n✻ Worked for 8s · done 9:55 AM\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts",
+        "queryLog": [
+          "1798768483 -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.p […] hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c color.status=false --no-optional-locks status --short --ignore-submodules=dirty",
+          "1798768492 -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.p […] hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c color.status=false --no-optional-locks status --short --ignore-submodules=dirty",
+          "1798768501 -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.p […] hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c color.status=false --no-optional-locks status --short --ignore-submodules=dirty"
+        ]
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 27438
+    },
+    "pre": {
+      "events": [
+        {
+          "ms": 7920,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 17029,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 26670,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "git": [
+          {
+            "git": true,
+            "status": "Status:\\n(clean)",
+            "before": true
+          },
+          {
+            "git": true,
+            "status": "Status:\\n?? change0.txt",
+            "before": false
+          },
+          {
+            "git": true,
+            "status": "Status:\\n?? change0.txt",
+            "before": false
+          }
+        ],
+        "firstDone": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ ACK347-1 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "rounds": [
+          [
+            9044,
+            2
+          ],
+          [
+            9045,
+            3
+          ]
+        ],
+        "afterMs": 9045,
+        "status": 3,
+        "cleared": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ /clear\n  ⎿  (no content)\n❯ AFTER347-1\n⏺ ACK347-3\n-\n❯ \n-\n  ? for shortcuts",
+        "queryLog": [
+          "1798768511 --no-optional-locks -c color.status=false status --short",
+          "1798768519 --no-optional-locks -c color.status=false status --short",
+          "1798768529 --no-optional-locks -c color.status=false status --short"
+        ]
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 27356
+    }
+  },
+  "clearRecover-new": {
+    "scenario": "clearRecover",
+    "suite": "interact",
+    "tags": "new",
+    "head": "6374199cb",
+    "evidence_id": "ev_60e395321698bc9d4387e6d1ebc0d1455d2504c715009e5099e7f2ee7809d3d8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "ms": 30625,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 31787,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 41559,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "git": [
+          {
+            "git": true,
+            "status": "Status:\\n(unavailable)",
+            "before": true
+          },
+          {
+            "git": true,
+            "status": "Status:\\n?? change0.txt",
+            "before": false
+          },
+          {
+            "git": true,
+            "status": "Status:\\n?? change0.txt",
+            "before": false
+          }
+        ],
+        "firstDone": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ ACK347-1\n-\n❯ \n-\n  ? for shortcuts",
+        "rounds": [
+          [
+            1236,
+            2
+          ],
+          [
+            9019,
+            3
+          ]
+        ],
+        "afterMs": 9019,
+        "status": 3,
+        "cleared": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ /clear\n  ⎿  (no content)\n❯ AFTER347-1\n⏺ ACK347-3\n-\n❯ \n-\n  ? for shortcuts",
+        "queryLog": [
+          "1798768818 --no-optional-locks -c color.status=false status --short",
+          "1798768848 --no-optional-locks -c color.status=false status --short",
+          "1798768850 --no-optional-locks -c color.status=false status --short"
+        ]
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 42219
+    }
+  },
+  "clearRecover-up-pre": {
+    "scenario": "clearRecover",
+    "suite": "interact",
+    "tags": "up,pre",
+    "head": "6374199cb",
+    "evidence_id": "ev_28c9f3d3d6a858d9e159600ca38417749207148103e9a3df468c29071ad7f4b4",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 31636,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 32654,
+          "model": "claude-opus-5-5",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 42510,
+          "model": "claude-opus-5-5",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "git": [
+          {
+            "git": false,
+            "before": true
+          },
+          {
+            "git": false,
+            "before": false
+          },
+          {
+            "git": false,
+            "before": false
+          }
+        ],
+        "firstDone": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ ASK347\n⏺ ACK347-1\n✻ Baked for 30s · done 9:56 AM\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts",
+        "rounds": [
+          [
+            1239,
+            2
+          ],
+          [
+            9040,
+            3
+          ]
+        ],
+        "afterMs": 9040,
+        "status": 3,
+        "cleared": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ /clear\n❯ AFTER347-1\n⏺ ACK347-3\n✻ Brewed for 8s · done 9:57 AM\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts",
+        "queryLog": [
+          "1798768583 -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.p […] hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c color.status=false --no-optional-locks status --short --ignore-submodules=dirty",
+          "1798768615 -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.p […] hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c color.status=false --no-optional-locks status --short --ignore-submodules=dirty",
+          "1798768616 -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.p […] hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c color.status=false --no-optional-locks status --short --ignore-submodules=dirty"
+        ]
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 43191
+    },
+    "pre": {
+      "events": [
+        {
+          "ms": 30611,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 31751,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 41559,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "git": [
+          {
+            "git": true,
+            "status": "Status:\\n(unavailable)",
+            "before": true
+          },
+          {
+            "git": true,
+            "status": "Status:\\n?? change0.txt",
+            "before": false
+          },
+          {
+            "git": true,
+            "status": "Status:\\n?? change0.txt",
+            "before": false
+          }
+        ],
+        "firstDone": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ ACK347-1\n-\n❯ \n-\n  ? for shortcuts",
+        "rounds": [
+          [
+            1238,
+            2
+          ],
+          [
+            9042,
+            3
+          ]
+        ],
+        "afterMs": 9042,
+        "status": 3,
+        "cleared": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ /clear\n  ⎿  (no content)\n❯ AFTER347-1\n⏺ ACK347-3\n-\n❯ \n-\n  ? for shortcuts",
+        "queryLog": [
+          "1798768626 --no-optional-locks -c color.status=false status --short",
+          "1798768657 --no-optional-locks -c color.status=false status --short",
+          "1798768659 --no-optional-locks -c color.status=false status --short"
+        ]
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 42234
+    }
+  },
+  "clearSlow-new": {
+    "scenario": "clearSlow",
+    "suite": "interact",
+    "tags": "new",
+    "head": "6374199cb",
+    "evidence_id": "ev_4537e14fc002f92e8c37c8f49d1557492ff7a173d22584d7e2d7b9661921520e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "ms": 30576,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 36657,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 43274,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "git": [
+          {
+            "git": true,
+            "status": "Status:\\n(unavailable)",
+            "before": true
+          },
+          {
+            "git": true,
+            "status": "Status:\\n(unavailable)",
+            "before": false
+          },
+          {
+            "git": true,
+            "status": "Status:\\n(unavailable)",
+            "before": false
+          }
+        ],
+        "firstDone": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ ACK347-1\n-\n❯ \n-\n  ? for shortcuts",
+        "rounds": [
+          [
+            6016,
+            2
+          ],
+          [
+            6013,
+            3
+          ]
+        ],
+        "afterMs": 6013,
+        "status": 3,
+        "cleared": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ /clear\n  ⎿  (no content)\n❯ AFTER347-1\n⏺ ACK347-3\n-\n❯ \n-\n  ? for shortcuts",
+        "queryLog": [
+          "1798768731 --no-optional-locks -c color.status=false status --short",
+          "1798768762 --no-optional-locks -c color.status=false status --short",
+          "1798768768 --no-optional-locks -c color.status=false status --short"
+        ]
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 43963
+    }
+  },
+  "clearSlow-up-pre": {
+    "scenario": "clearSlow",
+    "suite": "interact",
+    "tags": "up,pre",
+    "head": "6374199cb",
+    "evidence_id": "ev_252132783490cf9048614ed29c7b42b1fc8455acfbe6836ca8b5be2dc9db970b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 31679,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 37700,
+          "model": "claude-opus-5-5",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 44304,
+          "model": "claude-opus-5-5",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "git": [
+          {
+            "git": false,
+            "before": true
+          },
+          {
+            "git": false,
+            "before": false
+          },
+          {
+            "git": false,
+            "before": false
+          }
+        ],
+        "firstDone": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ ASK347\n⏺ ACK347-1\n✻ Brewed for 30s · done 9:54 AM\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts",
+        "rounds": [
+          [
+            6004,
+            2
+          ],
+          [
+            5998,
+            3
+          ]
+        ],
+        "afterMs": 5998,
+        "status": 3,
+        "cleared": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ /clear\n❯ AFTER347-1\n⏺ ACK347-3\n✻ Worked for 5s · done 9:54 AM\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts",
+        "queryLog": [
+          "1798768437 -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.p […] hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c color.status=false --no-optional-locks status --short --ignore-submodules=dirty",
+          "1798768469 -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.p […] hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c color.status=false --no-optional-locks status --short --ignore-submodules=dirty",
+          "1798768475 -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.p […] hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c color.status=false --no-optional-locks status --short --ignore-submodules=dirty"
+        ]
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 44996
+    },
+    "pre": {
+      "events": [
+        {
+          "ms": 30595,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 61634,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 93228,
+          "model": "claude-sonnet-4-6",
+          "main": false,
+          "after": true,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "git": [
+          {
+            "git": true,
+            "status": "Status:\\n(unavailable)",
+            "before": true
+          },
+          {
+            "git": true,
+            "status": "Status:\\n(unavailable)",
+            "before": false
+          },
+          {
+            "git": true,
+            "status": "Status:\\n(unavailable)",
+            "before": false
+          }
+        ],
+        "firstDone": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ ACK347-1\n-\n❯ \n-\n  ? for shortcuts",
+        "rounds": [
+          [
+            30975,
+            2
+          ],
+          [
+            31016,
+            3
+          ]
+        ],
+        "afterMs": 31016,
+        "status": 3,
+        "cleared": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ /clear\n  ⎿  (no content)\n❯ AFTER347-1\n⏺ ACK347-3\n✻ Sautéed for 30s\n-\n❯ \n-\n  ? for shortcuts",
+        "queryLog": [
+          "1798768482 --no-optional-locks -c color.status=false status --short",
+          "1798768513 --no-optional-locks -c color.status=false status --short",
+          "1798768544 --no-optional-locks -c color.status=false status --short"
+        ]
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 93900
+    }
+  },
+  "histOne-new": {
+    "scenario": "histOne",
+    "suite": "interact",
+    "tags": "new",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_7451ea78b52c98d648d5bf0167ebb92a161a87bc8e9d3d8d618a92d511948c5f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "found": [
+        {
+          "word": "ガガ",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  ╭-╮\n  │ ⌕ ガガ │\n  ╰-╯",
+          "lines": [],
+          "chosen": "❯ FIND-ガガ-END"
+        },
+        {
+          "word": "カカ",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  ╭-╮\n  │ ⌕ カカ │\n  ╰-╯",
+          "lines": [],
+          "chosen": "❯ FIND-ガガ-END"
+        },
+        {
+          "word": "ascii",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  No matching prompts\n  ╭-╮\n  │ ⌕ ascii │\n  ╰-╯\n  ↑/↓ to nav · Enter to use · Esc to cancel",
+          "lines": []
+        }
+      ],
+      "events": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 6111
+    }
+  },
+  "histOne-up-pre": {
+    "scenario": "histOne",
+    "suite": "interact",
+    "tags": "up,pre",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_bcbf2363370362244dddd0e00da684e8062a6d0fc61447a59ce42af46e261320",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "found": [
+        {
+          "word": "ガガ",
+          "menu": " │\n  │ │\n  │ │\n  ╰-╯\n  ⌕ ガガ\n  ↑/↓ to navigate · ctrl+s to change scope · enter to use · esc to cancel",
+          "lines": [
+            "  ❯ 2s ago   FIND-ガガ-END",
+            "  │ FIND-ガガ-END │"
+          ],
+          "chosen": "❯ FIND-ガガ-END"
+        },
+        {
+          "word": "カカ",
+          "menu": " │\n  │ │\n  │ │\n  ╰-╯\n  ⌕ カカ\n  ↑/↓ to navigate · ctrl+s to change scope · enter to use · esc to cancel",
+          "lines": [
+            "  ❯ 4s ago   FIND-ガガ-END",
+            "  │ FIND-ガガ-END │"
+          ],
+          "chosen": "❯ FIND-ガガ-END"
+        },
+        {
+          "word": "ascii",
+          "menu": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n-\n  Search prompts · everywhere\n  No prompts match \"ascii\"\n  ⌕ ascii\n  ctrl+s to change scope · esc to cancel",
+          "lines": [
+            "  No prompts match \"ascii\""
+          ]
+        }
+      ],
+      "events": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 6244
+    },
+    "pre": {
+      "found": [
+        {
+          "word": "ガガ",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  No matching prompts\n  ╭-╮\n  │ ⌕ ガガ │\n  ╰-╯\n  ↑/↓ to nav · Enter to use · Esc to cancel",
+          "lines": []
+        },
+        {
+          "word": "カカ",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  ╭-╮\n  │ ⌕ カカ │\n  ╰-╯",
+          "lines": [],
+          "chosen": "❯ FIND-ガガ-END"
+        },
+        {
+          "word": "ascii",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  No matching prompts\n  ╭-╮\n  │ ⌕ ascii │\n  ╰-╯\n  ↑/↓ to nav · Enter to use · Esc to cancel",
+          "lines": []
+        }
+      ],
+      "events": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 6567
+    }
+  },
+  "histOneNFC-new": {
+    "scenario": "histOneNFC",
+    "suite": "interact",
+    "tags": "new",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_428118c496a93f52cf1405561175f56303af7a056a8c7f04b1bc5b2fef4fa382",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "found": [
+        {
+          "word": "ガガ",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  ╭-╮\n  │ ⌕ ガガ │\n  ╰-╯",
+          "lines": [],
+          "chosen": "❯ FIND-ガガ-END"
+        },
+        {
+          "word": "カカ",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  No matching prompts\n  ╭-╮\n  │ ⌕ カカ │\n  ╰-╯\n  ↑/↓ to nav · Enter to use · Esc to cancel",
+          "lines": []
+        },
+        {
+          "word": "ascii",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  No matching prompts\n  ╭-╮\n  │ ⌕ ascii │\n  ╰-╯\n  ↑/↓ to nav · Enter to use · Esc to cancel",
+          "lines": []
+        }
+      ],
+      "events": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 6361
+    }
+  },
+  "histOneNFC-up-pre": {
+    "scenario": "histOneNFC",
+    "suite": "interact",
+    "tags": "up,pre",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_56c1676c269aec4aa0cf38770a4eb1b496c4a019334b3a41740d8a967ac62c06",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "found": [
+        {
+          "word": "ガガ",
+          "menu": " │\n  │ │\n  │ │\n  ╰-╯\n  ⌕ ガガ\n  ↑/↓ to navigate · ctrl+s to change scope · enter to use · esc to cancel",
+          "lines": [
+            "  ❯ 2s ago   FIND-ガガ-END",
+            "  │ FIND-ガガ-END │"
+          ],
+          "chosen": "❯ FIND-ガガ-END"
+        },
+        {
+          "word": "カカ",
+          "menu": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n-\n  Search prompts · everywhere\n  No prompts match \"カカ\"\n  ⌕ カカ\n  ctrl+s to change scope · esc to cancel",
+          "lines": [
+            "  No prompts match \"カカ\""
+          ]
+        },
+        {
+          "word": "ascii",
+          "menu": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n-\n  Search prompts · everywhere\n  No prompts match \"ascii\"\n  ⌕ ascii\n  ctrl+s to change scope · esc to cancel",
+          "lines": [
+            "  No prompts match \"ascii\""
+          ]
+        }
+      ],
+      "events": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 6262
+    },
+    "pre": {
+      "found": [
+        {
+          "word": "ガガ",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  ╭-╮\n  │ ⌕ ガガ │\n  ╰-╯",
+          "lines": [],
+          "chosen": "❯ FIND-ガガ-END"
+        },
+        {
+          "word": "カカ",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  No matching prompts\n  ╭-╮\n  │ ⌕ カカ │\n  ╰-╯\n  ↑/↓ to nav · Enter to use · Esc to cancel",
+          "lines": []
+        },
+        {
+          "word": "ascii",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  No matching prompts\n  ╭-╮\n  │ ⌕ ascii │\n  ╰-╯\n  ↑/↓ to nav · Enter to use · Esc to cancel",
+          "lines": []
+        }
+      ],
+      "events": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 6354
+    }
+  },
+  "histPrefill-new": {
+    "scenario": "histPrefill",
+    "suite": "interact",
+    "tags": "new",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_ea7dceb7d22fd767cc0039173de506f71d104c7480d97bdb31a618fc1f803e8b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "found": [
+        {
+          "word": "ascii",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  ╰-╯\n  ╭-╮\n  │ ⌕ ascii ii-END │\n  ╰-╯",
+          "lines": [],
+          "chosen": "❯ FIND-ascii-END"
+        },
+        {
+          "word": "ガガ",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  ╰-╯\n  ╭-╮\n  │ ⌕ ガガ ガ-END │\n  ╰-╯",
+          "lines": [],
+          "chosen": "❯ FIND-ガガ-END"
+        },
+        {
+          "word": "한글",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  ╰-╯\n  ╭-╮\n  │ ⌕ 한글 글-END │\n  ╰-╯",
+          "lines": [],
+          "chosen": "❯ FIND-한글-END"
+        },
+        {
+          "word": "été",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  ╰-╯\n  ╭-╮\n  │ ⌕ été té-END │\n  ╰-╯",
+          "lines": [],
+          "chosen": "❯ FIND-été-END"
+        },
+        {
+          "word": "already",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  ╰-╯\n  ╭-╮\n  │ ⌕ already dy-END │\n  ╰-╯",
+          "lines": [],
+          "chosen": "❯ FIND-already-END"
+        },
+        {
+          "word": "absent347",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  No matching prompts\n  ╭-╮\n  │ ⌕ absent347 │\n  ╰-╯\n  ↑/↓ to nav · Enter to use · Esc to cancel",
+          "lines": []
+        }
+      ],
+      "events": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 9207
+    }
+  },
+  "histPrefill-up-pre": {
+    "scenario": "histPrefill",
+    "suite": "interact",
+    "tags": "up,pre",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_baab7c4778ff5aaf45fb3a0927f41c9f9ca0f1eb9e1935a14b8474a6b3da7118",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "found": [
+        {
+          "word": "ascii",
+          "menu": " │\n  │ │\n  │ │\n  ╰-╯\n  ⌕ ascii\n  ↑/↓ to navigate · ctrl+s to change scope · enter to use · esc to cancel",
+          "lines": [
+            "  ❯ 2s ago   FIND-ascii-END",
+            "  │ FIND-ascii-END │"
+          ],
+          "chosen": "❯ FIND-ascii-END"
+        },
+        {
+          "word": "ガガ",
+          "menu": " │\n  │ │\n  │ │\n  ╰-╯\n  ⌕ ガガ\n  ↑/↓ to navigate · ctrl+s to change scope · enter to use · esc to cancel",
+          "lines": [
+            "  ❯ 3s ago   FIND-ガガ-END",
+            "  │ FIND-ガガ-END │"
+          ],
+          "chosen": "❯ FIND-ガガ-END"
+        },
+        {
+          "word": "한글",
+          "menu": " │\n  │ │\n  │ │\n  ╰-╯\n  ⌕ 한글\n  ↑/↓ to navigate · ctrl+s to change scope · enter to use · esc to cancel",
+          "lines": [
+            "  ❯ 4s ago   FIND-한글-END",
+            "  │ FIND-한글-END │"
+          ],
+          "chosen": "❯ FIND-한글-END"
+        },
+        {
+          "word": "été",
+          "menu": " │\n  │ │\n  │ │\n  ╰-╯\n  ⌕ été\n  ↑/↓ to navigate · ctrl+s to change scope · enter to use · esc to cancel",
+          "lines": [
+            "  ❯ 6s ago   FIND-été-END",
+            "  │ FIND-été-END │"
+          ],
+          "chosen": "❯ FIND-été-END"
+        },
+        {
+          "word": "already",
+          "menu": " │\n  │ │\n  │ │\n  ╰-╯\n  ⌕ already\n  ↑/↓ to navigate · ctrl+s to change scope · enter to use · esc to cancel",
+          "lines": [
+            "  ❯ 7s ago   FIND-already-END",
+            "  │ FIND-already-END │"
+          ],
+          "chosen": "❯ FIND-already-END"
+        },
+        {
+          "word": "absent347",
+          "menu": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n-\n  Search prompts · everywhere\n  No prompts match \"absent347\"\n  ⌕ absent347\n  ctrl+s to change scope · esc to cancel",
+          "lines": [
+            "  No prompts match \"absent347\""
+          ]
+        }
+      ],
+      "events": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 8981
+    },
+    "pre": {
+      "found": [
+        {
+          "word": "ascii",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  ╰-╯\n  ╭-╮\n  │ ⌕ ascii ii-END │\n  ╰-╯",
+          "lines": [],
+          "chosen": "❯ FIND-ascii-END"
+        },
+        {
+          "word": "ガガ",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  No matching prompts\n  ╭-╮\n  │ ⌕ ガガ │\n  ╰-╯\n  ↑/↓ to nav · Enter to use · Esc to cancel",
+          "lines": []
+        },
+        {
+          "word": "한글",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  No matching prompts\n  ╭-╮\n  │ ⌕ 한글 │\n  ╰-╯\n  ↑/↓ to nav · Enter to use · Esc to cancel",
+          "lines": []
+        },
+        {
+          "word": "été",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  No matching prompts\n  ╭-╮\n  │ ⌕ été │\n  ╰-╯\n  ↑/↓ to nav · Enter to use · Esc to cancel",
+          "lines": []
+        },
+        {
+          "word": "already",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  ╰-╯\n  ╭-╮\n  │ ⌕ already dy-END │\n  ╰-╯",
+          "lines": [],
+          "chosen": "❯ FIND-already-END"
+        },
+        {
+          "word": "absent347",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  No matching prompts\n  ╭-╮\n  │ ⌕ absent347 │\n  ╰-╯\n  ↑/↓ to nav · Enter to use · Esc to cancel",
+          "lines": []
+        }
+      ],
+      "events": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 9883
+    }
+  },
+  "histWide-new": {
+    "scenario": "histWide",
+    "suite": "interact",
+    "tags": "new",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_b99432256baa5a366bf662c01650f8681e6c58fff4e84f9f3b5aec1cbfe2c7a6",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "found": [
+        {
+          "word": "ascii",
+          "menu": " │ ╰-╯\n  ╭-╮\n  │ ⌕ ascii │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": [
+            " │ FIND-ascii-END │"
+          ],
+          "chosen": "❯ FIND-ascii-END"
+        },
+        {
+          "word": "ガガ",
+          "menu": " │ ╰-╯\n  ╭-╮\n  │ ⌕ ガガ │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": [
+            " │ FIND-ガガ-END │"
+          ],
+          "chosen": "❯ FIND-ガガ-END"
+        },
+        {
+          "word": "한글",
+          "menu": " │ ╰-╯\n  ╭-╮\n  │ ⌕ 한글 │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": [
+            " │ FIND-한글-END │"
+          ],
+          "chosen": "❯ FIND-한글-END"
+        },
+        {
+          "word": "été",
+          "menu": " │ ╰-╯\n  ╭-╮\n  │ ⌕ été │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": [
+            " │ FIND-été-END │"
+          ],
+          "chosen": "❯ FIND-été-END"
+        },
+        {
+          "word": "already",
+          "menu": " │ ╰-╯\n  ╭-╮\n  │ ⌕ already │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": [
+            " │ FIND-already-END │"
+          ],
+          "chosen": "❯ FIND-already-END"
+        },
+        {
+          "word": "absent347",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  No matching prompts\n  ╭-╮\n  │ ⌕ absent347 │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": []
+        }
+      ],
+      "events": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 10732
+    }
+  },
+  "histWide-up-pre": {
+    "scenario": "histWide",
+    "suite": "interact",
+    "tags": "up,pre",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_8f3e80ee57611fd0bed088704e9971aeca39a705eb6e7da3c5aedb097494cd63",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "found": [
+        {
+          "word": "ascii",
+          "menu": " │ │ │\n  ❯ 2s ago   FIND-ascii-END  ╰-╯\n  ⌕ ascii\n  ↑/↓ to navigate · ctrl+s to change scope · enter to use · esc to cancel",
+          "lines": [
+            " │ FIND-ascii-END │",
+            "  ❯ 2s ago   FIND-ascii-END  ╰-╯"
+          ],
+          "chosen": "❯ FIND-ascii-END"
+        },
+        {
+          "word": "ガガ",
+          "menu": " │ │ │\n  ❯ 3s ago   FIND-ガガ-END  ╰-╯\n  ⌕ ガガ\n  ↑/↓ to navigate · ctrl+s to change scope · enter to use · esc to cancel",
+          "lines": [
+            " │ FIND-ガガ-END │",
+            "  ❯ 3s ago   FIND-ガガ-END  ╰-╯"
+          ],
+          "chosen": "❯ FIND-ガガ-END"
+        },
+        {
+          "word": "한글",
+          "menu": " │ │ │\n  ❯ 5s ago   FIND-한글-END  ╰-╯\n  ⌕ 한글\n  ↑/↓ to navigate · ctrl+s to change scope · enter to use · esc to cancel",
+          "lines": [
+            " │ FIND-한글-END │",
+            "  ❯ 5s ago   FIND-한글-END  ╰-╯"
+          ],
+          "chosen": "❯ FIND-한글-END"
+        },
+        {
+          "word": "été",
+          "menu": " │ │ │\n  ❯ 7s ago   FIND-été-END  ╰-╯\n  ⌕ été\n  ↑/↓ to navigate · ctrl+s to change scope · enter to use · esc to cancel",
+          "lines": [
+            " │ FIND-été-END │",
+            "  ❯ 7s ago   FIND-été-END  ╰-╯"
+          ],
+          "chosen": "❯ FIND-été-END"
+        },
+        {
+          "word": "already",
+          "menu": " │ │ │\n  ❯ 8s ago   FIND-already-END  ╰-╯\n  ⌕ already\n  ↑/↓ to navigate · ctrl+s to change scope · enter to use · esc to cancel",
+          "lines": [
+            " │ FIND-already-END │",
+            "  ❯ 8s ago   FIND-already-END  ╰-╯"
+          ],
+          "chosen": "❯ FIND-already-END"
+        },
+        {
+          "word": "absent347",
+          "menu": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n-\n  Search prompts · everywhere\n  No prompts match \"absent347\"\n  ⌕ absent347\n  ctrl+s to change scope · esc to cancel",
+          "lines": [
+            "  No prompts match \"absent347\""
+          ]
+        }
+      ],
+      "events": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 10485
+    },
+    "pre": {
+      "found": [
+        {
+          "word": "ascii",
+          "menu": " │ ╰-╯\n  ╭-╮\n  │ ⌕ ascii │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": [
+            " │ FIND-ascii-END │"
+          ],
+          "chosen": "❯ FIND-ascii-END"
+        },
+        {
+          "word": "ガガ",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  No matching prompts\n  ╭-╮\n  │ ⌕ ガガ │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": []
+        },
+        {
+          "word": "한글",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  No matching prompts\n  ╭-╮\n  │ ⌕ 한글 │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": []
+        },
+        {
+          "word": "été",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  No matching prompts\n  ╭-╮\n  │ ⌕ été │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": []
+        },
+        {
+          "word": "already",
+          "menu": " │ ╰-╯\n  ╭-╮\n  │ ⌕ already │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": [
+            " │ FIND-already-END │"
+          ],
+          "chosen": "❯ FIND-already-END"
+        },
+        {
+          "word": "absent347",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  No matching prompts\n  ╭-╮\n  │ ⌕ absent347 │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": []
+        }
+      ],
+      "events": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 11441
+    }
+  },
+  "histWideNFCReverse-new": {
+    "scenario": "histWideNFCReverse",
+    "suite": "interact",
+    "tags": "new",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_2eb8ca7e2ef2d3bdb798420ee1b1d75a802326e0b3fa7d390041e359c81a1b38",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "found": [
+        {
+          "word": "ascii",
+          "menu": " │ ╰-╯\n  ╭-╮\n  │ ⌕ ascii │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": [
+            " │ FIND-ascii-END │"
+          ],
+          "chosen": "❯ FIND-ascii-END"
+        },
+        {
+          "word": "ガガ",
+          "menu": " │ ╰-╯\n  ╭-╮\n  │ ⌕ ガガ │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": [
+            " │ FIND-ガガ-END │"
+          ],
+          "chosen": "❯ FIND-ガガ-END"
+        },
+        {
+          "word": "한글",
+          "menu": " │ ╰-╯\n  ╭-╮\n  │ ⌕ 한글 │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": [
+            " │ FIND-한글-END │"
+          ],
+          "chosen": "❯ FIND-한글-END"
+        },
+        {
+          "word": "été",
+          "menu": " │ ╰-╯\n  ╭-╮\n  │ ⌕ été │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": [
+            " │ FIND-été-END │"
+          ],
+          "chosen": "❯ FIND-été-END"
+        },
+        {
+          "word": "already",
+          "menu": " │ │ │ │ ╰-╯\n  ╭-╮\n  │ ⌕ already │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": [
+            " │ FIND-already-END │"
+          ],
+          "chosen": "❯ FIND-already-END"
+        },
+        {
+          "word": "absent347",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  No matching prompts\n  ╭-╮\n  │ ⌕ absent347 │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": []
+        }
+      ],
+      "events": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 10776
+    }
+  },
+  "histWideNFCReverse-up-pre": {
+    "scenario": "histWideNFCReverse",
+    "suite": "interact",
+    "tags": "up,pre",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_ea10c67096b6424cea87d6e66ea4a1bfeff26688f67ca451f9311f28c9bc2fdc",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "found": [
+        {
+          "word": "ascii",
+          "menu": " │ │ │\n  ❯ 2s ago   FIND-ascii-END  ╰-╯\n  ⌕ ascii\n  ↑/↓ to navigate · ctrl+s to change scope · enter to use · esc to cancel",
+          "lines": [
+            " │ FIND-ascii-END │",
+            "  ❯ 2s ago   FIND-ascii-END  ╰-╯"
+          ],
+          "chosen": "❯ FIND-ascii-END"
+        },
+        {
+          "word": "ガガ",
+          "menu": " │ │ │\n  ❯ 4s ago   FIND-ガガ-END  ╰-╯\n  ⌕ ガガ\n  ↑/↓ to navigate · ctrl+s to change scope · enter to use · esc to cancel",
+          "lines": [
+            " │ FIND-ガガ-END │",
+            "  ❯ 4s ago   FIND-ガガ-END  ╰-╯"
+          ],
+          "chosen": "❯ FIND-ガガ-END"
+        },
+        {
+          "word": "한글",
+          "menu": " │ │ │\n  ❯ 5s ago   FIND-한글-END  ╰-╯\n  ⌕ 한글\n  ↑/↓ to navigate · ctrl+s to change scope · enter to use · esc to cancel",
+          "lines": [
+            " │ FIND-한글-END │",
+            "  ❯ 5s ago   FIND-한글-END  ╰-╯"
+          ],
+          "chosen": "❯ FIND-한글-END"
+        },
+        {
+          "word": "été",
+          "menu": " │ │ │\n  ❯ 7s ago   FIND-été-END  ╰-╯\n  ⌕ été\n  ↑/↓ to navigate · ctrl+s to change scope · enter to use · esc to cancel",
+          "lines": [
+            " │ FIND-été-END │",
+            "  ❯ 7s ago   FIND-été-END  ╰-╯"
+          ],
+          "chosen": "❯ FIND-été-END"
+        },
+        {
+          "word": "already",
+          "menu": " │ │ │\n  ❯ 8s ago   FIND-already-END  ╰-╯\n  ⌕ already\n  ↑/↓ to navigate · ctrl+s to change scope · enter to use · esc to cancel",
+          "lines": [
+            " │ FIND-already-END │",
+            "  ❯ 8s ago   FIND-already-END  ╰-╯"
+          ],
+          "chosen": "❯ FIND-already-END"
+        },
+        {
+          "word": "absent347",
+          "menu": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n-\n  Search prompts · everywhere\n  No prompts match \"absent347\"\n  ⌕ absent347\n  ctrl+s to change scope · esc to cancel",
+          "lines": [
+            "  No prompts match \"absent347\""
+          ]
+        }
+      ],
+      "events": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 10541
+    },
+    "pre": {
+      "found": [
+        {
+          "word": "ascii",
+          "menu": " │ ╰-╯\n  ╭-╮\n  │ ⌕ ascii │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": [
+            " │ FIND-ascii-END │"
+          ],
+          "chosen": "❯ FIND-ascii-END"
+        },
+        {
+          "word": "ガガ",
+          "menu": " │ ╰-╯\n  ╭-╮\n  │ ⌕ ガガ │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": [
+            " │ FIND-ガガ-END │"
+          ],
+          "chosen": "❯ FIND-ガガ-END"
+        },
+        {
+          "word": "한글",
+          "menu": " │ ╰-╯\n  ╭-╮\n  │ ⌕ 한글 │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": [
+            " │ FIND-한글-END │"
+          ],
+          "chosen": "❯ FIND-한글-END"
+        },
+        {
+          "word": "été",
+          "menu": " │ ╰-╯\n  ╭-╮\n  │ ⌕ été │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": [
+            " │ FIND-été-END │"
+          ],
+          "chosen": "❯ FIND-été-END"
+        },
+        {
+          "word": "already",
+          "menu": " │ │ │ │ ╰-╯\n  ╭-╮\n  │ ⌕ already │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": [
+            " │ FIND-already-END │"
+          ],
+          "chosen": "❯ FIND-already-END"
+        },
+        {
+          "word": "absent347",
+          "menu": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n-\n  Search prompts\n  No matching prompts\n  ╭-╮\n  │ ⌕ absent347 │\n  ╰-╯\n  ↑/↓ to navigate · Enter to use · Esc to cancel",
+          "lines": []
+        }
+      ],
+      "events": [],
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [],
+      "ms": 10724
+    }
+  },
+  "home-up-old": {
+    "scenario": "home",
+    "suite": "interact",
+    "tags": "up,old",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_0858ec1fd023442dcb4835463b239d209d6de4c6d193ed8f72b3a643354fea6f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 1178,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "firstDone": " Billing\n·▜██████·  <fixture>/user\n❯ ASK347\n⏺ ACK347-1\n✻ Baked for 0s · done 9:48 AM ◐ medium · /effort\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts · ← for agents"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 1284
+    },
+    "old": {
+      "events": [
+        {
+          "ms": 1490,
+          "model": "claude-haiku-4-5-20251001",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 1563,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "firstDone": " │\n│   <fixture>/user   │ │\n╰-╯\n❯ ASK347\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-haiku-4-5-20251001",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 1647
+    }
+  },
+  "permitC-new": {
+    "scenario": "permitC",
+    "suite": "interact",
+    "tags": "new",
+    "head": "2e4fa08bb",
+    "evidence_id": "ev_f727575fcd473f3b1a348e14425d70990f52aaf35a57a3a7dfbad57a32c5ac0b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "ms": 2389,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n  Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "first": "/project\n❯ ASK347\n⏺ Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\nCtrl+C again to cancel\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "second": " ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n  Ran 1 bash command ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 4445
+    }
+  },
+  "permitC-up-ready": {
+    "scenario": "permitC",
+    "suite": "interact",
+    "tags": "up,ready",
+    "head": "f5b43e149",
+    "evidence_id": "ev_6986075c8ceee9ac8ab988434ba5c3713c50cfd5fe58a424eeb46e0717e8e7db",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 1477,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "rintf approved > approval347.txt\n-\n Bash command\n Run shell command\n─\n printf approved > approval347.txt\n─\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to <fixture>/project from this project\n   3. Yes, and switch to auto mode · auto mode handles these prompts for you\n   4. No\n tab to amend · esc to cancel",
+        "first": "roval347.txt\n─\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to <fixture>/project from this project\n   3. Yes, and switch to auto mode · auto mode handles these prompts for you\n   4. No\n ctrl+c again to cancel",
+        "second": "   ▝▝   <fixture>/project\n❯ ASK347\n  Did not run 1 call\n  ⎿  $ printf approved > approval347.txt\n  ⎿  Interrupted · What should Claude do instead?\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 4049
+    },
+    "ready": {
+      "events": [
+        {
+          "ms": 1522,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "first": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n  Ran 1 bash command ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "second": " ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n  Ran 1 bash command ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3570
+    }
+  },
+  "permitCMixed-new": {
+    "scenario": "permitCMixed",
+    "suite": "interact",
+    "tags": "new",
+    "head": "2e4fa08bb",
+    "evidence_id": "ev_45739733f48e65803b59c043d95f5d482715b2c7cf9ad6d4183a23292ee21b01",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "ms": 1502,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "first": "/project\n❯ ASK347\n  Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\nCtrl+C again to cancel\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "second": "and\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3552
+    }
+  },
+  "permitCMixed-up-prior": {
+    "scenario": "permitCMixed",
+    "suite": "interact",
+    "tags": "up,prior",
+    "head": "2e4fa08bb",
+    "evidence_id": "ev_29a0ce78bf5f1b390309878a0071c1f06c25e7064bc32dc8695379dabf9587a5",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 2208,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "rintf approved > approval347.txt\n-\n Bash command\n Run shell command\n─\n printf approved > approval347.txt\n─\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to <fixture>/project from this project\n   3. Yes, and switch to auto mode · auto mode handles these prompts for you\n   4. No\n tab to amend · esc to cancel",
+        "first": "roval347.txt\n─\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to <fixture>/project from this project\n   3. Yes, and switch to auto mode · auto mode handles these prompts for you\n   4. No\n ctrl+c again to cancel",
+        "second": "ceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to <fixture>/project from this project\n   3. Yes, and switch to auto mode · auto mode handles these prompts for you\n   4. No\n tab to amend · esc to cancel",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 4814
+    },
+    "prior": {
+      "events": [
+        {
+          "ms": 1476,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "first": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n  Ran 1 bash command ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "second": " ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n  Ran 1 bash command ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3535
+    }
+  },
+  "permitCOne-new": {
+    "scenario": "permitCOne",
+    "suite": "interact",
+    "tags": "new",
+    "head": "2e4fa08bb",
+    "evidence_id": "ev_52ebef7b1531ee58c8706665df8b07149e46d61ec5cdcf2f7a6e639c4d8c7796",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "ms": 1517,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "first": "/project\n❯ ASK347\n  Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\nCtrl+C again to cancel\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "second": "and\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3590
+    }
+  },
+  "permitCOne-up-prior": {
+    "scenario": "permitCOne",
+    "suite": "interact",
+    "tags": "up,prior",
+    "head": "2e4fa08bb",
+    "evidence_id": "ev_a7fd41ae81443fa4b15797dddefeee62b38489f7e095b929552d66a7ab584ad8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 2542,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "rintf approved > approval347.txt\n-\n Bash command\n Run shell command\n─\n printf approved > approval347.txt\n─\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to <fixture>/project from this project\n   3. Yes, and switch to auto mode · auto mode handles these prompts for you\n   4. No\n tab to amend · esc to cancel",
+        "first": "roval347.txt\n─\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to <fixture>/project from this project\n   3. Yes, and switch to auto mode · auto mode handles these prompts for you\n   4. No\n ctrl+c again to cancel",
+        "second": "ceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to <fixture>/project from this project\n   3. Yes, and switch to auto mode · auto mode handles these prompts for you\n   4. No\n tab to amend · esc to cancel",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 5146
+    },
+    "prior": {
+      "events": [
+        {
+          "ms": 1481,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "first": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n  Ran 1 bash command ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "second": " ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n  Ran 1 bash command ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3539
+    }
+  },
+  "permitD-new": {
+    "scenario": "permitD",
+    "suite": "interact",
+    "tags": "new",
+    "head": "2e4fa08bb",
+    "evidence_id": "ev_767e27141a716bc53b4c92e9ce18522b308fbf7741499422c2024bffabf189dc",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "ms": 1514,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "first": "/project\n❯ ASK347\n  Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\nCtrl+D again to cancel\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "second": " ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n  Ran 1 bash command ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3595
+    }
+  },
+  "permitD-up-ready": {
+    "scenario": "permitD",
+    "suite": "interact",
+    "tags": "up,ready",
+    "head": "f5b43e149",
+    "evidence_id": "ev_a6b8a843662c1bd0c47a718c349a6538aff1bfd34155863c989c9be1644c12e5",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 1276,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "rintf approved > approval347.txt\n-\n Bash command\n Run shell command\n─\n printf approved > approval347.txt\n─\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to <fixture>/project from this project\n   3. Yes, and switch to auto mode · auto mode handles these prompts for you\n   4. No\n tab to amend · esc to cancel",
+        "first": "roval347.txt\n─\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to <fixture>/project from this project\n   3. Yes, and switch to auto mode · auto mode handles these prompts for you\n   4. No\n ctrl+d again to cancel",
+        "second": "   ▝▝   <fixture>/project\n❯ ASK347\n  Did not run 1 call\n  ⎿  $ printf approved > approval347.txt\n  ⎿  Interrupted · What should Claude do instead?\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 3871
+    },
+    "ready": {
+      "events": [
+        {
+          "ms": 1657,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "first": "  Message Output redirection to '<fixture>/project/approval347.txt' was blocked. For security, Claude Code may only write to files in the allowed working directories for this session: '<fixture>/project'. Reason undefined\n Suggestions\n  Directories ● <fixture>/project",
+        "second": "and\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3805
+    }
+  },
+  "permitDLate-new": {
+    "scenario": "permitDLate",
+    "suite": "interact",
+    "tags": "new",
+    "head": "2e4fa08bb",
+    "evidence_id": "ev_073137f4510de86863db8059197d79264fffdb15d222e0967c218ea40ed8753d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "ms": 1496,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "first": "/project\n❯ ASK347\n  Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\nCtrl+D again to cancel\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "second": "and\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 4765
+    }
+  },
+  "permitDLate-up-prior": {
+    "scenario": "permitDLate",
+    "suite": "interact",
+    "tags": "up,prior",
+    "head": "2e4fa08bb",
+    "evidence_id": "ev_0e1d410d81e40a779299f608cb200590410f819e0089a58e48b4c769d07adf82",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 1185,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "rintf approved > approval347.txt\n-\n Bash command\n Run shell command\n─\n printf approved > approval347.txt\n─\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to <fixture>/project from this project\n   3. Yes, and switch to auto mode · auto mode handles these prompts for you\n   4. No\n tab to amend · esc to cancel",
+        "first": "roval347.txt\n─\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to <fixture>/project from this project\n   3. Yes, and switch to auto mode · auto mode handles these prompts for you\n   4. No\n ctrl+d again to cancel",
+        "second": "ceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to <fixture>/project from this project\n   3. Yes, and switch to auto mode · auto mode handles these prompts for you\n   4. No\n tab to amend · esc to cancel",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 5000
+    },
+    "prior": {
+      "events": [
+        {
+          "ms": 1491,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "first": "  Message Output redirection to '<fixture>/project/approval347.txt' was blocked. For security, Claude Code may only write to files in the allowed working directories for this session: '<fixture>/project'. Reason undefined\n Suggestions\n  Directories ● <fixture>/project",
+        "second": "and\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 4751
+    }
+  },
+  "permitDOne-new": {
+    "scenario": "permitDOne",
+    "suite": "interact",
+    "tags": "new",
+    "head": "2e4fa08bb",
+    "evidence_id": "ev_07018a23f9ecdeb839df47743277078b57e9029b94e5acfc04c948ec4483d98d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "ms": 1495,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "first": "/project\n❯ ASK347\n  Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\nCtrl+D again to cancel\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "second": "and\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3550
+    }
+  },
+  "permitDOne-up-prior": {
+    "scenario": "permitDOne",
+    "suite": "interact",
+    "tags": "up,prior",
+    "head": "2e4fa08bb",
+    "evidence_id": "ev_e9f049513434ef72465c30ea00db1a8c65dcb4db86d945961a9ab8ca3c59cff8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 1136,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "rintf approved > approval347.txt\n-\n Bash command\n Run shell command\n─\n printf approved > approval347.txt\n─\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to <fixture>/project from this project\n   3. Yes, and switch to auto mode · auto mode handles these prompts for you\n   4. No\n tab to amend · esc to cancel",
+        "first": "roval347.txt\n─\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to <fixture>/project from this project\n   3. Yes, and switch to auto mode · auto mode handles these prompts for you\n   4. No\n ctrl+d again to cancel",
+        "second": "ceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to <fixture>/project from this project\n   3. Yes, and switch to auto mode · auto mode handles these prompts for you\n   4. No\n tab to amend · esc to cancel",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 3735
+    },
+    "prior": {
+      "events": [
+        {
+          "ms": 1540,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "first": "  Message Output redirection to '<fixture>/project/approval347.txt' was blocked. For security, Claude Code may only write to files in the allowed working directories for this session: '<fixture>/project'. Reason undefined\n Suggestions\n  Directories ● <fixture>/project",
+        "second": " Claude Code may only write to files in the allowed working directories for this session: '<fixture>/project'. Reason undefined\n Suggestions\n  Directories ● <fixture>/project",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3636
+    }
+  },
+  "permitDebug-new": {
+    "scenario": "permitDebug",
+    "suite": "interact",
+    "tags": "new",
+    "head": "2e4fa08bb",
+    "evidence_id": "ev_5f9eac50c523a61d35e79143d9ad3df8f923c215f3aade86fd4c88cbc61383b0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "ms": 1607,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "first": "  Message Output redirection to '<fixture>/project/approval347.txt' was blocked. For security, Claude Code may only write to files in the allowed working directories for this session: '<fixture>/project'. Reason undefined\n Suggestions\n  Directories ● <fixture>/project",
+        "second": "and\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3654
+    }
+  },
+  "permitEsc-new": {
+    "scenario": "permitEsc",
+    "suite": "interact",
+    "tags": "new",
+    "head": "2e4fa08bb",
+    "evidence_id": "ev_c6d16cfc7a69493f41f4a3f65e756d7d7a57ed1dc32d9c2ec14ea93db04076e3",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "ms": 1508,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "first": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n  Ran 1 bash command ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "second": " ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n  Ran 1 bash command ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3596
+    }
+  },
+  "permitEsc-up-prior": {
+    "scenario": "permitEsc",
+    "suite": "interact",
+    "tags": "up,prior",
+    "head": "2e4fa08bb",
+    "evidence_id": "ev_8bf57b062aa2447f72f40a28307ae00d92438c945ff755664c51b6d805913f94",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 1142,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "rintf approved > approval347.txt\n-\n Bash command\n Run shell command\n─\n printf approved > approval347.txt\n─\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to <fixture>/project from this project\n   3. Yes, and switch to auto mode · auto mode handles these prompts for you\n   4. No\n tab to amend · esc to cancel",
+        "first": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ ASK347\n  Did not run 1 call\n  ⎿  $ printf approved > approval347.txt\n  ⎿  Interrupted · What should Claude do instead?\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "second": "   ▝▝   <fixture>/project\n❯ ASK347\n  Did not run 1 call\n  ⎿  $ printf approved > approval347.txt\n  ⎿  Interrupted · What should Claude do instead?\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 3730
+    },
+    "prior": {
+      "events": [
+        {
+          "ms": 1494,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "first": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n  Ran 1 bash command ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "second": " ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n  Ran 1 bash command ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "wrote": false,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3546
+    }
+  },
+  "permitYes-new": {
+    "scenario": "permitYes",
+    "suite": "interact",
+    "tags": "new",
+    "head": "2e4fa08bb",
+    "evidence_id": "ev_810cda1aec71adc083d45bfa9a88141b6afb1c6827d656eaceb234f009030897",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "events": [
+        {
+          "ms": 1512,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 2193,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 1,
+          "child": false
+        },
+        {
+          "ms": 2222,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 1,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "first": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n  Ran 1 bash command\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "second": "0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n  Ran 1 bash command\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "wrote": true,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3561
+    }
+  },
+  "permitYes-up-prior": {
+    "scenario": "permitYes",
+    "suite": "interact",
+    "tags": "up,prior",
+    "head": "2e4fa08bb",
+    "evidence_id": "ev_29803ab27572cd98f68326bbdfd6d7200643571eaa75ba52c0b7ace87fb96645",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 1185,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 2365,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 1,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "rintf approved > approval347.txt\n-\n Bash command\n Run shell command\n─\n printf approved > approval347.txt\n─\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to <fixture>/project from this project\n   3. Yes, and switch to auto mode · auto mode handles these prompts for you\n   4. No\n tab to amend · esc to cancel",
+        "first": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ ASK347\n  Ran 1 shell command\n⏺ ACK347-2\n✻ Sautéed for 0s · done 10:10 AM\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "second": "46\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ ASK347\n  Ran 1 shell command\n⏺ ACK347-2\n✻ Sautéed for 0s · done 10:10 AM\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "wrote": true,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 3781
+    },
+    "prior": {
+      "events": [
+        {
+          "ms": 1436,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 2113,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 1,
+          "child": false
+        },
+        {
+          "ms": 2144,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 1,
+          "child": false
+        }
+      ],
+      "marks": {
+        "before": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ Running 1 bash command…\n  ⎿  $ printf approved > approval347.txt\n-\n Bash command\n   printf approved > approval347.txt\n   Run shell command\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and always allow access to project/ from this project\n   3. No\n Esc to cancel · Tab to amend · ctrl+e to explain",
+        "first": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n  Ran 1 bash command\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "second": "0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n  Ran 1 bash command\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "wrote": true,
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3491
+    }
+  },
+  "queueExit-up-old": {
+    "scenario": "queueExit",
+    "suite": "interact",
+    "tags": "up,old",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_a0031438218fa546c707b2302820a700bbae03272d01dfdede81592ba185a28e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 1129,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 3048,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": true,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "queue": "I Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ ASK347\n❯ QUEUE347-A\n❯ QUEUE347-B\n  ⎿  Queued · ctrl+x ctrl+s to send now\n✶ Twisting… ◐ medium · /effort\n-\n❯ Press up to edit queued messages\n-\n  ⏸ manual mode on · esc to interrupt · ← for agents",
+        "history": [
+          "ASK347",
+          "QUEUE347-A",
+          "QUEUE347-B"
+        ],
+        "saved": [
+          [
+            "QUEUE347-A",
+            "QUEUE347-B"
+          ]
+        ],
+        "exited": true
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": 0,
+          "closed": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 4813
+    },
+    "old": {
+      "events": [
+        {
+          "ms": 1547,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 3475,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": true,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "queue": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n✻ Frosting…\n  ❯ QUEUE347-A\n  ❯ QUEUE347-B ● 高强度 · /effort\n-\n❯ Press up to edit queued messages\n-\n  esc to interrupt",
+        "history": [
+          "ASK347",
+          "QUEUE347-A",
+          "QUEUE347-B"
+        ],
+        "saved": [
+          [
+            "QUEUE347-A",
+            "QUEUE347-B"
+          ]
+        ],
+        "exited": true
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": 0,
+          "closed": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5178
+    }
+  },
+  "queueKill-up-old": {
+    "scenario": "queueKill",
+    "suite": "interact",
+    "tags": "up,old",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_8b75a9c22e436bcc3f1b34bfe237793f849ebfd48ada9ee4bfbbbcea45cda774",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 3054,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "queue": "Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ ASK347\n❯ QUEUE347-A\n❯ QUEUE347-B\n  ⎿  Queued · ctrl+x ctrl+s to send now\n✽ Undulating… ◐ medium · /effort\n-\n❯ Press up to edit queued messages\n-\n  ⏸ manual mode on · esc to interrupt · ← for agents",
+        "history": [
+          "ASK347"
+        ],
+        "saved": [
+          [
+            "QUEUE347-A",
+            "QUEUE347-B"
+          ]
+        ],
+        "exited": true
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": 9,
+          "closed": false
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "ms": 5439
+    },
+    "old": {
+      "events": [
+        {
+          "ms": 1573,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "queue": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n✻ Flibbertigibbeting…\n  ❯ QUEUE347-A\n  ❯ QUEUE347-B ● 高强度 · /effort\n-\n❯ Press up to edit queued messages\n-\n  esc to interrupt",
+        "history": [
+          "ASK347",
+          "QUEUE347-A",
+          "QUEUE347-B"
+        ],
+        "saved": [
+          [
+            "QUEUE347-A",
+            "QUEUE347-B"
+          ]
+        ],
+        "exited": true
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": 9,
+          "closed": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 3956
+    }
+  },
+  "queueSend-up-old": {
+    "scenario": "queueSend",
+    "suite": "interact",
+    "tags": "up,old",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_ebe70e460049e64b9c63304c61574ee2a658b002d7d250d6c2478f8f0ce9cb1a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 1184,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 3088,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": true,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "queue": " Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ ASK347\n❯ QUEUE347-A\n❯ QUEUE347-B\n  ⎿  Queued · ctrl+x ctrl+s to send now\n✶ Wandering… ◐ medium · /effort\n-\n❯ Press up to edit queued messages\n-\n  ⏸ manual mode on · esc to interrupt · ← for agents",
+        "history": [
+          "ASK347",
+          "QUEUE347-A",
+          "QUEUE347-B"
+        ],
+        "saved": [
+          [
+            "QUEUE347-A",
+            "QUEUE347-B"
+          ]
+        ],
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 4945
+    },
+    "old": {
+      "events": [
+        {
+          "ms": 1530,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 3520,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": true,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 3546,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": true,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "queue": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n✻ Fermenting…\n  ❯ QUEUE347-A\n  ❯ QUEUE347-B ● 高强度 · /effort\n-\n❯ Press up to edit queued messages\n-\n  esc to interrupt",
+        "history": [
+          "ASK347",
+          "QUEUE347-A",
+          "QUEUE347-B"
+        ],
+        "saved": [
+          [
+            "QUEUE347-A",
+            "QUEUE347-B"
+          ]
+        ],
+        "exited": false
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5259
+    }
+  },
+  "retry429-up-old": {
+    "scenario": "retry429",
+    "suite": "interact",
+    "tags": "up,old",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_007bc9768898d785c001da67466471486f65b221fef7775e5b9fe0e16833b601",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 1173,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 1802,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "error": 1173,
+        "frames": [
+          {
+            "elapsed": 63,
+            "text": "✻ API error · retrying in 1s · attempt 1/10"
+          }
+        ],
+        "final": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ ASK347\n⏺ ACK347-2\n✻ Sautéed for 0s · done 9:47 AM ◐ medium · /effort\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts · ← for agents"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 1884
+    },
+    "old": {
+      "events": [
+        {
+          "ms": 1537,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 2147,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "error": 1537,
+        "frames": [
+          {
+            "elapsed": 65,
+            "text": "  ⎿  429 Rate limit exceeded"
+          }
+        ],
+        "final": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2253
+    }
+  },
+  "retry529-up-old": {
+    "scenario": "retry529",
+    "suite": "interact",
+    "tags": "up,old",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_c64f51523554f049c61ef84db83507c9d155bd9598e20e2cebeaa10fdd5bec6b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 1129,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 1704,
+          "model": "claude-opus-5-5",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "error": 1129,
+        "frames": [
+          {
+            "elapsed": 62,
+            "text": "✻ API error · retrying in 1s · attempt 1/10"
+          }
+        ],
+        "final": "▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Opus 5.5 · API Usage Billing\n ▝▝   ▝▝   <fixture>/project\n❯ ASK347\n⏺ ACK347-2\n✻ Churned for 0s · done 9:47 AM ◐ medium · /effort\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts · ← for agents"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "claude-opus-5-5"
+      ],
+      "ms": 1791
+    },
+    "old": {
+      "events": [
+        {
+          "ms": 1571,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 2187,
+          "model": "claude-sonnet-4-6",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "error": 1571,
+        "frames": [
+          {
+            "elapsed": 32,
+            "text": "  ⎿  529 Overloaded"
+          }
+        ],
+        "final": "▛▖ ▗▜  Moss v0.1.78\n▌▜▄▛▐  Sonnet 4.6\n▌ ▀ ▐  <fixture>/project\n❯ ASK347\n⏺ ACK347-2 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2294
+    }
+  },
+  "switchTty-up-old": {
+    "scenario": "switchTty",
+    "suite": "interact",
+    "tags": "up,old",
+    "head": "30e0f4d9e",
+    "evidence_id": "ev_64015b5f4a5cd14fec093a8c530107ee996558ea78560d1722ecdfcd9196f55e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "events": [
+        {
+          "ms": 1175,
+          "model": "model347-test",
+          "main": false,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 1688,
+          "model": "model347-test",
+          "main": false,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 2724,
+          "model": "model347-test",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "rejected": true,
+        "selected": "aude Code, or see https://code.claude.com/docs/en/model-config#co rrect-the-window-for-a-gateway-or-custom-model-id to set the window. ● high · /effort\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "firstDone": "-a-gateway-or-custom-model-id to set the window.\n❯ ASK347\n⏺ ACK347-3\n✻ Brewed for 0s · done 9:47 AM ● high · /effort\n-\n❯ \n-\n  ⏸ manual mode on · ? for shortcuts · ← for agents"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "model347-test",
+        "model347-test",
+        "model347-test"
+      ],
+      "ms": 2828
+    },
+    "old": {
+      "events": [
+        {
+          "ms": 1377,
+          "model": "model347-test",
+          "main": false,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 1884,
+          "model": "model347-test",
+          "main": false,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        },
+        {
+          "ms": 2994,
+          "model": "model347-test",
+          "main": true,
+          "after": false,
+          "queue": false,
+          "result": 0,
+          "child": false
+        }
+      ],
+      "marks": {
+        "rejected": true,
+        "selected": "  ⎿  Set model to model347-test Moss doesn't recognize this model. Auto-compact assumes a context window of 200,000 tokens. You can set the window in model settings. ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts",
+        "firstDone": "this model. Auto-compact assumes a context window of 200,000 tokens. You can set the window in model settings.\n❯ ASK347\n⏺ ACK347-3 ● 高强度 · /effort\n-\n❯ \n-\n  ? for shortcuts"
+      },
+      "exits": [
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "model347-test",
+        "model347-test",
+        "model347-test"
+      ],
+      "ms": 3098
+    }
+  }
+}

@@ -1,0 +1,3995 @@
+{
+  "entryCloud-up-pre": {
+    "scenario": "entryCloud",
+    "suite": "concurrency",
+    "tags": "up,pre",
+    "head": "cd67616f2",
+    "evidence_id": "ev_14da58ccbdb4ca6b1fce4fb248638e9bc98c4972cb3361f8afdb31d47701837a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "i": 1,
+          "at": 569,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "end": 569
+        }
+      ],
+      "entry": {
+        "CLAUDE_CODE_REMOTE": "true",
+        "CLAUDECODE": "1"
+      },
+      "logs": [
+        {
+          "child": false,
+          "types": [
+            "attachment",
+            "api-request-shape",
+            "api-request-blob",
+            "api-request",
+            "assistant",
+            "attachment",
+            "last-prompt",
+            "atis-latch",
+            "api-request-route",
+            "cost-state"
+          ]
+        }
+      ],
+      "net": [
+        {
+          "at": 569,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "failed": false,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 583
+    },
+    "pre": {
+      "api": [
+        {
+          "i": 1,
+          "at": 608,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "end": 608
+        }
+      ],
+      "entry": {
+        "CLAUDE_CODE_REMOTE": "true",
+        "CLAUDECODE": "1"
+      },
+      "logs": [
+        {
+          "child": false,
+          "types": [
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "assistant",
+            "last-prompt",
+            "cost-state"
+          ]
+        }
+      ],
+      "net": [
+        {
+          "at": 581,
+          "url": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "at": 608,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "failed": false,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 664
+    }
+  },
+  "entryDesktop-up-pre": {
+    "scenario": "entryDesktop",
+    "suite": "concurrency",
+    "tags": "up,pre",
+    "head": "cd67616f2",
+    "evidence_id": "ev_d07d35917da839ef0ded14661c39675e57cb6ce1529461f641444e7790ee3d87",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "i": 1,
+          "at": 625,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "end": 626
+        }
+      ],
+      "entry": {
+        "CLAUDE_CODE_ENTRYPOINT": "claude-desktop",
+        "CLAUDECODE": "1"
+      },
+      "logs": [
+        {
+          "child": false,
+          "types": [
+            "attachment",
+            "api-request-shape",
+            "api-request-blob",
+            "api-request",
+            "assistant",
+            "attachment",
+            "last-prompt",
+            "atis-latch",
+            "api-request-route",
+            "cost-state"
+          ]
+        }
+      ],
+      "net": [
+        {
+          "at": 625,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "failed": false,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 640
+    },
+    "pre": {
+      "api": [
+        {
+          "i": 1,
+          "at": 607,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "end": 608
+        }
+      ],
+      "entry": {
+        "CLAUDE_CODE_ENTRYPOINT": "claude-desktop",
+        "CLAUDECODE": "1"
+      },
+      "logs": [
+        {
+          "child": false,
+          "types": [
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "assistant",
+            "last-prompt",
+            "cost-state"
+          ]
+        }
+      ],
+      "net": [
+        {
+          "at": 583,
+          "url": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "at": 607,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "failed": false,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 664
+    }
+  },
+  "entryRemote-up-pre": {
+    "scenario": "entryRemote",
+    "suite": "concurrency",
+    "tags": "up,pre",
+    "head": "cd67616f2",
+    "evidence_id": "ev_0ad79ea22b51301524b1e87ebe4dbeaf9b359fbc7590038ef8cd75f4ec4a7051",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "i": 1,
+          "at": 391,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "end": 392
+        }
+      ],
+      "entry": {
+        "CLAUDE_CODE_ENTRYPOINT": "remote",
+        "CLAUDECODE": "1"
+      },
+      "logs": [
+        {
+          "child": false,
+          "types": [
+            "attachment",
+            "api-request-shape",
+            "api-request-blob",
+            "api-request",
+            "assistant",
+            "attachment",
+            "last-prompt",
+            "atis-latch",
+            "api-request-route",
+            "cost-state"
+          ]
+        }
+      ],
+      "net": [
+        {
+          "at": 391,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "failed": false,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 407
+    },
+    "pre": {
+      "api": [
+        {
+          "i": 1,
+          "at": 605,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "end": 606
+        }
+      ],
+      "entry": {
+        "CLAUDE_CODE_ENTRYPOINT": "remote",
+        "CLAUDECODE": "1"
+      },
+      "logs": [
+        {
+          "child": false,
+          "types": [
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "assistant",
+            "last-prompt",
+            "cost-state"
+          ]
+        }
+      ],
+      "net": [
+        {
+          "at": 580,
+          "url": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "at": 605,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "failed": false,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 663
+    }
+  },
+  "hookBoth-new": {
+    "scenario": "hookBoth",
+    "suite": "concurrency",
+    "tags": "new",
+    "head": "cd67616f2",
+    "evidence_id": "ev_d70a30cc6a1c3a977eac4f615bf2c0ef7eb3e9250f48db2dab693f2d9a997ac1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "api": [
+        {
+          "i": 1,
+          "at": 1598,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 1599
+        },
+        {
+          "i": 2,
+          "at": 1638,
+          "model": "claude-haiku-4-5-20251001",
+          "req": "prompt",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "end": 1638
+        },
+        {
+          "i": 3,
+          "at": 1669,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_1",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 1669
+        },
+        {
+          "i": 4,
+          "at": 1683,
+          "model": "claude-haiku-4-5-20251001",
+          "req": "verifier",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": true,
+          "tool": "Read",
+          "end": 1683
+        },
+        {
+          "i": 5,
+          "at": 1701,
+          "model": "claude-haiku-4-5-20251001",
+          "req": "verifier",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_4",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": true,
+          "tool": "StructuredOutput",
+          "end": 1701
+        }
+      ],
+      "logs": [
+        {
+          "child": false,
+          "types": [
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "assistant",
+            "user",
+            "assistant",
+            "last-prompt",
+            "cost-state"
+          ]
+        }
+      ],
+      "net": [
+        {
+          "at": 1570,
+          "url": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "at": 1598,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1638,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1669,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1683,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1701,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "failed": false,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-haiku-4-5-20251001",
+        "claude-sonnet-4-6",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001"
+      ],
+      "ms": 1722
+    }
+  },
+  "hookBoth-up-pre": {
+    "scenario": "hookBoth",
+    "suite": "concurrency",
+    "tags": "up,pre",
+    "head": "cd67616f2",
+    "evidence_id": "ev_af62305435afc6e45bdb5b36ccb467a347224552507174e8bbcb9e5cc3cc2933",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "i": 1,
+          "at": 394,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 394
+        },
+        {
+          "i": 2,
+          "at": 417,
+          "model": "claude-sonnet-4-6",
+          "req": "prompt",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "end": 417
+        },
+        {
+          "i": 3,
+          "at": 453,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_1",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 453
+        },
+        {
+          "i": 4,
+          "at": 462,
+          "model": "claude-sonnet-4-6",
+          "req": "verifier",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": true,
+          "tool": "Read",
+          "end": 462
+        },
+        {
+          "i": 5,
+          "at": 471,
+          "model": "claude-sonnet-4-6",
+          "req": "verifier",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_4",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": true,
+          "tool": "StructuredOutput",
+          "end": 471
+        }
+      ],
+      "logs": [
+        {
+          "child": false,
+          "types": [
+            "api-request",
+            "assistant",
+            "last-prompt",
+            "atis-latch",
+            "api-request-route",
+            "tools-used",
+            "system",
+            "last-prompt",
+            "api-request-route",
+            "cost-state"
+          ]
+        }
+      ],
+      "net": [
+        {
+          "at": 393,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 417,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 453,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 462,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 471,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "failed": false,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 483
+    },
+    "pre": {
+      "api": [
+        {
+          "i": 1,
+          "at": 611,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 611
+        },
+        {
+          "i": 2,
+          "at": 646,
+          "model": "claude-haiku-4-5-20251001",
+          "req": "prompt",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "end": 646
+        },
+        {
+          "i": 3,
+          "at": 663,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_1",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 663
+        },
+        {
+          "i": 4,
+          "at": 671,
+          "model": "claude-haiku-4-5-20251001",
+          "req": "verifier",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": true,
+          "tool": "Read",
+          "end": 671
+        },
+        {
+          "i": 5,
+          "at": 677,
+          "model": "claude-haiku-4-5-20251001",
+          "req": "prompt",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": true,
+          "end": 677
+        },
+        {
+          "i": 6,
+          "at": 686,
+          "model": "claude-haiku-4-5-20251001",
+          "req": "verifier",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_4",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": true,
+          "tool": "StructuredOutput",
+          "end": 686
+        }
+      ],
+      "logs": [
+        {
+          "child": false,
+          "types": [
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "assistant",
+            "user",
+            "assistant",
+            "last-prompt",
+            "cost-state"
+          ]
+        }
+      ],
+      "net": [
+        {
+          "at": 586,
+          "url": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "at": 611,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 646,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 663,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 671,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 677,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 686,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "failed": false,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-haiku-4-5-20251001",
+        "claude-sonnet-4-6",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001"
+      ],
+      "ms": 700
+    }
+  },
+  "hookNoPrompt-new": {
+    "scenario": "hookNoPrompt",
+    "suite": "concurrency",
+    "tags": "new",
+    "head": "cd67616f2",
+    "evidence_id": "ev_133724b99c0446b083beb5be53dcb6941e97dd3ae83745c95440ce4b9e9577ec",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "api": [
+        {
+          "i": 1,
+          "at": 612,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 612
+        },
+        {
+          "i": 2,
+          "at": 655,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_1",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 656
+        },
+        {
+          "i": 3,
+          "at": 666,
+          "model": "claude-haiku-4-5-20251001",
+          "req": "verifier",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": true,
+          "tool": "Read",
+          "end": 666
+        },
+        {
+          "i": 4,
+          "at": 676,
+          "model": "claude-haiku-4-5-20251001",
+          "req": "verifier",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_3",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": true,
+          "tool": "StructuredOutput",
+          "end": 676
+        }
+      ],
+      "logs": [
+        {
+          "child": false,
+          "types": [
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "assistant",
+            "user",
+            "assistant",
+            "last-prompt",
+            "cost-state"
+          ]
+        }
+      ],
+      "net": [
+        {
+          "at": 585,
+          "url": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "at": 612,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 655,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 666,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 676,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "failed": false,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001"
+      ],
+      "ms": 691
+    }
+  },
+  "hookNoPrompt-up-pre": {
+    "scenario": "hookNoPrompt",
+    "suite": "concurrency",
+    "tags": "up,pre",
+    "head": "cd67616f2",
+    "evidence_id": "ev_41ed843d818a06ff8a8cc28fb5772f964863119023a5e3d2b5aca829a3c07a79",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "i": 1,
+          "at": 386,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 386
+        },
+        {
+          "i": 2,
+          "at": 402,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_1",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 402
+        },
+        {
+          "i": 3,
+          "at": 410,
+          "model": "claude-sonnet-4-6",
+          "req": "verifier",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": true,
+          "tool": "Read",
+          "end": 410
+        },
+        {
+          "i": 4,
+          "at": 419,
+          "model": "claude-sonnet-4-6",
+          "req": "verifier",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_3",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": true,
+          "tool": "StructuredOutput",
+          "end": 419
+        }
+      ],
+      "logs": [
+        {
+          "child": false,
+          "types": [
+            "api-request",
+            "assistant",
+            "last-prompt",
+            "atis-latch",
+            "api-request-route",
+            "tools-used",
+            "system",
+            "last-prompt",
+            "api-request-route",
+            "cost-state"
+          ]
+        }
+      ],
+      "net": [
+        {
+          "at": 386,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 402,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 410,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 419,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "failed": false,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 430
+    },
+    "pre": {
+      "api": [
+        {
+          "i": 1,
+          "at": 634,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 634
+        },
+        {
+          "i": 2,
+          "at": 680,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_1",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 680
+        },
+        {
+          "i": 3,
+          "at": 690,
+          "model": "claude-haiku-4-5-20251001",
+          "req": "verifier",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": true,
+          "tool": "Read",
+          "end": 690
+        },
+        {
+          "i": 4,
+          "at": 701,
+          "model": "claude-haiku-4-5-20251001",
+          "req": "verifier",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_3",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": true,
+          "tool": "StructuredOutput",
+          "end": 701
+        }
+      ],
+      "logs": [
+        {
+          "child": false,
+          "types": [
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "assistant",
+            "user",
+            "assistant",
+            "last-prompt",
+            "cost-state"
+          ]
+        }
+      ],
+      "net": [
+        {
+          "at": 609,
+          "url": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "at": 634,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 680,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 690,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 701,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "failed": false,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001"
+      ],
+      "ms": 715
+    }
+  },
+  "hookNoVerifier-new": {
+    "scenario": "hookNoVerifier",
+    "suite": "concurrency",
+    "tags": "new",
+    "head": "cd67616f2",
+    "evidence_id": "ev_7785ca4c1aaf87674fd3ba42d537098e21cbaef3cfab489a595b96a97c97f96c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "new": {
+      "api": [
+        {
+          "i": 1,
+          "at": 755,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 755
+        },
+        {
+          "i": 2,
+          "at": 791,
+          "model": "claude-haiku-4-5-20251001",
+          "req": "prompt",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "end": 791
+        },
+        {
+          "i": 3,
+          "at": 808,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_1",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 809
+        }
+      ],
+      "logs": [
+        {
+          "child": false,
+          "types": [
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "assistant",
+            "user",
+            "assistant",
+            "last-prompt",
+            "cost-state"
+          ]
+        }
+      ],
+      "net": [
+        {
+          "at": 728,
+          "url": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "at": 755,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 791,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 808,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "failed": false,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-haiku-4-5-20251001",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 873
+    }
+  },
+  "hookNoVerifier-up-pre": {
+    "scenario": "hookNoVerifier",
+    "suite": "concurrency",
+    "tags": "up,pre",
+    "head": "cd67616f2",
+    "evidence_id": "ev_bbcaab3c100dcfd5ccd7ee76222a195cafcc831d52e56ac118ecb79d55646876",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "i": 1,
+          "at": 405,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 405
+        },
+        {
+          "i": 2,
+          "at": 412,
+          "model": "claude-sonnet-4-6",
+          "req": "prompt",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "end": 412
+        },
+        {
+          "i": 3,
+          "at": 424,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_1",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 424
+        }
+      ],
+      "logs": [
+        {
+          "child": false,
+          "types": [
+            "user",
+            "attachment",
+            "attachment",
+            "api-request-blob",
+            "api-request",
+            "assistant",
+            "last-prompt",
+            "atis-latch",
+            "api-request-route",
+            "cost-state"
+          ]
+        }
+      ],
+      "net": [
+        {
+          "at": 405,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 412,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 424,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "failed": false,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 436
+    },
+    "pre": {
+      "api": [
+        {
+          "i": 1,
+          "at": 609,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 609
+        },
+        {
+          "i": 2,
+          "at": 644,
+          "model": "claude-haiku-4-5-20251001",
+          "req": "prompt",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "end": 644
+        },
+        {
+          "i": 3,
+          "at": 660,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_1",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 660
+        }
+      ],
+      "logs": [
+        {
+          "child": false,
+          "types": [
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "assistant",
+            "user",
+            "assistant",
+            "last-prompt",
+            "cost-state"
+          ]
+        }
+      ],
+      "net": [
+        {
+          "at": 583,
+          "url": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "at": 609,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 644,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 660,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "failed": false,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-haiku-4-5-20251001",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 672
+    }
+  },
+  "ttlLong-up-pre": {
+    "scenario": "ttlLong",
+    "suite": "concurrency",
+    "tags": "up,pre",
+    "head": "cd67616f2",
+    "evidence_id": "ev_00f6606233554322fb9ba07e4eaa85ca7da23684b27373e98c72efe6e554140e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "i": 1,
+          "at": 382,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "end": 382
+        },
+        {
+          "i": 2,
+          "at": 406,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_s1",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s2",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s3",
+              "ok": true,
+              "fixture": false
+            }
+          ],
+          "structured": false,
+          "end": 808
+        },
+        {
+          "i": 3,
+          "at": 408,
+          "model": "claude-sonnet-4-6",
+          "req": "child1",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 669
+        },
+        {
+          "i": 4,
+          "at": 408,
+          "model": "claude-sonnet-4-6",
+          "req": "child2",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 769
+        },
+        {
+          "i": 5,
+          "at": 410,
+          "model": "claude-sonnet-4-6",
+          "req": "child3",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 871
+        },
+        {
+          "i": 6,
+          "at": 682,
+          "model": "claude-sonnet-4-6",
+          "req": "child1",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_3",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 1183
+        },
+        {
+          "i": 7,
+          "at": 780,
+          "model": "claude-sonnet-4-6",
+          "req": "child2",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_4",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 1282
+        },
+        {
+          "i": 8,
+          "at": 882,
+          "model": "claude-sonnet-4-6",
+          "req": "child3",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_5",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 1384
+        },
+        {
+          "i": 9,
+          "at": 1226,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_s1",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s2",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s3",
+              "ok": true,
+              "fixture": false
+            }
+          ],
+          "structured": false,
+          "end": 1628
+        },
+        {
+          "i": 10,
+          "at": 1639,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_s1",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s2",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s3",
+              "ok": true,
+              "fixture": false
+            }
+          ],
+          "structured": false,
+          "end": 2040
+        }
+      ],
+      "logs": [
+        {
+          "child": false,
+          "types": [
+            "queue-operation",
+            "user",
+            "queue-operation",
+            "user",
+            "api-request-blob",
+            "api-request",
+            "assistant",
+            "last-prompt",
+            "api-request-route",
+            "cost-state"
+          ]
+        },
+        {
+          "child": true,
+          "types": [
+            "api-request-blob",
+            "api-request",
+            "assistant",
+            "user",
+            "attachment",
+            "attachment",
+            "attachment",
+            "api-request-blob",
+            "api-request",
+            "assistant"
+          ]
+        },
+        {
+          "child": true,
+          "types": [
+            "api-request-blob",
+            "api-request",
+            "assistant",
+            "user",
+            "attachment",
+            "attachment",
+            "attachment",
+            "api-request-blob",
+            "api-request",
+            "assistant"
+          ]
+        },
+        {
+          "child": true,
+          "types": [
+            "api-request-blob",
+            "api-request",
+            "assistant",
+            "user",
+            "attachment",
+            "attachment",
+            "attachment",
+            "api-request-blob",
+            "api-request",
+            "assistant"
+          ]
+        }
+      ],
+      "net": [
+        {
+          "at": 382,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 406,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 408,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 408,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 410,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 682,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 780,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 882,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1226,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1639,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "failed": false,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2053
+    },
+    "pre": {
+      "api": [
+        {
+          "i": 1,
+          "at": 606,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "end": 606
+        },
+        {
+          "i": 2,
+          "at": 666,
+          "model": "claude-sonnet-4-6",
+          "req": "child1",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 928
+        },
+        {
+          "i": 3,
+          "at": 670,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_s1",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s2",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s3",
+              "ok": true,
+              "fixture": false
+            }
+          ],
+          "structured": false,
+          "end": 1071
+        },
+        {
+          "i": 4,
+          "at": 672,
+          "model": "claude-sonnet-4-6",
+          "req": "child2",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 1032
+        },
+        {
+          "i": 5,
+          "at": 673,
+          "model": "claude-sonnet-4-6",
+          "req": "child3",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 1134
+        },
+        {
+          "i": 6,
+          "at": 943,
+          "model": "claude-sonnet-4-6",
+          "req": "child1",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_2",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 1443
+        },
+        {
+          "i": 7,
+          "at": 1042,
+          "model": "claude-sonnet-4-6",
+          "req": "child2",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_4",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 1543
+        },
+        {
+          "i": 8,
+          "at": 1143,
+          "model": "claude-sonnet-4-6",
+          "req": "child3",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_5",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 1644
+        },
+        {
+          "i": 9,
+          "at": 1496,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_s1",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s2",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s3",
+              "ok": true,
+              "fixture": false
+            }
+          ],
+          "structured": false,
+          "end": 1898
+        },
+        {
+          "i": 10,
+          "at": 1914,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_s1",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s2",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s3",
+              "ok": true,
+              "fixture": false
+            }
+          ],
+          "structured": false,
+          "end": 2315
+        },
+        {
+          "i": 11,
+          "at": 2334,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_s1",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s2",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s3",
+              "ok": true,
+              "fixture": false
+            }
+          ],
+          "structured": false,
+          "end": 2735
+        }
+      ],
+      "logs": [
+        {
+          "child": false,
+          "types": [
+            "queue-operation",
+            "assistant",
+            "queue-operation",
+            "user",
+            "assistant",
+            "queue-operation",
+            "user",
+            "assistant",
+            "last-prompt",
+            "cost-state"
+          ]
+        },
+        {
+          "child": true,
+          "types": [
+            "user",
+            "assistant",
+            "user",
+            "attachment",
+            "assistant"
+          ]
+        },
+        {
+          "child": true,
+          "types": [
+            "user",
+            "assistant",
+            "user",
+            "attachment",
+            "assistant"
+          ]
+        },
+        {
+          "child": true,
+          "types": [
+            "user",
+            "assistant",
+            "user",
+            "attachment",
+            "assistant"
+          ]
+        }
+      ],
+      "net": [
+        {
+          "at": 581,
+          "url": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "at": 606,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 666,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 670,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 672,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 673,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 943,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1042,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1143,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1496,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1914,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 2334,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "failed": false,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2746
+    }
+  },
+  "ttlMixed-up-pre": {
+    "scenario": "ttlMixed",
+    "suite": "concurrency",
+    "tags": "up,pre",
+    "head": "cd67616f2",
+    "evidence_id": "ev_fced7626bfd8e4efb91b57569c5f5414b4eb41c59bfe7eaa23fedea879db9a1f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "i": 1,
+          "at": 385,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "end": 385
+        },
+        {
+          "i": 2,
+          "at": 425,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_s1",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s2",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s3",
+              "ok": true,
+              "fixture": false
+            }
+          ],
+          "structured": false,
+          "end": 826
+        },
+        {
+          "i": 3,
+          "at": 426,
+          "model": "claude-sonnet-4-6",
+          "req": "child1",
+          "cc": [
+            "1h",
+            "1h",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 687
+        },
+        {
+          "i": 4,
+          "at": 426,
+          "model": "claude-sonnet-4-6",
+          "req": "child2",
+          "cc": [
+            "1h",
+            "1h",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 788
+        },
+        {
+          "i": 5,
+          "at": 427,
+          "model": "claude-sonnet-4-6",
+          "req": "child3",
+          "cc": [
+            "1h",
+            "1h",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 888
+        },
+        {
+          "i": 6,
+          "at": 701,
+          "model": "claude-sonnet-4-6",
+          "req": "child1",
+          "cc": [
+            "1h",
+            "1h",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_3",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 1202
+        },
+        {
+          "i": 7,
+          "at": 799,
+          "model": "claude-sonnet-4-6",
+          "req": "child2",
+          "cc": [
+            "1h",
+            "1h",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_4",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 1300
+        },
+        {
+          "i": 8,
+          "at": 899,
+          "model": "claude-sonnet-4-6",
+          "req": "child3",
+          "cc": [
+            "1h",
+            "1h",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_5",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 1400
+        },
+        {
+          "i": 9,
+          "at": 1240,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_s1",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s2",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s3",
+              "ok": true,
+              "fixture": false
+            }
+          ],
+          "structured": false,
+          "end": 1642
+        },
+        {
+          "i": 10,
+          "at": 1654,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_s1",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s2",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s3",
+              "ok": true,
+              "fixture": false
+            }
+          ],
+          "structured": false,
+          "end": 2055
+        }
+      ],
+      "logs": [
+        {
+          "child": false,
+          "types": [
+            "queue-operation",
+            "user",
+            "queue-operation",
+            "user",
+            "api-request-blob",
+            "api-request",
+            "assistant",
+            "last-prompt",
+            "api-request-route",
+            "cost-state"
+          ]
+        },
+        {
+          "child": true,
+          "types": [
+            "api-request-blob",
+            "api-request",
+            "assistant",
+            "user",
+            "attachment",
+            "attachment",
+            "attachment",
+            "api-request-blob",
+            "api-request",
+            "assistant"
+          ]
+        },
+        {
+          "child": true,
+          "types": [
+            "api-request-blob",
+            "api-request",
+            "assistant",
+            "user",
+            "attachment",
+            "attachment",
+            "attachment",
+            "api-request-blob",
+            "api-request",
+            "assistant"
+          ]
+        },
+        {
+          "child": true,
+          "types": [
+            "api-request-blob",
+            "api-request",
+            "assistant",
+            "user",
+            "attachment",
+            "attachment",
+            "attachment",
+            "api-request-blob",
+            "api-request",
+            "assistant"
+          ]
+        }
+      ],
+      "net": [
+        {
+          "at": 385,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 425,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 426,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 426,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 427,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 701,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 799,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 899,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1240,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1654,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "failed": false,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2071
+    },
+    "pre": {
+      "api": [
+        {
+          "i": 1,
+          "at": 617,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "end": 617
+        },
+        {
+          "i": 2,
+          "at": 683,
+          "model": "claude-sonnet-4-6",
+          "req": "child2",
+          "cc": [
+            "1h",
+            "1h",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 1044
+        },
+        {
+          "i": 3,
+          "at": 686,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_s1",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s2",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s3",
+              "ok": true,
+              "fixture": false
+            }
+          ],
+          "structured": false,
+          "end": 1087
+        },
+        {
+          "i": 4,
+          "at": 686,
+          "model": "claude-sonnet-4-6",
+          "req": "child1",
+          "cc": [
+            "1h",
+            "1h",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 947
+        },
+        {
+          "i": 5,
+          "at": 688,
+          "model": "claude-sonnet-4-6",
+          "req": "child3",
+          "cc": [
+            "1h",
+            "1h",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 1150
+        },
+        {
+          "i": 6,
+          "at": 961,
+          "model": "claude-sonnet-4-6",
+          "req": "child1",
+          "cc": [
+            "1h",
+            "1h",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_4",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 1462
+        },
+        {
+          "i": 7,
+          "at": 1054,
+          "model": "claude-sonnet-4-6",
+          "req": "child2",
+          "cc": [
+            "1h",
+            "1h",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_2",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 1555
+        },
+        {
+          "i": 8,
+          "at": 1159,
+          "model": "claude-sonnet-4-6",
+          "req": "child3",
+          "cc": [
+            "1h",
+            "1h",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_5",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 1660
+        },
+        {
+          "i": 9,
+          "at": 1510,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_s1",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s2",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s3",
+              "ok": true,
+              "fixture": false
+            }
+          ],
+          "structured": false,
+          "end": 1911
+        },
+        {
+          "i": 10,
+          "at": 1931,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_s1",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s2",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s3",
+              "ok": true,
+              "fixture": false
+            }
+          ],
+          "structured": false,
+          "end": 2331
+        },
+        {
+          "i": 11,
+          "at": 2347,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_s1",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s2",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s3",
+              "ok": true,
+              "fixture": false
+            }
+          ],
+          "structured": false,
+          "end": 2748
+        }
+      ],
+      "logs": [
+        {
+          "child": false,
+          "types": [
+            "queue-operation",
+            "assistant",
+            "queue-operation",
+            "user",
+            "assistant",
+            "queue-operation",
+            "user",
+            "assistant",
+            "last-prompt",
+            "cost-state"
+          ]
+        },
+        {
+          "child": true,
+          "types": [
+            "user",
+            "assistant",
+            "user",
+            "attachment",
+            "assistant"
+          ]
+        },
+        {
+          "child": true,
+          "types": [
+            "user",
+            "assistant",
+            "user",
+            "attachment",
+            "assistant"
+          ]
+        },
+        {
+          "child": true,
+          "types": [
+            "user",
+            "assistant",
+            "user",
+            "attachment",
+            "assistant"
+          ]
+        }
+      ],
+      "net": [
+        {
+          "at": 590,
+          "url": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "at": 617,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 683,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 686,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 686,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 688,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 961,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1054,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1159,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1510,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1931,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 2347,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "failed": false,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2760
+    }
+  },
+  "ttlShort-up-pre": {
+    "scenario": "ttlShort",
+    "suite": "concurrency",
+    "tags": "up,pre",
+    "head": "cd67616f2",
+    "evidence_id": "ev_70397b8855477a4436ba2b0caa7ebac90f5c1f5f3ab6f9630fe4d7c0f8e9b0b0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "api": [
+        {
+          "i": 1,
+          "at": 699,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "end": 699
+        },
+        {
+          "i": 2,
+          "at": 724,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_s1",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s2",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s3",
+              "ok": true,
+              "fixture": false
+            }
+          ],
+          "structured": false,
+          "end": 1125
+        },
+        {
+          "i": 3,
+          "at": 725,
+          "model": "claude-sonnet-4-6",
+          "req": "child1",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 986
+        },
+        {
+          "i": 4,
+          "at": 725,
+          "model": "claude-sonnet-4-6",
+          "req": "child2",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 1087
+        },
+        {
+          "i": 5,
+          "at": 727,
+          "model": "claude-sonnet-4-6",
+          "req": "child3",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 1188
+        },
+        {
+          "i": 6,
+          "at": 997,
+          "model": "claude-sonnet-4-6",
+          "req": "child1",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_3",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 1499
+        },
+        {
+          "i": 7,
+          "at": 1098,
+          "model": "claude-sonnet-4-6",
+          "req": "child2",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_4",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 1599
+        },
+        {
+          "i": 8,
+          "at": 1197,
+          "model": "claude-sonnet-4-6",
+          "req": "child3",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_5",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 1698
+        },
+        {
+          "i": 9,
+          "at": 1540,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_s1",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s2",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s3",
+              "ok": true,
+              "fixture": false
+            }
+          ],
+          "structured": false,
+          "end": 1941
+        },
+        {
+          "i": 10,
+          "at": 1951,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_s1",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s2",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s3",
+              "ok": true,
+              "fixture": false
+            }
+          ],
+          "structured": false,
+          "end": 2352
+        }
+      ],
+      "logs": [
+        {
+          "child": false,
+          "types": [
+            "queue-operation",
+            "user",
+            "queue-operation",
+            "user",
+            "api-request-blob",
+            "api-request",
+            "assistant",
+            "last-prompt",
+            "api-request-route",
+            "cost-state"
+          ]
+        },
+        {
+          "child": true,
+          "types": [
+            "api-request-blob",
+            "api-request",
+            "assistant",
+            "user",
+            "attachment",
+            "attachment",
+            "attachment",
+            "api-request-blob",
+            "api-request",
+            "assistant"
+          ]
+        },
+        {
+          "child": true,
+          "types": [
+            "api-request-blob",
+            "api-request",
+            "assistant",
+            "user",
+            "attachment",
+            "attachment",
+            "attachment",
+            "api-request-blob",
+            "api-request",
+            "assistant"
+          ]
+        },
+        {
+          "child": true,
+          "types": [
+            "api-request-blob",
+            "api-request",
+            "assistant",
+            "user",
+            "attachment",
+            "attachment",
+            "attachment",
+            "api-request-blob",
+            "api-request",
+            "assistant"
+          ]
+        }
+      ],
+      "net": [
+        {
+          "at": 699,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 724,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 725,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 725,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 726,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 997,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1097,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1197,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1540,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1951,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "failed": false,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2366
+    },
+    "pre": {
+      "api": [
+        {
+          "i": 1,
+          "at": 616,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "end": 616
+        },
+        {
+          "i": 2,
+          "at": 684,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_s1",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s2",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s3",
+              "ok": true,
+              "fixture": false
+            }
+          ],
+          "structured": false,
+          "end": 1086
+        },
+        {
+          "i": 3,
+          "at": 685,
+          "model": "claude-sonnet-4-6",
+          "req": "child2",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 1045
+        },
+        {
+          "i": 4,
+          "at": 685,
+          "model": "claude-sonnet-4-6",
+          "req": "child1",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 946
+        },
+        {
+          "i": 5,
+          "at": 685,
+          "model": "claude-sonnet-4-6",
+          "req": "child3",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [],
+          "structured": false,
+          "tool": "Read",
+          "end": 1146
+        },
+        {
+          "i": 6,
+          "at": 960,
+          "model": "claude-sonnet-4-6",
+          "req": "child1",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_4",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 1462
+        },
+        {
+          "i": 7,
+          "at": 1055,
+          "model": "claude-sonnet-4-6",
+          "req": "child2",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_3",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 1556
+        },
+        {
+          "i": 8,
+          "at": 1155,
+          "model": "claude-sonnet-4-6",
+          "req": "child3",
+          "cc": [
+            "5m",
+            "5m",
+            "5m"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_347_5",
+              "ok": true,
+              "fixture": true
+            }
+          ],
+          "structured": false,
+          "end": 1656
+        },
+        {
+          "i": 9,
+          "at": 1510,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_s1",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s2",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s3",
+              "ok": true,
+              "fixture": false
+            }
+          ],
+          "structured": false,
+          "end": 1911
+        },
+        {
+          "i": 10,
+          "at": 1926,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_s1",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s2",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s3",
+              "ok": true,
+              "fixture": false
+            }
+          ],
+          "structured": false,
+          "end": 2327
+        },
+        {
+          "i": 11,
+          "at": 2343,
+          "model": "claude-sonnet-4-6",
+          "req": "main",
+          "cc": [
+            "1h",
+            "1h",
+            "1h"
+          ],
+          "ord": true,
+          "results": [
+            {
+              "id": "toolu_s1",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s2",
+              "ok": true,
+              "fixture": false
+            },
+            {
+              "id": "toolu_s3",
+              "ok": true,
+              "fixture": false
+            }
+          ],
+          "structured": false,
+          "end": 2744
+        }
+      ],
+      "logs": [
+        {
+          "child": false,
+          "types": [
+            "queue-operation",
+            "assistant",
+            "queue-operation",
+            "user",
+            "assistant",
+            "queue-operation",
+            "user",
+            "assistant",
+            "last-prompt",
+            "cost-state"
+          ]
+        },
+        {
+          "child": true,
+          "types": [
+            "user",
+            "assistant",
+            "user",
+            "attachment",
+            "assistant"
+          ]
+        },
+        {
+          "child": true,
+          "types": [
+            "user",
+            "assistant",
+            "user",
+            "attachment",
+            "assistant"
+          ]
+        },
+        {
+          "child": true,
+          "types": [
+            "user",
+            "assistant",
+            "user",
+            "attachment",
+            "assistant"
+          ]
+        }
+      ],
+      "net": [
+        {
+          "at": 589,
+          "url": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "at": 616,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 684,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 685,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 685,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 685,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 960,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1055,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1155,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1510,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 1926,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 2343,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "failed": false,
+      "err": "",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 2755
+    }
+  }
+}

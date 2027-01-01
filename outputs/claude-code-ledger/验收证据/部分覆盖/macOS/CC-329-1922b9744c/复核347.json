@@ -1,0 +1,517 @@
+{
+  "batch": 347,
+  "row": 7763,
+  "item": "CC-329-1922b9744c",
+  "group": "代理与工作树",
+  "origin": [
+    {
+      "version": "2.1.329",
+      "line": 1945,
+      "text": "Fixed `/code-review <pr number>` sometimes reviewing the checked-out branch instead of the pull request without saying so: it now reads the pull request with `gh pr diff`, or says when it can't"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "修正带 --fix 时把 PR 号当路径的错误，先读目标 PR，读不到时明确范围。保留 Moss 只读评审。",
+  "detail": "本地 gh 替身收到 42，带仓库的链接收到 42 -R example/fixture。失败内容进入下一轮，未调用工具时仍有停止指令。桌面 CDP 的旧请求误指路径，修复后指向 PR 且要求失败停止。普通路径未调 gh。模型实际遵从、未知开关组合、官方写回与发评论未验。",
+  "prior": [],
+  "commits": [
+    "7d7feed72"
+  ],
+  "regression": [
+    {
+      "hash": "7d7feed72",
+      "subject": "fix: keep pull request scope when review includes a fix flag",
+      "files": [
+        "src/commands/localReview.test.ts",
+        "src/commands/localReview.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/commands/localReview.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 5,
+          "fail": 0,
+          "skip": 0,
+          "expect": 57
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "key": "review-up-check",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_ed1e9ae7135e24d7f33b5cd09b4716cadc02ac92b2b076b9070e41932c4cd663",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "check": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "reviewFail-up-check",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_2435f017e0c6fce337cb0140c6a2c2054ffbec557aba6b6168fcfebcfc1ace84",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "check": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "reviewFix-up-check",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_efe37710cc688ee763a5e51934cfde00ffe1b54f8fedf3b2552208b481a3b0f2",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "check": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "reviewFirst-up-args",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_74eb8acee4aaae4f7cc19c6430cdb49ce19858e3147d21a016f82c051a4bf163",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "args": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "reviewFix-up-args",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_58120a9728524da1db35f476b7eba0c3e8721a18b9f36d3c294f001acafdc691",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "args": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "reviewHash-up-args",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_556ebe4edc12481b55ddb8d7e1ccff10f75fe53e55f1c038db4ba6222fc7e695",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "args": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "reviewURL-up-args",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_7583ebf366d33f28f2204b1597d296c83e3c224f975ad9e7226e7ecbd0bd2422",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "args": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "reviewBad-up-args",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_9d3e409d400df95fd4ff4429f31b07992becaf706ba1357215b7d65c7b0ded8a",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "args": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "reviewPath-up-args",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_adcd25b71d187709a6b27a7ec1cd8da5b9eb99149c40c4f1fd53103ff95a28d2",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "args": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "reviewDecline-up-args",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_ec6c1cf4ca3bc59216d4bcec575954d8f3ae8fb9fb91da58a5c486162a5fb0bc",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "args": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "reviewBranch-up-args",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_54bb02c0185cbc4fc5fc4fd31444a12769157b6c188392cb35a6efb5911bd5f9",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "args": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "reviewFix-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_a99ab959230169c547e86032a13f6a1a651626d2aa2c646e3f75b8a11728e0a5",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "reviewFirst-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_86731165f4e691b96a686494f64c7d772a57b16d357a09f5dccd252452a12c30",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "reviewHash-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_1afd8d325c93ce2bd1543903356bfc2891f829ccb7f79c84f78d03d7cf14f00b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "reviewURL-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_18a179f5235d9b1722786a3a70e1601b722c45cbf41f605211852d35842c4b94",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "reviewFail-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_c47d883a35be8fccbb0d20061c55649e9e24f61d3ea7671e54a14c2a30a172f7",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "reviewPath-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_70fc9883b6e7da5f0b46922696875df964e45ab2b287770b01816c05871baf9b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "reviewDecline-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_a0812380c10eb8a7a6e109653ab24d0cb707d422b1c7d0222941391490a52b05",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "reviewBranch-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_799824d1b546df9128c161300b9af46b3f61534d6c7cdf75dfd55b1eca117e32",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "desktop-review-before",
+      "method": "Electron CDP",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/桌面回放.json",
+      "build": "373524432e1f2dfb19ef7e23885d9c5e9f8c31daf227ca048ae7800b87d938db",
+      "visible": true,
+      "closed": true
+    },
+    {
+      "key": "desktop-review-new",
+      "method": "Electron CDP",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/桌面回放.json",
+      "build": "96744750fa4edb01876ec1ec23f10ebb6f0e750992311c891497c9523c0318bd",
+      "visible": true,
+      "closed": true
+    }
+  ]
+}

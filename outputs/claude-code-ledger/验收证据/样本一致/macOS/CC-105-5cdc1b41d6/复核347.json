@@ -1,0 +1,49 @@
+{
+  "batch": 347,
+  "row": 340,
+  "item": "CC-105-5cdc1b41d6",
+  "group": "终端输入与记录搜索",
+  "origin": [
+    {
+      "version": "2.1.105",
+      "line": 10478,
+      "text": "Fixed screen going blank when the prompt input wraps to a second line in long conversations"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "样本一致",
+  "summary": "五轮长回答、跨行输入与连续缩放组合回放无白屏，提交后两端都收到完整首尾标记。",
+  "detail": "每轮 180 行。输入包含 97 个连续字母和首尾标记，八次缩放记录均有可见行，最终请求可查首尾。部分窄窗口某帧未见尾标记，仅判未白屏。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "wrap-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_395e7b4a6c9ad0e367aea4dc9cabac0708e732277e47bb2ab380c65787df8169",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

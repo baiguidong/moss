@@ -1,0 +1,116 @@
+{
+  "batch": 347,
+  "row": 224,
+  "item": "CC-97-62210a866c",
+  "group": "长连接与内存",
+  "origin": [
+    {
+      "version": "2.1.97",
+      "line": 10640,
+      "text": "Fixed a `NO_FLICKER` mode memory leak where API retries left stale streaming state"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "部分覆盖",
+  "summary": "NO_FLICKER 下完成 36 轮，含 12 次 529 重试均恢复。强制回收后重试组末次堆占用比对照多约 4.4 MiB。",
+  "detail": "两端均进入备用屏幕，9 次翻页搜索均有输出。Node 加载独立采样脚本并强制 GC 后，Moss 正常组堆从 105406904 到 143248968 字节，重试组从 105400304 到 147894984 字节。没有归因到具体流对象。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "scrollRetry-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-scroll.json",
+      "evidence_id": "ev_f43bef1174830ee686b40fcb6a3c6efa9e99db8e86a77085f46cbd49e559b842",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "scrollClean-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-scroll.json",
+      "evidence_id": "ev_53f0474f17d36ec045d4297f7463308ef031854d66bc66255dc203655e78f3a0",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "scrollRetry-gc",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-scroll.json",
+      "evidence_id": "ev_c14efa8e06873168806508a7cb86b3d34d97e36dc80430bb8123f2235a74f35e",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "gc": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "scrollClean-gc",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-scroll.json",
+      "evidence_id": "ev_7c6af4862f669852cabe728f6d1fba30363fcd3aa7c3b22d9e75f64fbb9835a4",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "gc": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

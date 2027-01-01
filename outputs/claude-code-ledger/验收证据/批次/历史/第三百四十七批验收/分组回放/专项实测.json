@@ -1,0 +1,2180 @@
+{
+  "auth-401": [
+    {
+      "mode": "accepted",
+      "grants": 0,
+      "ok": 1,
+      "denied": 0,
+      "stale": 1,
+      "new": 0,
+      "other": 0,
+      "errors": [],
+      "done": 1,
+      "storedFresh": false
+    },
+    {
+      "mode": "revoked",
+      "grants": 1,
+      "ok": 1,
+      "denied": 1,
+      "stale": 1,
+      "new": 1,
+      "other": 0,
+      "errors": [],
+      "done": 1,
+      "storedFresh": true
+    },
+    {
+      "mode": "refused",
+      "grants": 1,
+      "ok": 0,
+      "denied": 2,
+      "stale": 1,
+      "new": 1,
+      "other": 0,
+      "errors": [
+        "Error Streamable HTTP error: Server returned 401 after successful authentication"
+      ],
+      "done": 0,
+      "storedFresh": true
+    },
+    {
+      "mode": "concurrent",
+      "grants": 3,
+      "ok": 3,
+      "denied": 3,
+      "stale": 3,
+      "new": 3,
+      "other": 0,
+      "errors": [],
+      "done": 3,
+      "storedFresh": true
+    }
+  ],
+  "auth-local": {
+    "mock": "memory storage and local synthetic metadata, no OAuth network",
+    "count": {
+      "grants": 1,
+      "meta": 2,
+      "other": 0
+    },
+    "results": {
+      "concurrent": {
+        "grants": 1,
+        "total": 4,
+        "renewed": 4,
+        "old": 0
+      },
+      "premature": {
+        "grants": 0,
+        "total": 1,
+        "renewed": 0,
+        "old": 1
+      },
+      "abort": {
+        "name": "AuthenticationCancelledError",
+        "message": "Authentication was cancelled",
+        "elapsed": 96,
+        "url": true,
+        "listened": true,
+        "closed": true
+      },
+      "timeout": {
+        "name": "Error",
+        "message": "fixture timeout",
+        "elapsed": 77,
+        "url": true,
+        "listened": true,
+        "closed": true
+      }
+    },
+    "unhandled": []
+  },
+  "cronClock": {
+    "method": "nextCliCronRun + JSON round trip after each fire",
+    "samples": [
+      {
+        "step": 11,
+        "jitter": false,
+        "runs": [
+          "23:00:00",
+          "23:11:00",
+          "23:22:00",
+          "23:33:00",
+          "23:44:00",
+          "23:55:00",
+          "00:00:00",
+          "00:11:00",
+          "00:22:00",
+          "00:33:00",
+          "00:44:00",
+          "00:55:00",
+          "01:00:00",
+          "01:11:00",
+          "01:22:00",
+          "01:33:00",
+          "01:44:00",
+          "01:55:00"
+        ],
+        "expected": [
+          "23:00",
+          "23:11",
+          "23:22",
+          "23:33",
+          "23:44",
+          "23:55",
+          "00:00",
+          "00:11",
+          "00:22",
+          "00:33",
+          "00:44",
+          "00:55",
+          "01:00",
+          "01:11",
+          "01:22",
+          "01:33",
+          "01:44",
+          "01:55"
+        ],
+        "restores": 18,
+        "same": true
+      },
+      {
+        "step": 11,
+        "jitter": true,
+        "runs": [
+          "23:00:00",
+          "23:11:00",
+          "23:22:00",
+          "23:33:00",
+          "23:44:00",
+          "23:55:00",
+          "00:00:00",
+          "00:11:00",
+          "00:22:00",
+          "00:33:00",
+          "00:44:00",
+          "00:55:00",
+          "01:00:00",
+          "01:11:00",
+          "01:22:00",
+          "01:33:00",
+          "01:44:00",
+          "01:55:00"
+        ],
+        "expected": [
+          "23:00",
+          "23:11",
+          "23:22",
+          "23:33",
+          "23:44",
+          "23:55",
+          "00:00",
+          "00:11",
+          "00:22",
+          "00:33",
+          "00:44",
+          "00:55",
+          "01:00",
+          "01:11",
+          "01:22",
+          "01:33",
+          "01:44",
+          "01:55"
+        ],
+        "restores": 18,
+        "same": true
+      },
+      {
+        "step": 55,
+        "jitter": false,
+        "runs": [
+          "23:00:00",
+          "23:55:00",
+          "00:00:00",
+          "00:55:00",
+          "01:00:00",
+          "01:55:00"
+        ],
+        "expected": [
+          "23:00",
+          "23:55",
+          "00:00",
+          "00:55",
+          "01:00",
+          "01:55"
+        ],
+        "restores": 6,
+        "same": true
+      },
+      {
+        "step": 55,
+        "jitter": true,
+        "runs": [
+          "23:00:00",
+          "23:55:00",
+          "00:00:00",
+          "00:55:00",
+          "01:00:00",
+          "01:55:00"
+        ],
+        "expected": [
+          "23:00",
+          "23:55",
+          "00:00",
+          "00:55",
+          "01:00",
+          "01:55"
+        ],
+        "restores": 6,
+        "same": true
+      }
+    ]
+  },
+  "desktop-permission-mock": {
+    "mock": "local mocked driver and settings link",
+    "requests": 2,
+    "loads": 1,
+    "rows": [
+      {
+        "flag": false,
+        "operation": "request-permissions",
+        "phase": "pending",
+        "accessibility": false,
+        "notice": "已打开系统设置。请允许当前应用访问，完成后返回并重新检查。"
+      },
+      {
+        "flag": true,
+        "operation": "check",
+        "phase": "ready",
+        "accessibility": true,
+        "notice": ""
+      },
+      {
+        "flag": false,
+        "operation": "check",
+        "phase": "pending",
+        "accessibility": false,
+        "notice": ""
+      },
+      {
+        "flag": true,
+        "operation": "request-permissions",
+        "phase": "ready",
+        "accessibility": true,
+        "notice": "两项系统权限均已开启。"
+      }
+    ],
+    "log": [
+      {
+        "check": true,
+        "available": false
+      },
+      {
+        "openAccessibility": true
+      },
+      {
+        "check": true,
+        "available": true
+      },
+      {
+        "check": true,
+        "available": false
+      },
+      {
+        "check": true,
+        "available": true
+      }
+    ]
+  },
+  "monitor-ref": {
+    "runtime": "1.3.10",
+    "rows": [
+      {
+        "i": 0,
+        "running": true,
+        "refAlive": false,
+        "controlAlive": true,
+        "held": true
+      },
+      {
+        "i": 1,
+        "running": true,
+        "refAlive": false,
+        "controlAlive": true,
+        "held": true
+      },
+      {
+        "i": 2,
+        "running": true,
+        "refAlive": false,
+        "controlAlive": true,
+        "held": true
+      },
+      {
+        "i": 3,
+        "running": true,
+        "refAlive": false,
+        "controlAlive": true,
+        "held": true
+      },
+      {
+        "i": 4,
+        "running": true,
+        "refAlive": false,
+        "controlAlive": true,
+        "held": true
+      },
+      {
+        "i": 5,
+        "running": true,
+        "refAlive": false,
+        "controlAlive": true,
+        "held": true
+      },
+      {
+        "i": 6,
+        "running": true,
+        "refAlive": false,
+        "controlAlive": false,
+        "held": false
+      },
+      {
+        "i": 7,
+        "running": true,
+        "refAlive": false,
+        "controlAlive": false,
+        "held": false
+      },
+      {
+        "i": 8,
+        "running": true,
+        "refAlive": false,
+        "controlAlive": false,
+        "held": false
+      },
+      {
+        "i": 9,
+        "running": true,
+        "refAlive": false,
+        "controlAlive": false,
+        "held": false
+      },
+      {
+        "i": 10,
+        "running": true,
+        "refAlive": false,
+        "controlAlive": false,
+        "held": false
+      },
+      {
+        "i": 11,
+        "running": true,
+        "refAlive": false,
+        "controlAlive": false,
+        "held": false
+      }
+    ],
+    "final": [
+      "completed",
+      "completed"
+    ],
+    "events": 6
+  },
+  "remote-local": [
+    {
+      "mode": "normal",
+      "events": [
+        [
+          22,
+          "get"
+        ],
+        [
+          33,
+          "connect 1"
+        ],
+        [
+          34,
+          "init remote-model-347"
+        ],
+        [
+          34,
+          "request q347"
+        ],
+        [
+          34,
+          "deny true"
+        ],
+        [
+          34,
+          "reply"
+        ]
+      ],
+      "answers": [
+        {
+          "id": "q347",
+          "subtype": "success",
+          "behavior": "deny"
+        }
+      ],
+      "errs": [],
+      "requests": 1,
+      "gets": 1,
+      "modelUnchanged": true
+    },
+    {
+      "mode": "replyDuringReconnect",
+      "events": [
+        [
+          2,
+          "get"
+        ],
+        [
+          2,
+          "connect 1"
+        ],
+        [
+          2,
+          "init remote-model-347"
+        ],
+        [
+          2,
+          "request q347"
+        ],
+        [
+          134,
+          "reconnect"
+        ],
+        [
+          635,
+          "deny false"
+        ],
+        [
+          1314,
+          "get"
+        ],
+        [
+          2766,
+          "connect 2"
+        ],
+        [
+          2766,
+          "init remote-model-347"
+        ],
+        [
+          2766,
+          "request q347"
+        ]
+      ],
+      "answers": [],
+      "errs": [],
+      "requests": 2,
+      "gets": 2,
+      "modelUnchanged": true
+    },
+    {
+      "mode": "replyAfterReplay",
+      "events": [
+        [
+          2,
+          "get"
+        ],
+        [
+          2,
+          "connect 1"
+        ],
+        [
+          3,
+          "init remote-model-347"
+        ],
+        [
+          3,
+          "request q347"
+        ],
+        [
+          134,
+          "reconnect"
+        ],
+        [
+          1080,
+          "get"
+        ],
+        [
+          2532,
+          "connect 2"
+        ],
+        [
+          2532,
+          "init remote-model-347"
+        ],
+        [
+          2532,
+          "request q347"
+        ],
+        [
+          2532,
+          "deny true"
+        ],
+        [
+          2532,
+          "reply"
+        ]
+      ],
+      "answers": [
+        {
+          "id": "q347",
+          "subtype": "success",
+          "behavior": "deny"
+        }
+      ],
+      "errs": [],
+      "requests": 2,
+      "gets": 2,
+      "modelUnchanged": true
+    },
+    {
+      "mode": "readFile",
+      "events": [
+        [
+          2,
+          "get"
+        ],
+        [
+          3,
+          "connect 1"
+        ],
+        [
+          3,
+          "init remote-model-347"
+        ],
+        [
+          3,
+          "reply"
+        ]
+      ],
+      "answers": [
+        {
+          "id": "q347",
+          "subtype": "error",
+          "error": "Unsupported control request subtype: read_file"
+        }
+      ],
+      "errs": [],
+      "requests": 0,
+      "gets": 1,
+      "modelUnchanged": true
+    }
+  ],
+  "throughput-moss-3600": {
+    "tag": "moss",
+    "seconds": "3600",
+    "input": [
+      {
+        "ms": 1213,
+        "received": false
+      },
+      {
+        "ms": 1265,
+        "received": true
+      },
+      {
+        "ms": 3601398,
+        "received": true
+      }
+    ],
+    "rows": [
+      {
+        "elapsed": 3,
+        "rssKiB": 282816,
+        "cpu": "0:00.93",
+        "gets": 1,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 60019,
+        "rssKiB": 237488,
+        "cpu": "0:01.28",
+        "gets": 55,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 120025,
+        "rssKiB": 162592,
+        "cpu": "0:01.42",
+        "gets": 109,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 180030,
+        "rssKiB": 85440,
+        "cpu": "0:01.58",
+        "gets": 164,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 240038,
+        "rssKiB": 89296,
+        "cpu": "0:01.75",
+        "gets": 218,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 300048,
+        "rssKiB": 133568,
+        "cpu": "0:02.22",
+        "gets": 272,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 360060,
+        "rssKiB": 80448,
+        "cpu": "0:02.53",
+        "gets": 326,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 420068,
+        "rssKiB": 86032,
+        "cpu": "0:02.79",
+        "gets": 380,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 480081,
+        "rssKiB": 88976,
+        "cpu": "0:03.12",
+        "gets": 435,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 540086,
+        "rssKiB": 127504,
+        "cpu": "0:03.58",
+        "gets": 489,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 600091,
+        "rssKiB": 92752,
+        "cpu": "0:03.73",
+        "gets": 543,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 660098,
+        "rssKiB": 101472,
+        "cpu": "0:03.99",
+        "gets": 597,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 720106,
+        "rssKiB": 104016,
+        "cpu": "0:04.34",
+        "gets": 652,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 780113,
+        "rssKiB": 137232,
+        "cpu": "0:04.78",
+        "gets": 706,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 840116,
+        "rssKiB": 133488,
+        "cpu": "0:05.06",
+        "gets": 760,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 900120,
+        "rssKiB": 88848,
+        "cpu": "0:05.21",
+        "gets": 815,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 960124,
+        "rssKiB": 85648,
+        "cpu": "0:05.35",
+        "gets": 869,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1020136,
+        "rssKiB": 84016,
+        "cpu": "0:05.50",
+        "gets": 923,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1080140,
+        "rssKiB": 132640,
+        "cpu": "0:05.71",
+        "gets": 977,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1140146,
+        "rssKiB": 49872,
+        "cpu": "0:05.92",
+        "gets": 1032,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1200162,
+        "rssKiB": 62208,
+        "cpu": "0:06.22",
+        "gets": 1086,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1260167,
+        "rssKiB": 54240,
+        "cpu": "0:06.42",
+        "gets": 1140,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1320171,
+        "rssKiB": 51696,
+        "cpu": "0:06.63",
+        "gets": 1194,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1380179,
+        "rssKiB": 47808,
+        "cpu": "0:06.81",
+        "gets": 1249,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1440186,
+        "rssKiB": 61696,
+        "cpu": "0:06.99",
+        "gets": 1303,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1500191,
+        "rssKiB": 50064,
+        "cpu": "0:07.20",
+        "gets": 1357,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1560197,
+        "rssKiB": 102768,
+        "cpu": "0:07.49",
+        "gets": 1412,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 1620204,
+        "rssKiB": 104032,
+        "cpu": "0:07.84",
+        "gets": 1466,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1680209,
+        "rssKiB": 105136,
+        "cpu": "0:08.09",
+        "gets": 1520,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1740214,
+        "rssKiB": 106064,
+        "cpu": "0:08.29",
+        "gets": 1575,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 1800217,
+        "rssKiB": 95968,
+        "cpu": "0:08.55",
+        "gets": 1629,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1860227,
+        "rssKiB": 100960,
+        "cpu": "0:08.83",
+        "gets": 1683,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1920231,
+        "rssKiB": 62208,
+        "cpu": "0:09.00",
+        "gets": 1737,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1980246,
+        "rssKiB": 60224,
+        "cpu": "0:09.25",
+        "gets": 1792,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2040251,
+        "rssKiB": 102656,
+        "cpu": "0:09.50",
+        "gets": 1846,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2100261,
+        "rssKiB": 104288,
+        "cpu": "0:09.81",
+        "gets": 1900,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2160266,
+        "rssKiB": 103248,
+        "cpu": "0:10.07",
+        "gets": 1954,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2220271,
+        "rssKiB": 62736,
+        "cpu": "0:10.22",
+        "gets": 2009,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2280280,
+        "rssKiB": 48544,
+        "cpu": "0:10.46",
+        "gets": 2063,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2340284,
+        "rssKiB": 64976,
+        "cpu": "0:10.59",
+        "gets": 2117,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2400289,
+        "rssKiB": 58224,
+        "cpu": "0:10.77",
+        "gets": 2171,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2460294,
+        "rssKiB": 53920,
+        "cpu": "0:10.92",
+        "gets": 2226,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2520299,
+        "rssKiB": 56768,
+        "cpu": "0:11.06",
+        "gets": 2280,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2580303,
+        "rssKiB": 59296,
+        "cpu": "0:11.33",
+        "gets": 2334,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2640313,
+        "rssKiB": 68560,
+        "cpu": "0:11.59",
+        "gets": 2389,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 2700318,
+        "rssKiB": 61936,
+        "cpu": "0:11.81",
+        "gets": 2443,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2760323,
+        "rssKiB": 65104,
+        "cpu": "0:11.94",
+        "gets": 2497,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2820327,
+        "rssKiB": 60848,
+        "cpu": "0:12.32",
+        "gets": 2551,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2880333,
+        "rssKiB": 57360,
+        "cpu": "0:12.49",
+        "gets": 2606,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 2940353,
+        "rssKiB": 51824,
+        "cpu": "0:12.64",
+        "gets": 2660,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 3000369,
+        "rssKiB": 60608,
+        "cpu": "0:12.96",
+        "gets": 2714,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 3060373,
+        "rssKiB": 103888,
+        "cpu": "0:13.30",
+        "gets": 2768,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 3120376,
+        "rssKiB": 105760,
+        "cpu": "0:13.43",
+        "gets": 2823,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 3180380,
+        "rssKiB": 60192,
+        "cpu": "0:13.55",
+        "gets": 2877,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 3240384,
+        "rssKiB": 64240,
+        "cpu": "0:13.69",
+        "gets": 2931,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 3300395,
+        "rssKiB": 107200,
+        "cpu": "0:14.05",
+        "gets": 2986,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 3360399,
+        "rssKiB": 111008,
+        "cpu": "0:14.83",
+        "gets": 3040,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 3420403,
+        "rssKiB": 111568,
+        "cpu": "0:14.98",
+        "gets": 3094,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 3480407,
+        "rssKiB": 111248,
+        "cpu": "0:15.11",
+        "gets": 3149,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 3540411,
+        "rssKiB": 111696,
+        "cpu": "0:15.31",
+        "gets": 3203,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 3600004,
+        "rssKiB": 62816,
+        "cpu": "0:15.45",
+        "gets": 3257,
+        "calls": 1,
+        "active": 0
+      }
+    ],
+    "node": "v22.22.2",
+    "ack": 2,
+    "err": "",
+    "duration": 3601694,
+    "init": 1,
+    "calls": 1,
+    "peak": 1,
+    "gets": 3257,
+    "exits": [
+      {
+        "code": 0,
+        "signal": null,
+        "expired": false
+      }
+    ]
+  },
+  "throughput-moss-60": {
+    "tag": "moss",
+    "seconds": "60",
+    "input": [
+      {
+        "ms": 1360,
+        "received": false
+      },
+      {
+        "ms": 1408,
+        "received": true
+      },
+      {
+        "ms": 61470,
+        "received": true
+      }
+    ],
+    "rows": [
+      {
+        "elapsed": 3,
+        "rssKiB": 280320,
+        "cpu": "0:01.05",
+        "gets": 7,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2006,
+        "rssKiB": 277600,
+        "cpu": "0:01.20",
+        "gets": 81,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 4010,
+        "rssKiB": 265712,
+        "cpu": "0:01.38",
+        "gets": 155,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 6016,
+        "rssKiB": 266656,
+        "cpu": "0:01.53",
+        "gets": 229,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 8021,
+        "rssKiB": 270240,
+        "cpu": "0:01.71",
+        "gets": 302,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 10027,
+        "rssKiB": 169488,
+        "cpu": "0:01.85",
+        "gets": 375,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 12033,
+        "rssKiB": 146928,
+        "cpu": "0:02.00",
+        "gets": 449,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 14039,
+        "rssKiB": 125920,
+        "cpu": "0:02.16",
+        "gets": 523,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 16043,
+        "rssKiB": 139984,
+        "cpu": "0:02.45",
+        "gets": 597,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 18051,
+        "rssKiB": 135792,
+        "cpu": "0:02.69",
+        "gets": 670,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 20054,
+        "rssKiB": 143264,
+        "cpu": "0:02.91",
+        "gets": 744,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 22059,
+        "rssKiB": 144128,
+        "cpu": "0:03.08",
+        "gets": 818,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 24063,
+        "rssKiB": 152128,
+        "cpu": "0:03.32",
+        "gets": 892,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 26069,
+        "rssKiB": 158496,
+        "cpu": "0:03.46",
+        "gets": 966,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 28074,
+        "rssKiB": 162736,
+        "cpu": "0:03.67",
+        "gets": 1040,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 30078,
+        "rssKiB": 166448,
+        "cpu": "0:03.81",
+        "gets": 1113,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 32082,
+        "rssKiB": 168256,
+        "cpu": "0:04.02",
+        "gets": 1187,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 34087,
+        "rssKiB": 168304,
+        "cpu": "0:04.13",
+        "gets": 1261,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 36090,
+        "rssKiB": 168448,
+        "cpu": "0:04.29",
+        "gets": 1335,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 38092,
+        "rssKiB": 168480,
+        "cpu": "0:04.42",
+        "gets": 1408,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 40096,
+        "rssKiB": 168144,
+        "cpu": "0:04.63",
+        "gets": 1482,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 42100,
+        "rssKiB": 168288,
+        "cpu": "0:04.78",
+        "gets": 1555,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 44104,
+        "rssKiB": 168448,
+        "cpu": "0:04.91",
+        "gets": 1629,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 46108,
+        "rssKiB": 168496,
+        "cpu": "0:05.05",
+        "gets": 1703,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 48111,
+        "rssKiB": 168160,
+        "cpu": "0:05.25",
+        "gets": 1777,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 50114,
+        "rssKiB": 168160,
+        "cpu": "0:05.37",
+        "gets": 1850,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 52117,
+        "rssKiB": 168176,
+        "cpu": "0:05.49",
+        "gets": 1924,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 54123,
+        "rssKiB": 168208,
+        "cpu": "0:05.63",
+        "gets": 1997,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 56128,
+        "rssKiB": 168224,
+        "cpu": "0:05.78",
+        "gets": 2071,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 58133,
+        "rssKiB": 168352,
+        "cpu": "0:05.97",
+        "gets": 2145,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 60003,
+        "rssKiB": 168432,
+        "cpu": "0:06.11",
+        "gets": 2214,
+        "calls": 1,
+        "active": 1
+      }
+    ],
+    "node": "v22.22.2",
+    "ack": 2,
+    "err": "",
+    "duration": 61824,
+    "init": 1,
+    "calls": 1,
+    "peak": 1,
+    "gets": 2228,
+    "exits": [
+      {
+        "code": 0,
+        "signal": null,
+        "expired": false
+      }
+    ]
+  },
+  "throughput-up-3600": {
+    "tag": "up",
+    "seconds": "3600",
+    "input": [
+      {
+        "ms": 1718,
+        "received": false
+      },
+      {
+        "ms": 1771,
+        "received": true
+      },
+      {
+        "ms": 3601868,
+        "received": true
+      }
+    ],
+    "rows": [
+      {
+        "elapsed": 3,
+        "rssKiB": 181584,
+        "cpu": "0:00.33",
+        "gets": 1,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 60019,
+        "rssKiB": 190272,
+        "cpu": "0:00.77",
+        "gets": 55,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 120024,
+        "rssKiB": 164896,
+        "cpu": "0:00.89",
+        "gets": 109,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 180027,
+        "rssKiB": 160400,
+        "cpu": "0:01.03",
+        "gets": 164,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 240035,
+        "rssKiB": 166320,
+        "cpu": "0:01.17",
+        "gets": 218,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 300045,
+        "rssKiB": 167904,
+        "cpu": "0:01.43",
+        "gets": 272,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 360054,
+        "rssKiB": 147168,
+        "cpu": "0:01.68",
+        "gets": 327,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 420062,
+        "rssKiB": 46832,
+        "cpu": "0:01.90",
+        "gets": 381,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 480070,
+        "rssKiB": 66992,
+        "cpu": "0:02.19",
+        "gets": 435,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 540080,
+        "rssKiB": 55280,
+        "cpu": "0:02.42",
+        "gets": 489,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 600084,
+        "rssKiB": 55616,
+        "cpu": "0:02.55",
+        "gets": 544,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 660094,
+        "rssKiB": 67056,
+        "cpu": "0:02.77",
+        "gets": 598,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 720101,
+        "rssKiB": 67328,
+        "cpu": "0:03.06",
+        "gets": 652,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 780108,
+        "rssKiB": 70160,
+        "cpu": "0:03.33",
+        "gets": 707,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 840112,
+        "rssKiB": 68848,
+        "cpu": "0:03.53",
+        "gets": 761,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 900116,
+        "rssKiB": 58336,
+        "cpu": "0:03.65",
+        "gets": 815,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 960121,
+        "rssKiB": 57936,
+        "cpu": "0:03.78",
+        "gets": 870,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1020133,
+        "rssKiB": 56272,
+        "cpu": "0:03.91",
+        "gets": 924,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1080139,
+        "rssKiB": 59376,
+        "cpu": "0:04.02",
+        "gets": 978,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1140143,
+        "rssKiB": 31760,
+        "cpu": "0:04.16",
+        "gets": 1033,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1200154,
+        "rssKiB": 47408,
+        "cpu": "0:04.43",
+        "gets": 1087,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1260158,
+        "rssKiB": 44880,
+        "cpu": "0:04.62",
+        "gets": 1141,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1320163,
+        "rssKiB": 44048,
+        "cpu": "0:04.74",
+        "gets": 1195,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1380171,
+        "rssKiB": 40704,
+        "cpu": "0:04.92",
+        "gets": 1250,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1440179,
+        "rssKiB": 53440,
+        "cpu": "0:05.07",
+        "gets": 1304,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1500182,
+        "rssKiB": 50352,
+        "cpu": "0:05.24",
+        "gets": 1358,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1560190,
+        "rssKiB": 53712,
+        "cpu": "0:05.38",
+        "gets": 1413,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1620197,
+        "rssKiB": 65280,
+        "cpu": "0:05.65",
+        "gets": 1467,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1680201,
+        "rssKiB": 65264,
+        "cpu": "0:05.81",
+        "gets": 1522,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 1740205,
+        "rssKiB": 65472,
+        "cpu": "0:05.98",
+        "gets": 1576,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1800209,
+        "rssKiB": 54048,
+        "cpu": "0:06.12",
+        "gets": 1630,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1860217,
+        "rssKiB": 66416,
+        "cpu": "0:06.37",
+        "gets": 1685,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 1920222,
+        "rssKiB": 55232,
+        "cpu": "0:06.52",
+        "gets": 1739,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 1980236,
+        "rssKiB": 54048,
+        "cpu": "0:06.76",
+        "gets": 1793,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2040243,
+        "rssKiB": 45008,
+        "cpu": "0:06.89",
+        "gets": 1848,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 2100252,
+        "rssKiB": 64912,
+        "cpu": "0:07.17",
+        "gets": 1902,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2160258,
+        "rssKiB": 63744,
+        "cpu": "0:07.39",
+        "gets": 1956,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2220262,
+        "rssKiB": 53056,
+        "cpu": "0:07.52",
+        "gets": 2010,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2280269,
+        "rssKiB": 47360,
+        "cpu": "0:07.66",
+        "gets": 2065,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2340274,
+        "rssKiB": 52800,
+        "cpu": "0:07.78",
+        "gets": 2119,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2400279,
+        "rssKiB": 37232,
+        "cpu": "0:07.93",
+        "gets": 2173,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2460283,
+        "rssKiB": 40768,
+        "cpu": "0:08.06",
+        "gets": 2228,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2520288,
+        "rssKiB": 44320,
+        "cpu": "0:08.20",
+        "gets": 2282,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2580293,
+        "rssKiB": 39696,
+        "cpu": "0:08.34",
+        "gets": 2336,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2640302,
+        "rssKiB": 46512,
+        "cpu": "0:08.57",
+        "gets": 2391,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 2700306,
+        "rssKiB": 45632,
+        "cpu": "0:08.77",
+        "gets": 2445,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2760312,
+        "rssKiB": 64576,
+        "cpu": "0:08.89",
+        "gets": 2499,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2820316,
+        "rssKiB": 47792,
+        "cpu": "0:09.09",
+        "gets": 2554,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 2880322,
+        "rssKiB": 39664,
+        "cpu": "0:09.22",
+        "gets": 2608,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 2940341,
+        "rssKiB": 39424,
+        "cpu": "0:09.38",
+        "gets": 2662,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 3000351,
+        "rssKiB": 47488,
+        "cpu": "0:09.65",
+        "gets": 2716,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 3060356,
+        "rssKiB": 47280,
+        "cpu": "0:09.83",
+        "gets": 2771,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 3120361,
+        "rssKiB": 48240,
+        "cpu": "0:09.95",
+        "gets": 2825,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 3180364,
+        "rssKiB": 63328,
+        "cpu": "0:10.07",
+        "gets": 2879,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 3240368,
+        "rssKiB": 64592,
+        "cpu": "0:10.18",
+        "gets": 2934,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 3300376,
+        "rssKiB": 65440,
+        "cpu": "0:10.36",
+        "gets": 2988,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 3360380,
+        "rssKiB": 65312,
+        "cpu": "0:10.58",
+        "gets": 3043,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 3420383,
+        "rssKiB": 64928,
+        "cpu": "0:10.71",
+        "gets": 3097,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 3480387,
+        "rssKiB": 64336,
+        "cpu": "0:10.82",
+        "gets": 3151,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 3540392,
+        "rssKiB": 64640,
+        "cpu": "0:10.94",
+        "gets": 3206,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 3600005,
+        "rssKiB": 63904,
+        "cpu": "0:11.08",
+        "gets": 3260,
+        "calls": 1,
+        "active": 0
+      }
+    ],
+    "node": "v22.22.2",
+    "ack": 2,
+    "err": "",
+    "duration": 3602227,
+    "init": 1,
+    "calls": 1,
+    "peak": 1,
+    "gets": 3260,
+    "exits": [
+      {
+        "code": 0,
+        "signal": null,
+        "expired": false
+      }
+    ]
+  },
+  "throughput-up-60": {
+    "tag": "up",
+    "seconds": "60",
+    "input": [
+      {
+        "ms": 563,
+        "received": false
+      },
+      {
+        "ms": 612,
+        "received": true
+      },
+      {
+        "ms": 60632,
+        "received": true
+      }
+    ],
+    "rows": [
+      {
+        "elapsed": 6,
+        "rssKiB": 180368,
+        "cpu": "0:00.21",
+        "gets": 5,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 2012,
+        "rssKiB": 174064,
+        "cpu": "0:00.31",
+        "gets": 84,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 4019,
+        "rssKiB": 175328,
+        "cpu": "0:00.38",
+        "gets": 161,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 6022,
+        "rssKiB": 182432,
+        "cpu": "0:00.78",
+        "gets": 239,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 8026,
+        "rssKiB": 176288,
+        "cpu": "0:00.85",
+        "gets": 318,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 10032,
+        "rssKiB": 171776,
+        "cpu": "0:00.91",
+        "gets": 396,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 12036,
+        "rssKiB": 171344,
+        "cpu": "0:00.99",
+        "gets": 473,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 14040,
+        "rssKiB": 171280,
+        "cpu": "0:01.06",
+        "gets": 550,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 16049,
+        "rssKiB": 172240,
+        "cpu": "0:01.14",
+        "gets": 628,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 18053,
+        "rssKiB": 170576,
+        "cpu": "0:01.21",
+        "gets": 705,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 20057,
+        "rssKiB": 168672,
+        "cpu": "0:01.28",
+        "gets": 782,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 22060,
+        "rssKiB": 169056,
+        "cpu": "0:01.36",
+        "gets": 860,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 24064,
+        "rssKiB": 167440,
+        "cpu": "0:01.42",
+        "gets": 937,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 26067,
+        "rssKiB": 169104,
+        "cpu": "0:01.50",
+        "gets": 1014,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 28071,
+        "rssKiB": 170160,
+        "cpu": "0:01.57",
+        "gets": 1091,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 30074,
+        "rssKiB": 172208,
+        "cpu": "0:01.64",
+        "gets": 1169,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 32079,
+        "rssKiB": 172176,
+        "cpu": "0:01.71",
+        "gets": 1246,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 34083,
+        "rssKiB": 171888,
+        "cpu": "0:01.77",
+        "gets": 1324,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 36086,
+        "rssKiB": 171920,
+        "cpu": "0:01.85",
+        "gets": 1401,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 38090,
+        "rssKiB": 173760,
+        "cpu": "0:01.91",
+        "gets": 1478,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 40094,
+        "rssKiB": 174288,
+        "cpu": "0:01.97",
+        "gets": 1555,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 42096,
+        "rssKiB": 175472,
+        "cpu": "0:02.04",
+        "gets": 1632,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 44099,
+        "rssKiB": 176320,
+        "cpu": "0:02.10",
+        "gets": 1710,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 46102,
+        "rssKiB": 176624,
+        "cpu": "0:02.16",
+        "gets": 1788,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 48106,
+        "rssKiB": 177616,
+        "cpu": "0:02.22",
+        "gets": 1865,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 50110,
+        "rssKiB": 179120,
+        "cpu": "0:02.29",
+        "gets": 1943,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 52114,
+        "rssKiB": 180544,
+        "cpu": "0:02.35",
+        "gets": 2021,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 54117,
+        "rssKiB": 181632,
+        "cpu": "0:02.42",
+        "gets": 2098,
+        "calls": 1,
+        "active": 1
+      },
+      {
+        "elapsed": 56120,
+        "rssKiB": 182688,
+        "cpu": "0:02.48",
+        "gets": 2175,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 58125,
+        "rssKiB": 183840,
+        "cpu": "0:02.55",
+        "gets": 2252,
+        "calls": 1,
+        "active": 0
+      },
+      {
+        "elapsed": 60004,
+        "rssKiB": 183888,
+        "cpu": "0:02.62",
+        "gets": 2325,
+        "calls": 1,
+        "active": 1
+      }
+    ],
+    "node": "v22.22.2",
+    "ack": 2,
+    "err": "",
+    "duration": 61026,
+    "init": 1,
+    "calls": 1,
+    "peak": 1,
+    "gets": 2340,
+    "exits": [
+      {
+        "code": 0,
+        "signal": null,
+        "expired": false
+      }
+    ]
+  }
+}

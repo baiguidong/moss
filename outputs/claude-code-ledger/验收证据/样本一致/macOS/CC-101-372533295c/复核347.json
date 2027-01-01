@@ -1,0 +1,49 @@
+{
+  "batch": 347,
+  "row": 305,
+  "item": "CC-101-372533295c",
+  "group": "MCP 连接与工具发现",
+  "origin": [
+    {
+      "version": "2.1.101",
+      "line": 10529,
+      "text": "Fixed subagents not inheriting MCP tools from dynamically-injected servers"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "样本一致",
+  "summary": "两端均在 mcp_set_servers 后让子代理获得动态工具，实际调用返回 DYNAMIC347。",
+  "detail": "服务由 stream-json 控制消息创建，首轮及子请求都有 mcp__dynamic347__probe，服务回执进入子轮。覆盖动态 HTTP，未外推其他传输。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "dynamic-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sdk.json",
+      "evidence_id": "ev_3840c87d7a0d5fa5eae21d3fa05d213d388925db4a7d91b75e8f048f8fd13f11",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

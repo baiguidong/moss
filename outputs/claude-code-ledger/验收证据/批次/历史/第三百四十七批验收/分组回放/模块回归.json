@@ -1,0 +1,351 @@
+{
+  "test-auth": [
+    {
+      "file": "./src/services/mcp/auth.refresh.test.ts",
+      "code": 0,
+      "signal": null,
+      "pass": 8,
+      "fail": 0,
+      "skip": 0,
+      "expect": 23,
+      "cases": [
+        "(pass) MCP refresh waits for half a short lifetime and keeps the five-minute cap",
+        "(pass) MCP refresh does not use the token when the refresh lock fails",
+        "(pass) an insufficient_scope challenge requires consent even for a granted scope",
+        "(pass) the catalog of supported OAuth scopes is not a default grant",
+        "(pass) an MCP token without a lifetime still works after an hour",
+        "(pass) clearing MCP credentials during refresh discards the late response",
+        "(pass) OAuth POST requests do not forward tokens through redirects",
+        "(pass) interactive MCP re-authentication leaves the working grant available until success"
+      ]
+    },
+    {
+      "file": "./src/services/mcp/desktopForm.test.ts",
+      "code": 0,
+      "signal": null,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "expect": 15,
+      "cases": [
+        "(pass) local form accepts typed zero, false and omitted optional properties",
+        "(pass) local form rejects malformed, unknown, non-finite and out-of-schema values before settlement"
+      ]
+    }
+  ],
+  "test-config": [
+    {
+      "file": "./src/utils/configBackup.test.ts",
+      "code": 0,
+      "signal": null,
+      "pass": 13,
+      "fail": 0,
+      "skip": 0,
+      "expect": 33,
+      "cases": [
+        "(pass) MCP edits never bypass a held config lock and retry on release",
+        "(pass) prefers a snapshot with saved state over newer blank and damaged files",
+        "(pass) ranks account metadata, other settings and partial copies when no snapshot has saved state",
+        "(pass) scans legacy paths only when the new directory has no candidate",
+        "(pass) keeps a nonblank copy reaching the read limit as a candidate without parsing the prefix",
+        "(pass) startup accepts a blank global config only when there is no backup to recover",
+        "(pass) background config writes respect another process holding the lock, including first creation",
+        "(pass) read-only config keeps optional changes in memory and rejects required writes",
+        "(pass) a failed config re-read skips the save and allows a later retry",
+        "(pass) a startup I/O error protects the config even after the disk recovers",
+        "(pass) shutdown after invalid startup configuration preserves the file through both kinds of config save",
+        "(pass) interactive reset requires a backup, an unchanged source and the config lock",
+        "(pass) a global config save preserves malformed project entries while removing legacy history"
+      ]
+    },
+    {
+      "file": "./src/utils/config.preferences.test.ts",
+      "code": 0,
+      "signal": null,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "expect": 46,
+      "cases": [
+        "(pass) malformed API key decisions never grant consent or discard valid entries",
+        "(pass) legacy toggle preferences fall back only for non-boolean input",
+        "(pass) normalizing preferences leaves unrelated fields and input untouched"
+      ]
+    }
+  ],
+  "test-cron": [
+    {
+      "file": "./src/utils/cronTasks.test.ts",
+      "code": 0,
+      "signal": null,
+      "pass": 26,
+      "fail": 0,
+      "skip": 0,
+      "expect": 132,
+      "cases": [
+        "(pass) cron descriptions do not promise intervals longer than the field cycle",
+        "(pass) CLI restores only the originating project and session and never revives a cancelled job",
+        "(pass) a live owner blocks forks until it changes sessions and only one firing can be claimed",
+        "(pass) CLI --no-session-persistence does not save the session prompt",
+        "(pass) CLI announces the same jittered minute on creation and list, including a persisted fire",
+        "(pass) resuming a session cannot take or release a live process lock",
+        "(pass) only the project scheduler owner announces and removes missed one-shots",
+        "(pass) one-shot jobs do not repeat when delivery succeeds and the watcher stays silent",
+        "(pass) one-shot jobs do not repeat when delivery throws and the watcher stays silent",
+        "(pass) failed startup notification leaves missed jobs on disk",
+        "(pass) disabled scheduling still permits cleanup of saved project tasks only",
+        "(pass) a durable cron edit preserves an unreadable project file and session tasks still work",
+        "(pass) saving a project schedule keeps editable mistakes on disk without scheduling them",
+        "(pass) desktop cron storage > always persists desktop tasks with exact ownership, including legacy durable:false calls",
+        "(pass) desktop cron storage > CronCreate persists one task with its deadline when durable is %s",
+        "(pass) desktop cron storage > CronCreate persists one task with its deadline when durable is %s",
+        "(pass) desktop cron storage > CronCreate persists one task with its deadline when durable is %s",
+        "(pass) desktop cron storage > rejects invalid, past, or unreachable deadlines without writing a task",
+        "(pass) desktop cron storage > retained expired records do not consume the active job limit",
+        "(pass) desktop cron storage > lists legacy session-only tasks as persistent after a host restart",
+        "(pass) desktop cron storage > Agent list/delete and desktop use the same authoritative file",
+        "(pass) desktop cron storage > parallel creators cannot overwrite one another or mix owning sessions",
+        "(pass) desktop cron storage > worker environment overrides retain the desktop scheduler identity",
+        "(pass) does not silently ignore a desktop deadline in server",
+        "(pass) does not silently ignore a desktop deadline in cli",
+        "(pass) server host provider owns cloud persistence without desktop storage"
+      ]
+    }
+  ],
+  "test-managed": [
+    {
+      "file": "./src/utils/settings/managedPreferences.test.ts",
+      "code": 0,
+      "signal": null,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "expect": 8,
+      "cases": [
+        "(pass) invalid managed preferences do not discard valid policies"
+      ]
+    },
+    {
+      "file": "./src/utils/settings/managedBooleanLocks.test.ts",
+      "code": 0,
+      "signal": null,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "expect": 12,
+      "cases": [
+        "(pass) managed lock fallbacks preserve sibling restrictions and stay scoped to managed reads",
+        "(pass) device policy handles quoted booleans, null and invalid values per field"
+      ]
+    }
+  ],
+  "test-monitor": [
+    {
+      "file": "./src/tasks/MonitorTask/MonitorTask.test.ts",
+      "code": 0,
+      "signal": null,
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "expect": 27,
+      "cases": [
+        "(pass) consumeMonitorLines keeps partial stdout chunks until a newline",
+        "(pass) monitor notifications distinguish stream events from terminal completion",
+        "(pass) startMonitorTask streams lines and records a terminal task notification",
+        "(pass) max_events caps monitor notifications for first\\nsecond\\n",
+        "(pass) max_events caps monitor notifications for first\\npartial",
+        "(pass) a monitor deadline produces one timeout completion notification",
+        "(pass) stopping a monitor only marks verified exits killed and never sends a completion receipt"
+      ]
+    }
+  ],
+  "test-permission": [
+    {
+      "file": "./src/tools/AgentTool/agentPermissionContext.test.ts",
+      "code": 0,
+      "signal": null,
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "expect": 25,
+      "cases": [
+        "(pass) agent permission constraints > verification cannot inherit bypass mode or allow rules",
+        "(pass) agent permission constraints > ordinary agent permission modes still defer to a privileged parent",
+        "(pass) agent permission constraints > read-only workspace sandbox preserves existing read restrictions",
+        "(pass) agent permission constraints > main agent tool restrictions apply to the final tool pool",
+        "(pass) agent permission constraints > agent MCP exclusions match complete servers before applying the tool list",
+        "(pass) agent permission constraints > verification exposes only its explicit built-in tool allowlist",
+        "(pass) agent permission constraints > sandboxed verification commands can pass dontAsk permission checks"
+      ]
+    },
+    {
+      "file": "./src/utils/permissions/permissionPersistence.test.ts",
+      "code": 0,
+      "signal": null,
+      "pass": 8,
+      "fail": 0,
+      "skip": 0,
+      "expect": 37,
+      "cases": [
+        "(pass) remembering a rule does not restore externally revoked access",
+        "(pass) duplicate adds and missing deletes leave the external file intact",
+        "(pass) deleting a rule uses the new file and matches legacy spellings",
+        "(pass) incremental removals and directory updates use current disk values",
+        "(pass) a removed file starts fresh, an empty file retains the last parse",
+        "(pass) a failed write does not change a malformed file or cached settings",
+        "(pass) an explicit empty object clears old settings, unlike a blank file",
+        "(pass) a no-op refreshes the current session without dropping other cached parses"
+      ]
+    },
+    {
+      "file": "./src/utils/permissions/deferredPermission.test.ts",
+      "code": 0,
+      "signal": null,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "expect": 12,
+      "cases": [
+        "(pass) interactive defer becomes an ordinary permission prompt",
+        "(pass) served defer fails closed without resume machinery",
+        "(pass) deferred permissions persist atomically and can be consumed once",
+        "(pass) expired deferred records are removed when listed",
+        "(pass) concurrent resume claims consume a token exactly once"
+      ]
+    }
+  ],
+  "test-remote": [
+    {
+      "file": "./src/remote/createDirectConnectSession.test.ts",
+      "code": 0,
+      "signal": null,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "expect": 2,
+      "cases": [
+        "(pass) createDirectConnectSession > lets the server choose cwd and sends runtime settings"
+      ]
+    },
+    {
+      "file": "./src/remote/directConnectManager.test.ts",
+      "code": 0,
+      "signal": null,
+      "pass": 11,
+      "fail": 0,
+      "skip": 0,
+      "expect": 34,
+      "cases": [
+        "(pass) DirectConnectSessionManager > sets reasoning effort over the control channel and returns the applied model level",
+        "(pass) DirectConnectSessionManager > sends set_permission_mode and resolves its matching response",
+        "(pass) DirectConnectSessionManager > surfaces a rejected remote permission change",
+        "(pass) DirectConnectSessionManager > acknowledges a remote turn interrupt",
+        "(pass) DirectConnectSessionManager > preserves a false interrupt acknowledgement for a queued turn",
+        "(pass) DirectConnectSessionManager > never replays sent prompts after reconnecting",
+        "(pass) DirectConnectSessionManager > rejects prompts while disconnected instead of queueing them",
+        "(pass) DirectConnectSessionManager > rejects pending controls on disconnect and ignores their late responses after reconnect",
+        "(pass) DirectConnectSessionManager > detaches every socket listener and cancels reconnect work on explicit disconnect",
+        "(pass) DirectConnectSessionManager > ignores a pending reattach after disconnect",
+        "(pass) DirectConnectSessionManager > ignores a pending reattach after disconnect and a new connection"
+      ]
+    }
+  ],
+  "test-rewind": [
+    {
+      "file": "./src/utils/fileHistory.rewind.test.ts",
+      "code": 0,
+      "signal": null,
+      "pass": 9,
+      "fail": 0,
+      "skip": 0,
+      "expect": 49,
+      "cases": [
+        "(pass) file history rewind > rewind checks real parents before restoring or removing files",
+        "(pass) file history rewind > skips hard links on restore and deletion",
+        "(pass) file history rewind > skips symbolic links on restore and deletion",
+        "(pass) file history rewind > publishes complete backups once and refuses to rewind from a truncated copy",
+        "(pass) file history rewind > requires the saved copy of a missing file only if the file existed at the checkpoint",
+        "(pass) file history rewind > CLI resume finds earlier backups while desktop reads from its own session directory",
+        "(pass) file history rewind > keeps a file put back after a non-creating edit found it missing",
+        "(pass) file history rewind > rechecks the first backup before writing and keeps the backup on a write error",
+        "(pass) file history rewind > restores every original file when a later backup cannot be applied"
+      ]
+    },
+    {
+      "file": "./src/utils/rewindFileTracking.test.ts",
+      "code": 0,
+      "signal": null,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "expect": 4,
+      "cases": [
+        "(pass) rewind drops paths used by removed file tools and attachments, including nested instructions",
+        "(pass) the path budget keeps startup instructions and discards unaccounted reads on overflow"
+      ]
+    }
+  ],
+  "test-usage": [
+    {
+      "file": "./src/utils/modelUsageEvents.test.ts",
+      "code": 0,
+      "signal": null,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "expect": 2,
+      "cases": [
+        "(pass) model usage events > routes an event to the current runtime and task session without duplicates",
+        "(pass) model usage events > does not emit after the listener is removed"
+      ]
+    },
+    {
+      "file": "./src/QueryEngine.usage.test.ts",
+      "code": 0,
+      "signal": null,
+      "pass": 25,
+      "fail": 0,
+      "skip": 0,
+      "expect": 115,
+      "cases": [
+        "(pass) the compact summary is on disk before the next model request",
+        "(pass) a validated SDK model switch reaches the next request of the same turn",
+        "(pass) an existing session can answer after its working directory disappears",
+        "(pass) a prompt queued during the last tool turn stays available for the next submission",
+        "(pass) recaps respect word boundaries and the 400 character limit",
+        "(pass) the next print turn sees messages appended after API error recovery",
+        "(pass) unknown SDK commands reach the model intact, while unavailable built-ins stay local",
+        "(pass) headless reset replaces history in place and retains MCP without an empty assistant turn",
+        "(pass) headless skill failures return an explanation and respect user invocation limits",
+        "(pass) local command output is on disk when the SDK reports success",
+        "(pass) the budget limit result is sent after the last message is on disk",
+        "(pass) the schema limit result is sent after the last message is on disk",
+        "(pass) replay acknowledges a client prompt even when pasted text contains command output tags",
+        "(pass) SDK final usage end-to-end > SSE pings and comments keep the gateway stream alive before the next model event",
+        "(pass) SDK final usage end-to-end > malformed fallback JSON reports a gateway problem without exposing the body",
+        "(pass) SDK final usage end-to-end > a completed block retracted by fallback stays out of SDK history and the transcript",
+        "(pass) SDK final usage end-to-end > closes partial SDK events once on interrupt",
+        "(pass) SDK final usage end-to-end > closes partial SDK events once on fallback",
+        "(pass) SDK final usage end-to-end > closes partial SDK events once on missing-stop",
+        "(pass) SDK final usage end-to-end > counts a multi-block non-streaming fallback once after HTTP 204",
+        "(pass) SDK final usage end-to-end > counts a multi-block non-streaming fallback once after HTTP 404",
+        "(pass) SDK final usage end-to-end > each schema turn ends on its own validated result without another request",
+        "(pass) SDK final usage end-to-end > SDK, UI, transcript and ledger agree with partial messages true",
+        "(pass) SDK final usage end-to-end > SDK, UI, transcript and ledger agree with partial messages false",
+        "(pass) SDK final usage end-to-end > keeps partial content and the API error when a stream ends without final usage"
+      ]
+    },
+    {
+      "file": "./src/services/tokenEstimation.test.ts",
+      "code": 0,
+      "signal": null,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "expect": 82,
+      "cases": [
+        "(pass) token counts use the actual target model for thinking and redacted history"
+      ]
+    }
+  ]
+}

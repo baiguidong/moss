@@ -1,0 +1,132 @@
+{
+  "batch": 347,
+  "row": 8340,
+  "item": "CC-333-752271f63a",
+  "group": "网关与模型",
+  "origin": [
+    {
+      "version": "2.1.333",
+      "line": 1267,
+      "text": "Fixed reading a larger file, large MCP results, `@` mentions and `/context` hanging for 10 minutes or more when the token count request got no answer"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "计数接口无响应时大文件、MCP、@ 引用和 /context 均能结束。/context 约 98 秒，官方约 43 秒，仍有差距。",
+  "detail": "大文件经 Read 调用。大型 MCP 回复 Moss 两次计数后约 50 秒送达，官方未走计数。把 @test347.txt 放在句中，确认 1700 行实际送入，约 43 与 49 秒恢复。/context 两端共用回环网关，均发 34 次计数，最终可继续提问。未将首次尾部候选误操作计入。",
+  "prior": [
+    "086d62518"
+  ],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "count-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-gateway.json",
+      "evidence_id": "ev_f08942d1a3daf4914fa8eaceb59547d51db4fb3b2832c863170ffa517cf3e764",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "countMcp-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_4dea3d42949a62220422fa5f08e7c2de0503431da58743c20490fdb02837482c",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "countAt-up-inline",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_218c2f4fb0fee1eaf42e30f37a411bbb30ca90bc986779daa8a29ceb4a51c9cc",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "inline": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "countCtx-up-check",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-commands.json",
+      "evidence_id": "ev_8913f9ac2c9f5b3a865ba0e5ba9c9230736b1b75cdc980acd33d5a6f25bf2881",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "check": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

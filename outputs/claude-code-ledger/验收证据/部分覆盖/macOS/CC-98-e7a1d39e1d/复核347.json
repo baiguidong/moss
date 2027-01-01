@@ -1,0 +1,85 @@
+{
+  "batch": 347,
+  "row": 259,
+  "item": "CC-98-e7a1d39e1d",
+  "group": "代理与工作树",
+  "origin": [
+    {
+      "version": "2.1.98",
+      "line": 10578,
+      "text": "Fixed agent team members not inheriting the leader's permission mode when using `--dangerously-skip-permissions`"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "部分覆盖",
+  "summary": "Moss 先创建团队再由成员执行临时写入。队长显式跳过权限时成功，默认模式下成员需授权，拒绝后未写入。",
+  "detail": "在隔离模型和工作区里启用进程内模式。确认生成团队设置及 worker347 的工具请求。官方本轮只有 Agent，没有 TeamCreate，普通代理两种模式结果相同，未对照正式团队的其他后端。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "teamBypass-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-members.json",
+      "evidence_id": "ev_ca884d506dcb8df87d34e51f63f9f1a580944521bdd382d4c7e7399118236f43",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "teamAsk-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-members.json",
+      "evidence_id": "ev_751dddc81cc3f93b1b49fe9ac163bd8240f9e1e0f44ffe14baef83416f801154",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "test-permission",
+      "method": "Bun test",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/模块回归.json",
+      "pass": 20,
+      "skip": 0,
+      "fail": 0,
+      "expect": 74
+    }
+  ]
+}

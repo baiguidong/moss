@@ -1,0 +1,38 @@
+{
+  "batch": 347,
+  "row": 9181,
+  "item": "CC-339-9fbd307e72",
+  "group": "会话恢复与历史",
+  "origin": [
+    {
+      "version": "2.1.339",
+      "line": 384,
+      "text": "Fixed recurring scheduled tasks skipping a run after a resume or restart, and firing extra times on `*/11` and `*/55` minute schedules"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "每次触发后重新载入任务，模拟时钟跨午夜三小时，*/11 触发 18 次，*/55 触发 6 次。",
+  "detail": "默认抖动和无抖动均符合逐小时分钟列表。另有 26 项定向测试。此为 nextCliCronRun 加 JSON 重载，未按两种步长连续运行真实调度进程三小时。",
+  "prior": [
+    "8e6b075ea"
+  ],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "cronClock",
+      "method": "模拟时钟",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/专项实测.json"
+    },
+    {
+      "key": "test-cron",
+      "method": "Bun test",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/模块回归.json",
+      "pass": 26,
+      "skip": 0,
+      "fail": 0,
+      "expect": 132
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "batch": 347,
+  "row": 7624,
+  "item": "CC-328-fa9808cf03",
+  "group": "网关与模型",
+  "origin": [
+    {
+      "version": "2.1.328",
+      "line": 2083,
+      "text": "Fixed `CLAUDE_STREAM_IDLE_TIMEOUT_MS` not lengthening the 5-minute connection limit on gateways, custom base URLs and cloud providers"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "显式延长至 355 秒，网关首帧后静默 310 秒，两端均在原流完成，未重复请求。",
+  "detail": "默认时限的反向对照约 301 秒后两端改用非流式并完成。只验证本地自定义基址，未在真实云厂商复测。",
+  "prior": [
+    "5615d14a"
+  ],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "idle310-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-gateway.json",
+      "evidence_id": "ev_61233f049a08d0ec7ece96b00b32ca152abe1054256de2d497a28e300ef7ccef",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "idleDefault-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-gateway.json",
+      "evidence_id": "ev_5c389788f3f5fc35ab81de5403e6cf211d5699cb5dc174cc065414e9bc95c90e",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

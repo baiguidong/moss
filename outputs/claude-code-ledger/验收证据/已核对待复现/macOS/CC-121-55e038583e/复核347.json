@@ -1,0 +1,85 @@
+{
+  "batch": 347,
+  "row": 687,
+  "item": "CC-121-55e038583e",
+  "group": "配置与诊断",
+  "origin": [
+    {
+      "version": "2.1.121",
+      "line": 10121,
+      "text": "Fixed managed settings approval prompt exiting the session even when accepted — now applies settings and continues"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "已核对待复现",
+  "summary": "临时托管目录和远端设置路径都未出现批准框，普通提问能完成，启动标记也没有写入。",
+  "detail": "检查临时文件、本地托管设置路径选择及 3 项策略回归。Moss 原生路径由平台决定。没有修改系统策略，不能据探针正常返回推断接受托管设置后必然继续。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "managedLocal-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-diagnose.json",
+      "evidence_id": "ev_aa1760937a55efe413c119ae7a3c30656b97b96418d716d17f6e7383d9775ce1",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "managedRemote-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-diagnose.json",
+      "evidence_id": "ev_11fe92b763ab810d7c69cf1486d7f700822ef921d5a1c47e5949976802cab8e5",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "test-managed",
+      "method": "Bun test",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/模块回归.json",
+      "pass": 3,
+      "skip": 0,
+      "fail": 0,
+      "expect": 20
+    }
+  ]
+}

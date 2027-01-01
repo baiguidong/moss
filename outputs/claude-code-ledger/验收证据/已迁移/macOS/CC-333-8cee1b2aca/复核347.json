@@ -1,0 +1,79 @@
+{
+  "batch": 347,
+  "row": 8341,
+  "item": "CC-333-8cee1b2aca",
+  "group": "MCP 连接与工具发现",
+  "origin": [
+    {
+      "version": "2.1.333",
+      "line": 1268,
+      "text": "Fixed tool calls to HTTP MCP servers that offer no GET stream hanging for up to 5 minutes after the server or a proxy closed the response stream without an answer"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "已迁移",
+  "summary": "GET 405 后，空事件流和中途断开均提示结果不确定。每次仅执行一个 tools/call，未自动重放。",
+  "detail": "本次复验原提交。两种场景均收到了下一次模型请求，包含工具错误而非空成功，双方自然退出 0。没有新增修复。",
+  "prior": [
+    "772ccfd0e",
+    "ea72dbdce"
+  ],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "emptySse-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-mcp.json",
+      "evidence_id": "ev_bd04f62f76e3f10746c288a2445722fc305b161a4587c8dab65dabdfcbf46081",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "disconnect-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-mcp.json",
+      "evidence_id": "ev_d03760a060d891945e706a5d2003b3dd85cc896271abf39bd7e5e3fa84a1dd67",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

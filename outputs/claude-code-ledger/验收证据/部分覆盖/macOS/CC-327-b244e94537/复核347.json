@@ -1,0 +1,49 @@
+{
+  "batch": 347,
+  "row": 7467,
+  "item": "CC-327-b244e94537",
+  "group": "终端输入与记录搜索",
+  "origin": [
+    {
+      "version": "2.1.327",
+      "line": 2241,
+      "text": "Fixed a rare display fault that could freeze the screen or end the session"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "长回答后输入跨行草稿，八次改变终端大小，两端未空屏，最后都收到草稿。",
+  "detail": "窗口在 30 至 122 列、11 至 40 行间变化，逐次检查非空和最终提交。官方没有披露罕见显示故障的触发条件，本次未能确定涉及相同分支。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "wrap-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-terminal.json",
+      "evidence_id": "ev_395e7b4a6c9ad0e367aea4dc9cabac0708e732277e47bb2ab380c65787df8169",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

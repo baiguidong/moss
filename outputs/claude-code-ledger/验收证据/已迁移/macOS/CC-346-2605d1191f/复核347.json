@@ -1,0 +1,296 @@
+{
+  "batch": 347,
+  "row": 9519,
+  "item": "CC-346-2605d1191f",
+  "group": "会话恢复与历史",
+  "origin": [
+    {
+      "version": "2.1.346",
+      "line": 12,
+      "text": "Fixed long conversations failing with \"Prompt is too long\" after a large `CLAUDE.md` changes, and summaries being cut off at the end when the model reaches its output limit"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "已迁移",
+  "summary": "修复输入超限后摘要不能续写。更新大规则，先输入过长再输出截断，第三次取得完整摘要，CLI 和桌面均写一次边界。",
+  "detail": "旧版在第二次 max_tokens 报错。修复后第二次请求由 40118 缩至 29354 个字符，第三次携带未完内容，下一轮有新规则和完整摘要。正常一次、单独超限两次，持续截断四次后停止且不落不完整边界。桌面收到后续可见回复。",
+  "prior": [],
+  "commits": [
+    "fe0cde72e"
+  ],
+  "regression": [
+    {
+      "hash": "fe0cde72e",
+      "subject": "fix: shorten oversized compaction requests before retrying",
+      "files": [
+        "src/services/compact/compact.ts",
+        "src/services/compact/sessionSummaryIsolation.test.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/services/compact/sessionSummaryIsolation.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 10,
+          "fail": 0,
+          "skip": 0,
+          "expect": 59
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "key": "compactBoth-up-base",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-compact.json",
+      "evidence_id": "ev_14c6626a5bb483a92201e7ffeecd7cd4a85a4d75c70a19e08ee4a7ba16722c71",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "base": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "compactOut-up-base",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-compact.json",
+      "evidence_id": "ev_1d95e472f92343bdb9db55be4cb4d637e030741593e1cc0d57c1c51e6d288d0a",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "base": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "compactSuccess-up-base",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-compact.json",
+      "evidence_id": "ev_65a47f7d068e800370936fb54888cd9db6ec948df9b055f06708d084002a93e5",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "base": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "compactAlways-up-base",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-compact.json",
+      "evidence_id": "ev_80b9668f58e261844155cfd03a78f2a3b331f56ff4e586173497833f48262e13",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "base": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "compactBoth-side",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-compact.json",
+      "evidence_id": "ev_77dcd269240e17a935fa7f5f9cdc2a91b45496328bce90a70d4252f1e2a4cd2b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "side": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "compactBoth-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-compact.json",
+      "evidence_id": "ev_a92f0af9d7eeea8fe17cce80a883208d11dd273b548ea35e038da4f48a14606d",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "compactOut-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-compact.json",
+      "evidence_id": "ev_20571793d279edb011eb438fa9407be176e947f5132ae561bf5f78e79ad29930",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "compactSub-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-compact.json",
+      "evidence_id": "ev_a912b699ca043af559a52bb5602eab710335afd3a3de5da1e973ecf8e386e580",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "compactSuccess-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-compact.json",
+      "evidence_id": "ev_0a4a1525f7c2e3ba2a63eebfa9aa6021fa41e50a26fe9ee79c11f85c0da14359",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "compactAlways-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-compact.json",
+      "evidence_id": "ev_a6ecd8634badf6d392356cf9ba67e3f579a8f9eb80547a3fdf795eba1525ccbb",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "desktop-compactBoth-pre",
+      "method": "Electron CDP",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/桌面回放.json",
+      "build": "991ab4fb1dfbbe80c81a765a8f8a5bd8f86878904e705d132d73be804bec8712",
+      "visible": true,
+      "closed": true
+    },
+    {
+      "key": "desktop-compactBoth-side",
+      "method": "Electron CDP",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/桌面回放.json",
+      "build": "b217b84ed067c5c7243e93a10fe6da4f738dcdc56df0ecc282c3d11df79a6f36",
+      "visible": true,
+      "closed": true
+    },
+    {
+      "key": "desktop-compactBoth-new",
+      "method": "Electron CDP",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/桌面回放.json",
+      "build": "d78e20102deea9fb3d4ac6cb8f4594adbd3d7404d64973e415182c108bcff5ca",
+      "visible": true,
+      "closed": true
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "batch": 347,
+  "row": 158,
+  "item": "CC-92-744021e4f2",
+  "group": "网关与模型",
+  "origin": [
+    {
+      "version": "2.1.92",
+      "line": 10702,
+      "text": "Fixed tool input validation failures when streaming emits array/object fields as JSON-encoded strings"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "已迁移",
+  "summary": "按声明解码顶层数组和对象，坏 JSON、错误类型和文本字段保留。CLI 与桌面同输入复测通过。",
+  "detail": "服务收到 items 数组和 info 对象，字符串 label 不变。Electron 点击隔离会话后经应用发送，工具只执行一次，界面显示 CDP347_array。数字与布尔字段的转换差异不在本编号，未变更。",
+  "prior": [],
+  "commits": [
+    "30e0f4d9e"
+  ],
+  "regression": [
+    {
+      "hash": "30e0f4d9e",
+      "subject": "fix: decode schema-declared JSON container fields in tool calls",
+      "files": [
+        "src/utils/api.ts",
+        "src/utils/messages.ts",
+        "src/utils/messagesNormalization.test.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/utils/messagesNormalization.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 23,
+          "fail": 0,
+          "skip": 0,
+          "expect": 117
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "key": "arrayMcp-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sdk.json",
+      "evidence_id": "ev_d3b7f88dda431b59cf1ad70aea66544bd443ef4029849bf17698132b411dc9bc",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "arrayNative-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sdk.json",
+      "evidence_id": "ev_e969e82ff7c9bde275a0acccfd646cdd5020eeb89e06a50fe6611f6c34bc3c82",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "arrayBad-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sdk.json",
+      "evidence_id": "ev_fb4583c37471d01e427881e065d76328e95a7cf2b3e8f8ec5fdb75af6d2a2ce9",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "arrayEdge-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sdk.json",
+      "evidence_id": "ev_68041248eb3226ca12ffe6df5447bdc4f5b4a5e63894cfa64380d2e43456f81a",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "arrayMcp-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sdk.json",
+      "evidence_id": "ev_79cca49e4322f1e0fe77da195f77fdac101fb4eaf56cfff6d319db0f03303afe",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "arrayNative-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sdk.json",
+      "evidence_id": "ev_b0b899192ef5c601172f4148485968b4f73d5733fbdde6c5538b70ae2bc227c0",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "arrayBad-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sdk.json",
+      "evidence_id": "ev_349d639c55179dd1ffabff36b7d31a5745111b6a1ba3f5aa1b078e7010c450d2",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "arrayEdge-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sdk.json",
+      "evidence_id": "ev_b364ac518621e9f819d40bfef8a63edcec79d9e1a40557a4cd3b143cd9671163",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "desktop-array-old",
+      "method": "Electron CDP",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/桌面回放.json",
+      "build": "b865407d67490476af1a704908c84bf26c53713e51192a647ebbba61abe96976",
+      "visible": true,
+      "closed": true
+    },
+    {
+      "key": "desktop-array-new",
+      "method": "Electron CDP",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/桌面回放.json",
+      "build": "c85e6614c1958497dc275706c140976648930807692de24367c14867396116c4",
+      "visible": true,
+      "closed": true
+    }
+  ]
+}

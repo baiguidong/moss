@@ -1,0 +1,665 @@
+{
+  "count-up-old": {
+    "scenario": "count",
+    "suite": "gateway",
+    "tags": "up,old",
+    "head": "0236d1d24",
+    "evidence_id": "ev_f08942d1a3daf4914fa8eaceb59547d51db4fb3b2832c863170ffa517cf3e764",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "log": [
+        {
+          "at": 370,
+          "stream": true,
+          "turns": 1,
+          "last": "d with [Claude Code](https://claude.com/claude-code)\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"FIRST347\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+        },
+        {
+          "at": 42814,
+          "stream": true,
+          "turns": 3,
+          "last": "ring here.\\n1701\\n\\n<system-reminder>\\n<total_tokens>14999891 tokens left</total_tokens>\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+        }
+      ],
+      "counts": [
+        410,
+        21790
+      ],
+      "requests": [
+        {
+          "at": 370,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 410,
+          "url": "/v1/messages/count_tokens",
+          "method": "POST"
+        },
+        {
+          "at": 21790,
+          "url": "/v1/messages/count_tokens",
+          "method": "POST"
+        },
+        {
+          "at": 42814,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "err": "",
+      "out": "{\"duration_api_ms\":33,\"stop_reason\":\"end_turn\",\"session_id\":\"<uuid>\",\"total_cost_usd\":0.000846,\"usage\":{\"input_tokens\":202,\"cache_creat",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 42826
+    },
+    "old": {
+      "log": [
+        {
+          "at": 635,
+          "stream": true,
+          "turns": 1,
+          "last": "context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"FIRST347\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+        },
+        {
+          "at": 49170,
+          "stream": true,
+          "turns": 3,
+          "last": "ill analyze existing code, write reports, or answer questions about the code behavior.\\n</system-reminder>\\n\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+        }
+      ],
+      "counts": [
+        675,
+        25151
+      ],
+      "requests": [
+        {
+          "at": 608,
+          "url": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "at": 635,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 675,
+          "url": "/v1/messages/count_tokens",
+          "method": "POST"
+        },
+        {
+          "at": 25151,
+          "url": "/v1/messages/count_tokens",
+          "method": "POST"
+        },
+        {
+          "at": 49170,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "err": "",
+      "out": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":48658,\"duration_api_ms\":50,\"num_turns\":2,\"result\":\"ACK347\",\"stop_reason\":\"end_turn\",\"session_id\":",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 49187
+    }
+  },
+  "gzip-up-old": {
+    "scenario": "gzip",
+    "suite": "gateway",
+    "tags": "up,old",
+    "head": "0236d1d24",
+    "evidence_id": "ev_10ba8c14711183512122e675a9bab3b762bb64db66ab7e3d22221e13da5a638c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "log": [
+        {
+          "at": 428,
+          "stream": true,
+          "turns": 1,
+          "last": "d with [Claude Code](https://claude.com/claude-code)\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"FIRST347\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+        }
+      ],
+      "counts": [],
+      "requests": [
+        {
+          "at": 428,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "err": "",
+      "out": "{\"duration_api_ms\":23,\"stop_reason\":\"end_turn\",\"session_id\":\"<uuid>\",\"total_cost_usd\":0.000423,\"usage\":{\"input_tokens\":101,\"cache_creat",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 453
+    },
+    "old": {
+      "log": [
+        {
+          "at": 766,
+          "stream": true,
+          "turns": 1,
+          "last": "context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"FIRST347\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+        }
+      ],
+      "counts": [],
+      "requests": [
+        {
+          "at": 737,
+          "url": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "at": 766,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "err": "",
+      "out": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":154,\"duration_api_ms\":19,\"num_turns\":1,\"result\":\"ACK347\",\"stop_reason\":\"end_turn\",\"session_id\":\"0",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 844
+    }
+  },
+  "gzipShort-up-old": {
+    "scenario": "gzipShort",
+    "suite": "gateway",
+    "tags": "up,old",
+    "head": "d14e93e31",
+    "evidence_id": "ev_be94997f773aa3fc06d9508055dd7e267616dab5af765d288d9ef88327b35fef",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "log": [
+        {
+          "at": 415,
+          "stream": true,
+          "turns": 1,
+          "last": "d with [Claude Code](https://claude.com/claude-code)\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"FIRST347\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+        }
+      ],
+      "counts": [],
+      "requests": [
+        {
+          "at": 415,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "err": "",
+      "out": "{\"duration_api_ms\":14,\"stop_reason\":\"end_turn\",\"session_id\":\"<uuid>\",\"total_cost_usd\":0.000423,\"usage\":{\"input_tokens\":101,\"cache_creat",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 437
+    },
+    "old": {
+      "log": [
+        {
+          "at": 801,
+          "stream": true,
+          "turns": 1,
+          "last": "context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"FIRST347\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+        }
+      ],
+      "counts": [],
+      "requests": [
+        {
+          "at": 764,
+          "url": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "at": 801,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "err": "",
+      "out": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":163,\"duration_api_ms\":25,\"num_turns\":1,\"result\":\"ACK347\",\"stop_reason\":\"end_turn\",\"session_id\":\"2",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 863
+    }
+  },
+  "gzipTwice-up-old": {
+    "scenario": "gzipTwice",
+    "suite": "gateway",
+    "tags": "up,old",
+    "head": "0236d1d24",
+    "evidence_id": "ev_7f2272822d09c613f15455c4c47998aeba4456992d8510e72a2e5c2959729e7d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "log": [
+        {
+          "at": 395,
+          "stream": true,
+          "turns": 1,
+          "last": "d with [Claude Code](https://claude.com/claude-code)\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"FIRST347\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+        },
+        {
+          "at": 403,
+          "stream": false,
+          "turns": 1,
+          "last": "d with [Claude Code](https://claude.com/claude-code)\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"FIRST347\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+        }
+      ],
+      "counts": [],
+      "requests": [
+        {
+          "at": 395,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 403,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "err": "Decompression error: ZlibError\n",
+      "out": "{\"duration_api_ms\":17,\"stop_reason\":\"end_turn\",\"session_id\":\"<uuid>\",\"total_cost_usd\":0.000423,\"usage\":{\"input_tokens\":101,\"cache_creat",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 414
+    },
+    "old": {
+      "log": [
+        {
+          "at": 824,
+          "stream": true,
+          "turns": 1,
+          "last": "context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"FIRST347\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+        },
+        {
+          "at": 843,
+          "turns": 1,
+          "last": "context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"FIRST347\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+        }
+      ],
+      "counts": [],
+      "requests": [
+        {
+          "at": 789,
+          "url": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "at": 824,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 843,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "err": "",
+      "out": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":229,\"duration_api_ms\":52,\"num_turns\":1,\"result\":\"ACK347\",\"stop_reason\":\"end_turn\",\"session_id\":\"a",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 913
+    }
+  },
+  "idle310-up-old": {
+    "scenario": "idle310",
+    "suite": "gateway",
+    "tags": "up,old",
+    "head": "910b24e37",
+    "evidence_id": "ev_61233f049a08d0ec7ece96b00b32ca152abe1054256de2d497a28e300ef7ccef",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "log": [
+        {
+          "at": 523,
+          "stream": true,
+          "turns": 1,
+          "last": "d with [Claude Code](https://claude.com/claude-code)\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"FIRST347\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+        }
+      ],
+      "counts": [],
+      "requests": [
+        {
+          "at": 523,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "err": "",
+      "out": "{\"duration_api_ms\":310016,\"stop_reason\":\"end_turn\",\"session_id\":\"<uuid>\",\"total_cost_usd\":0.000423,\"usage\":{\"input_tokens\":101,\"cache_c",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 310541
+    },
+    "old": {
+      "log": [
+        {
+          "at": 655,
+          "stream": true,
+          "turns": 1,
+          "last": "context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"FIRST347\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+        }
+      ],
+      "counts": [],
+      "requests": [
+        {
+          "at": 625,
+          "url": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "at": 655,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "err": "",
+      "out": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":310138,\"duration_api_ms\":310024,\"num_turns\":1,\"result\":\"ACK347\",\"stop_reason\":\"end_turn\",\"session",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 310684
+    }
+  },
+  "idleDefault-up-old": {
+    "scenario": "idleDefault",
+    "suite": "gateway",
+    "tags": "up,old",
+    "head": "8a33f0567",
+    "evidence_id": "ev_5c389788f3f5fc35ab81de5403e6cf211d5699cb5dc174cc065414e9bc95c90e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "log": [
+        {
+          "at": 1615,
+          "stream": true,
+          "turns": 1,
+          "last": "d with [Claude Code](https://claude.com/claude-code)\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"FIRST347\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+        },
+        {
+          "at": 301996,
+          "stream": false,
+          "turns": 1,
+          "last": "d with [Claude Code](https://claude.com/claude-code)\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"FIRST347\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+        }
+      ],
+      "counts": [],
+      "requests": [
+        {
+          "at": 1615,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 301996,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "err": "",
+      "out": "{\"duration_api_ms\":300569,\"stop_reason\":\"end_turn\",\"session_id\":\"<uuid>\",\"total_cost_usd\":0.000846,\"usage\":{\"input_tokens\":202,\"cache_c",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 302347
+    },
+    "old": {
+      "log": [
+        {
+          "at": 795,
+          "stream": true,
+          "turns": 1,
+          "last": "context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"FIRST347\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+        },
+        {
+          "at": 301787,
+          "turns": 1,
+          "last": "context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"FIRST347\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+        }
+      ],
+      "counts": [],
+      "requests": [
+        {
+          "at": 698,
+          "url": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "at": 795,
+          "url": "/v1/messages",
+          "method": "POST"
+        },
+        {
+          "at": 301787,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "err": "",
+      "out": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":301223,\"duration_api_ms\":301003,\"num_turns\":1,\"result\":\"ACK347\",\"stop_reason\":\"end_turn\",\"session",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 301802
+    }
+  },
+  "models-up-old": {
+    "scenario": "models",
+    "suite": "gateway",
+    "tags": "up,old",
+    "head": "0236d1d24",
+    "evidence_id": "ev_333e874829eee01dc402d0286b8c2edd90665b4be1ce5c5d83c3a7f6aa622cd3",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "log": [
+        {
+          "at": 391,
+          "stream": true,
+          "turns": 1,
+          "last": "d with [Claude Code](https://claude.com/claude-code)\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"FIRST347\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+        }
+      ],
+      "counts": [],
+      "requests": [
+        {
+          "at": 391,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "err": "",
+      "out": "{\"duration_api_ms\":10,\"stop_reason\":\"end_turn\",\"session_id\":\"<uuid>\",\"total_cost_usd\":0.000423,\"usage\":{\"input_tokens\":101,\"cache_creat",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 408
+    },
+    "old": {
+      "log": [
+        {
+          "at": 5604,
+          "stream": true,
+          "turns": 1,
+          "last": "context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"FIRST347\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+        }
+      ],
+      "counts": [],
+      "requests": [
+        {
+          "at": 566,
+          "url": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "at": 5604,
+          "url": "/v1/messages",
+          "method": "POST"
+        }
+      ],
+      "ack": true,
+      "err": "",
+      "out": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":5127,\"duration_api_ms\":15,\"num_turns\":1,\"result\":\"ACK347\",\"stop_reason\":\"end_turn\",\"session_id\":\"",
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5620
+    }
+  }
+}

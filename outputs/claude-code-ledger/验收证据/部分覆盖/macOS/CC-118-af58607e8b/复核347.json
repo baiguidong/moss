@@ -1,0 +1,49 @@
+{
+  "batch": 347,
+  "row": 575,
+  "item": "CC-118-af58607e8b",
+  "group": "会话恢复与历史",
+  "origin": [
+    {
+      "version": "2.1.118",
+      "line": 10236,
+      "text": "Fixed `/fork` writing the full parent conversation to disk per fork — now writes a pointer and hydrates on read"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "部分覆盖",
+  "summary": "官方 /fork 启动等待输入的后台会话，Moss 将命令转到当前会话的 /branch。两者在磁盘都能找到父提示。",
+  "detail": "检查项目日志，Moss 新副本含 forkedFrom，官方文件大小及结构不同。只对比 OLD347 与指针字段，不据出现父提示推断整段重复写入。缺同入口的多次分支和恢复读放大对照。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "branch-up-pre",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_ee3af0f95a743e6fc2fb1ec077ae3836a882abdce9be5de4bd54fc82c7b42e1e",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "pre": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

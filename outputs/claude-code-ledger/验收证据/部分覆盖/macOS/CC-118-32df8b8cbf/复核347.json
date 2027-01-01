@@ -1,0 +1,49 @@
+{
+  "batch": 347,
+  "row": 582,
+  "item": "CC-118-32df8b8cbf",
+  "group": "代理与工作树",
+  "origin": [
+    {
+      "version": "2.1.118",
+      "line": 10243,
+      "text": "Fixed subagents resumed via `SendMessage` not restoring the explicit `cwd` they were spawned with"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "部分覆盖",
+  "summary": "用真实 ID 发送后续消息，Moss 可从已完成子任务恢复，官方成功排队。未命中显式 cwd。",
+  "detail": "测试项目另建 sub，但注入 cwd 后两端 pwd 都仍为项目根。没有据此判断工作目录的恢复。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "followCwd-up-matched",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-workers.json",
+      "evidence_id": "ev_bb5e087b306444a9efdacb8e2f4150f52217bbc7b64e5b0b9e43b1ad1ed83ee2",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "matched": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

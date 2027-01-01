@@ -1,0 +1,49 @@
+{
+  "batch": 347,
+  "row": 8367,
+  "item": "CC-333-94a7e3c32b",
+  "group": "代理与工作树",
+  "origin": [
+    {
+      "version": "2.1.333",
+      "line": 1294,
+      "text": "Fixed subagents in Claude Desktop's Code tab being offered task list and wrap-up tools that the app refuses"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "用桌面入口标志记录子代理的实际工具集。仅为无头 CLI，未连接官方 Desktop Code 标签页。",
+  "detail": "子请求可见工具逐项记录于 tools。需由真实宿主下发其工具限制后再比对，不能将环境标志视作桌面验收。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "desk-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-workers.json",
+      "evidence_id": "ev_acdb280e9acb5e25cd7533efa64543c917c958a5edac0bcdcbe00e8139f159bd",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

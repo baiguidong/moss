@@ -1,0 +1,850 @@
+{
+  "statsFresh-up-pre": {
+    "scenario": "statsFresh",
+    "suite": "stats",
+    "tags": "up,pre",
+    "head": "7d50f3e0e",
+    "evidence_id": "ev_abde32a85992c4e071623505080e29be6c95db071e0929db38d6587edd3ad7c2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "seed": 0,
+      "api": [
+        {
+          "child": false,
+          "model": "claude-sonnet-4-6",
+          "usage": {
+            "input_tokens": 1100,
+            "output_tokens": 400,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          }
+        },
+        {
+          "child": true,
+          "model": "claude-haiku-5-5",
+          "usage": {
+            "input_tokens": 3100,
+            "output_tokens": 900,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          }
+        },
+        {
+          "child": false,
+          "model": "claude-sonnet-4-6",
+          "usage": {
+            "input_tokens": 1100,
+            "output_tokens": 400,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          }
+        }
+      ],
+      "logs": [
+        {
+          "sub": false,
+          "counts": [
+            [
+              "claude-sonnet-4-6",
+              1100,
+              400
+            ],
+            [
+              "claude-sonnet-4-6",
+              1100,
+              400
+            ]
+          ],
+          "len": 29
+        },
+        {
+          "sub": true,
+          "counts": [
+            [
+              "claude-haiku-5-5",
+              3100,
+              900
+            ]
+          ],
+          "len": 14
+        }
+      ],
+      "hist": "2026-11-07",
+      "stats": {
+        "v": 5,
+        "date": "2026-12-31",
+        "total": 1,
+        "count": 15,
+        "first": "2026-12-30T02:40:29.388Z",
+        "byDay": [
+          {
+            "date": "2026-12-30",
+            "tokensByModel": {
+              "claude-sonnet-4-6": 3000,
+              "claude-haiku-5-5": 4000
+            }
+          }
+        ],
+        "models": [
+          "claude-sonnet-4-6",
+          "claude-haiku-5-5"
+        ]
+      },
+      "screens": {
+        "first": "▎ before executing, runs the ones it assesses as lower-risk, and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n-\n Settings Status Config Usage Stats \n Overview Models\n \n Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec\n ····················································\n Mon ····················································\n ····················································\n Wed ···················································█\n ····················································\n Fri ····················································\n ···················································\n Less ░ ▒ ▓ █ More\n All time · Last 7 days · Last 30 days\n Favorite model: Haiku 5.5 Total tokens: 7.0k\n Sessions: 1 Longest session: 0s\n Active days: 1/1 Longest streak: 1 day\n Most active day: Dec 30 Current streak: 0 days\n Input 5.3k · Output 1.7k · Cache read 0 · Cache write 0\n ↓ to navigate · ←/→ to switch · esc to close",
+        "next": "▎ before executing, runs the ones it assesses as lower-risk, and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n-\n Settings Status Config Usage Stats\n Version: 2.1.346\n Session name: /rename to add a name\n Session ID: <uuid>\n Session kind: interactive\n Peer address: uds:<fixture>\n cwd: <fixture>/project\n Auth token: none\n API key: ANTHROPIC_API_KEY\n Anthropic base URL: http://127.0.0.1:<port>\n \n Model: Default (claude-opus-5-5)\n Setting sources: User settings\n Managed settings (remote): not fetched — not available with a custom ANTHROPIC_BASE_URL\n Organization policy: not fetched with a custom ANTHROPIC_BASE_URL\n Auto mode server: Enabled\n Features: some aren't available while CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC is set, such as /advisor,\n /artifact-diagramming, /design, /design-login, /design-sync, /import, /skill-doctor:\n https://code.claude.com/docs/en/env-vars\n ←/→ to switch · esc to close"
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-haiku-5-5",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 4767
+    },
+    "pre": {
+      "seed": 0,
+      "api": [
+        {
+          "child": false,
+          "model": "claude-sonnet-4-6",
+          "usage": {
+            "input_tokens": 1100,
+            "output_tokens": 400,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          }
+        },
+        {
+          "child": true,
+          "model": "claude-haiku-4-5-20251001",
+          "usage": {
+            "input_tokens": 3100,
+            "output_tokens": 900,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          }
+        },
+        {
+          "child": false,
+          "model": "claude-sonnet-4-6",
+          "usage": {
+            "input_tokens": 1100,
+            "output_tokens": 400,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          }
+        }
+      ],
+      "logs": [
+        {
+          "sub": false,
+          "counts": [
+            [
+              "claude-sonnet-4-6",
+              1100,
+              400
+            ],
+            [
+              "claude-sonnet-4-6",
+              1100,
+              400
+            ]
+          ],
+          "len": 9
+        },
+        {
+          "sub": true,
+          "counts": [
+            [
+              "claude-haiku-4-5-20251001",
+              3100,
+              900
+            ]
+          ],
+          "len": 2
+        }
+      ],
+      "hist": "2026-11-07",
+      "stats": {
+        "v": 3,
+        "date": "2026-12-31",
+        "total": 1,
+        "count": 5,
+        "first": "2026-12-30T02:40:34.451Z",
+        "byDay": [
+          {
+            "date": "2026-12-30",
+            "tokensByModel": {
+              "claude-sonnet-4-6": 3000,
+              "claude-haiku-4-5-20251001": 4000
+            }
+          }
+        ],
+        "models": [
+          "claude-sonnet-4-6",
+          "claude-haiku-4-5-20251001"
+        ]
+      },
+      "screens": {
+        "first": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n-\n Overview Models\n Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec\n ····················································\n Mon ····················································\n ····················································\n Wed ····················································\n ···················································█\n Fri ····················································\n ···················································\n Less ░ ▒ ▓ █ More\n All time · Last 7 days · Last 30 days\n Favorite model: Haiku 4.5 Total tokens: 7.0k Sessions: 1 Longest session: 0s \n Active days: 1/1 Longest streak: 1 day \n Most active day: Dec 30 Current streak: 0 days Esc to cancel · r to cycle dates · ctrl+s to copy",
+        "next": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project -\n Overview Models All time · Last 7 days · Last 30 days ● Haiku 4.5 (57.1%) ● Sonnet 4.6 (42.9%) \n In: 3.1k · Out: 900 In: 2.2k · Out: 800 Esc to cancel · r to cycle dates · ctrl+s to copy"
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-haiku-4-5-20251001",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5426
+    }
+  },
+  "statsNoChild-up-pre": {
+    "scenario": "statsNoChild",
+    "suite": "stats",
+    "tags": "up,pre",
+    "head": "7d50f3e0e",
+    "evidence_id": "ev_f65576124fe445fdaa0c347e3725ad3e9afaabf90034e4024b21fc43bd5c58ed",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "seed": 0,
+      "api": [
+        {
+          "child": false,
+          "model": "claude-sonnet-4-6",
+          "usage": {
+            "input_tokens": 1100,
+            "output_tokens": 400,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          }
+        }
+      ],
+      "logs": [
+        {
+          "sub": false,
+          "counts": [
+            [
+              "claude-sonnet-4-6",
+              1100,
+              400
+            ]
+          ],
+          "len": 23
+        }
+      ],
+      "hist": "2026-11-07",
+      "stats": {
+        "v": 5,
+        "date": "2026-12-31",
+        "total": 6,
+        "count": 49,
+        "first": "2026-11-07",
+        "byDay": [
+          {
+            "date": "2026-12-30",
+            "tokensByModel": {
+              "claude-sonnet-4-6": 1500
+            }
+          }
+        ],
+        "models": [
+          "claude-legacy",
+          "claude-sonnet-4-6"
+        ]
+      },
+      "screens": {
+        "first": "t assesses as lower-risk, and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n-\n Settings Status Config Usage Stats \n Overview Models\n \n Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec\n ····················································\n Mon ····················································\n ····················································\n Wed ···················································▒\n ····················································\n Fri ····················································\n ···········································█·······\n Less ░ ▒ ▓ █ More\n All time · Last 7 days · Last 30 days\n Favorite model: claude-lega… Total tokens: 36.1k\n Sessions: 6 Longest session: 0s\n Active days: 2/54 Longest streak: 1 day\n Most active day: Nov 7 Current streak: 0 days\n Input 35.7k · Output 407 · Cache read 0 · Cache write 0\n Your input and output are about as many tokens as The Old Man and the Sea\n ↓ to navigate · ←/→ to switch · esc to close",
+        "next": "▎ before executing, runs the ones it assesses as lower-risk, and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n-\n Settings Status Config Usage Stats\n Version: 2.1.346\n Session name: /rename to add a name\n Session ID: <uuid>\n Session kind: interactive\n Peer address: uds:<fixture>\n cwd: <fixture>/project\n Auth token: none\n API key: ANTHROPIC_API_KEY\n Anthropic base URL: http://127.0.0.1:<port>\n \n Model: Default (claude-opus-5-5)\n Setting sources: User settings\n Managed settings (remote): not fetched — not available with a custom ANTHROPIC_BASE_URL\n Organization policy: not fetched with a custom ANTHROPIC_BASE_URL\n Auto mode server: Enabled\n Features: some aren't available while CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC is set, such as /advisor,\n /artifact-diagramming, /design, /design-login, /design-sync, /import, /skill-doctor:\n https://code.claude.com/docs/en/env-vars\n ←/→ to switch · esc to close"
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 4744
+    },
+    "pre": {
+      "seed": 0,
+      "api": [
+        {
+          "child": false,
+          "model": "claude-sonnet-4-6",
+          "usage": {
+            "input_tokens": 1100,
+            "output_tokens": 400,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          }
+        }
+      ],
+      "logs": [
+        {
+          "sub": false,
+          "counts": [
+            [
+              "claude-sonnet-4-6",
+              1100,
+              400
+            ]
+          ],
+          "len": 7
+        }
+      ],
+      "hist": "2026-11-07",
+      "stats": {
+        "v": 3,
+        "date": "2026-12-31",
+        "total": 6,
+        "count": 40,
+        "first": "2026-11-07",
+        "byDay": [
+          {
+            "date": "2026-11-07",
+            "tokensByModel": {
+              "claude-legacy": 34567
+            }
+          },
+          {
+            "date": "2026-12-30",
+            "tokensByModel": {
+              "claude-sonnet-4-6": 1500
+            }
+          }
+        ],
+        "models": [
+          "claude-legacy",
+          "claude-sonnet-4-6"
+        ]
+      },
+      "screens": {
+        "first": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n-\n Overview Models\n Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec\n ············································█·······\n Mon ····················································\n ····················································\n Wed ····················································\n ···················································▒\n Fri ····················································\n ···················································\n Less ░ ▒ ▓ █ More\n All time · Last 7 days · Last 30 days\n Favorite model: claude-lega… Total tokens: 36.1k\n Sessions: 6 Longest session: 0s \n Active days: 2/54 Longest streak: 1 day \n Most active day: Nov 7 Current streak: 0 days You've used the same number of tokens as The Little Prince Esc to cancel · r to cycle dates · ctrl+s to copy",
+        "next": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project -\n Overview Models Tokens per Day \n 35k ┼-╮ \n 30k ┤ │ \n 26k ┤ │ \n 22k ┤ │ \n 17k ┤ │\n 13k ┤ │\n 9k ┤ │\n 4k ┤ │ \n 0 ┼-\n Nov 7 Nov 7 Dec 30 Dec 30\n ● claude-legacy · ● Sonnet 4.6\n \n All time · Last 7 days · Last 30 days ● claude-legacy (95.8%) ● Sonnet 4.6 (4.2%) \n In: 34.6k · Out: 7 In: 1.1k · Out: 400 Esc to cancel · r to cycle dates · ctrl+s to copy"
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5464
+    }
+  },
+  "statsV1-up-pre": {
+    "scenario": "statsV1",
+    "suite": "stats",
+    "tags": "up,pre",
+    "head": "7d50f3e0e",
+    "evidence_id": "ev_05a5f1c98537125ceca0de8d61f4680c8c6c5e8b3320f58b13a1fded0bf6cd7d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "seed": 0,
+      "api": [
+        {
+          "child": false,
+          "model": "claude-sonnet-4-6",
+          "usage": {
+            "input_tokens": 1100,
+            "output_tokens": 400,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          }
+        },
+        {
+          "child": true,
+          "model": "claude-haiku-5-5",
+          "usage": {
+            "input_tokens": 3100,
+            "output_tokens": 900,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          }
+        },
+        {
+          "child": false,
+          "model": "claude-sonnet-4-6",
+          "usage": {
+            "input_tokens": 1100,
+            "output_tokens": 400,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          }
+        }
+      ],
+      "logs": [
+        {
+          "sub": false,
+          "counts": [
+            [
+              "claude-sonnet-4-6",
+              1100,
+              400
+            ],
+            [
+              "claude-sonnet-4-6",
+              1100,
+              400
+            ]
+          ],
+          "len": 29
+        },
+        {
+          "sub": true,
+          "counts": [
+            [
+              "claude-haiku-5-5",
+              3100,
+              900
+            ]
+          ],
+          "len": 14
+        }
+      ],
+      "hist": "2026-11-07",
+      "stats": {
+        "v": 5,
+        "date": "2026-12-31",
+        "total": 6,
+        "count": 52,
+        "first": "2026-11-07",
+        "byDay": [
+          {
+            "date": "2026-12-30",
+            "tokensByModel": {
+              "claude-sonnet-4-6": 3000,
+              "claude-haiku-5-5": 4000
+            }
+          }
+        ],
+        "models": [
+          "claude-legacy",
+          "claude-sonnet-4-6",
+          "claude-haiku-5-5"
+        ]
+      },
+      "screens": {
+        "first": "nes it assesses as lower-risk, and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n-\n Settings Status Config Usage Stats \n Overview Models\n \n Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec\n ····················································\n Mon ····················································\n ····················································\n Wed ···················································▒\n ····················································\n Fri ····················································\n ···········································█·······\n Less ░ ▒ ▓ █ More\n All time · Last 7 days · Last 30 days\n Favorite model: claude-lega… Total tokens: 41.6k\n Sessions: 6 Longest session: 0s\n Active days: 2/54 Longest streak: 1 day\n Most active day: Nov 7 Current streak: 0 days\n Input 39.9k · Output 1.7k · Cache read 0 · Cache write 0\n Your input and output are about as many tokens as The Little Prince\n ↓ to navigate · ←/→ to switch · esc to close",
+        "next": "▎ before executing, runs the ones it assesses as lower-risk, and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n-\n Settings Status Config Usage Stats\n Version: 2.1.346\n Session name: /rename to add a name\n Session ID: <uuid>\n Session kind: interactive\n Peer address: uds:<fixture>\n cwd: <fixture>/project\n Auth token: none\n API key: ANTHROPIC_API_KEY\n Anthropic base URL: http://127.0.0.1:<port>\n \n Model: Default (claude-opus-5-5)\n Setting sources: User settings\n Managed settings (remote): not fetched — not available with a custom ANTHROPIC_BASE_URL\n Organization policy: not fetched with a custom ANTHROPIC_BASE_URL\n Auto mode server: Enabled\n Features: some aren't available while CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC is set, such as /advisor,\n /artifact-diagramming, /design, /design-login, /design-sync, /import, /skill-doctor:\n https://code.claude.com/docs/en/env-vars\n ←/→ to switch · esc to close"
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-haiku-5-5",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 4750
+    },
+    "pre": {
+      "seed": 0,
+      "api": [
+        {
+          "child": false,
+          "model": "claude-sonnet-4-6",
+          "usage": {
+            "input_tokens": 1100,
+            "output_tokens": 400,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          }
+        },
+        {
+          "child": true,
+          "model": "claude-haiku-4-5-20251001",
+          "usage": {
+            "input_tokens": 3100,
+            "output_tokens": 900,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          }
+        },
+        {
+          "child": false,
+          "model": "claude-sonnet-4-6",
+          "usage": {
+            "input_tokens": 1100,
+            "output_tokens": 400,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          }
+        }
+      ],
+      "logs": [
+        {
+          "sub": false,
+          "counts": [
+            [
+              "claude-sonnet-4-6",
+              1100,
+              400
+            ],
+            [
+              "claude-sonnet-4-6",
+              1100,
+              400
+            ]
+          ],
+          "len": 9
+        },
+        {
+          "sub": true,
+          "counts": [
+            [
+              "claude-haiku-4-5-20251001",
+              3100,
+              900
+            ]
+          ],
+          "len": 2
+        }
+      ],
+      "hist": "2026-11-07",
+      "stats": {
+        "v": 3,
+        "date": "2026-12-31",
+        "total": 6,
+        "count": 42,
+        "first": "2026-11-07",
+        "byDay": [
+          {
+            "date": "2026-11-07",
+            "tokensByModel": {
+              "claude-legacy": 34567
+            }
+          },
+          {
+            "date": "2026-12-30",
+            "tokensByModel": {
+              "claude-sonnet-4-6": 3000,
+              "claude-haiku-4-5-20251001": 4000
+            }
+          }
+        ],
+        "models": [
+          "claude-legacy",
+          "claude-sonnet-4-6",
+          "claude-haiku-4-5-20251001"
+        ]
+      },
+      "screens": {
+        "first": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n-\n Overview Models\n Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec\n ············································█·······\n Mon ····················································\n ····················································\n Wed ····················································\n ···················································▒\n Fri ····················································\n ···················································\n Less ░ ▒ ▓ █ More\n All time · Last 7 days · Last 30 days\n Favorite model: claude-lega… Total tokens: 41.6k\n Sessions: 6 Longest session: 0s \n Active days: 2/54 Longest streak: 1 day \n Most active day: Nov 7 Current streak: 0 days You've used the same number of tokens as Animal Farm Esc to cancel · r to cycle dates · ctrl+s to copy",
+        "next": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n \n-\n Overview Models Tokens per Day \n 35k ┼-╮ \n 30k ┤ │ \n 26k ┤ │ \n 22k ┤ │ \n 17k ┤ │ \n 13k ┤ │ \n 9k ┤ │\n 4k ┤ ╭-\n 0 ┼-╯-\n Nov 7 Nov 7 Dec 30 Dec 30\n ● claude-legacy · ● Haiku 4.5 · ● Sonnet 4.6\n \n All time · Last 7 days · Last 30 days\n \n ● claude-legacy (83.2%) ● Sonnet 4.6 (7.2%) \n In: 34.6k · Out: 7 In: 2.2k · Out: 800 \n ● Haiku 4.5 (9.6%) \n In: 3.1k · Out: 900 Esc to cancel · r to cycle dates · ctrl+s to copy"
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-haiku-4-5-20251001",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5465
+    }
+  },
+  "statsV2-up-pre": {
+    "scenario": "statsV2",
+    "suite": "stats",
+    "tags": "up,pre",
+    "head": "7d50f3e0e",
+    "evidence_id": "ev_649ac97440bf3dfcf6b8c977ccbbcff3dabcffa2013e9325da3a88d5ffce3893",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "up": {
+      "seed": 0,
+      "api": [
+        {
+          "child": false,
+          "model": "claude-sonnet-4-6",
+          "usage": {
+            "input_tokens": 1100,
+            "output_tokens": 400,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          }
+        },
+        {
+          "child": true,
+          "model": "claude-haiku-5-5",
+          "usage": {
+            "input_tokens": 3100,
+            "output_tokens": 900,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          }
+        },
+        {
+          "child": false,
+          "model": "claude-sonnet-4-6",
+          "usage": {
+            "input_tokens": 1100,
+            "output_tokens": 400,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          }
+        }
+      ],
+      "logs": [
+        {
+          "sub": false,
+          "counts": [
+            [
+              "claude-sonnet-4-6",
+              1100,
+              400
+            ],
+            [
+              "claude-sonnet-4-6",
+              1100,
+              400
+            ]
+          ],
+          "len": 29
+        },
+        {
+          "sub": true,
+          "counts": [
+            [
+              "claude-haiku-5-5",
+              3100,
+              900
+            ]
+          ],
+          "len": 14
+        }
+      ],
+      "hist": "2026-11-07",
+      "stats": {
+        "v": 5,
+        "date": "2026-12-31",
+        "total": 6,
+        "count": 52,
+        "first": "2026-11-07",
+        "byDay": [
+          {
+            "date": "2026-12-30",
+            "tokensByModel": {
+              "claude-sonnet-4-6": 3000,
+              "claude-haiku-5-5": 4000
+            }
+          }
+        ],
+        "models": [
+          "claude-legacy",
+          "claude-sonnet-4-6",
+          "claude-haiku-5-5"
+        ]
+      },
+      "screens": {
+        "first": " the ones it assesses as lower-risk, and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n-\n Settings Status Config Usage Stats \n Overview Models\n \n Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec\n ····················································\n Mon ····················································\n ····················································\n Wed ···················································▒\n ····················································\n Fri ····················································\n ···········································█·······\n Less ░ ▒ ▓ █ More\n All time · Last 7 days · Last 30 days\n Favorite model: claude-lega… Total tokens: 41.6k\n Sessions: 6 Longest session: 0s\n Active days: 2/54 Longest streak: 1 day\n Most active day: Nov 7 Current streak: 0 days\n Input 39.9k · Output 1.7k · Cache read 0 · Cache write 0\n Your input and output are about as many tokens as Animal Farm\n ↓ to navigate · ←/→ to switch · esc to close",
+        "next": "▎ before executing, runs the ones it assesses as lower-risk, and blocks the rest.\n▎ https://code.claude.com/docs/en/permission-modes\n-\n Settings Status Config Usage Stats\n Version: 2.1.346\n Session name: /rename to add a name\n Session ID: <uuid>\n Session kind: interactive\n Peer address: uds:<fixture>\n cwd: <fixture>/project\n Auth token: none\n API key: ANTHROPIC_API_KEY\n Anthropic base URL: http://127.0.0.1:<port>\n \n Model: Default (claude-opus-5-5)\n Setting sources: User settings\n Managed settings (remote): not fetched — not available with a custom ANTHROPIC_BASE_URL\n Organization policy: not fetched with a custom ANTHROPIC_BASE_URL\n Auto mode server: Enabled\n Features: some aren't available while CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC is set, such as /advisor,\n /artifact-diagramming, /design, /design-login, /design-sync, /import, /skill-doctor:\n https://code.claude.com/docs/en/env-vars\n ←/→ to switch · esc to close"
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-haiku-5-5",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 6275
+    },
+    "pre": {
+      "seed": 0,
+      "api": [
+        {
+          "child": false,
+          "model": "claude-sonnet-4-6",
+          "usage": {
+            "input_tokens": 1100,
+            "output_tokens": 400,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          }
+        },
+        {
+          "child": true,
+          "model": "claude-haiku-4-5-20251001",
+          "usage": {
+            "input_tokens": 3100,
+            "output_tokens": 900,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          }
+        },
+        {
+          "child": false,
+          "model": "claude-sonnet-4-6",
+          "usage": {
+            "input_tokens": 1100,
+            "output_tokens": 400,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          }
+        }
+      ],
+      "logs": [
+        {
+          "sub": false,
+          "counts": [
+            [
+              "claude-sonnet-4-6",
+              1100,
+              400
+            ],
+            [
+              "claude-sonnet-4-6",
+              1100,
+              400
+            ]
+          ],
+          "len": 9
+        },
+        {
+          "sub": true,
+          "counts": [
+            [
+              "claude-haiku-4-5-20251001",
+              3100,
+              900
+            ]
+          ],
+          "len": 2
+        }
+      ],
+      "hist": "2026-11-07",
+      "stats": {
+        "v": 3,
+        "date": "2026-12-31",
+        "total": 6,
+        "count": 42,
+        "first": "2026-11-07",
+        "byDay": [
+          {
+            "date": "2026-11-07",
+            "tokensByModel": {
+              "claude-legacy": 34567
+            }
+          },
+          {
+            "date": "2026-12-30",
+            "tokensByModel": {
+              "claude-sonnet-4-6": 3000,
+              "claude-haiku-4-5-20251001": 4000
+            }
+          }
+        ],
+        "models": [
+          "claude-legacy",
+          "claude-sonnet-4-6",
+          "claude-haiku-4-5-20251001"
+        ]
+      },
+      "screens": {
+        "first": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n-\n Overview Models\n Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec\n ············································█·······\n Mon ····················································\n ····················································\n Wed ····················································\n ···················································▒\n Fri ····················································\n ···················································\n Less ░ ▒ ▓ █ More\n All time · Last 7 days · Last 30 days\n Favorite model: claude-lega… Total tokens: 41.6k\n Sessions: 6 Longest session: 0s \n Active days: 2/54 Longest streak: 1 day \n Most active day: Nov 7 Current streak: 0 days You've used the same number of tokens as A Christmas Carol Esc to cancel · r to cycle dates · ctrl+s to copy",
+        "next": "▛▖ ▗▜ Moss v0.1.78\n▌▜▄▛▐ Sonnet 4.6\n▌ ▀ ▐ <fixture>/project\n \n-\n Overview Models Tokens per Day \n 35k ┼-╮ \n 30k ┤ │ \n 26k ┤ │ \n 22k ┤ │ \n 17k ┤ │ \n 13k ┤ │ \n 9k ┤ │\n 4k ┤ ╭-\n 0 ┼-╯-\n Nov 7 Nov 7 Dec 30 Dec 30\n ● claude-legacy · ● Haiku 4.5 · ● Sonnet 4.6\n \n All time · Last 7 days · Last 30 days\n \n ● claude-legacy (83.2%) ● Sonnet 4.6 (7.2%) \n In: 34.6k · Out: 7 In: 2.2k · Out: 800 \n ● Haiku 4.5 (9.6%) \n In: 3.1k · Out: 900 Esc to cancel · r to cycle dates · ctrl+s to copy"
+      },
+      "exits": [
+        {
+          "code": 0,
+          "signal": null,
+          "expired": false
+        },
+        {
+          "code": 129,
+          "signal": 0,
+          "closed": true
+        }
+      ],
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-haiku-4-5-20251001",
+        "claude-sonnet-4-6"
+      ],
+      "ms": 5437
+    }
+  }
+}

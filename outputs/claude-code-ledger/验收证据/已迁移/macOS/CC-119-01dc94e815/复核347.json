@@ -1,0 +1,355 @@
+{
+  "batch": 347,
+  "row": 605,
+  "item": "CC-119-01dc94e815",
+  "group": "图片输入与会话恢复",
+  "origin": [
+    {
+      "version": "2.1.119",
+      "line": 10178,
+      "text": "Fixed Rewind overlay showing \"(no prompt)\" for messages with image attachments"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "已迁移",
+  "summary": "修复回退列表中图片消息显示 (no prompt)。文字和图片前后顺序、双图编号及纯文字对照通过。",
+  "detail": "从终端粘贴临时 PNG，收到回复后键入 /rewind。旧版只看末块，图文和纯图都没有标题。新版优先保留带编号的原始输入，缺文字时用已有图片编号。只改变列表显示，不改消息或恢复操作。",
+  "prior": [],
+  "commits": [
+    "92cdac2b0"
+  ],
+  "regression": [
+    {
+      "hash": "92cdac2b0",
+      "subject": "fix: preserve image labels and original text in rewind choices",
+      "files": [
+        "src/components/MessageSelector.tsx",
+        "src/components/rewindPrompt.test.ts",
+        "src/components/rewindPrompt.ts"
+      ],
+      "tests": [
+        {
+          "file": "src/components/rewindPrompt.test.ts",
+          "status": 0,
+          "signal": null,
+          "pass": 1,
+          "fail": 0,
+          "skip": 0,
+          "expect": 7
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "key": "onlyImage-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_d97e02b550fe65c90d4a43aa0ee2ea2069bd86f3aa398888d8ef5d9625505489",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "imagePrompt-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_8be6361856c8754d30aabb68c838452346a5469fbd9e972d7ea60608e2046d6b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "imageFirst-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_01497e744b12e595300d5c2a3247e6de0e98d49f3b80e7b51c2ec2995025f4ed",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "twoImages-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_3f1040a56387ea2dd07cfbe8b7cd5ab190de307a424220131a7134eb83b67d6b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "plainPrompt-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_30339f44b664d21e4cc595cc643f48c018e5d66c4d001430bd3d76be09438f27",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "onlyImage-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_b5a12e114d2a78d3611274d1ef4d322663b8e49e31b4e7d12cc08cdcd562e48e",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "imagePrompt-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_b7a5bcfb6de26262b8cdbb0b16e2229c5cc2eb9033f1e3f604de50b3d2a788bb",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "imageFirst-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_e3a2f52c9e0df125dac8c98205e3d2284daa345647e6acfba2dedff1f23feff0",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "twoImages-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_a53e6fdf2bd95a2677c7d3f8faeca6db9a179d86b87f1c91ca15d9b7af179692",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "plainPrompt-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-pictures.json",
+      "evidence_id": "ev_2a06ca2e147171528e41e50a6f51a2dcccf2b63cc09f4ede63d5282e6bd889c6",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

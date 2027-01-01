@@ -1,0 +1,59 @@
+{
+  "batch": 347,
+  "row": 7500,
+  "item": "CC-327-427ee31314",
+  "group": "会话恢复与历史",
+  "origin": [
+    {
+      "version": "2.1.327",
+      "line": 2278,
+      "text": "Fixed slow turns in resumed sessions for organizations with tens of thousands of connector tool permissions"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "10,001 条按连接器命名的本地允许规则下两端都能续接，保留首轮输入。",
+  "detail": "没有使用组织下发的连接器权限，不能将本地规则性能视作同等负载。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "manyRules-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sessions.json",
+      "evidence_id": "ev_bad3dcd45eb3b9659507bc58a2c005a8f7d1eb8a27170cd0610b83ccfb30184f",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

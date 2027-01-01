@@ -1,0 +1,101 @@
+{
+  "batch": 347,
+  "row": 8814,
+  "item": "CC-335-14eeba51f2",
+  "group": "会话恢复与历史",
+  "origin": [
+    {
+      "version": "2.1.335",
+      "line": 870,
+      "text": "Fixed `/exit` in a new session leaving an empty conversation for `--continue` to open"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "已迁移",
+  "summary": "空会话交互 /exit 正常退出，随后 -p --continue 两端均回到先前有效对话。",
+  "detail": "两端 /exit 子进程均自然退出 0。即使保留元数据，模型请求仍含 FIRST347 与 NEXT347。确认既有 8c8ee68a 的用户可见行为，未新增修复。",
+  "prior": [
+    "8c8ee68a"
+  ],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "bye-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sessions.json",
+      "evidence_id": "ev_357c6376b9412f8018f67ad05a4fc2fc42cafadc2590dcfcc3b9babca2c6188b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 0,
+            "signal": 0,
+            "closed": false
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ],
+        "old": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 0,
+            "signal": 0,
+            "closed": false
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "bye-new",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-sessions.json",
+      "evidence_id": "ev_88d05b275b3721fe551f1cb7cfa5132fe329d01fdafa910db804848a33db7632",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "new": [
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          },
+          {
+            "code": 0,
+            "signal": 0,
+            "closed": false
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

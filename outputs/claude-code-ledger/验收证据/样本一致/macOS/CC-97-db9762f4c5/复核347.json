@@ -1,0 +1,74 @@
+{
+  "batch": 347,
+  "row": 223,
+  "item": "CC-97-db9762f4c5",
+  "group": "工具输出与终端显示",
+  "origin": [
+    {
+      "version": "2.1.97",
+      "line": 10639,
+      "text": "Fixed a crash in `NO_FLICKER` mode when hovering over MCP tool results"
+    },
+    {
+      "version": "2.1.98",
+      "line": 10579,
+      "text": "Fixed a crash in fullscreen mode when hovering over MCP tool results"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "样本一致",
+  "summary": "全屏打开可见 MCP 结果后，在结果上方和正文多点移动鼠标，两端均可继续发送。",
+  "detail": "两处官方原文共用同一条记录。检测到鼠标跟踪开启，按值所在行定位后以 SGR 注入 63 个移动事件，悬停后正文仍在，退出记录页收到 NEXT-ACK347。修复前缺正文，使用 B8618 的修复版进行本项对照。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "wide-up-display",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_0b432a815c95f58b7383352d86066418bfb3977926acb233e0d10d84bab67b83",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "display": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "wide-render",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-forms.json",
+      "evidence_id": "ev_e423f697e05238b668e8649e828c989194e1849b1027d596f7750ebe0b71bcfe",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "render": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

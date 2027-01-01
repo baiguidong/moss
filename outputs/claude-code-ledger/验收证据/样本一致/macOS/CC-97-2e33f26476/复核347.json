@@ -1,0 +1,42 @@
+{
+  "batch": 347,
+  "row": 208,
+  "item": "CC-97-2e33f26476",
+  "group": "长连接与内存",
+  "origin": [
+    {
+      "version": "2.1.97",
+      "line": 10624,
+      "text": "Fixed MCP HTTP/SSE connections accumulating ~50 MB/hr of unreleased buffers when servers reconnect"
+    }
+  ],
+  "previousStatus": "已核对待复现",
+  "status": "样本一致",
+  "summary": "一小时重连采样共 3260 和 3257 次 GET，两端各有两轮成功结果。未观察到每小时 RSS 净增约 50 MB。",
+  "detail": "HTTP MCP 的事件流每次送出 1 秒重试指令后断开，官方 RSS 从 181584 到 63904 KiB，Moss 从 282816 到 62816 KiB。只测到进程常驻内存，不能据此排除未释放缓冲区或独立 SSE 传输的问题。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "throughput-up-3600",
+      "method": "CLI 进程采样",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/专项实测.json"
+    },
+    {
+      "key": "throughput-moss-3600",
+      "method": "CLI 进程采样",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/专项实测.json"
+    },
+    {
+      "key": "throughput-up-60",
+      "method": "CLI 进程采样",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/专项实测.json"
+    },
+    {
+      "key": "throughput-moss-60",
+      "method": "CLI 进程采样",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/专项实测.json"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "batch": 347,
+  "row": 9459,
+  "item": "CC-345-91ef4038f7",
+  "group": "会话恢复与历史",
+  "origin": [
+    {
+      "version": "2.1.345",
+      "line": 132,
+      "text": "Fixed macOS asking for access to your folders for no clear reason when you start Claude Code in your home folder"
+    }
+  ],
+  "previousStatus": "部分覆盖",
+  "status": "部分覆盖",
+  "summary": "以全新临时 HOME 为工作目录，双方都能启动、发送并收到回复。真实用户文件夹的 macOS 授权提示未验证。",
+  "detail": "仅改变隔离进程 HOME 和 cwd，没有访问个人资料或重置 TCC。临时目录无系统提示，不能证明受保护文件夹不触发授权。",
+  "prior": [],
+  "commits": [],
+  "regression": [],
+  "references": [
+    {
+      "key": "home-up-old",
+      "method": "REA",
+      "file": "../../../批次/历史/第三百四十七批验收/分组回放/REA-interact.json",
+      "evidence_id": "ev_0858ec1fd023442dcb4835463b239d209d6de4c6d193ed8f72b3a643354fea6f",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "children": {
+        "up": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ],
+        "old": [
+          {
+            "code": 129,
+            "signal": 0,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}
