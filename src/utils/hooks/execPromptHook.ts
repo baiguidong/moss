@@ -15,6 +15,20 @@ import type { PromptHook } from '../settings/types.js'
 import { asSystemPrompt } from '../systemPromptType.js'
 import { addArgumentsToPrompt, hookResponseSchema } from './hookHelpers.js'
 
+function stopConditionLabel(prompt: string, messages?: Message[]): string {
+  if (prompt.length <= 500 || !messages) return prompt
+  const previous = `Stop hook feedback:\n[${prompt}]:`
+  if (!messages.some(message =>
+    message.type === 'user' && message.isMeta &&
+    typeof message.message.content === 'string' &&
+    message.message.content.startsWith(previous),
+  )) return prompt
+
+  // Avoid leaving the leading half of a surrogate pair at the boundary.
+  const end = /[\uD800-\uDBFF]/.test(prompt[499]!) ? 499 : 500
+  return `${prompt.slice(0, end)}… [+${prompt.length - end} chars]`
+}
+
 /**
  * Execute a prompt-based hook using an LLM
  */
@@ -198,7 +212,9 @@ Your response must be a JSON object matching one of the following schemas:
           hook,
           outcome: 'blocking',
           blockingError: {
-            blockingError: `Prompt hook condition was not met: ${reason}`,
+            blockingError: isStop
+              ? `[${stopConditionLabel(hook.prompt, messages)}]: ${reason}`
+              : `Prompt hook condition was not met: ${reason}`,
             command: hook.prompt,
           },
           ...(!isStop && { preventContinuation: true, stopReason: reason }),

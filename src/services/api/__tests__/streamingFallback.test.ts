@@ -301,6 +301,32 @@ test('prompt hooks preserve reasoning and still honor negative decisions', async
   expect(result.preventContinuation).toBeFalsy()
 })
 
+test('only a matching earlier stop feedback shortens a long condition', async () => {
+  const { execPromptHook } = await import('../../../utils/hooks/execPromptHook.js')
+  captureHelperRequests('{"ok":false,"reason":"incomplete"}')
+  const evaluate = async (prompt: string, messages: ReturnType<typeof createUserMessage>[]) =>
+    (await execPromptHook(
+      { type: 'prompt', prompt, model: 'fixture-model' },
+      'Review', 'Stop', '{"marker":"private event"}', new AbortController().signal, {
+        options: { tools: [] },
+        getAppState: () => ({ toolPermissionContext: getEmptyToolPermissionContext() }),
+        setResponseLength: () => {},
+      } as unknown as Parameters<typeof execPromptHook>[5], messages,
+    )).blockingError?.blockingError
+  const prompt = 'a'.repeat(499) + '\u{1F600}' + 'b'.repeat(50)
+  const first = await evaluate(prompt, [])
+  expect(first).toBe(`[${prompt}]: incomplete`)
+  const content = `Stop hook feedback:\n${first}`
+  const history = [createUserMessage({ content, isMeta: true })]
+  const repeat = await evaluate(prompt, history)
+  expect(repeat).not.toContain('bbbb')
+  expect(repeat).toContain('incomplete')
+  expect(repeat).not.toMatch(/[\uD800-\uDFFF]/u)
+  expect(await evaluate(prompt, [createUserMessage({ content })])).toBe(first)
+  expect(await evaluate(prompt + 'X', history)).toContain(prompt + 'X')
+  expect(await evaluate(prompt, [])).toBe(first)
+})
+
 test.each(['Stop', 'SubagentStop'] as const)('reports %s evaluation API errors before parsing JSON', async event => {
   const { execPromptHook } = await import('../../../utils/hooks/execPromptHook.js')
   const requests = captureHelperRequests('', Response.json({
