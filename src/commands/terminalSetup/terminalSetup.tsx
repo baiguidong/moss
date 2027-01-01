@@ -18,7 +18,7 @@ import { execFileNoThrow } from '../../utils/execFileNoThrow.js';
 import { addItemToJSONCArray, safeParseJSONC } from '../../utils/json.js';
 import { logError } from '../../utils/log.js';
 import { getPlatform } from '../../utils/platform.js';
-import { jsonParse, jsonStringify } from '../../utils/slowOperations.js';
+import { parse, type ParseError } from 'jsonc-parser/lib/esm/main.js';
 const EOL = '\n';
 
 // Terminals that natively support CSI u / Kitty keyboard protocol
@@ -454,9 +454,8 @@ chars = "\\u001B\\r"`;
     throw new Error('Failed to install Alacritty Shift+Enter key binding');
   }
 }
-async function installBindingsForZed(theme: ThemeName): Promise<string> {
+export async function installBindingsForZed(theme: ThemeName, zedDir = join(homedir(), '.config', 'zed')): Promise<string> {
   // Zed uses JSON keybindings similar to VSCode
-  const zedDir = join(homedir(), '.config', 'zed');
   const keymapPath = join(zedDir, 'keymap.json');
   try {
     // Ensure zed directory exists (idempotent with recursive)
@@ -473,11 +472,15 @@ async function installBindingsForZed(theme: ThemeName): Promise<string> {
       });
       fileExists = true;
     } catch (e: unknown) {
-      if (!isFsInaccessible(e)) throw e;
+      if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
+    }
+    const errors: ParseError[] = [];
+    const keymap: unknown = parse(keymapContent.replace(/^\uFEFF/, ''), errors, { allowTrailingComma: true });
+    if (errors.length || !Array.isArray(keymap)) {
+      return color('warning', theme)('Could not parse the Zed keymap. The file was left unchanged.') + EOL;
     }
     if (fileExists) {
-      // Check if keybinding already exists
-      if (keymapContent.includes('shift-enter')) {
+      if (keymap.some(entry => Object.hasOwn(entry?.bindings ?? {}, 'shift-enter'))) {
         return `${color('warning', theme)('Found existing Zed Shift+Enter key binding. Remove it to continue.')}${EOL}${chalk.dim(`See ${formatPathLink(keymapPath)}`)}${EOL}`;
       }
 
@@ -491,31 +494,16 @@ async function installBindingsForZed(theme: ThemeName): Promise<string> {
       }
     }
 
-    // Parse and modify the keymap
-    let keymap: Array<{
-      context?: string;
-      bindings: Record<string, string | string[]>;
-    }>;
-    try {
-      keymap = jsonParse(keymapContent);
-      if (!Array.isArray(keymap)) {
-        keymap = [];
-      }
-    } catch {
-      keymap = [];
-    }
-
-    // Add the new keybinding for terminal context
-    keymap.push({
+    const updated = addItemToJSONCArray(keymapContent, {
       context: 'Terminal',
       bindings: {
         'shift-enter': ['terminal::SendText', '\u001b\r']
       }
     });
 
-    // Write the updated keymap
-    await writeFile(keymapPath, jsonStringify(keymap, null, 2) + '\n', {
-      encoding: 'utf-8'
+    // Write through any existing symlink instead of replacing the link.
+    await writeFile(keymapPath, updated, {
+      encoding: 'utf-8', flag: fileExists ? 'w' : 'wx'
     });
     return `${color('success', theme)('Installed Zed Shift+Enter key binding')}${EOL}${chalk.dim(`See ${formatPathLink(keymapPath)}`)}${EOL}`;
   } catch (error) {
