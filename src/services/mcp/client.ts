@@ -104,6 +104,7 @@ import { WebSocketTransport } from '../../utils/mcpWebSocketTransport.js'
 import { memoizeWithLRU } from '../../utils/memoize.js'
 import { getWebSocketTLSOptions } from '../../utils/mtls.js'
 import {
+  getModelFetchOptions,
   getProxyFetchOptions,
   getWebSocketProxyAgent,
   getWebSocketProxyUrl,
@@ -144,7 +145,8 @@ import { sleep } from '../../utils/sleep.js'
 import { getSessionIdContext, getSessionRuntimeContext } from '../../utils/sessionIdContext.js'
 import {
   McpToolTimeoutError,
-  toolTimeoutMs,
+  configuredToolTimeoutMs,
+  getMcpToolTimeoutPolicy,
   nextMcpTimeout,
   waitForMcpElicitation,
 } from './mcpTimeout.js'
@@ -234,12 +236,6 @@ export function isMcpSessionExpiredError(error: Error): boolean {
   )
 }
 
-/**
- * Default timeout for MCP tool calls (effectively infinite - ~27.8 hours).
- */
-const DEFAULT_MCP_TOOL_TIMEOUT_MS = 100_000_000
-const DEFAULT_MCP_TOOL_FIRST_BYTE_TIMEOUT_MS = 30_000
-const DEFAULT_MCP_TOOL_IDLE_TIMEOUT_MS = 30_000
 const DEFAULT_MCP_ELICITATION_TIMEOUT_MS = 120_000
 
 /**
@@ -258,34 +254,9 @@ export function truncateMcpDescription(text: string): string {
 }
 const MAX_MCP_ANNOTATED_RESULT_CHARS = 500_000
 
-/**
- * Gets the timeout for MCP tool calls in milliseconds.
- * Uses MCP_TOOL_TIMEOUT environment variable if set, otherwise defaults to ~27.8 hours.
- */
-function getMcpToolTimeoutMs(): number {
-  return (
-    parseInt(process.env.MCP_TOOL_TIMEOUT || '', 10) ||
-    DEFAULT_MCP_TOOL_TIMEOUT_MS
-  )
-}
-
 function getPositiveTimeout(name: string, fallback: number): number {
   const parsed = Number.parseInt(process.env[name] ?? '', 10)
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback
-}
-
-function getMcpToolTimeoutPolicy(serverTimeout?: number) {
-  return {
-    firstByteTimeoutMs: getPositiveTimeout(
-      'MCP_TOOL_FIRST_BYTE_TIMEOUT',
-      DEFAULT_MCP_TOOL_FIRST_BYTE_TIMEOUT_MS,
-    ),
-    idleProgressTimeoutMs: getPositiveTimeout(
-      'MCP_TOOL_IDLE_TIMEOUT',
-      DEFAULT_MCP_TOOL_IDLE_TIMEOUT_MS,
-    ),
-    maxTotalTimeoutMs: toolTimeoutMs(serverTimeout, getMcpToolTimeoutMs()),
-  }
 }
 
 function getMcpElicitationTimeoutMs(): number {
@@ -459,7 +430,8 @@ const MCP_STREAMABLE_HTTP_ACCEPT = 'application/json, text/event-stream'
  * Wraps a fetch function to apply a fresh timeout signal to each request.
  * This avoids the bug where a single AbortSignal.timeout() created at connection
  * time becomes stale after 60 seconds, causing all subsequent requests to fail
- * immediately with "The operation timed out." Uses a 60-second timeout.
+ * immediately with "The operation timed out." Tool calls can explicitly
+ * extend the 60-second transport deadline.
  *
  * Also ensures the Accept header required by the MCP Streamable HTTP spec is
  * present on POSTs. The MCP SDK sets this inside StreamableHTTPClientTransport.send(),
@@ -474,7 +446,7 @@ const MCP_STREAMABLE_HTTP_ACCEPT = 'application/json, text/event-stream'
  *
  * @param baseFetch - The fetch function to wrap
  */
-export function wrapFetchWithTimeout(baseFetch: FetchLike): FetchLike {
+export function wrapFetchWithTimeout(baseFetch: FetchLike, serverTimeout?: number): FetchLike {
   let getUnavailable = false
   return async (url: string | URL, init?: RequestInit) => {
     const method = (init?.method ?? 'GET').toUpperCase()
@@ -503,11 +475,26 @@ export function wrapFetchWithTimeout(baseFetch: FetchLike): FetchLike {
     // completion. AbortSignal.timeout's internal timer is only released when the
     // signal is GC'd, which in Bun is lazy — ~2.4KB of native memory per request
     // lingers for the full 60s even when the request completes in milliseconds.
+    let requestTimeout = MCP_REQUEST_TIMEOUT_MS
+    const toolTimeout = configuredToolTimeoutMs(serverTimeout)
+    if (
+      toolTimeout !== undefined && toolTimeout > requestTimeout &&
+      method === 'POST' && typeof init?.body === 'string'
+    ) {
+      try {
+        if (JSON.parse(init.body)?.method === 'tools/call') {
+          // Progress can arrive on a separate channel before the POST completes.
+          requestTimeout = toolTimeout
+        }
+      } catch {
+        // Non-JSON requests retain the transport deadline.
+      }
+    }
     const controller = new AbortController()
     const timer = setTimeout(
       c =>
         c.abort(new DOMException('The operation timed out.', 'TimeoutError')),
-      MCP_REQUEST_TIMEOUT_MS,
+      requestTimeout,
       controller,
     )
     timer.unref?.()
@@ -527,6 +514,8 @@ export function wrapFetchWithTimeout(baseFetch: FetchLike): FetchLike {
     try {
       const response = limitMcpResponse(await baseFetch(url, {
         ...init,
+        ...(requestTimeout > MCP_REQUEST_TIMEOUT_MS
+          ? getModelFetchOptions(requestTimeout, requestTimeout) : {}),
         headers,
         signal: controller.signal,
       }))
@@ -759,6 +748,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
           // SDK's handler calls auth() → tokens().
           fetch: wrapFetchWithTimeout(
             wrapFetchWithStepUpDetection(createFetchWithInit(fetchRemote), authProvider),
+            serverRef.timeout,
           ),
           requestInit: {
             headers: {
@@ -954,6 +944,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
           // SDK's handler calls auth() → tokens().
           fetch: wrapFetchWithTimeout(
             wrapFetchWithStepUpDetection(createFetchWithInit(fetchRemote), authProvider),
+            serverRef.timeout,
           ),
           requestInit: {
             ...proxyOptions,

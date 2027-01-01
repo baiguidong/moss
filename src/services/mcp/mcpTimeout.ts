@@ -11,6 +11,34 @@ export type McpTimeoutPolicy = {
   maxTotalTimeoutMs: number
 }
 
+function positive(value: string | undefined): number | undefined {
+  const ms = Number(value)
+  return Number.isSafeInteger(ms) && ms > 0 ? Math.min(ms, 2147483647) : undefined
+}
+
+export function configuredToolTimeoutMs(
+  serverTimeout?: number,
+  env: Record<string, string | undefined> = process.env,
+): number | undefined {
+  const configured = positive(env.MCP_TOOL_TIMEOUT)
+  if (serverTimeout !== undefined && Number.isFinite(serverTimeout) && serverTimeout >= 1000) {
+    return toolTimeoutMs(serverTimeout, 1000)
+  }
+  return configured === undefined ? undefined : toolTimeoutMs(undefined, configured)
+}
+
+export function getMcpToolTimeoutPolicy(
+  serverTimeout?: number,
+  env: Record<string, string | undefined> = process.env,
+): McpTimeoutPolicy {
+  const configured = configuredToolTimeoutMs(serverTimeout, env)
+  return {
+    firstByteTimeoutMs: positive(env.MCP_TOOL_FIRST_BYTE_TIMEOUT) ?? configured ?? 30_000,
+    idleProgressTimeoutMs: positive(env.MCP_TOOL_IDLE_TIMEOUT) ?? configured ?? 30_000,
+    maxTotalTimeoutMs: configured ?? 100_000_000,
+  }
+}
+
 export type McpTimeoutState = {
   startedAt: number
   firstByteAt?: number
@@ -24,17 +52,11 @@ export function nextMcpTimeout(
 ): { at: number; reason: McpTimeoutReason } {
   const totalAt = state.startedAt + policy.maxTotalTimeoutMs
   if (now >= totalAt) return { at: totalAt, reason: 'total' }
-  if (state.firstByteAt === undefined) {
-    return {
-      at: Math.min(state.startedAt + policy.firstByteTimeoutMs, totalAt),
-      reason: 'first_byte',
-    }
-  }
-  const lastProgressAt = state.lastProgressAt ?? state.firstByteAt
-  return {
-    at: Math.min(lastProgressAt + policy.idleProgressTimeoutMs, totalAt),
-    reason: now >= totalAt ? 'total' : 'idle_progress',
-  }
+  const at = state.firstByteAt === undefined
+    ? state.startedAt + policy.firstByteTimeoutMs
+    : (state.lastProgressAt ?? state.firstByteAt) + policy.idleProgressTimeoutMs
+  if (totalAt <= at) return { at: totalAt, reason: 'total' }
+  return { at, reason: state.firstByteAt === undefined ? 'first_byte' : 'idle_progress' }
 }
 
 export class McpToolTimeoutError extends Error {
