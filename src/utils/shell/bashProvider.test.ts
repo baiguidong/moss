@@ -47,6 +47,12 @@ test('Bash uses the system temp directory outside the sandbox only when unset', 
   }
 })
 
+test('sandbox temp directory matches the permission-resolved temp root', async () => {
+  const { getSandboxTempDir } = await import('../Shell.js')
+  const { getClaudeTempDir } = await import('../permissions/filesystem.js')
+  expect(getSandboxTempDir()).toBe(getClaudeTempDir().replace(/[\\/]+$/, ''))
+})
+
 test.skipIf(!bash)('a fast background command retains output during delayed descriptor close', async () => {
   const { exec } = await import('../Shell.js')
   const open = files.open

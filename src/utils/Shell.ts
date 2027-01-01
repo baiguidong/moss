@@ -31,7 +31,7 @@ export type { ExecResult } from './ShellCommand.js'
 
 import { accessSync } from 'fs'
 import { onCwdChangedForHooks } from './hooks/fileChangedWatcher.js'
-import { getClaudeTempDirName } from './permissions/filesystem.js'
+import { getClaudeTempDir, getClaudeTempDirName } from './permissions/filesystem.js'
 import { getPlatform } from './platform.js'
 import { SandboxManager } from './sandbox/sandbox-adapter.js'
 import { invalidateSessionEnvCache } from './sessionEnvironment.js'
@@ -54,6 +54,14 @@ const recoveredShellDirs = new Map<string, string>()
 
 function shellDirectoryKey(): string {
   return getSessionId() + '\0' + getSessionOriginalCwd()
+}
+
+/** Resolve the writable temp directory used by sandboxed shell commands. */
+export function getSandboxTempDir(): string {
+  return getClaudeTempDir().replace(/[\\/]+$/, '') || posixJoin(
+    process.env.CLAUDE_CODE_TMPDIR || '/tmp',
+    getClaudeTempDirName(),
+  )
 }
 
 export function getShellResetCwd(): string {
@@ -250,10 +258,11 @@ export async function exec(
     .padStart(4, '0')
 
   // Sandbox temp directory - use per-user directory name to prevent multi-user permission conflicts
-  const sandboxTmpDir = posixJoin(
-    process.env.CLAUDE_CODE_TMPDIR || '/tmp',
-    getClaudeTempDirName(),
-  )
+  // Use the same symlink-resolved temp root that sandbox permissions expose.
+  // On macOS `/tmp` resolves to `/private/tmp`, and passing the unresolved
+  // path to the sandbox made fresh boots expose a TMPDIR that did not exist
+  // inside the sandbox (`mktemp: No such file or directory`).
+  const sandboxTmpDir = getSandboxTempDir()
 
   const { commandString: builtCommand, cwdFilePath } =
     await provider.buildExecCommand(command, {
