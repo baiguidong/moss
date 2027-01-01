@@ -4564,11 +4564,12 @@ export function isLoggableMessage(m: Message): boolean {
     ) {
       return true
     }
-    if (
-      m.attachment.type === 'hook_additional_context' &&
-      isEnvTruthy(process.env.CLAUDE_CODE_SAVE_HOOK_ADDITIONAL_CONTEXT)
-    ) {
-      return true
+    if (attachment.type === 'hook_additional_context') {
+      const saveContext = process.env.CLAUDE_CODE_SAVE_HOOK_ADDITIONAL_CONTEXT
+      if (attachment.hookEvent === 'PreToolUse' || attachment.hookEvent === 'PostToolUse') {
+        return attachment.content.length > 0 && !isEnvDefinedFalsy(saveContext)
+      }
+      return isEnvTruthy(saveContext)
     }
     return false
   }
@@ -4622,7 +4623,10 @@ function transformMessagesForExternalTranscript(
       const { path, type, content } = m.attachment.content
       return [{ ...m, attachment: { ...m.attachment, content: { path, type, content } } }]
     }
-    if (m.type === 'attachment' && m.attachment.type === 'hook_success') {
+    if (
+      m.type === 'attachment' &&
+      (m.attachment.type === 'hook_success' || m.attachment.type === 'hook_additional_context')
+    ) {
       // Keep the prompt context without the command or raw process streams.
       const { type, hookEvent, hookName, toolUseID, content } = m.attachment
       return [{ ...m, attachment: { type, hookEvent, hookName, toolUseID, content } }]

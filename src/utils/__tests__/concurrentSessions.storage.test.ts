@@ -133,6 +133,32 @@ it('deduplicates unchanged startup context only within the current history', asy
   expect(messages.at(-1)).toBe(compacted)
 })
 
+it('saves only visible tool hook context unless saving was disabled', async () => {
+  const { createAttachmentMessage } = await import('../attachments.js')
+  const original = process.env.CLAUDE_CODE_SAVE_HOOK_ADDITIONAL_CONTEXT
+  try {
+    for (const hookEvent of ['PreToolUse', 'PostToolUse'] as const) {
+      delete process.env.CLAUDE_CODE_SAVE_HOOK_ADDITIONAL_CONTEXT
+      const visible = {
+        type: 'hook_additional_context' as const, hookEvent, hookName: hookEvent + ':Read',
+        toolUseID: randomUUID(), content: ['model context'],
+      }
+      const input = { ...visible, command: 'private command', stdout: 'raw', stderr: 'diagnostic' }
+      const context = createAttachmentMessage(input)
+      const empty = createAttachmentMessage({ ...visible, content: [] })
+      expect(cleanMessagesForLogging([context, empty])).toEqual([{ ...context, attachment: visible }])
+      expect(context.attachment).toHaveProperty('stderr', 'diagnostic')
+      process.env.CLAUDE_CODE_SAVE_HOOK_ADDITIONAL_CONTEXT = '1'
+      expect(cleanMessagesForLogging([context])).toEqual([{ ...context, attachment: visible }])
+      process.env.CLAUDE_CODE_SAVE_HOOK_ADDITIONAL_CONTEXT = '0'
+      expect(cleanMessagesForLogging([context])).toEqual([])
+    }
+  } finally {
+    if (original === undefined) delete process.env.CLAUDE_CODE_SAVE_HOOK_ADDITIONAL_CONTEXT
+    else process.env.CLAUDE_CODE_SAVE_HOOK_ADDITIONAL_CONTEXT = original
+  }
+})
+
 it('respects explicit opt-out for prompt hook context', async () => {
   const { createAttachmentMessage } = await import('../attachments.js')
   const context = createAttachmentMessage({
