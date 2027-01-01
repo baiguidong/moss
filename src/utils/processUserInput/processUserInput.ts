@@ -3,10 +3,11 @@ import type {
   ContentBlockParam,
   ImageBlockParam,
 } from '@anthropic-ai/sdk/resources/messages.mjs'
-import { randomUUID } from 'crypto'
+import { randomUUID, type UUID } from 'crypto'
 import type { QuerySource } from 'src/constants/querySource.js'
 import { logEvent } from 'src/services/analytics/index.js'
 import { getContentText } from 'src/utils/messages.js'
+import { getSessionId } from '../../bootstrap/state.js'
 import {
   builtInCommandNames,
   findCommand,
@@ -53,6 +54,7 @@ import {
   createUserMessage,
 } from '../messages.js'
 import { persistLargeHookOutput } from '../toolResultStorage.js'
+import { saveCustomTitle } from '../sessionStorage.js'
 import { queryCheckpoint } from '../queryProfiler.js'
 import { parseSlashCommand } from '../slashCommandParsing.js'
 import { processTextPrompt } from './processTextPrompt.js'
@@ -223,6 +225,17 @@ export async function processUserInput({
       )
       result.shouldQuery = false
       return result
+    }
+
+    if (hookResult.sessionTitle) {
+      const sessionTitle = hookResult.sessionTitle.trim()
+      if (sessionTitle) {
+        try {
+          await saveCustomTitle(getSessionId() as UUID, sessionTitle, undefined, 'user')
+        } catch {
+          // A hook-provided title should never prevent the prompt from running.
+        }
+      }
     }
 
     // Collect additional contexts

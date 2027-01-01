@@ -26,13 +26,21 @@ type SupportsHyperlinksOptions = {
 export function supportsHyperlinks(
   options?: SupportsHyperlinksOptions,
 ): boolean {
+  const env = options?.env ?? process.env
+
+  // settings.json env is applied after this module may have been imported.
+  // Read FORCE_HYPERLINK at call time so that late settings updates still
+  // override terminal capability detection, matching supports-hyperlinks.
+  const forceHyperlink = env['FORCE_HYPERLINK']
+  if (forceHyperlink) {
+    return !(forceHyperlink.length > 0 && Number.parseInt(forceHyperlink, 10) === 0)
+  }
+
   const stdoutSupported =
     options?.stdoutSupported ?? supportsHyperlinksLib.stdout
   if (stdoutSupported) {
     return true
   }
-
-  const env = options?.env ?? process.env
 
   // Check for additional terminals not detected by supports-hyperlinks
   const termProgram = env['TERM_PROGRAM']

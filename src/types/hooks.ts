@@ -80,6 +80,7 @@ export const syncHookResponseSchema = lazySchema(() =>
         z.object({
           hookEventName: z.literal('UserPromptSubmit'),
           additionalContext: z.string().optional(),
+          sessionTitle: z.string().optional(),
         }),
         z.object({
           hookEventName: z.literal('SessionStart'),
@@ -272,6 +273,7 @@ export type HookResult = {
   permissionBehavior?: 'ask' | 'deny' | 'allow' | 'defer' | 'passthrough'
   hookPermissionDecisionReason?: string
   additionalContext?: string
+  sessionTitle?: string
   initialUserMessage?: string
   updatedInput?: Record<string, unknown>
   updatedToolOutput?: unknown
@@ -287,6 +289,7 @@ export type AggregatedHookResult = {
   hookPermissionDecisionReason?: string
   permissionBehavior?: PermissionResult['behavior'] | 'defer'
   additionalContexts?: string[]
+  sessionTitle?: string
   initialUserMessage?: string
   updatedInput?: Record<string, unknown>
   updatedToolOutput?: unknown

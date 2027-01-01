@@ -188,6 +188,35 @@ test('agent hooks run for tool and prompt events without a transcript', async ()
   expect(agent).toHaveBeenCalledTimes(3)
 })
 
+test('UserPromptSubmit hooks expose a sessionTitle result', async () => {
+  using snapshot = spyOn(config, 'getHooksConfigFromSnapshot').mockReturnValue({
+    UserPromptSubmit: [{
+      hooks: [{
+        type: 'command',
+        shell: 'bash',
+        command: `echo '${JSON.stringify({
+          hookSpecificOutput: {
+            hookEventName: 'UserPromptSubmit',
+            sessionTitle: '  Hook title  ',
+          },
+        })}'`,
+      }],
+    }],
+  })
+  using enabled = spyOn(config, 'shouldDisableAllHooksIncludingManaged').mockReturnValue(false)
+  using headless = spyOn(state, 'getIsNonInteractiveSession').mockReturnValue(true)
+  const context = {
+    getAppState: () => ({ sessionHooks: new Map() }),
+    options: {},
+    abortController: new AbortController(),
+  } as unknown as ToolUseContext
+  const results = []
+  for await (const result of executeUserPromptSubmitHooks('check', 'default', context)) {
+    results.push(result)
+  }
+  expect(results.flatMap(result => result.sessionTitle ?? [])).toEqual(['  Hook title  '])
+})
+
 test('verifiers skip prompt hooks but still honor command hooks', async () => {
   const hook = { type: 'prompt' as const, prompt: 'check the read' }
   const guard = { type: 'command' as const, shell: 'bash' as const, command: 'echo guard >&2; exit 2' }

@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { getSessionEffortConfiguration } from './effort.js'
+import { getDisplayedEffortLevel, getSessionEffortConfiguration } from './effort.js'
 
 test('max is available for unrecognized and future model IDs without changing legacy mappings', () => {
   const saved = { ...process.env }
@@ -25,5 +25,16 @@ test('max is available for unrecognized and future model IDs without changing le
       if (saved[key] === undefined) delete process.env[key]
       else process.env[key] = saved[key]
     }
+  }
+})
+
+test('defaults to high effort when no explicit level is configured', () => {
+  const saved = process.env.CLAUDE_CODE_EFFORT_LEVEL
+  try {
+    delete process.env.CLAUDE_CODE_EFFORT_LEVEL
+    expect(getDisplayedEffortLevel('claude-sonnet-4-6', undefined)).toBe('high')
+  } finally {
+    if (saved === undefined) delete process.env.CLAUDE_CODE_EFFORT_LEVEL
+    else process.env.CLAUDE_CODE_EFFORT_LEVEL = saved
   }
 })

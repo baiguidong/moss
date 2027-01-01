@@ -402,6 +402,7 @@ export interface HookResult {
   permissionBehavior?: 'ask' | 'deny' | 'allow' | 'defer' | 'passthrough'
   hookPermissionDecisionReason?: string
   additionalContext?: string
+  sessionTitle?: string
   initialUserMessage?: string
   updatedInput?: Record<string, unknown>
   updatedToolOutput?: unknown
@@ -423,6 +424,7 @@ export type AggregatedHookResult = {
   hookSource?: string
   permissionBehavior?: PermissionDecision['behavior'] | 'passthrough'
   additionalContexts?: string[]
+  sessionTitle?: string
   initialUserMessage?: string
   updatedInput?: Record<string, unknown>
   updatedToolOutput?: unknown
@@ -705,6 +707,7 @@ function processHookJSONOutput({
         break
       case 'UserPromptSubmit':
         result.additionalContext = json.hookSpecificOutput.additionalContext
+        result.sessionTitle = json.hookSpecificOutput.sessionTitle
         break
       case 'SessionStart':
         result.additionalContext = json.hookSpecificOutput.additionalContext
@@ -2898,6 +2901,15 @@ async function* executeHooks({
       )
       yield {
         additionalContexts: [additionalContext],
+      }
+    }
+
+    if (result.sessionTitle) {
+      logForDebugging(
+        `Hook ${hookEvent} (${getHookDisplayText(result.hook)}) provided sessionTitle (${result.sessionTitle.length} chars)`,
+      )
+      yield {
+        sessionTitle: result.sessionTitle,
       }
     }
 
