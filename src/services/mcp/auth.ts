@@ -413,26 +413,18 @@ export function getServerKey(
   return `${serverName}|${hash}`
 }
 
-/**
- * True when we have probed this server before (OAuth discovery state is
- * stored) but hold no credentials to try. A connection attempt in this
- * state is guaranteed to 401 — the only way out is the user running
- * /mcp to authenticate.
- */
-export function hasMcpDiscoveryButNoToken(
+/** A challenge cached before new credentials arrived must not block a retry. */
+export function canRetryMcpAuthentication(
   serverName: string,
   serverConfig: McpSSEServerConfig | McpHTTPServerConfig,
 ): boolean {
-  // XAA servers can silently re-auth via cached id_token even without an
-  // access/refresh token — tokens() fires the xaaRefresh path. Skipping the
-  // connection here would make that auto-auth branch unreachable after
-  // invalidateCredentials('tokens') clears the stored tokens.
-  if (isXaaEnabled() && serverConfig.oauth?.xaa) {
-    return false
+  if (serverConfig.headersHelper || Object.keys(serverConfig.headers ?? {}).length ||
+      (isXaaEnabled() && serverConfig.oauth?.xaa)) {
+    return true
   }
   const serverKey = getServerKey(serverName, serverConfig)
   const entry = getSecureStorage().read()?.mcpOAuth?.[serverKey]
-  return entry !== undefined && !entry.accessToken && !entry.refreshToken
+  return Boolean(entry?.accessToken || entry?.refreshToken)
 }
 
 /**

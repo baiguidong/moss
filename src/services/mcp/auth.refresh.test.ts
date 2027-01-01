@@ -1,6 +1,60 @@
 import { expect, spyOn, test } from 'bun:test'
 import * as secureStorage from '../../utils/secureStorage/index.js'
-import { getServerKey, McpAuthProvider } from './auth.js'
+import { canRetryMcpAuthentication, getServerKey, McpAuthProvider } from './auth.js'
+
+test('cached challenges do not mask new credentials, dynamic headers or other servers', async () => {
+  const config = { type: 'http' as const, url: 'https://fixture.invalid/mcp' }
+  const key = getServerKey('one', config)
+  const entries: Record<string, unknown> = { [key]: null }
+  using storage = spyOn(secureStorage, 'getSecureStorage').mockReturnValue({
+    read: () => ({ mcpOAuth: entries }),
+    readAsync: async () => ({ mcpOAuth: entries }),
+  } as unknown as ReturnType<typeof secureStorage.getSecureStorage>)
+  expect(canRetryMcpAuthentication('one', config)).toBe(false)
+  expect(await new McpAuthProvider('one', config).tokens()).toBeUndefined()
+  expect(getServerKey('one', { ...config, url: 'https://other.invalid/' })).not.toBe(key)
+  expect(canRetryMcpAuthentication('one', { ...config, headersHelper: 'fixture' })).toBe(true)
+  expect(canRetryMcpAuthentication('one', { ...config, type: 'sse', headers: { 'X-Api-Key': 'test' } })).toBe(true)
+  entries[key] = { refreshToken: 'fixture' }
+  expect(canRetryMcpAuthentication('one', config)).toBe(true)
+  entries[key] = { accessToken: 'fixture' }
+  expect(canRetryMcpAuthentication('one', config)).toBe(true)
+})
+
+test('MCP refresh after restart prefers configured metadata and recovers after transient refusal', async () => {
+  const lockfile = await import('../../utils/lockfile.js')
+  using lock = spyOn(lockfile, 'lock').mockResolvedValue(async () => {})
+  let value = {}
+  using storage = spyOn(secureStorage, 'getSecureStorage').mockReturnValue({
+    read: () => value, readAsync: async () => value,
+    update: (data: object) => { value = data; return { success: true } },
+  } as ReturnType<typeof secureStorage.getSecureStorage>)
+  const config = {
+    type: 'http' as const, url: 'https://example.invalid/mcp',
+    oauth: { clientId: 'fixture', authServerMetadataUrl: 'https://id.invalid/metadata' },
+  }
+  const provider = new McpAuthProvider('retry', config)
+  await provider.saveDiscoveryState({ authorizationServerUrl: 'https://old.invalid' })
+  await provider.saveTokens({ access_token: 'stale', refresh_token: 'fixture', token_type: 'Bearer', expires_in: 0 })
+  const calls: string[] = []
+  using request = spyOn(globalThis, 'fetch').mockImplementation(async input => {
+    calls.push(String(input))
+    if (String(input) === config.oauth.authServerMetadataUrl) {
+      return Response.json({
+        issuer: 'https://id.invalid', token_endpoint: 'https://id.invalid/token',
+        authorization_endpoint: 'https://id.invalid/auth', response_types_supported: ['code'],
+      })
+    }
+    if (calls.length === 2) return Response.json({ error: 'temporarily_unavailable' }, { status: 503 })
+    return Response.json({ access_token: 'new', token_type: 'Bearer', expires_in: 3600 })
+  })
+  const next = new McpAuthProvider('retry', config)
+  const [a, b] = await Promise.all([next.tokens(), next.tokens()])
+  expect(a?.access_token).toBe('new')
+  expect(b?.refresh_token).toBe('fixture')
+  expect((await new McpAuthProvider('retry', config).tokens())?.access_token).toBe('new')
+  expect(calls).toEqual([config.oauth.authServerMetadataUrl, 'https://id.invalid/token', 'https://id.invalid/token'])
+})
 
 test('MCP refresh waits for half a short lifetime and keeps the five-minute cap', async () => {
   let store = {}
@@ -170,12 +224,12 @@ test('interactive MCP re-authentication leaves the working grant available until
   const config = { type: 'http' as const, url: 'https://example.invalid' }
   const current = new McpAuthProvider('active', config)
   const login = new McpAuthProvider('active', config, 'http://127.0.0.1/callback', true)
-  await current.saveClientInformation({ client_id: 'existing' })
+  await current.saveClientInformation({ client_id: 'existing', redirect_uris: ['http://127.0.0.1/callback'] })
   await current.saveTokens({ access_token: 'old', token_type: 'Bearer', expires_in: 3600 })
   expect(await login.tokens()).toBeUndefined()
   await login.invalidateCredentials('tokens')
   await login.invalidateCredentials('client')
-  await login.saveClientInformation({ client_id: 'replacement' })
+  await login.saveClientInformation({ client_id: 'replacement', redirect_uris: ['http://127.0.0.1/callback'] })
   expect((await current.clientInformation())?.client_id).toBe('existing')
   expect((await login.clientInformation())?.client_id).toBe('replacement')
   expect((await current.tokens())?.access_token).toBe('old')

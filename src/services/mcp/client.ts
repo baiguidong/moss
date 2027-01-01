@@ -152,7 +152,8 @@ import {
 } from './mcpTimeout.js'
 import {
   McpAuthProvider,
-  hasMcpDiscoveryButNoToken,
+  canRetryMcpAuthentication,
+  getServerKey,
   mcpToolChallenge,
   wrapFetchWithStepUpDetection,
 } from './auth.js'
@@ -288,7 +289,11 @@ let authCachePromise: Promise<McpAuthCacheData> | null = null
 function getMcpAuthCache(): Promise<McpAuthCacheData> {
   if (!authCachePromise) {
     authCachePromise = readFile(getMcpAuthCachePath(), 'utf-8')
-      .then(data => jsonParse(data) as McpAuthCacheData)
+      .then(data => {
+        const cache = jsonParse(data)
+        return cache && typeof cache === 'object' && !Array.isArray(cache)
+          ? cache as McpAuthCacheData : {}
+      })
       .catch(() => ({}))
   }
   return authCachePromise
@@ -325,11 +330,24 @@ function setMcpAuthCacheEntry(serverId: string): void {
     })
 }
 
-export function clearMcpAuthCache(): void {
-  authCachePromise = null
-  void unlink(getMcpAuthCachePath()).catch(() => {
-    // Cache file may not exist
-  })
+export function clearMcpAuthCache(name?: string): Promise<void> {
+  writeChain = writeChain.then(async () => {
+    const file = getMcpAuthCachePath()
+    if (name === undefined) {
+      authCachePromise = null
+      await unlink(file)
+      return
+    }
+    const cache = await getMcpAuthCache()
+    const keys = Object.keys(cache).filter(key =>
+      key === name || (key.startsWith(name + '|') && key.length === name.length + 17),
+    )
+    if (!keys.length) return
+    for (const key of keys) delete cache[key]
+    await writeFile(file, jsonStringify(cache))
+    authCachePromise = null
+  }).catch(() => {})
+  return writeChain
 }
 
 /**
@@ -372,7 +390,9 @@ function handleRemoteAuthFailure(
     name,
     `Authentication required for ${label[transportType]} server`,
   )
-  setMcpAuthCacheEntry(name)
+  if (serverRef.type === 'sse' || serverRef.type === 'http') {
+    setMcpAuthCacheEntry(getServerKey(name, serverRef))
+  }
   return { name, type: 'needs-auth', config: serverRef }
 }
 
@@ -2304,18 +2324,12 @@ export async function getMcpToolsCommandsAndResources(
         return
       }
 
-      // Skip connection for servers that recently returned 401 (15min TTL),
-      // or that we have probed before but hold no token for. The second
-      // check closes the gap the TTL leaves open: without it, every 15min
-      // we re-probe servers that cannot succeed until the user runs /mcp.
-      // Each probe is a network round-trip for connect-401 plus OAuth
-      // discovery, and print mode awaits the whole batch (main.tsx:3503).
+      // Discovery alone says nothing about whether anonymous access works.
+      // Only reuse a recent rejection for these settings without a new grant.
       if (
         (config.type === 'http' || config.type === 'sse') &&
-        // A new explicit credential can resolve an earlier OAuth challenge.
-        !config.headersHelper &&
-        !Object.keys(config.headers ?? {}).some(key => key.toLowerCase() === 'authorization') &&
-        ((await isMcpAuthCached(name)) || hasMcpDiscoveryButNoToken(name, config))
+        (await isMcpAuthCached(getServerKey(name, config))) &&
+        !canRetryMcpAuthentication(name, config)
       ) {
         logMCPDebug(name, `Skipping connection (cached needs-auth)`)
         onConnectionAttempt({
