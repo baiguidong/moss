@@ -44,6 +44,11 @@ function keyFromParsed(parsed: ParsedKey): string {
     if (code >= 0x20 && code !== 0x7f) return seq
   }
 
+  // Modified space is encoded as a named key by Kitty/xterm even though it
+  // remains printable. Keep Shift+Space as the literal character so text
+  // inputs do not receive the word "space".
+  if (name === 'space' && !parsed.ctrl) return ' '
+
   // Special keys (arrows, F-keys, return, tab, escape, etc.): sequence is
   // either an escape sequence (\x1b[B) or a control byte (\r, \t), so use
   // the parsed name. Browsers report e.key === 'ArrowDown'.
