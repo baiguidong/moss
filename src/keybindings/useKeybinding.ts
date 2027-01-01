@@ -47,7 +47,7 @@ export function useKeybinding(
   const handleInput = useCallback(
     (input: string, key: Key, event: InputEvent) => {
       // If no keybinding context available, skip resolution
-      if (!keybindingContext) return
+      if (!keybindingContext || event.keypress.isPasted) return
 
       // Build context list: registered active contexts + this context + Global
       // More specific contexts (registered ones) take precedence over Global
@@ -148,7 +148,7 @@ export function useKeybindings(
   const handleInput = useCallback(
     (input: string, key: Key, event: InputEvent) => {
       // If no keybinding context available, skip resolution
-      if (!keybindingContext) return
+      if (!keybindingContext || event.keypress.isPasted) return
 
       // Build context list: registered active contexts + this context + Global
       // More specific contexts (registered ones) take precedence over Global

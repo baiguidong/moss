@@ -18,6 +18,7 @@ import { count } from '../utils/array.js';
 import { logForDebugging } from '../utils/debug.js';
 import { plural } from '../utils/stringUtils.js';
 import { KeybindingProvider } from './KeybindingContext.js';
+import { chordToString } from './parser.js';
 import { initializeKeybindingWatcher, type KeybindingsLoadResult, loadKeybindingsSyncWithWarnings, subscribeToKeybindingChanges } from './loadUserBindings.js';
 import { resolveKeyWithChordState } from './resolver.js';
 import type { KeybindingContextName, ParsedBinding, ParsedKeystroke } from './types.js';
@@ -27,7 +28,7 @@ import type { KeybindingWarning } from './validate.js';
  * Timeout for chord sequences in milliseconds.
  * If the user doesn't complete the chord within this time, it's cancelled.
  */
-const CHORD_TIMEOUT_MS = 1000;
+const CHORD_TIMEOUT_MS = 3000;
 type Props = {
   children: React.ReactNode;
 };
@@ -134,6 +135,7 @@ export function KeybindingSetup({
 
   // Display warnings via notifications
   useKeybindingWarnings(warnings, isReload);
+  const { addNotification } = useNotifications();
 
   // Chord state management - use ref for immediate access, state for re-renders
   // The ref is used by resolve() to get the current value without waiting for re-render
@@ -173,18 +175,25 @@ export function KeybindingSetup({
     clearChordTimeout();
     if (pending !== null) {
       // Set timeout to cancel chord if not completed
-      chordTimeoutRef.current = setTimeout((pendingChordRef_0, setPendingChordState_0) => {
+      chordTimeoutRef.current = setTimeout(() => {
         logForDebugging('[keybindings] Chord timeout - cancelling');
-        pendingChordRef_0.current = null;
-        setPendingChordState_0(null);
-      }, CHORD_TIMEOUT_MS, pendingChordRef, setPendingChordState);
+        chordTimeoutRef.current = null;
+        pendingChordRef.current = null;
+        setPendingChordState(null);
+        addNotification({
+          key: 'keybinding-chord-timeout',
+          text: `${chordToString(pending)} cancelled · no next key within ${CHORD_TIMEOUT_MS / 1000}s`,
+          priority: 'immediate',
+          timeoutMs: 3000,
+        });
+      }, CHORD_TIMEOUT_MS);
     }
 
     // Update ref immediately for synchronous access in resolve()
     pendingChordRef.current = pending;
     // Update state to trigger re-renders for UI updates
     setPendingChordState(pending);
-  }, [clearChordTimeout]);
+  }, [addNotification, clearChordTimeout]);
   useEffect(() => {
     // Initialize file watcher (idempotent - only runs once)
     void initializeKeybindingWatcher();
@@ -235,6 +244,10 @@ function ChordInterceptor(t0) {
   let t1;
   if ($[0] !== activeContexts || $[1] !== bindings || $[2] !== handlerRegistryRef || $[3] !== pendingChordRef || $[4] !== setPendingChord) {
     t1 = (input, key, event) => {
+      if (event.keypress.isPasted) {
+        if (pendingChordRef.current !== null) setPendingChord(null);
+        return;
+      }
       if ((key.wheelUp || key.wheelDown) && pendingChordRef.current === null) {
         return;
       }
