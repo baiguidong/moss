@@ -1,9 +1,11 @@
 import { c as _c } from "react/compiler-runtime";
 import * as React from 'react';
 import { useMainLoopModel } from '../../hooks/useMainLoopModel.js';
+import { CacheChangeConfirmation } from '../../components/CacheChangeConfirmation.js';
+import { cachedReply, confirmCacheChange, needsEffortWarning } from '../../utils/conversationCache.js';
 import { type AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS, logEvent } from '../../services/analytics/index.js';
 import { useAppState, useSetAppState } from '../../state/AppState.js';
-import type { LocalJSXCommandOnDone } from '../../types/command.js';
+import type { LocalJSXCommandContext, LocalJSXCommandOnDone } from '../../types/command.js';
 import { type EffortValue, getDisplayedEffortLevel, getEffortEnvOverride, getEffortValueDescription, isEffortLevel, toPersistableEffort } from '../../utils/effort.js';
 import { updateSettingsForSource } from '../../utils/settings/settings.js';
 const COMMON_HELP_ARGS = ['help', '-h', '--help'];
@@ -169,7 +171,7 @@ function ApplyEffortAndClose(t0) {
   React.useEffect(t1, t2);
   return null;
 }
-export async function call(onDone: LocalJSXCommandOnDone, _context: unknown, args?: string): Promise<React.ReactNode> {
+export async function call(onDone: LocalJSXCommandOnDone, context: LocalJSXCommandContext, args?: string): Promise<React.ReactNode> {
   args = args?.trim() || '';
   if (COMMON_HELP_ARGS.includes(args)) {
     onDone('Usage: /effort [low|medium|high|max|auto]\n\nEffort levels:\n- low: Quick, straightforward implementation\n- medium: Balanced approach with standard testing\n- high: Comprehensive implementation with extensive testing\n- max: Maximum capability with deepest reasoning (Opus 4.6 only)\n- auto: Use the default effort level for your model');
@@ -177,6 +179,27 @@ export async function call(onDone: LocalJSXCommandOnDone, _context: unknown, arg
   }
   if (!args || args === 'current' || args === 'status') {
     return <ShowCurrentEffort onDone={onDone} />;
+  }
+  const choice = args.toLowerCase();
+  if (getEffortEnvOverride() === undefined && (isEffortLevel(choice) || choice === 'auto' || choice === 'unset')) {
+    const reply = cachedReply(context.messages);
+    if (reply) {
+      const current = context.getAppState().effortValue;
+      const applied = getDisplayedEffortLevel(reply.message.model, current);
+      const next = getDisplayedEffortLevel(reply.message.model, isEffortLevel(choice) ? choice : undefined);
+      if (needsEffortWarning(reply, applied, next)) {
+        return <CacheChangeConfirmation kind="effort level" label={choice}
+          onCancel={() => onDone(`Kept effort level as ${current ?? 'auto'}`)}
+          onConfirm={() => {
+            const { message, effortUpdate } = executeEffort(choice);
+            if (effortUpdate) {
+              confirmCacheChange(reply);
+              context.setAppState(prev => ({ ...prev, effortValue: effortUpdate.value }));
+            }
+            onDone(message);
+          }} />;
+      }
+    }
   }
   const result = executeEffort(args);
   return <ApplyEffortAndClose result={result} onDone={onDone} />;

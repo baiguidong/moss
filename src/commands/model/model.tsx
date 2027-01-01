@@ -3,6 +3,8 @@ import chalk from 'chalk';
 import * as React from 'react';
 import type { CommandResultDisplay } from '../../commands.js';
 import { ModelPicker } from '../../components/ModelPicker.js';
+import { CacheChangeConfirmation } from '../../components/CacheChangeConfirmation.js';
+import { type CachedReply, cachedReply, confirmCacheChange, needsModelWarning } from '../../utils/conversationCache.js';
 import { COMMON_HELP_ARGS, COMMON_INFO_ARGS } from '../../constants/xml.js';
 import { type AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS, logEvent } from '../../services/analytics/index.js';
 import { useAppState, useSetAppState } from '../../state/AppState.js';
@@ -12,13 +14,13 @@ import type { EffortLevel } from '../../utils/effort.js';
 import { isFastModeAvailable, isFastModeEnabled, isFastModeSupportedByModel } from '../../utils/fastMode.js';
 import { MODEL_ALIASES } from '../../utils/model/aliases.js';
 import { checkOpus1mAccess, checkSonnet1mAccess } from '../../utils/model/check1mAccess.js';
-import { getDefaultMainLoopModelSetting, getMarketingNameForModel, isOpus1mMergeEnabled, renderDefaultModelSetting } from '../../utils/model/model.js';
+import { getDefaultMainLoopModel, getDefaultMainLoopModelSetting, getMarketingNameForModel, isOpus1mMergeEnabled, parseUserSpecifiedModel, renderDefaultModelSetting } from '../../utils/model/model.js';
 import { isModelAllowed } from '../../utils/model/modelAllowlist.js';
 import { validateModel } from '../../utils/model/validateModel.js';
 function ModelPickerWrapper(t0) {
-  const $ = _c(17);
+  const $ = _c(18);
   const {
-    onDone
+    onDone, reply
   } = t0;
   const mainLoopModel = useAppState(_temp);
   const mainLoopModelForSession = useAppState(_temp2);
@@ -95,8 +97,9 @@ function ModelPickerWrapper(t0) {
     t3 = $[10];
   }
   let t4;
-  if ($[11] !== handleCancel || $[12] !== handleSelect || $[13] !== mainLoopModel || $[14] !== mainLoopModelForSession || $[15] !== t3) {
-    t4 = <ModelPicker initial={mainLoopModel} sessionModel={mainLoopModelForSession} onSelect={handleSelect} onCancel={handleCancel} isStandaloneCommand={true} showFastModeNotice={t3} />;
+  if ($[11] !== handleCancel || $[12] !== handleSelect || $[13] !== mainLoopModel || $[14] !== mainLoopModelForSession || $[15] !== t3 || $[17] !== reply) {
+    t4 = <ModelPicker cachedReply={reply} initial={mainLoopModel} sessionModel={mainLoopModelForSession} onSelect={handleSelect} onCancel={handleCancel} isStandaloneCommand={true} showFastModeNotice={t3} />;
+    $[17] = reply;
     $[11] = handleCancel;
     $[12] = handleSelect;
     $[13] = mainLoopModel;
@@ -125,9 +128,11 @@ function _temp(s) {
 }
 function SetModelAndClose({
   args,
+  reply,
   onDone
 }: {
   args: string;
+  reply?: CachedReply;
   onDone: (result?: string, options?: {
     display?: CommandResultDisplay;
   }) => void;
@@ -135,6 +140,7 @@ function SetModelAndClose({
   const isFastMode = useAppState(s => s.fastMode);
   const setAppState = useSetAppState();
   const model = args === 'default' ? null : args;
+  const [pending, setPending] = React.useState<(() => void) | null>(null);
   React.useEffect(() => {
     async function handleModelChange(): Promise<void> {
       if (model && !isModelAllowed(model)) {
@@ -190,6 +196,17 @@ function SetModelAndClose({
       }
     }
     function setModel(modelValue: string | null): void {
+      const target = modelValue === null ? getDefaultMainLoopModel() : parseUserSpecifiedModel(modelValue);
+      if (needsModelWarning(reply, target)) {
+        setPending(() => () => {
+          confirmCacheChange(reply);
+          applyModel(modelValue);
+        });
+        return;
+      }
+      applyModel(modelValue);
+    }
+    function applyModel(modelValue: string | null): void {
       setAppState(prev => ({
         ...prev,
         mainLoopModel: modelValue,
@@ -222,7 +239,11 @@ function SetModelAndClose({
       onDone(message);
     }
     void handleModelChange();
-  }, [model, onDone, setAppState]);
+  }, [model, onDone, setAppState, reply]);
+  if (pending) {
+    return <CacheChangeConfirmation kind="model" label={renderModelLabel(model)} onConfirm={pending}
+      onCancel={() => onDone(`Kept model as ${renderModelLabel(reply?.message.model ?? null)}`, {display: 'system'})} />;
+  }
   return null;
 }
 function isKnownAlias(model: string): boolean {
@@ -281,9 +302,9 @@ export const call: LocalJSXCommandCall = async (onDone, _context, args) => {
     logEvent('tengu_model_command_inline', {
       args: args as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS
     });
-    return <SetModelAndClose args={args} onDone={onDone} />;
+    return <SetModelAndClose args={args} reply={cachedReply(_context.messages)} onDone={onDone} />;
   }
-  return <ModelPickerWrapper onDone={onDone} />;
+  return <ModelPickerWrapper onDone={onDone} reply={cachedReply(_context.messages)} />;
 };
 function renderModelLabel(model: string | null): string {
   const rendered = renderDefaultModelSetting(model ?? getDefaultMainLoopModelSetting());

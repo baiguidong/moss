@@ -18,8 +18,11 @@ import { Byline } from './design-system/Byline.js';
 import { KeyboardShortcutHint } from './design-system/KeyboardShortcutHint.js';
 import { Pane } from './design-system/Pane.js';
 import { effortLevelToSymbol } from './EffortIndicator.js';
+import { CacheChangeConfirmation } from './CacheChangeConfirmation.js';
+import { type CachedReply, confirmCacheChange, needsModelWarning } from '../utils/conversationCache.js';
 export type Props = {
   initial: string | null;
+  cachedReply?: CachedReply;
   sessionModel?: ModelSetting;
   onSelect: (model: string | null, effort: EffortLevel | undefined) => void;
   onCancel?: () => void;
@@ -40,6 +43,7 @@ export function ModelPicker(t0) {
   const $ = _c(82);
   const {
     initial,
+    cachedReply,
     sessionModel,
     onSelect,
     onCancel,
@@ -257,7 +261,22 @@ export function ModelPicker(t0) {
   } else {
     t14 = $[40];
   }
-  const handleSelect = t14;
+  const [pending, setPending] = useState<string | null>(null);
+  const handleSelect = useCallback((value: string) => {
+    if (cachedReply && needsModelWarning(cachedReply, resolveOptionModel(value) ?? value)) {
+      setPending(value);
+      return;
+    }
+    t14(value);
+  }, [cachedReply, t14]);
+  if (pending !== null) {
+    return <CacheChangeConfirmation kind="model" label={modelDisplayString(resolveOptionModel(pending) ?? pending)}
+      onCancel={() => setPending(null)}
+      onConfirm={() => {
+        confirmCacheChange(cachedReply);
+        t14(pending);
+      }} />;
+  }
   let t15;
   if ($[41] === Symbol.for("react.memo_cache_sentinel")) {
     t15 = <Text color="remember" bold={true}>Select model</Text>;
