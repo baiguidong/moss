@@ -1607,6 +1607,7 @@ function liveCatalogFor(connection: ConnectedMCPServer, signal?: AbortSignal): L
         ? connection.client.request({ method: 'tools/list', ...(cursor !== undefined ? { params: { cursor } } : {}) }, ListToolsResultSchema, { signal: requestSignal, timeout: 20_000 })
         : Promise.resolve({ tools: [] }),
       committed: (result) => {
+        delete connection.toolListFailed
         fetchToolsForClient.cache.delete(getMcpClientFetchCacheKey(connection))
         recordLiveToolCatalog(connection, result)
       },
@@ -2341,7 +2342,17 @@ export async function getMcpToolsCommandsAndResources(
       const supportsResources = !!client.capabilities?.resources
 
       const [tools, mcpCommands, mcpSkills, resources] = await Promise.all([
-        fetchToolsForClient(client),
+        fetchToolsForClient(client).catch(error => {
+          // A JSON-RPC error listing tools need not take down resources or
+          // prompts. Transport, authentication and cancellation errors still
+          // go through the regular connection failure path.
+          if (!(error instanceof McpError) || error.code > -32002 ||
+              !client.client.transport || !getMcpToolCatalogState(client).stale ||
+              liveCatalogs.get(client.client)?.snapshot) throw error
+          client.toolListFailed = true
+          fetchToolsForClient.cache.delete(getMcpClientFetchCacheKey(client))
+          return []
+        }),
         fetchCommandsForClient(client),
         // Discover skills from skill:// resources
         feature('MCP_SKILLS') && supportsResources && !isReservedMcpSkillServer(client.name)

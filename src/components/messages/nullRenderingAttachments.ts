@@ -31,6 +31,7 @@ const NULL_RENDERING_TYPES = [
   'deferred_tools_delta',
   'mcp_instructions_delta',
   'mcp_dropped_tools_delta',
+  'mcp_tool_list_status',
   'token_usage',
   'max_turns_reached',
   'task_reminder',

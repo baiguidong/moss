@@ -21,6 +21,25 @@ const names = (tools: Tool[]) => tools.map(tool => tool.name)
 const search = (tools: Tool[], query: string, max_results = 1) => ToolSearchTool.call({ query, max_results }, {
   options: { tools }, getAppState: () => ({ mcp: { clients: [] } }),
 } as unknown as ToolUseContext)
+
+test('ToolSearch distinguishes failed discovery from an empty catalog on both search paths', async () => {
+  const clients = [
+    { name: 'empty', type: 'connected' },
+    { name: 'offline', type: 'failed' },
+    { name: 'late', type: 'pending' },
+    { name: 'catalog', type: 'connected', toolListFailed: true },
+  ]
+  const context = { options: { tools: browser }, getAppState: () => ({ mcp: { clients } }) } as unknown as ToolUseContext
+  for (const query of ['select:nonexistent', 'nonexistent']) {
+    const { data } = await ToolSearchTool.call({ query, max_results: 1 }, context)
+    expect(data.failed_mcp_tool_lists).toEqual(['catalog'])
+    expect(data.pending_mcp_servers).toEqual(['late'])
+    const block = ToolSearchTool.mapToolResultToToolResultBlockParam(data, 'probe')
+    expect(block.content).toContain('failed to load')
+    expect(block.content).not.toContain('offline')
+  }
+  expect((await ToolSearchTool.call({ query: 'select:browser_click', max_results: 1 }, context)).data.failed_mcp_tool_lists).toBeUndefined()
+})
 test('search uses only the refreshed permitted pool after a catalog change', async () => {
   const stale = mcpTool('fixture', 'removed')
   const added = mcpTool('fixture', 'added')

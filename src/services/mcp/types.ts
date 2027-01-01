@@ -215,6 +215,8 @@ export type ConnectedMCPServer = {
   }
   instructions?: string
   droppedTools?: string[]
+  /** Initial tools/list failed on a live transport with no usable snapshot. */
+  toolListFailed?: boolean
   config: ScopedMcpServerConfig
   cacheSessionId?: string
   /** Used by the Host to reject late metadata from a connection predating a config/auth reset. */

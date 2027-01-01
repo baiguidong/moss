@@ -39,6 +39,21 @@ afterEach(() => {
 })
 
 describe('generic ToolSearch', () => {
+  test('tool list diagnostics follow the current connection and clear after recovery', async () => {
+    const { createAttachmentMessage, getMcpToolListStatus } = await import('./attachments.js')
+    process.env.ENABLE_TOOL_SEARCH = 'true'
+    const tools = [ToolSearchTool] as never
+    const clients = [{ type: 'connected', name: 'demo', toolListFailed: true }] as never
+    const first = getMcpToolListStatus(clients, tools, [])
+    expect(first).toEqual([{ type: 'mcp_tool_list_status', failed: ['demo'] }])
+    const history = first.map(item => createAttachmentMessage(item))
+    expect(getMcpToolListStatus(clients, tools, history)).toEqual([])
+    expect(getMcpToolListStatus([], tools, history)).toEqual([{ type: 'mcp_tool_list_status', failed: [] }])
+    expect(getMcpToolListStatus(clients, [], [])).toEqual([])
+    process.env.ENABLE_TOOL_SEARCH = 'false'
+    expect(getMcpToolListStatus(clients, tools, [])).toEqual([])
+  })
+
   test('keeps MCP announcements in history and appends only connection changes', async () => {
     const { createAttachmentMessage, getDeferredToolsDeltaAttachment, getMcpInstructionsDeltaAttachment } =
       await import('./attachments.js')

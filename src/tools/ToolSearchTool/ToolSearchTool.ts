@@ -1,6 +1,7 @@
 import type { ToolResultBlockParam } from '@anthropic-ai/sdk/resources/index.mjs'
 import memoize from 'lodash-es/memoize.js'
 import { z } from 'zod/v4'
+import { failedToolLists, toolListFailureNotice } from '../../services/mcp/toolListStatus.js'
 import {
   type AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
   logEvent,
@@ -42,6 +43,7 @@ export const outputSchema = lazySchema(() =>
     query: z.string(),
     total_deferred_tools: z.number(),
     pending_mcp_servers: z.array(z.string()).optional(),
+    failed_mcp_tool_lists: z.array(z.string()).optional(),
   }),
 )
 type OutputSchema = ReturnType<typeof outputSchema>
@@ -113,16 +115,14 @@ function buildSearchResult(
   matches: string[],
   query: string,
   totalDeferredTools: number,
-  pendingMcpServers?: string[],
+  unavailable?: Pick<Output, 'pending_mcp_servers' | 'failed_mcp_tool_lists'>,
 ): { data: Output } {
   return {
     data: {
       matches,
       query,
       total_deferred_tools: totalDeferredTools,
-      ...(pendingMcpServers && pendingMcpServers.length > 0
-        ? { pending_mcp_servers: pendingMcpServers }
-        : {}),
+      ...unavailable,
     },
   }
 }
@@ -402,11 +402,14 @@ export const ToolSearchTool = buildTool({
     const deferredTools = tools.filter(isDeferredTool)
     maybeInvalidateCache(deferredTools)
 
-    // Check for MCP servers still connecting
-    function getPendingServerNames(): string[] | undefined {
-      const appState = getAppState()
-      const pending = appState.mcp.clients.filter(c => c.type === 'pending')
-      return pending.length > 0 ? pending.map(s => s.name) : undefined
+    function noMatches() {
+      const { clients } = getAppState().mcp
+      const pending = clients.filter(c => c.type === 'pending').map(c => c.name)
+      const failed = failedToolLists(clients)
+      return buildSearchResult([], query, deferredTools.length, {
+        ...(pending.length ? { pending_mcp_servers: pending } : {}),
+        ...(failed.length ? { failed_mcp_tool_lists: failed } : {}),
+      })
     }
 
     // Helper to log search outcome
@@ -463,13 +466,7 @@ export const ToolSearchTool = buildTool({
           `ToolSearchTool: select failed — none found: ${missing.join(', ')}`,
         )
         logSearchOutcome([], 'select')
-        const pendingServers = getPendingServerNames()
-        return buildSearchResult(
-          [],
-          query,
-          deferredTools.length,
-          pendingServers,
-        )
+        return noMatches()
       }
 
       if (missing.length > 0) {
@@ -501,13 +498,7 @@ export const ToolSearchTool = buildTool({
     logSearchOutcome(activated, 'keyword')
     // Include pending server info when search finds no matches
     if (matches.length === 0) {
-      const pendingServers = getPendingServerNames()
-      return buildSearchResult(
-        matches,
-        query,
-        deferredTools.length,
-        pendingServers,
-      )
+      return noMatches()
     }
 
     return buildSearchResult(activated, query, deferredTools.length)
@@ -520,11 +511,14 @@ export const ToolSearchTool = buildTool({
     content: Output,
     toolUseID: string,
   ): ToolResultBlockParam {
-    const message = content.matches.length > 0
+    let message = content.matches.length > 0
       ? `Activated tools: ${content.matches.join(', ')}. Their schemas will be available in the next model turn.`
       : content.pending_mcp_servers && content.pending_mcp_servers.length > 0
         ? `No matching deferred tools found. Some MCP servers are still connecting: ${content.pending_mcp_servers.join(', ')}. Try searching again shortly.`
         : 'No matching deferred tools found.'
+    if (!content.matches.length && content.failed_mcp_tool_lists?.length) {
+      message += ' ' + toolListFailureNotice(content.failed_mcp_tool_lists)
+    }
     return {
       type: 'tool_result',
       tool_use_id: toolUseID,
@@ -535,6 +529,9 @@ export const ToolSearchTool = buildTool({
         total_deferred_tools: content.total_deferred_tools,
         ...(content.pending_mcp_servers
           ? { pending_mcp_servers: content.pending_mcp_servers }
+          : {}),
+        ...(content.failed_mcp_tool_lists?.length
+          ? { failed_mcp_tool_lists: content.failed_mcp_tool_lists }
           : {}),
       })}\n${message}`,
     }

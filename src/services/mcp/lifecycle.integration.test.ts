@@ -225,6 +225,56 @@ test('an HTTP initialize rejection can negotiate a legacy SSE endpoint without c
   }
 })
 
+test('a failed initial tool list can recover on the original connection', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'moss-list-recovery-'))
+  const owner = session(root)
+  let handshakes = 0
+  let available = false
+  const server = createServer(async (req, res) => {
+    if (req.method !== 'POST') return void res.writeHead(405).end()
+    let raw = ''
+    for await (const chunk of req) raw += chunk
+    const { id, method, params } = JSON.parse(raw)
+    if (id == null) return void res.writeHead(202).end()
+    const reply = (body: object) => res.writeHead(200, { 'Content-Type': 'application/json' })
+      .end(JSON.stringify({ jsonrpc: '2.0', id, ...body }))
+    if (method === 'initialize') {
+      handshakes++
+      return reply({ result: { protocolVersion: params.protocolVersion,
+        serverInfo: { name: 'fixture', version: '1' }, capabilities: { tools: {} } } })
+    }
+    if (method === 'tools/list' && available) {
+      return reply({ result: { tools: [{ name: 'read', inputSchema: { type: 'object' } }] } })
+    }
+    reply({ error: { code: -32601, message: 'unavailable' } })
+  })
+  try {
+    server.listen(0, '127.0.0.1')
+    await once(server, 'listening')
+    const address = server.address()
+    if (!address || typeof address === 'string') throw new Error('Expected local TCP server')
+    await owner.run(async () => {
+      const { clients, tools } = await prefetchAllMcpResources({
+        fixture: { type: 'http', url: `http://127.0.0.1:${address.port}/mcp`, scope: 'dynamic' },
+      })
+      const client = clients[0]
+      if (client?.type !== 'connected') throw new Error('Lost connection during catalog discovery')
+      expect(tools).toHaveLength(0)
+      expect(client.toolListFailed).toBe(true)
+      available = true
+      await refreshMcpToolCatalog(client)
+      expect(client.toolListFailed).toBeUndefined()
+      expect((await fetchToolsForClient(client)).map(tool => tool.name)).toEqual(['app_read'])
+      expect(handshakes).toBe(1)
+    })
+  } finally {
+    await owner.dispose()
+    server.closeAllConnections()
+    server.close()
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
 test('SSE disconnect rejects the pending call and negotiates a fresh endpoint on next use', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'moss-mcp-sse-'))
   const owner = session(root)

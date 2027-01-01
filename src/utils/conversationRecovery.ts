@@ -64,7 +64,8 @@ function hasUsableAttachment(message: Message): boolean {
     return false
   }
   // The editor and MCP connections provide fresh reports for this session.
-  if (payload.type === 'diagnostics' || payload.type === 'mcp_dropped_tools_delta') {
+  if (payload.type === 'diagnostics' || payload.type === 'mcp_dropped_tools_delta' ||
+      payload.type === 'mcp_tool_list_status') {
     return false
   }
   if (payload.type === 'file') {

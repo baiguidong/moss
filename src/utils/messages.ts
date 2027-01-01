@@ -1,4 +1,5 @@
 import { feature } from 'bun:bundle'
+import { toolListFailureNotice } from '../services/mcp/toolListStatus.js'
 import type { BetaUsage as Usage } from '@anthropic-ai/sdk/resources/beta/messages/messages.mjs'
 import type {
   ContentBlock,
@@ -3725,6 +3726,15 @@ You have exited plan mode. You can now make edits, run tools, and take actions.$
         createUserMessage({ content: parts.join('\n\n'), isMeta: true }),
       ])
     }
+    case 'mcp_tool_list_status':
+      return wrapMessagesInSystemReminder([
+        createUserMessage({
+          content: attachment.failed.length
+            ? toolListFailureNotice(attachment.failed)
+            : 'The previous MCP tool listing warning no longer applies to the current connections.',
+          isMeta: true,
+        }),
+      ])
     case 'mcp_dropped_tools_delta':
       return wrapMessagesInSystemReminder([
         createUserMessage({

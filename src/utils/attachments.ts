@@ -150,6 +150,7 @@ import {
   isMcpInstructionsDeltaEnabled,
 } from './mcpInstructionsDelta.js'
 import type { MCPServerConnection } from '../services/mcp/types.js'
+import { failedToolLists } from '../services/mcp/toolListStatus.js'
 import type {
   HookEvent,
   SyncHookJSONOutput,
@@ -618,6 +619,10 @@ export type Attachment =
       addedEntries: string[]
     }
   | {
+      type: 'mcp_tool_list_status'
+      failed: string[]
+    }
+  | {
       type: 'mcp_instructions_delta'
       addedNames: string[]
       addedBlocks: string[]
@@ -761,6 +766,9 @@ export async function getAttachments(
     ),
     maybe('agent_listing_delta', () =>
       Promise.resolve(getAgentListingDeltaAttachment(toolUseContext, messages)),
+    ),
+    maybe('mcp_tool_list_status', async () =>
+      getMcpToolListStatus(toolUseContext.options.mcpClients, toolUseContext.options.tools, messages),
     ),
     maybe('mcp_dropped_tools_delta', async () => {
       const entries = new Set(toolUseContext.options.mcpClients.flatMap(client =>
@@ -1168,6 +1176,22 @@ export function getDateChangeAttachments(
   setLastEmittedDate(currentDate)
 
   return [{ type: 'date_change', newDate: currentDate }]
+}
+
+export function getMcpToolListStatus(
+  clients: MCPServerConnection[],
+  tools: Tools,
+  messages: Message[] = [],
+): Attachment[] {
+  if (!isToolSearchEnabledOptimistic() || !isToolSearchToolAvailable(tools)) return []
+  const failed = failedToolLists(clients)
+  const previous = messages.findLast(message =>
+    message.type === 'attachment' && message.attachment.type === 'mcp_tool_list_status',
+  )
+  const last = previous?.type === 'attachment' && previous.attachment.type === 'mcp_tool_list_status'
+    ? previous.attachment.failed : []
+  if (last.length === failed.length && last.every((name, i) => name === failed[i])) return []
+  return [{ type: 'mcp_tool_list_status', failed }]
 }
 
 // Exported for compact.ts — the gate must be identical at both call sites.
