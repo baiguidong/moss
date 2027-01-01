@@ -130,7 +130,7 @@ export function useDirectConnect({
               behavior: 'deny',
               message: 'User aborted',
             }
-            manager.respondToPermissionRequest(requestId, response)
+            manager.respondToPermissionRequest(requestId, response, request)
             setToolUseConfirmQueue(queue =>
               queue.filter(item => item.toolUseID !== request.tool_use_id),
             )
@@ -140,7 +140,7 @@ export function useDirectConnect({
               behavior: 'allow',
               updatedInput,
             }
-            manager.respondToPermissionRequest(requestId, response)
+            manager.respondToPermissionRequest(requestId, response, request)
             setToolUseConfirmQueue(queue =>
               queue.filter(item => item.toolUseID !== request.tool_use_id),
             )
@@ -151,7 +151,7 @@ export function useDirectConnect({
               behavior: 'deny',
               message: feedback ?? 'User denied permission',
             }
-            manager.respondToPermissionRequest(requestId, response)
+            manager.respondToPermissionRequest(requestId, response, request)
             setToolUseConfirmQueue(queue =>
               queue.filter(item => item.toolUseID !== request.tool_use_id),
             )
@@ -163,6 +163,11 @@ export function useDirectConnect({
 
         setToolUseConfirmQueue(queue => [...queue, toolUseConfirm])
         setIsLoading(false)
+      },
+      onPermissionCancelled: toolUseId => {
+        setToolUseConfirmQueue(queue =>
+          queue.filter(item => item.toolUseID !== toolUseId),
+        )
       },
       onAppEvent,
       onConnected: () => {
@@ -194,7 +199,6 @@ export function useDirectConnect({
         )
         isConnectedRef.current = false
         setIsLoading(false)
-        setToolUseConfirmQueue([])
         setMessages(prev => [
           ...prev,
           {

@@ -1,6 +1,7 @@
 /* eslint-disable eslint-plugin-n/no-unsupported-features/node-builtins */
 
 import { randomUUID } from 'crypto'
+import { isDeepStrictEqual } from 'node:util'
 import type WsWebSocket from 'ws'
 import type { SDKMessage } from '../entrypoints/agentSdkTypes.js'
 import type {
@@ -77,6 +78,7 @@ export type DirectConnectCallbacks = {
     request: SDKControlPermissionRequest,
     requestId: string,
   ) => void
+  onPermissionCancelled?: (toolUseId: string) => void
   onAppEvent?: (event: MossAppEvent) => Promise<MossAppEventResult>
   onConnected?: () => void
   onDisconnected?: () => void
@@ -107,6 +109,12 @@ export class DirectConnectSessionManager {
   private hasEverConnected = false
   private isBunWs = false
   private readonly pendingControlRequests = new Map<string, PendingControlRequest>()
+  private readonly permissions = new Map<string, {
+    request: SDKControlPermissionRequest
+    confirmed: boolean
+    answer?: string
+    sent?: boolean
+  }>()
 
   constructor(
     private config: DirectConnectConfig,
@@ -279,12 +287,33 @@ export class DirectConnectSessionManager {
       }
       const parsed = raw
 
+      if (parsed.type === 'control_cancel_request') {
+        this.cancelPermission(parsed.request_id)
+        continue
+      }
+      if (parsed.type === 'result') {
+        for (const [id, pending] of this.permissions) {
+          if (pending.sent) this.permissions.delete(id)
+        }
+      }
       if (parsed.type === 'control_request') {
         const request = parsed.request as {
           subtype?: string
           event?: unknown
         }
         if (parsed.request.subtype === 'can_use_tool') {
+          // Reattaching can replay a prompt already shown or answered locally.
+          const pending = this.permissions.get(parsed.request_id)
+          if (pending && isDeepStrictEqual(pending.request, parsed.request)) {
+            pending.confirmed = true
+            if (pending.answer) this.sendPermissionAnswer(parsed.request_id)
+            continue
+          }
+          if (pending) this.cancelPermission(parsed.request_id)
+          this.permissions.set(parsed.request_id, {
+            request: parsed.request,
+            confirmed: true,
+          })
           this.callbacks.onPermissionRequest(parsed.request, parsed.request_id)
         } else if (request.subtype === 'moss_app_event') {
           void this.handleAppEventRequest(parsed.request_id, request.event)
@@ -330,7 +359,6 @@ export class DirectConnectSessionManager {
       if (
         parsed.type !== 'control_response' &&
         parsed.type !== 'keep_alive' &&
-        parsed.type !== 'control_cancel_request' &&
         parsed.type !== 'streamlined_text' &&
         parsed.type !== 'streamlined_tool_use_summary' &&
         !(parsed.type === 'system' && parsed.subtype === 'post_turn_summary')
@@ -342,6 +370,8 @@ export class DirectConnectSessionManager {
 
   private handleSocketClose(closeCode?: number): void {
     const previousState = this.state
+    // The next socket must confirm the exact request before using an offline answer.
+    for (const pending of this.permissions.values()) pending.confirmed = false
 
     this.stopPingInterval()
     this.rejectPendingControlRequests('Remote session disconnected.')
@@ -444,6 +474,9 @@ export class DirectConnectSessionManager {
       )
     }
 
+    if (attached.config.sessionId !== this.config.sessionId) {
+      throw new DirectConnectError('Reattached to a different session.')
+    }
     this.config = attached.config
     await this.openSocket()
   }
@@ -506,12 +539,13 @@ export class DirectConnectSessionManager {
   respondToPermissionRequest(
     requestId: string,
     result: RemotePermissionResponse,
+    request?: SDKControlPermissionRequest,
   ): void {
-    if (!this.ws || this.state !== 'connected') {
-      return
-    }
+    const pending = this.permissions.get(requestId)
+    if (!pending || pending.sent || pending.answer) return
+    if (request && pending.request !== request) return
 
-    const line = jsonStringify({
+    pending.answer = jsonStringify({
       type: 'control_response',
       response: {
         subtype: 'success',
@@ -527,7 +561,23 @@ export class DirectConnectSessionManager {
         },
       },
     })
-    this.sendLine(line)
+    if (this.state === 'connected' && pending.confirmed) this.sendPermissionAnswer(requestId)
+  }
+
+  private sendPermissionAnswer(requestId: string): boolean {
+    const pending = this.permissions.get(requestId)
+    if (!pending?.answer || !this.sendLine(pending.answer)) return false
+    pending.sent = true
+    delete pending.answer
+    return true
+  }
+
+  private cancelPermission(requestId: string): void {
+    const pending = this.permissions.get(requestId)
+    this.permissions.delete(requestId)
+    if (pending && !pending.sent && !pending.answer) {
+      this.callbacks.onPermissionCancelled?.(pending.request.tool_use_id)
+    }
   }
 
   private async handleAppEventRequest(
@@ -709,6 +759,7 @@ export class DirectConnectSessionManager {
   }
 
   disconnect(): void {
+    for (const id of this.permissions.keys()) this.cancelPermission(id)
     this.connectionGeneration++
     this.manuallyDisconnected = true
     this.state = 'closed'
@@ -728,6 +779,7 @@ export class DirectConnectSessionManager {
   }
 
   private finalizeDisconnect(error: Error): void {
+    for (const id of this.permissions.keys()) this.cancelPermission(id)
     logForDebugging(
       `[DirectConnect] Giving up on session ${this.config.sessionId}: ${error.message}`,
     )

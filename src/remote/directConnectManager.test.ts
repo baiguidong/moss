@@ -21,6 +21,105 @@ function connectedManager() {
 }
 
 describe('DirectConnectSessionManager', () => {
+  function permissionFixture() {
+    const { manager, internals, sent } = connectedManager()
+    const prompts: string[] = []
+    const removed: string[] = []
+    internals.callbacks.onPermissionRequest = (_: unknown, id: string) => prompts.push(id)
+    internals.callbacks.onPermissionCancelled = (id: string) => removed.push(id)
+    const ask = (id: string) =>
+      internals.handleIncomingText(JSON.stringify({
+        type: 'control_request',
+        request_id: id,
+        request: { subtype: 'can_use_tool', tool_name: 'Read', tool_use_id: 'tool-' + id, input: {} },
+      }))
+    const reopen = () => {
+      internals.ws = { send: (line: string) => sent.push(line), close() {}, off() {} }
+      internals.handleOpen()
+    }
+    internals.hasEverConnected = true
+    return { manager, internals, sent, prompts, removed, ask, reopen }
+  }
+
+  it('keeps pending prompts and sends each offline permission decision once', () => {
+    const { manager, internals, sent, ask, reopen, prompts } = permissionFixture()
+    try {
+      ask('a')
+      ask('b')
+      ask('c')
+      internals.state = 'reconnecting'
+      manager.respondToPermissionRequest('a', { behavior: 'deny', message: 'No' })
+      manager.respondToPermissionRequest('a', { behavior: 'allow' })
+      manager.respondToPermissionRequest('b', { behavior: 'allow', updatedInput: { path: 'b' } })
+      manager.respondToPermissionRequest('unknown', { behavior: 'allow' })
+      expect(sent).toHaveLength(0)
+      reopen()
+      expect(sent).toHaveLength(0)
+      ask('a')
+      ask('a')
+      ask('b')
+      ask('c')
+      expect(prompts).toEqual(['a', 'b', 'c'])
+      manager.respondToPermissionRequest('c', { behavior: 'deny', message: 'Later' })
+      reopen()
+      expect(sent.map(line => JSON.parse(line).response)).toEqual([
+        { request_id: 'a', subtype: 'success', response: { behavior: 'deny', message: 'No' } },
+        { request_id: 'b', subtype: 'success', response: { behavior: 'allow', updatedInput: { path: 'b' } } },
+        { request_id: 'c', subtype: 'success', response: { behavior: 'deny', message: 'Later' } },
+      ])
+    } finally {
+      manager.disconnect()
+    }
+  })
+
+  it('requires a matching replay after a failed send and asks again on changed input', () => {
+    const { manager, internals, sent, ask, reopen, prompts } = permissionFixture()
+    try {
+      ask('a')
+      ask('b')
+      const stale = internals.permissions.get('a').request
+      internals.ws.send = () => { throw new Error('connection lost') }
+      manager.respondToPermissionRequest('a', { behavior: 'allow' })
+      clearTimeout(internals.reconnectTimer)
+      reopen()
+      manager.respondToPermissionRequest('b', { behavior: 'deny', message: 'No' })
+      expect(sent).toHaveLength(0)
+      internals.handleIncomingText(JSON.stringify({
+        type: 'control_request', request_id: 'a',
+        request: { subtype: 'can_use_tool', tool_name: 'Read', tool_use_id: 'tool-a', input: { path: 'new' } },
+      }))
+      expect(prompts).toEqual(['a', 'b', 'a'])
+      manager.respondToPermissionRequest('a', { behavior: 'allow' }, stale)
+      ask('b')
+      expect(sent).toHaveLength(1)
+      expect(JSON.parse(sent[0]!).response.request_id).toBe('b')
+    } finally {
+      manager.disconnect()
+    }
+  })
+
+
+  it('drops cancelled and disconnected decisions and ignores stale callbacks', () => {
+    const { manager, internals, sent, ask, reopen, removed } = permissionFixture()
+    try {
+      ask('a')
+      ask('b')
+      internals.handleIncomingText(JSON.stringify({ type: 'control_cancel_request', request_id: 'a' }))
+      expect(removed).toEqual(['tool-a'])
+      manager.respondToPermissionRequest('a', { behavior: 'allow' })
+      internals.state = 'reconnecting'
+      manager.respondToPermissionRequest('b', { behavior: 'allow' })
+      manager.disconnect()
+      internals.manuallyDisconnected = false
+      internals.state = 'connecting'
+      reopen()
+      manager.respondToPermissionRequest('b', { behavior: 'allow' })
+      expect(sent).toHaveLength(0)
+    } finally {
+      manager.disconnect()
+    }
+  })
+
   it('sets reasoning effort over the control channel and returns the applied model level', async () => {
     const { manager, internals, sent } = connectedManager()
     expect(manager.hasPendingWork()).toBe(false)
