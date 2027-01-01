@@ -16,7 +16,7 @@ import { createSignal } from './signal.js'
 import { jsonParse, jsonStringify } from './slowOperations.js'
 import { getTeamName } from './teammate.js'
 import { getTeammateContext } from './teammateContext.js'
-import { getTaskScopeContext, type TaskScope } from './sessionIdContext.js'
+import { getSessionRuntimeContext, getTaskScopeContext, type TaskScope } from './sessionIdContext.js'
 
 // Listeners for task list updates (used for immediate UI refresh in same process)
 const tasksUpdated = createSignal()
@@ -223,7 +223,8 @@ export async function resetTaskList(taskListId: string): Promise<void> {
  * 2. Session override: set by TeamCreate/TeamDelete for this session only.
  * 3. AsyncLocalStorage task scope: provided by embedded ClaudeSession.
  * 4. Dynamic team context: process-based teammate compatibility.
- * 5. Session ID: fallback for standalone sessions.
+ * 5. Explicit shared list for standalone CLI sessions.
+ * 6. Session ID.
  */
 export function getTaskListId(): string {
   const teammateCtx = getTeammateContext()
@@ -248,6 +249,13 @@ export function getTaskListId(): string {
   const teamName = getTeamName()
   if (teamName) {
     return getTaskListIdForScope({ kind: 'team', teamId: teamName })
+  }
+
+  // Don't map invalid IDs onto another list via path sanitization.
+  const shared = process.env.CLAUDE_CODE_TASK_LIST_ID
+  if (!getSessionRuntimeContext() && shared && shared.length <= 255 &&
+      sanitizePathComponent(shared) === shared) {
+    return shared
   }
 
   return sessionId
