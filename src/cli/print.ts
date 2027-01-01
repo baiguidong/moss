@@ -123,7 +123,7 @@ import type {
   SDKControlMcpSetServersResponse,
 } from 'src/entrypoints/sdk/controlTypes.js'
 import type { PermissionMode } from '@anthropic-ai/claude-agent-sdk'
-import type { PermissionMode as InternalPermissionMode } from 'src/types/permissions.js'
+import { EXTERNAL_PERMISSION_MODES } from 'src/types/permissions.js'
 import { cwd } from 'process'
 import { getCwd } from 'src/utils/cwd.js'
 import { startCliRootRegistration } from 'src/services/mcp/sessionRoots.js'
@@ -4223,14 +4223,26 @@ async function handleRewindFiles(
   return skippedLinks ? { canRewind: true, skippedLinks } : { canRewind: true }
 }
 
-function handleSetPermissionMode(
-  request: { mode: InternalPermissionMode },
+export function handleSetPermissionMode(
+  request: { mode: unknown },
   requestId: string,
   toolPermissionContext: ToolPermissionContext,
   output: Stream<StdoutMessage>,
 ): ToolPermissionContext {
+  const mode = EXTERNAL_PERMISSION_MODES.find(value => value === request.mode)
+  if (!mode) {
+    output.enqueue({
+      type: 'control_response',
+      response: {
+        subtype: 'error',
+        request_id: requestId,
+        error: `Cannot set permission mode: must be one of ${EXTERNAL_PERMISSION_MODES.join(', ')}`,
+      },
+    })
+    return toolPermissionContext
+  }
   // Check if trying to switch to bypassPermissions mode
-  if (request.mode === 'bypassPermissions') {
+  if (mode === 'bypassPermissions') {
     if (isBypassPermissionsModeDisabled()) {
       output.enqueue({
         type: 'control_response',
@@ -4264,7 +4276,7 @@ function handleSetPermissionMode(
       subtype: 'success',
       request_id: requestId,
       response: {
-        mode: request.mode,
+        mode,
       },
     },
   })
@@ -4272,10 +4284,10 @@ function handleSetPermissionMode(
   return {
     ...transitionPermissionMode(
       toolPermissionContext.mode,
-      request.mode,
+      mode,
       toolPermissionContext,
     ),
-    mode: request.mode,
+    mode,
   }
 }
 

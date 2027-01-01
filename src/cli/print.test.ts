@@ -8,7 +8,21 @@ import { runWithCwdOverride } from '../utils/cwd.js'
 import { cleanupStaleAgentWorktrees, cleanupWorktree, copyWorktreeIncludeFiles, getCurrentWorktreeSession, keepWorktree, removeAgentWorktree, restoreWorktreeSession } from '../utils/worktree.js'
 import * as sessionRestore from '../utils/sessionRestore.js'
 import * as storage from '../utils/sessionStorage.js'
-import { canBatchWith, createTextResultWriter, getCanUseToolFn, getPrintTurnCwd, isDuplicatePrompt, isSdkModelSwitch, joinPromptValues, mergeSdkFlagSettings, restorePrintSessionMetadata, createModelSwitchHistory } from './print.js'
+import { canBatchWith, createTextResultWriter, getCanUseToolFn, getPrintTurnCwd, handleSetPermissionMode, isDuplicatePrompt, isSdkModelSwitch, joinPromptValues, mergeSdkFlagSettings, restorePrintSessionMetadata, createModelSwitchHistory } from './print.js'
+
+test('unsupported SDK permission modes leave the session untouched', () => {
+  type Params = Parameters<typeof handleSetPermissionMode>
+  const current = { mode: 'plan' } as Params[2]
+  const replies: unknown[] = []
+  const output = { enqueue: (value: unknown) => replies.push(value) } as unknown as Params[3]
+  for (const mode of [null, 'auto', 'bubble', '', 'fake-mode', 'bypassPermissions']) {
+    const result = handleSetPermissionMode({ mode }, 'test', current, output)
+    expect(result).toBe(current)
+    expect(replies.at(-1)).toMatchObject({ response: { request_id: 'test', subtype: 'error' } })
+  }
+  expect(JSON.stringify(replies)).not.toContain('fake-mode')
+  expect(replies).toHaveLength(6)
+})
 
 test('model switch history follows the in-flight answer in arrival order', () => {
   const messages = ['question']
