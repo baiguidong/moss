@@ -525,6 +525,7 @@ async function processUserInputBase(
       uuid,
       isAlreadyProcessing,
       canUseTool,
+      imagePasteIds,
     )
     return addImageMetadataMessage(slashResult, imageMetadataTexts)
   }

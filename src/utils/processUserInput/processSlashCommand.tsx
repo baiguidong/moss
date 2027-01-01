@@ -1,7 +1,6 @@
 import { feature } from 'bun:bundle';
 import type { ContentBlockParam, TextBlockParam } from '@anthropic-ai/sdk/resources';
 import { randomUUID } from 'crypto';
-import { setPromptId } from 'src/bootstrap/state.js';
 import { builtInCommandNames, type Command, type CommandBase, findCommand, getCommand, getCommandName, hasCommand, type PromptCommand } from 'src/commands.js';
 import { NO_CONTENT_MESSAGE } from 'src/constants/messages.js';
 import type { SetToolJSXFn, ToolUseContext } from 'src/Tool.js';
@@ -42,6 +41,7 @@ import { getGlobalConfig } from '../config.js';
 import { getCwd } from '../cwd.js';
 import { getLocalInstalledSkills } from '../localMossAssets.js';
 import type { ProcessUserInputBaseResult, ProcessUserInputContext } from './processUserInput.js';
+import { processTextPrompt } from './processTextPrompt.js';
 type SlashCommandResult = ProcessUserInputBaseResult & {
   command: Command;
 };
@@ -325,7 +325,7 @@ export function looksLikeCommand(commandName: string): boolean {
   // If it contains other characters, it's probably a file path or other input
   return !/[^a-zA-Z0-9:\-_]/.test(commandName);
 }
-export async function processSlashCommand(inputString: string, precedingInputBlocks: ContentBlockParam[], imageContentBlocks: ContentBlockParam[], attachmentMessages: AttachmentMessage[], context: ProcessUserInputContext, setToolJSX: SetToolJSXFn, uuid?: string, isAlreadyProcessing?: boolean, canUseTool?: CanUseToolFn): Promise<ProcessUserInputBaseResult> {
+export async function processSlashCommand(inputString: string, precedingInputBlocks: ContentBlockParam[], imageContentBlocks: ContentBlockParam[], attachmentMessages: AttachmentMessage[], context: ProcessUserInputContext, setToolJSX: SetToolJSXFn, uuid?: string, isAlreadyProcessing?: boolean, canUseTool?: CanUseToolFn, imagePasteIds: number[] = []): Promise<ProcessUserInputBaseResult> {
   const parsed = parseSlashCommand(inputString);
   if (!parsed) {
     logEvent('tengu_input_slash_missing', {});
@@ -416,19 +416,13 @@ export async function processSlashCommand(inputString: string, precedingInputBlo
         resultText: unknownMessage
       };
     }
-    const promptId = randomUUID();
-    setPromptId(promptId);
-    logEvent('tengu_input_prompt', {});
-    return {
-      messages: [createUserMessage({
-        content: prepareUserContent({
-          inputString,
-          precedingInputBlocks
-        }),
-        uuid: uuid
-      }), ...attachmentMessages],
-      shouldQuery: true
-    };
+    return processTextPrompt(
+      prepareUserContent({ inputString, precedingInputBlocks }),
+      imageContentBlocks,
+      imagePasteIds,
+      attachmentMessages,
+      uuid,
+    );
   }
 
   // Track slash command usage for feature discovery
