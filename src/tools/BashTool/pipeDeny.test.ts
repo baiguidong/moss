@@ -53,6 +53,51 @@ test('working directory read restrictions precede Bash bypass permission', async
   }
 })
 
+test('safe env prefixes preserve allow rules while arbitrary prefixes stay denied', async () => {
+  const context = (rules: { allow?: string[]; deny?: string[] }) => ({
+    getAppState: () => ({
+      toolPermissionContext: {
+        ...getEmptyToolPermissionContext(),
+        alwaysAllowRules: { session: rules.allow ?? [] },
+        alwaysDenyRules: { session: rules.deny ?? [] },
+      },
+    }),
+    options: { isNonInteractiveSession: true },
+    abortController: new AbortController(),
+  } as ToolUseContext)
+
+  expect(
+    (await bashToolHasPermission(
+      { command: 'GOOS=linux go build ./...' },
+      context({ allow: ['Bash(go build *)'] }),
+    )).behavior,
+  ).toBe('allow')
+  expect(
+    (await bashToolHasPermission(
+      { command: 'FOO=bar rm -rf tmp' },
+      context({ deny: ['Bash(rm *)'] }),
+    )).behavior,
+  ).toBe('deny')
+})
+
+test('redirects outside the working directory still require approval', async () => {
+  const result = await bashToolHasPermission(
+    { command: 'printf ok > ../outside-from-bash-permission-test.txt' },
+    {
+      getAppState: () => ({
+        toolPermissionContext: {
+          ...getEmptyToolPermissionContext(),
+          alwaysAllowRules: { session: ['Bash(printf *)'] },
+        },
+      }),
+      options: { isNonInteractiveSession: true },
+      abortController: new AbortController(),
+    } as ToolUseContext,
+  )
+  expect(result.behavior).not.toBe('allow')
+  expect(result.message).toContain('redirection')
+})
+
 const checkers = {
   isNormalizedCdCommand: (cmd: string) => cmd.startsWith('cd '),
   isNormalizedGitCommand: (cmd: string) => cmd.startsWith('git '),

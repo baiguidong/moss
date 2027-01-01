@@ -18,6 +18,13 @@ test('diff truncation counts the omitted lines without counting the boundary twi
   expect(getSnippetForTwoFileDiff('', 'x'.repeat(9000) + '\nlast')).toEndWith('[2 lines truncated] ...')
 })
 
+test('resume diff snippets stay bounded for edits larger than 10KB', () => {
+  const rows = Array.from({ length: 700 }, (_, i) => `line-${i}-${'x'.repeat(32)}`)
+  const snippet = getSnippetForTwoFileDiff('', rows.join('\n'))
+  expect(Buffer.byteLength(snippet)).toBeLessThan(9000)
+  expect(snippet).toContain('lines truncated')
+})
+
 test('external changes number later hunks using the current file', () => {
   const original = Array.from({ length: 64 }, (_, i) => 'row-' + (i + 1))
   for (const [removed, added, expected] of [[0, 2, 52], [2, 0, 48], [1, 1, 50]] as const) {
