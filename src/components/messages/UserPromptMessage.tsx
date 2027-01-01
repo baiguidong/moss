@@ -41,9 +41,9 @@ export function UserPromptMessage({
     return null;
   }
   return <Box flexDirection="column" marginTop={addMargin ? 1 : 0} backgroundColor={isSelected ? 'messageActionsBackground' : 'userMessageBackground'} paddingRight={1}>
-      <Text>
+      <Box flexDirection="row">
         <Text color={isSelected ? 'suggestion' : 'subtle'}>{figures.pointer} </Text>
-        <Text color="text">{displayText}</Text>
-      </Text>
+        <Text color="text" wrap="wrap">{displayText}</Text>
+      </Box>
     </Box>;
 }
