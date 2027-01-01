@@ -2636,6 +2636,13 @@ export function handleMessageFromStream(
 
   if (message.type === 'stream_request_start') {
     onSetStreamMode('requesting')
+    // A retry can start a fresh request without a message_stop from the
+    // abandoned stream. Drop all ephemeral stream state at the boundary so
+    // fullscreen/NO_FLICKER rendering does not retain stale tool input,
+    // thinking text, or partial response text across retries.
+    onStreamingToolUses(() => [])
+    onStreamingThinking?.(() => null)
+    onStreamingText?.(() => null)
     return
   }
 
