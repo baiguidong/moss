@@ -133,7 +133,6 @@ import { registerPendingAsyncHook } from './hooks/AsyncHookRegistry.js'
 import { enqueuePendingNotification } from './messageQueueManager.js'
 import {
   extractTextContent,
-  getLastAssistantMessage,
   wrapInSystemReminder,
 } from './messages.js'
 import {
@@ -3782,13 +3781,18 @@ export async function* executeStopHooks(
 
   // Extract text content from the last assistant message so hooks can
   // inspect the final response without reading the transcript file.
-  const lastAssistantMessage = messages
-    ? getLastAssistantMessage(messages)
-    : undefined
-  const lastAssistantText = lastAssistantMessage
-    ? extractTextContent(lastAssistantMessage.message.content, '\n').trim() ||
-      undefined
-    : undefined
+  let lastAssistantText: string | undefined
+  if (messages) {
+    // Empty turns need not have an assistant block at all.
+    for (let i = messages.length - 1; i >= 0; i--) {
+      const message = messages[i]!
+      if (message.type === 'user') break
+      if (message.type === 'assistant') {
+        lastAssistantText = extractTextContent(message.message.content, '\n').trim() || undefined
+        break
+      }
+    }
+  }
 
   const hookInput: StopHookInput | SubagentStopHookInput = subagentId
     ? {

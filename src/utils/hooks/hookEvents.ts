@@ -160,12 +160,24 @@ export function emitHookResponse(data: {
   exitCode?: number
   outcome: 'success' | 'error' | 'cancelled'
 }): void {
-  // Always log full hook output to debug log for verbose mode debugging
-  const outputToLog = data.stdout || data.stderr || data.output
-  if (outputToLog) {
+  if (data.outcome === 'error') {
+    const detail = [
+      data.exitCode === undefined ? '' : `status code ${data.exitCode}`,
+      data.stdout && `stdout:\n${data.stdout}`,
+      data.stderr && `stderr:\n${data.stderr}`,
+      !data.stdout && !data.stderr && data.output,
+    ].filter(Boolean).join('\n')
     logForDebugging(
-      `Hook ${data.hookName} (${data.hookEvent}) ${data.outcome}:\n${outputToLog}`,
+      `Hook ${data.hookName} (${data.hookEvent}) error: ${detail}`,
+      { level: 'error' },
     )
+  } else {
+    const outputToLog = data.stdout || data.stderr || data.output
+    if (outputToLog) {
+      logForDebugging(
+        `Hook ${data.hookName} (${data.hookEvent}) ${data.outcome}:\n${outputToLog}`,
+      )
+    }
   }
 
   if (!shouldEmit(data.hookEvent)) return

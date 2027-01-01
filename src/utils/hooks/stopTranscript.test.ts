@@ -38,3 +38,30 @@ test('CLI stop hooks wait for buffered transcript writes only when needed', asyn
     )
   }
 })
+
+test('stop hooks never reuse text from an earlier turn after an empty response', async () => {
+  const source = readFileSync(new URL('../hooks.ts', import.meta.url), 'utf8')
+  const start = source.indexOf('export async function* executeStopHooks(')
+  const code = new Bun.Transpiler({ loader: 'ts' }).transformSync(
+    source.slice(start, source.indexOf('\n/**', start)).replace('export ', '') + '\nglobalThis.run = executeStopHooks',
+  )
+  const replies: (string | undefined)[] = []
+  const scope: any = {
+    getSessionId: () => 'test',
+    hasHookForEvent: () => true,
+    getSessionRuntimeContext: () => ({}),
+    createBaseHookInput: () => ({}),
+    getLastAssistantMessage: (items: any[]) => items.findLast(x => x.type === 'assistant'),
+    extractTextContent: (content: string) => content,
+    randomUUID: () => 'tool',
+    executeHooks: async function* ({ hookInput }: any) {
+      replies.push(hookInput.last_assistant_message)
+    },
+  }
+  runInNewContext(code, scope)
+  const history = [{ type: 'assistant', message: { content: 'first' } }, { type: 'user' }]
+  for (const tail of [[], [{ type: 'assistant', message: { content: 'second' } }]]) {
+    await scope.run(undefined, undefined, 1000, false, undefined, undefined, history.concat(tail)).next()
+  }
+  expect(replies).toEqual([undefined, 'second'])
+})
