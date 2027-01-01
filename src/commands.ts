@@ -23,7 +23,6 @@ import tasks from './commands/tasks/index.js'
 import terminalSetup from './commands/terminalSetup/index.js'
 import theme from './commands/theme/index.js'
 import thinkingCache from './commands/thinking-cache/index.js'
-import vim from './commands/vim/index.js'
 import { feature } from 'bun:bundle'
 // Dead code elimination: conditional imports
 /* eslint-disable @typescript-eslint/no-require-imports */
@@ -124,7 +123,6 @@ const COMMANDS = memoize((): Command[] => [
   review,
   rewind,
   terminalSetup,
-  vim,
   ...(proactive ? [proactive] : []),
   ...(voiceCommand ? [voiceCommand] : []),
   permissions,

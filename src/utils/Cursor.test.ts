@@ -75,3 +75,10 @@ test('vim df and dt include the entire paste when finding a character inside it'
     expect(register).toBe('left ' + paste)
   }
 })
+
+test('endOfLine stays on the current visual line for multiline Ctrl+E', () => {
+  const cursor = Cursor.fromText('one\ntwo', 80, 3)
+
+  expect(cursor.endOfLine().offset).toBe(3)
+  expect(cursor.endOfLine().endOfLine().offset).toBe(3)
+})

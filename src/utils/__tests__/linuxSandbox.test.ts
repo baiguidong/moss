@@ -58,6 +58,21 @@ test.skipIf(process.platform === 'win32')('Linux protects config links and their
   }
 })
 
+test.skipIf(process.platform === 'win32')('Linux sandbox invokes the bundled apply-seccomp helper', async () => {
+  const wrapper = await wrapCommandWithSandboxLinux({
+    command: 'true',
+    binShell: 'sh',
+    needsNetworkRestriction: false,
+    allowAllUnixSockets: false,
+    writeConfig: { allowOnly: [tmpdir()], denyWithinAllow: [] },
+  })
+  try {
+    expect(wrapper).toContain('apply-seccomp')
+  } finally {
+    cleanupBwrapMountPoints()
+  }
+})
+
 function lastArgument(command: string) {
   const parsed = tryParseShellCommand(command)
   if (!parsed.success) throw new Error(parsed.error)
