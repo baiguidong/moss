@@ -347,6 +347,22 @@ function hasCommandWithArguments(isAtEndWithWhitespace: boolean, value: string) 
   return !isAtEndWithWhitespace && value.includes(' ') && !value.endsWith(' ');
 }
 
+export function getNamedAgentMentionSuggestions(
+  agents: AgentDefinition[],
+  partialName: string,
+  seen: ReadonlySet<string> = new Set(),
+): SuggestionItem[] {
+  const lower = partialName.toLowerCase()
+  const seenLower = new Set([...seen].map(name => name.toLowerCase()))
+  return agents
+    .filter(agent => !seenLower.has(agent.agentType.toLowerCase()) && agent.agentType.toLowerCase().startsWith(lower))
+    .map(agent => ({
+      id: `dm-${agent.agentType}`,
+      displayText: `@${agent.agentType}`,
+      description: 'named subagent',
+    }))
+}
+
 /**
  * Hook for handling typeahead functionality for both commands and file paths
  */
@@ -612,6 +628,14 @@ export function useTypeahead({
             description: 'send message'
           });
         }
+      }
+      // Named subagents are available before they have a spawned task. Keep
+      // them in the same @ mention picker as teammates so users can address a
+      // configured agent directly from the prompt.
+      const namedAgents = getNamedAgentMentionSuggestions(agents, partialName, seen)
+      for (const suggestion of namedAgents) {
+        seen.add(suggestion.displayText.slice(1))
+        members.push(suggestion)
       }
       for (const [name, agentId] of state.agentNameRegistry) {
         if (seen.has(name)) continue;

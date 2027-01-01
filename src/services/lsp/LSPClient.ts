@@ -44,9 +44,9 @@ export type LSPClient = {
  * Create an LSP client wrapper using vscode-jsonrpc.
  * Manages communication with an LSP server process via stdio.
  *
- * @param onCrash - Called when the server process exits unexpectedly (non-zero
- *   exit code during operation, not during intentional stop). Allows the owner
- *   to propagate crash state so the server can be restarted on next use.
+ * @param onCrash - Called when an initialized server exits or loses its
+ *   connection unexpectedly, not during intentional stop. Allows the owner to
+ *   propagate crash state so the server can be restarted on next use.
  */
 export function createLSPClient(
   serverName: string,
@@ -60,6 +60,7 @@ export function createLSPClient(
   let startFailed = false
   let startError: Error | undefined
   let isStopping = false // Track intentional shutdown to avoid spurious error logging
+  let crashProcess: ChildProcess | undefined
   // Queue handlers registered before connection ready (lazy initialization support)
   const pendingHandlers: Array<{
     method: string
@@ -165,18 +166,24 @@ export function createLSPClient(
           )
           connection?.dispose()
         }
+        const reportCrash = (error: Error) => {
+          if (isStopping || crashProcess === spawnedProcess) return
+          crashProcess = spawnedProcess
+          isInitialized = false
+          logError(error)
+          onCrash?.(error)
+        }
         process.on('exit', (code, signal) => {
           if (process !== spawnedProcess) return
           failStartup(
             code === null ? `exited with signal ${signal}` : `exited with code ${code}`,
           )
-          if (code !== 0 && code !== null && !isStopping) {
-            isInitialized = false
-            const crashError = new Error(
-              `LSP server ${serverName} crashed with exit code ${code}`,
-            )
-            logError(crashError)
-            onCrash?.(crashError)
+          if (!isStopping && isInitialized) {
+            reportCrash(new Error(
+              `LSP server ${serverName} exited unexpectedly${code === null ? ` with signal ${signal}` : ` with exit code ${code}`}`,
+            ))
+          } else if (!isStopping && code !== 0 && code !== null) {
+            reportCrash(new Error(`LSP server ${serverName} crashed with exit code ${code}`))
           }
         })
 
@@ -208,6 +215,9 @@ export function createLSPClient(
                 `LSP server ${serverName} connection error: ${error.message}`,
               ),
             )
+            if (isInitialized && process === spawnedProcess) {
+              reportCrash(new Error(`LSP server ${serverName} connection failed unexpectedly: ${error.message}`))
+            }
           }
         })
 
@@ -215,7 +225,11 @@ export function createLSPClient(
           // Only treat as error if not intentionally stopping
           if (!isStopping && process === spawnedProcess) {
             failStartup('closed its connection')
-            isInitialized = false
+            if (isInitialized) {
+              reportCrash(new Error(`LSP server ${serverName} connection closed unexpectedly`))
+            } else {
+              isInitialized = false
+            }
             logForDebugging(`LSP server ${serverName} connection closed`)
           }
         })

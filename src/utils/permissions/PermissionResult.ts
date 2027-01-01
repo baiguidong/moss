@@ -26,13 +26,15 @@ export type {
 
 // Helper function to get the appropriate prose description for rule behavior
 export function getRuleBehaviorDescription(
-  permissionResult: PermissionResult['behavior'],
+  permissionResult: PermissionResult['behavior'] | PermissionDecision['behavior'],
 ): string {
   switch (permissionResult) {
     case 'allow':
       return 'allowed'
     case 'deny':
       return 'denied'
+    case 'defer':
+      return 'deferred'
     default:
       return 'asked for confirmation for'
   }

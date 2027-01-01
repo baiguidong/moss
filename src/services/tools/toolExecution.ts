@@ -82,6 +82,7 @@ import {
   withMemoryCorrectionHint,
 } from '../../utils/messages.js'
 import type {
+  PermissionDecision,
   PermissionDecisionReason,
   PermissionResult,
 } from '../../utils/permissions/PermissionResult.js'
@@ -851,7 +852,7 @@ async function checkPermissionsAndCallTool(
 
   let shouldPreventContinuation = false
   let stopReason: string | undefined
-  let hookPermissionResult: PermissionResult | undefined
+  let hookPermissionResult: PermissionDecision | undefined
   const preToolHookInfos: StopHookInfo[] = []
   const preToolHookStart = Date.now()
   for await (const result of runPreToolUseHooks(

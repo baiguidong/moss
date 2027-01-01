@@ -1666,6 +1666,12 @@ async function run(): Promise<CommanderCommand> {
 
     // --print mode
     if (isNonInteractiveSession) {
+      // Print mode must be able to answer without waiting for the slowest MCP
+      // server. Connections continue in the background and publish tools when
+      // they become available for later turns.
+      if (process.env.MCP_CONNECTION_NONBLOCKING === undefined) {
+        process.env.MCP_CONNECTION_NONBLOCKING = 'true';
+      }
       if (outputFormat === 'stream-json' || outputFormat === 'json') {
         setHasFormattedOutput(true);
       }
@@ -1767,7 +1773,9 @@ async function run(): Promise<CommanderCommand> {
       // Connectors parallelize inside getMcpToolsCommandsAndResources
       // (processBatched with Promise.all).
       profileCheckpoint('before_connectMcp');
-      await connectMcpBatch(regularMcpConfigs, 'regular');
+      const mcpConnect = connectMcpBatch(regularMcpConfigs, 'regular');
+      if (process.env.MCP_CONNECTION_NONBLOCKING !== 'true') await mcpConnect;
+      else void mcpConnect;
       profileCheckpoint('after_connectMcp');
 
       // In headless mode, start deferred prefetches immediately (no user typing delay)

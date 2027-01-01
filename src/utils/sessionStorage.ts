@@ -5,6 +5,9 @@ import type { Dirent } from 'fs'
 // imports above. Named imports avoid collisions with the async aliases.
 // with the async-suffixed names.
 import { closeSync, constants, fstatSync, openSync, readSync, writeSync } from 'fs'
+import { createReadStream, createWriteStream } from 'fs'
+import { once } from 'events'
+import { createInterface } from 'readline'
 import { appendFlag } from './fileOpenFlags.js'
 import {
   appendFile as fsAppendFile,
@@ -141,6 +144,37 @@ type Transcript = (
 // 50MB — prevents OOM in the tombstone slow path which reads + rewrites the
 // entire session file. Session files can grow to multiple GB (inc-3930).
 const MAX_TOMBSTONE_REWRITE_BYTES = 50 * 1024 * 1024
+
+export async function streamRemoveMessageByUuid(filePath: string, targetUuid: UUID): Promise<void> {
+  const temporaryPath = `${filePath}.${process.pid}.${Date.now()}.tmp`
+  const input = createReadStream(filePath, { encoding: 'utf8' })
+  const output = createWriteStream(temporaryPath, { encoding: 'utf8', mode: 0o600 })
+  const lines = createInterface({ input, crlfDelay: Infinity })
+  try {
+    for await (const line of lines) {
+      let keep = true
+      try {
+        const entry = jsonParse(line)
+        keep = entry.uuid !== targetUuid
+      } catch {
+        // Keep malformed lines. The normal loader can recover them later.
+      }
+      if (keep && !output.write(`${line}\n`)) await once(output, 'drain')
+    }
+    await new Promise<void>((resolve, reject) => {
+      output.once('error', reject)
+      output.end(resolve)
+    })
+    await rename(temporaryPath, filePath)
+  } catch (error) {
+    input.destroy()
+    output.destroy()
+    try { await unlink(temporaryPath) } catch { /* best effort */ }
+    throw error
+  } finally {
+    lines.close()
+  }
+}
 
 const SKIP_FIRST_PROMPT_PATTERN =
   /^(?:\s*<[a-z][\w-]*[\s>]|\[Request interrupted by user[^\]]*\])/
@@ -1093,10 +1127,10 @@ class Project {
         // Slow path: target was not in the last 64KB. Rare - requires many
         // large entries to have landed between the write and the tombstone.
         if (fileSize > MAX_TOMBSTONE_REWRITE_BYTES) {
-          logForDebugging(
-            `Skipping tombstone removal: session file too large (${formatFileSize(fileSize)})`,
-            { level: 'warn' },
-          )
+          // Large transcripts must still support tombstoning. Rewrite them
+          // line-by-line so memory use stays bounded instead of skipping the
+          // removal and leaving the orphaned message in the session.
+          await streamRemoveMessageByUuid(this.sessionFile, targetUuid)
           return
         }
         const content = await readFile(this.sessionFile, { encoding: 'utf-8' })

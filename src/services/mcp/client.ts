@@ -429,8 +429,11 @@ const IMAGE_MIME_TYPES = new Set([
   'image/webp',
 ])
 
-function getConnectionTimeoutMs(): number {
-  return parseInt(process.env.MCP_TIMEOUT || '', 10) || 30000
+export function getConnectionTimeoutMs(): number {
+  const configured = parseInt(process.env.MCP_TIMEOUT || '', 10) || 30000
+  return process.env.MCP_CONNECTION_NONBLOCKING === 'true'
+    ? Math.min(configured, 5000)
+    : configured
 }
 
 /**

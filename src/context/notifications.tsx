@@ -95,7 +95,7 @@ export function useNotifications(): {
           return {
             ...prev,
             notifications: {
-              queue: prev.notifications.queue.filter(_ => !notif.invalidates?.includes(_.key)),
+              queue: invalidateNotifications(null, prev.notifications.queue, notif.invalidates).queue,
               current: null
             }
           };
@@ -173,7 +173,8 @@ export function useNotifications(): {
       const queuedKeys = new Set(prev.notifications.queue.map(_ => _.key));
       const shouldAdd = !queuedKeys.has(notif.key) && prev.notifications.current?.key !== notif.key;
       if (!shouldAdd) return prev;
-      const invalidatesCurrent = prev.notifications.current !== null && notif.invalidates?.includes(prev.notifications.current.key);
+      const invalidated = invalidateNotifications(prev.notifications.current, prev.notifications.queue, notif.invalidates)
+      const invalidatesCurrent = invalidated.current === null && prev.notifications.current !== null;
       if (invalidatesCurrent && currentTimeoutId) {
         clearTimeout(currentTimeoutId);
         currentTimeoutId = null;
@@ -182,7 +183,7 @@ export function useNotifications(): {
         ...prev,
         notifications: {
           current: invalidatesCurrent ? null : prev.notifications.current,
-          queue: [...prev.notifications.queue.filter(_ => _.priority !== 'immediate' && !notif.invalidates?.includes(_.key)), notif]
+          queue: [...invalidated.queue.filter(_ => _.priority !== 'immediate'), notif]
         }
       };
     });
@@ -236,4 +237,18 @@ const PRIORITIES: Record<Priority, number> = {
 export function getNext(queue: Notification[]): Notification | undefined {
   if (queue.length === 0) return undefined;
   return queue.reduce((min, n) => PRIORITIES[n.priority] < PRIORITIES[min.priority] ? n : min);
+}
+
+/** Apply invalidation to the visible notification and queued notifications. */
+export function invalidateNotifications(
+  current: Notification | null,
+  queue: Notification[],
+  invalidates: readonly string[] | undefined,
+): { current: Notification | null; queue: Notification[] } {
+  if (!invalidates?.length) return { current, queue }
+  const keys = new Set(invalidates)
+  return {
+    current: current && keys.has(current.key) ? null : current,
+    queue: queue.filter(notification => !keys.has(notification.key)),
+  }
 }

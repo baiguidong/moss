@@ -26,7 +26,6 @@ import { logError } from '../../utils/log.js'
 import {
   getRuleBehaviorDescription,
   type PermissionDecisionReason,
-  type PermissionResult,
 } from '../../utils/permissions/PermissionResult.js'
 import { checkRuleBasedPermissions } from '../../utils/permissions/permissions.js'
 import { formatError } from '../../utils/toolErrors.js'
@@ -403,7 +402,7 @@ export async function* runPermissionDeniedHooks<Input extends AnyObject>(
  * (REPL inner calls) so the permission semantics stay in lockstep.
  */
 export async function resolveHookPermissionDecision(
-  hookPermissionResult: PermissionResult | undefined,
+  hookPermissionResult: PermissionDecision | undefined,
   tool: Tool,
   input: Record<string, unknown>,
   toolUseContext: ToolUseContext,
@@ -411,7 +410,9 @@ export async function resolveHookPermissionDecision(
   assistantMessage: AssistantMessage,
   toolUseID: string,
 ): Promise<{ decision: PermissionDecision; input: Record<string, unknown> }> {
-  if (hookPermissionResult?.behavior === 'deny') return { decision: hookPermissionResult, input }
+  if (hookPermissionResult?.behavior === 'deny' || hookPermissionResult?.behavior === 'defer') {
+    return { decision: hookPermissionResult, input }
+  }
   const preview = tool.name === 'ExitPlanMode' ? input.plan : undefined
   if (hookPermissionResult && 'updatedInput' in hookPermissionResult && hookPermissionResult.updatedInput !== undefined) {
     input = await validateRewrittenInput(tool, hookPermissionResult.updatedInput, toolUseContext, 'hook')
@@ -457,7 +458,7 @@ export async function resolveHookPermissionDecision(
 }
 
 async function resolveHookPermissionDecisionUnchecked(
-  hookPermissionResult: PermissionResult | undefined,
+  hookPermissionResult: PermissionDecision | undefined,
   tool: Tool,
   input: Record<string, unknown>,
   toolUseContext: ToolUseContext,
@@ -584,7 +585,7 @@ export async function* runPreToolUseHooks(
         AttachmentMessage | ProgressMessage<HookProgress>
       >
     }
-  | { type: 'hookPermissionResult'; hookPermissionResult: PermissionResult }
+  | { type: 'hookPermissionResult'; hookPermissionResult: PermissionDecision }
   | { type: 'hookUpdatedInput'; updatedInput: Record<string, unknown> }
   | { type: 'preventContinuation'; shouldPreventContinuation: boolean }
   | { type: 'stopReason'; stopReason: string }
