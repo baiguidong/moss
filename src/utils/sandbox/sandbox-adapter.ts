@@ -21,7 +21,7 @@ import {
   SandboxViolationStore,
 } from '@anthropic-ai/sandbox-runtime'
 import { rmSync, statSync } from 'fs'
-import { readFile } from 'fs/promises'
+import { readFile, realpath } from 'fs/promises'
 import { memoize } from 'lodash-es'
 import { tmpdir } from 'os'
 import { join, resolve, sep } from 'path'
@@ -272,7 +272,11 @@ export function convertToSandboxRuntimeConfig(
   // access to the main repo's .git directory for index.lock etc.
   // This is resolved once at init time (worktree status doesn't change mid-session).
   if (worktreeMainRepoPath && worktreeMainRepoPath !== cwd) {
-    allowWrite.push(worktreeMainRepoPath)
+    const sharedGit = join(worktreeMainRepoPath, '.git')
+    allowWrite.push(sharedGit)
+    for (const name of ['hooks', 'config', 'config.lock', 'config.worktree', 'config.worktree.lock']) {
+      denyWrite.push(join(sharedGit, name))
+    }
   }
 
   // Include directories added via --add-dir CLI flag or /add-dir command.
@@ -453,7 +457,7 @@ function scrubBareGitRepoFiles(): void {
  * In a worktree, .git is a file (not a directory) containing "gitdir: ...".
  * If .git is a directory, readFile throws EISDIR and we return null.
  */
-async function detectWorktreeMainRepoPath(cwd: string): Promise<string | null> {
+export async function detectWorktreeMainRepoPath(cwd: string): Promise<string | null> {
   const gitPath = join(cwd, '.git')
   try {
     const gitContent = await readFile(gitPath, { encoding: 'utf8' })
@@ -468,8 +472,12 @@ async function detectWorktreeMainRepoPath(cwd: string): Promise<string | null> {
     // would false-match paths like /home/user/.github-projects/...
     const marker = `${sep}.git${sep}worktrees${sep}`
     const markerIndex = gitdir.lastIndexOf(marker)
-    if (markerIndex > 0) {
-      return gitdir.substring(0, markerIndex)
+    if (markerIndex > 0 && !gitdir.slice(markerIndex + marker.length).includes(sep)) {
+      const parent = gitdir.substring(0, markerIndex)
+      const back = (await readFile(join(gitdir, 'gitdir'), 'utf8')).trim()
+      if (back && await realpath(resolve(gitdir, back)) === await realpath(gitPath)) {
+        return parent
+      }
     }
     return null
   } catch {

@@ -6,7 +6,25 @@ import { parsePermissionRuleWithWildcard, permissionRuleValueFromString } from '
 import { getInitialSettings } from '../settings/settings.js'
 import { resetSettingsCache } from '../settings/settingsCache.js'
 import { getAllowedSettingSources, setAllowedSettingSources } from '../../bootstrap/state.js'
-import { bareGitProtectedEntries, convertToSandboxRuntimeConfig, expandSandboxDenyPaths } from './sandbox-adapter.js'
+import { bareGitProtectedEntries, convertToSandboxRuntimeConfig, detectWorktreeMainRepoPath, expandSandboxDenyPaths } from './sandbox-adapter.js'
+
+test('a shared Git directory must point back to the linked checkout', async () => {
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-linked-repo-')))
+  try {
+    const link = join(root, 'linked')
+    const meta = join(root, 'main', '.git', 'worktrees', 'fixture')
+    await mkdir(meta, { recursive: true })
+    await mkdir(link)
+    await writeFile(join(link, '.git'), 'gitdir: ../main/.git/worktrees/fixture\n')
+    expect(await detectWorktreeMainRepoPath(link)).toBeNull()
+    await writeFile(join(meta, 'gitdir'), join(link, '.git') + '\n')
+    expect(await detectWorktreeMainRepoPath(link)).toBe(join(root, 'main'))
+    await writeFile(join(meta, 'gitdir'), join(root, 'missing', '.git') + '\n')
+    expect(await detectWorktreeMainRepoPath(link)).toBeNull()
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})
 
 test('ordinary hooks and config are never scheduled for bare repo cleanup', async () => {
   const root = await mkdtemp(join(tmpdir(), 'moss-bare-git-'))
