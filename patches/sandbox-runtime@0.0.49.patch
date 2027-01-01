@@ -46,3 +46,9 @@ diff --git a/dist/sandbox/macos-sandbox-utils.js b/dist/sandbox/macos-sandbox-ut
          '  (sysctl-name "vm.loadavg")',
          '  (sysctl-name-prefix "hw.optional.arm")',
          '  (sysctl-name-prefix "hw.optional.arm.")',
+diff --git a/dist/sandbox/linux-sandbox-utils.js b/dist/sandbox/linux-sandbox-utils.js
+--- a/dist/sandbox/linux-sandbox-utils.js
++++ b/dist/sandbox/linux-sandbox-utils.js
+@@ -475,1 +475,1 @@
+-        'trap "kill %1 %2 2>/dev/null; exit" EXIT',
++        'trap \'command_status=$?; kill %1 %2 2>/dev/null; exit "$command_status"\' EXIT',
