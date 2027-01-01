@@ -261,6 +261,14 @@ export async function cleanupProjectSessions(projectsDir: string): Promise<Clean
             const toolDirPath = join(toolResultsDir, toolEntry.name)
             const toolFiles = await readSessionDirectory(toolDirPath, fsImpl, result)
             if (!toolFiles) continue
+            // Poppler may still be starting when the new output directory is empty.
+            if (toolEntry.name.startsWith('pdf-') && !toolFiles.length) {
+              try {
+                if (fsImpl.lstatSync(toolDirPath).mtime >= cutoffDate) continue
+              } catch {
+                continue
+              }
+            }
             for (const tf of toolFiles) {
               if (!tf.isFile()) continue
               try {

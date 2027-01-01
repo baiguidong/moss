@@ -42,6 +42,25 @@ test('cleanup expires old entries without unlinking relocated storage roots', as
   }
 })
 
+test('cleanup leaves empty PDF render directories in place until they expire', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'pdf-render-cleanup-'))
+  const read = spyOn(settings, 'getSettings_DEPRECATED').mockReturnValue({ cleanupPeriodDays: 1 })
+  try {
+    const results = join(root, 'project', 'session', 'tool-results')
+    const active = join(results, 'pdf-active')
+    const expired = join(results, 'pdf-expired')
+    await mkdir(active, { recursive: true })
+    await mkdir(expired)
+    await utimes(expired, 1, 1)
+    await cleanupProjectSessions(root)
+    await writeFile(join(active, 'page-1.jpg'), 'rendered')
+    expect(await readdir(results)).toEqual(['pdf-active'])
+  } finally {
+    read.mockRestore()
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
 test('history retention can be omitted or configured in whole positive days', () => {
   const schema = SettingsSchema().shape.cleanupPeriodDays
   expect(schema.parse(undefined)).toBeUndefined()
