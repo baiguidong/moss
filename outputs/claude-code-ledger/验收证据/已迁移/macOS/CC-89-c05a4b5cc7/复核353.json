@@ -1,0 +1,20 @@
+{
+  "batch": 353,
+  "item": "CC-89-c05a4b5cc7",
+  "row": 66,
+  "group": "钩子、子代理和 MCP 共享路径",
+  "origin": [{"version":"2.1.89","line":10756,"text":"Added \"defer\" permission decision to PreToolUse hooks — headless sessions can pause at a tool call and resume with -p --resume to have the hook re-evaluate"}],
+  "previousStatus": "部分覆盖",
+  "previousNote": "PreToolUse 输出拒绝 defer，需接入 headless 暂停与恢复协议。",
+  "status": "已迁移",
+  "summary": "PreToolUse defer 已进入 schema、钩子聚合和执行器，沿用现有 deferred permission 持久化与 resume 机制。",
+  "detail": "交互会话转普通确认，无头本地会话持久化，served session 或无恢复能力时 fail closed。",
+  "prior": ["dc525a337","f28ba989c"],
+  "commits": ["335a50908"],
+  "tests": ["src/services/tools/preToolDefer.test.ts","src/utils/permissions/deferredPermission.test.ts"],
+  "checks": ["core-full","node-build","ui-check"],
+  "references": [],
+  "regression": "../../../批次/历史/第三百五十三批验收/定向测试.json",
+  "platformLimit": "Windows、Linux 原生未测"
+}
+

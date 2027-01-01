@@ -1,0 +1,50 @@
+{
+  "batch": 353,
+  "version": "2.1.89",
+  "method": "按版本顺序、功能模块合并处理，共享运行时回归和实现核对",
+  "products": [
+    {
+      "commit": "335a50908",
+      "items": [
+        "CC-89-c05a4b5cc7",
+        "CC-89-6f853baf6c",
+        "CC-89-eaead29b9e",
+        "CC-89-b69aead899",
+        "CC-89-529b815f7b",
+        "CC-89-f9d1579860",
+        "CC-89-8bef99c59c",
+        "CC-89-062a31be7d"
+      ],
+      "tests": [
+        "src/services/tools/preToolDefer.test.ts",
+        "src/utils/permissions/deferredPermission.test.ts",
+        "src/services/tools/permissionDeniedHooks.test.ts",
+        "src/hooks/useTypeahead.namedAgents.test.ts",
+        "src/services/mcp/connectionTimeout.test.ts",
+        "src/utils/sessionStorage.largeDelete.test.ts",
+        "src/services/lsp/LSPClient.crash.test.ts",
+        "src/services/lsp/LSPServerInstance.test.ts",
+        "src/context/notifications.test.ts"
+      ],
+      "result": "通过"
+    },
+    {
+      "commit": null,
+      "items": ["CC-89-5d22df9fe4"],
+      "tests": [],
+      "result": "现有实现核对"
+    }
+  ],
+  "fullSuite": {
+    "command": "bun run test",
+    "pass": 1791,
+    "skip": 43,
+    "fail": 0
+  },
+  "checks": ["bun run build:node", "bun run --cwd ui check"],
+  "limits": [
+    "Windows、Linux 原生环境未测",
+    "未连接真实外部 MCP 或第三方 language server",
+    "未做真实多 GiB session 和完整桌面 CDP 回放"
+  ]
+}

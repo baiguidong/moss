@@ -1,0 +1,20 @@
+{
+  "batch": 353,
+  "item": "CC-89-529b815f7b",
+  "row": 77,
+  "group": "会话恢复与历史部分覆盖一",
+  "origin": [{"version":"2.1.89","line":10767,"text":"Fixed a crash when removing a message from very large session files (over 50MB)"}],
+  "previousStatus": "部分覆盖",
+  "previousNote": "两端均能打开超过 50 MiB 的会话，尚未在大文件中删除单条消息。",
+  "status": "已迁移",
+  "summary": "超过 50 MiB 的会话删除改为流式逐行重写并原子替换，目标消息删除且其他记录保留。",
+  "detail": "避免把整个 transcript 一次读入内存。",
+  "prior": [],
+  "commits": ["335a50908"],
+  "tests": ["src/utils/sessionStorage.largeDelete.test.ts"],
+  "checks": ["core-full","node-build","ui-check"],
+  "references": [],
+  "regression": "../../../批次/历史/第三百五十三批验收/定向测试.json",
+  "platformLimit": "Windows、Linux 原生文件系统和真实多 GiB 会话未测"
+}
+

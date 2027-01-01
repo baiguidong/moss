@@ -1,0 +1,19 @@
+{
+  "batch": 353,
+  "item": "CC-89-b69aead899",
+  "row": 70,
+  "group": "钩子、子代理和 MCP 共享路径",
+  "origin": [{"version":"2.1.89","line":10760,"text":"Added MCP_CONNECTION_NONBLOCKING=true for -p mode to skip the MCP connection wait entirely, and bounded --mcp-config server connections at 5s instead of blocking on the slowest server"}],
+  "previousStatus": "部分覆盖",
+  "previousNote": "共享运行时已有对应路径或近似实现，但与官方边界仍有未覆盖条件。",
+  "status": "已迁移",
+  "summary": "print 模式默认非阻塞连接，连接结果后台回写 headless store，非阻塞连接上限为 5 秒。",
+  "detail": "显式设置 MCP_CONNECTION_NONBLOCKING 时保持用户选择。",
+  "prior": [],
+  "commits": ["335a50908"],
+  "tests": ["src/services/mcp/connectionTimeout.test.ts"],
+  "checks": ["core-full","node-build","ui-check"],
+  "references": [],
+  "regression": "../../../批次/历史/第三百五十三批验收/定向测试.json",
+  "platformLimit": "未连接真实外部 MCP，Windows、Linux 原生未测"
+}

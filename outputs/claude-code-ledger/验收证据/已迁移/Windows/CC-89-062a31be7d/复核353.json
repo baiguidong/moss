@@ -1,0 +1,19 @@
+{
+  "batch": 353,
+  "item": "CC-89-062a31be7d",
+  "row": 93,
+  "group": "通用运行时部分覆盖一",
+  "origin": [{"version":"2.1.89","line":10783,"text":"Fixed notification `invalidates` not clearing the currently-displayed notification immediately"}],
+  "previousStatus": "部分覆盖",
+  "previousNote": "notification invalidates 有信号测试，未做已显示通知即时清除画面。",
+  "status": "已迁移",
+  "summary": "notification invalidates 现在同步清除当前显示通知和队列中的被失效项。",
+  "detail": "清除当前通知时同时取消其 timeout，随后继续处理剩余队列。",
+  "prior": [],
+  "commits": ["335a50908"],
+  "tests": ["src/context/notifications.test.ts"],
+  "checks": ["core-full","node-build","ui-check"],
+  "references": [],
+  "regression": "../../../批次/历史/第三百五十三批验收/定向测试.json",
+  "platformLimit": "Windows 原生界面未测"
+}

@@ -1,0 +1,20 @@
+{
+  "batch": 353,
+  "item": "CC-89-6f853baf6c",
+  "row": 68,
+  "group": "钩子、子代理和 MCP 共享路径",
+  "origin": [{"version":"2.1.89","line":10758,"text":"Added PermissionDenied hook that fires after auto mode classifier denials — return {retry: true} to tell the model it can retry"}],
+  "previousStatus": "部分覆盖",
+  "previousNote": "已有自动拒绝事件、retry 信号和执行器测试。Moss 三类本地判定和官方 auto-mode 分类器不完全对应。",
+  "status": "已迁移",
+  "summary": "PermissionDenied hook 的 retry 协议和自动拒绝触发边界已由共享测试覆盖。",
+  "detail": "实现按 safetyCheck、asyncAgent、mode 来源触发，显式用户拒绝和普通 hook 拒绝不触发。",
+  "prior": ["311d07d3d"],
+  "commits": ["335a50908"],
+  "tests": ["src/services/tools/permissionDeniedHooks.test.ts"],
+  "checks": ["core-full","node-build","ui-check"],
+  "references": [],
+  "regression": "../../../批次/历史/第三百五十三批验收/定向测试.json",
+  "platformLimit": "官方分类器内部实现和 Windows、Linux 原生未测"
+}
+

@@ -1,0 +1,20 @@
+{
+  "batch": 353,
+  "item": "CC-89-eaead29b9e",
+  "row": 69,
+  "group": "钩子、子代理和 MCP 共享路径",
+  "origin": [{"version":"2.1.89","line":10759,"text":"Added named subagents to @ mention typeahead suggestions"}],
+  "previousStatus": "部分覆盖",
+  "previousNote": "共享运行时已有对应路径或近似实现，但与官方边界仍有未覆盖条件。",
+  "status": "已迁移",
+  "summary": "配置中的 named subagents 已加入 @ 建议，并与团队成员和已启动 agent 去重。",
+  "detail": "匹配使用 agentType 前缀，去重比较大小写不敏感。",
+  "prior": [],
+  "commits": ["335a50908"],
+  "tests": ["src/hooks/useTypeahead.namedAgents.test.ts"],
+  "checks": ["core-full","node-build","ui-check"],
+  "references": [],
+  "regression": "../../../批次/历史/第三百五十三批验收/定向测试.json",
+  "platformLimit": "未做真实桌面键盘 CDP，Windows、Linux 原生未测"
+}
+

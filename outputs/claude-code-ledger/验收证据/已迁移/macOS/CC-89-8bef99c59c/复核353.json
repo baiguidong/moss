@@ -1,0 +1,20 @@
+{
+  "batch": 353,
+  "item": "CC-89-8bef99c59c",
+  "row": 81,
+  "group": "通用运行时部分覆盖一",
+  "origin": [{"version":"2.1.89","line":10771,"text":"Fixed -p --resume hangs when the deferred tool input exceeds 64KB or no deferred marker exists, and -p --continue not resuming deferred tools"}],
+  "previousStatus": "部分覆盖",
+  "previousNote": "resume 延迟工具基础通过，未构造超过64KB和无marker边界。",
+  "status": "已迁移",
+  "summary": "PreToolUse defer 已接入现有原子持久化、过期清理和一次性 resume claim，缺少恢复能力时 fail closed。",
+  "detail": "交互会话转 ask，served session 不伪造不可达的 resume，多个 sibling tool call 不拆分恢复。",
+  "prior": ["dc525a337","f28ba989c"],
+  "commits": ["335a50908"],
+  "tests": ["src/services/tools/preToolDefer.test.ts","src/utils/permissions/deferredPermission.test.ts"],
+  "checks": ["core-full","node-build","ui-check"],
+  "references": [],
+  "regression": "../../../批次/历史/第三百五十三批验收/定向测试.json",
+  "platformLimit": "未做真实外部 64 KiB hook 输出和 Windows、Linux 原生回放"
+}
+

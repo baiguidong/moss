@@ -1,0 +1,20 @@
+{
+  "batch": 353,
+  "item": "CC-89-f9d1579860",
+  "row": 78,
+  "group": "会话恢复与历史部分覆盖一",
+  "origin": [{"version":"2.1.89","line":10768,"text":"Fixed LSP server zombie state after crash — server now restarts on next request instead of failing until session restart"}],
+  "previousStatus": "部分覆盖",
+  "previousNote": "源码已有崩溃状态回传和重启计数，未用真实语言服务器复测。",
+  "status": "已迁移",
+  "summary": "已初始化 LSP 进程退出、连接关闭和 transport error 都会清除状态并触发 crash callback。",
+  "detail": "fixture 验证退出码 0 的异常结束也不会留下可复用的 zombie client。",
+  "prior": [],
+  "commits": ["335a50908"],
+  "tests": ["src/services/lsp/LSPClient.crash.test.ts","src/services/lsp/LSPServerInstance.test.ts"],
+  "checks": ["core-full","node-build","ui-check"],
+  "references": [],
+  "regression": "../../../批次/历史/第三百五十三批验收/定向测试.json",
+  "platformLimit": "真实第三方 language server、Windows、Linux 原生未测"
+}
+
