@@ -19,7 +19,10 @@ import type {
 } from '@anthropic-ai/sdk/resources/beta/messages/messages.mjs'
 import type { TextBlockParam } from '@anthropic-ai/sdk/resources/index.mjs'
 import type { Stream } from '@anthropic-ai/sdk/streaming.mjs'
-import { randomUUID } from 'crypto'
+import { createHash, randomUUID } from 'crypto'
+import { getApiBaseUrl } from '../../constants/api.js'
+import { getSessionMossBaseUrl } from '../../utils/sessionApiOverrides.js'
+import { getSessionRuntimeContext } from '../../utils/sessionIdContext.js'
 import {
   getAPIProvider,
   isFirstPartyModelBaseUrl,
@@ -702,6 +705,8 @@ function outputLimitError(
 }
 
 const sessionEffortLimits = new WeakMap<object, { key: string; level: string }>()
+const cliFormatScope = {}
+const rejectedHelperFormats = new WeakMap<object, string>()
 const rejectedMcpSchemas = new WeakMap<object, Map<string, string>>()
 
 export type Options = {
@@ -1734,6 +1739,15 @@ async function* queryModelAttempt(
   // Shared by streamed attempts and their non-streaming fallback only.
   const context1m = { rejected: false }
   const effortParam = { rejected: false }
+  const helperFormat = options.outputFormat &&
+    (options.querySource === 'generate_session_title' || options.querySource === 'hook_prompt')
+  const formatScope = getSessionRuntimeContext() ?? cliFormatScope
+  const formatKey = helperFormat
+    ? createHash('sha256').update(JSON.stringify([
+        sessionId, getAPIProvider(), getSessionMossBaseUrl() || getApiBaseUrl(), options.model,
+      ])).digest('hex')
+    : undefined
+  let formatRejected = formatKey !== undefined && rejectedHelperFormats.get(formatScope) === formatKey
   const rejectedBetaHeaders = new Set<string>()
   const paramsFromContext = (retryContext: RetryContext) => {
     let betasParams = [...betas]
@@ -1795,11 +1809,17 @@ async function* queryModelAttempt(
 
     // Merge outputFormat into extraBodyParams.output_config alongside effort
     // Requires structured-outputs beta header per SDK (see parse() in messages.mjs)
-    const skipHelperFormat =
-      (options.querySource === 'generate_session_title' || options.querySource === 'hook_prompt') &&
-      isEnvTruthy(process.env.CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS)
+    const skipHelperFormat = helperFormat &&
+      (formatRejected || isEnvTruthy(process.env.CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS))
+    retryContext.rejectHelperFormat = undefined
     if (options.outputFormat && !skipHelperFormat && !('format' in outputConfig)) {
       outputConfig.format = options.outputFormat as BetaJSONOutputFormat
+      if (formatKey) {
+        retryContext.rejectHelperFormat = () => {
+          formatRejected = true
+          rejectedHelperFormats.set(formatScope, formatKey)
+        }
+      }
       // Add beta header if not already present and provider supports it
       if (
         modelSupportsStructuredOutputs(options.model) &&

@@ -118,6 +118,7 @@ export interface RetryContext {
   omitThinking?: boolean
   context1m?: { rejected: boolean }
   effortParam?: { rejected: boolean }
+  rejectHelperFormat?: () => void
   omitMcpSchema?: (index: number) => boolean
   compactMcpSchemas?: () => boolean
   rejectedBetaHeaders?: Set<string>
@@ -325,6 +326,18 @@ export async function* withRetry<T>(
           retryContext.sentBetaHeaders!.has(header) &&
           !retryContext.rejectedBetaHeaders!.has(header))) {
           for (const header of headers) retryContext.rejectedBetaHeaders.add(header)
+          maxAttempts++
+          continue
+        }
+      }
+
+      if (retryContext.rejectHelperFormat && error instanceof APIError && error.status === 400) {
+        const body = error.error as { error?: { message?: unknown } } | undefined
+        const message = body?.error?.message
+        if (typeof message === 'string' &&
+            /^output_config\.format: Extra inputs are not permitted\.?$/i.test(message)) {
+          retryContext.rejectHelperFormat()
+          retryContext.rejectHelperFormat = undefined
           maxAttempts++
           continue
         }

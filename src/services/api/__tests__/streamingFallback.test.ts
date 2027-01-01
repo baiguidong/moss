@@ -238,6 +238,26 @@ test('disabled experimental betas omit helper formats and retain usable JSON rep
   }
 })
 
+test('helper format rejection retries once and does not follow the session to a new gateway', async () => {
+  process.env.CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS = '0'
+  process.env.MOSS_MODEL_BASE_URL = 'https://helper-format.invalid'
+  const { generateSessionTitle } = await import('../../../utils/sessionTitle.js')
+  const requests = captureHelperRequests('{"title":"Review documents"}', Response.json({
+    type: 'error',
+    error: { type: 'invalid_request_error', message: 'output_config.format: Extra inputs are not permitted' },
+  }, { status: 400 }))
+  const title = (description: string) => generateSessionTitle(description, new AbortController().signal)
+  expect(await title('Review the first document')).toBe('Review documents')
+  expect(await title('Review the second document')).toBe('Review documents')
+  process.env.MOSS_MODEL_BASE_URL = 'https://another.invalid'
+  expect(await title('Review the third document')).toBe('Review documents')
+  expect(requests).toHaveLength(4)
+  expect(requests[0]).toHaveProperty('output_config.format')
+  expect(requests[1]).not.toHaveProperty('output_config.format')
+  expect(requests[2]).not.toHaveProperty('output_config.format')
+  expect(requests[3]).toHaveProperty('output_config.format')
+})
+
 test('tool summaries never expose API errors as successful labels', async () => {
   const { generateToolUseSummary } = await import('../../toolUseSummary/toolUseSummaryGenerator.js')
   let calls = 0
