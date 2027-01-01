@@ -210,6 +210,18 @@ export interface ContextData {
   } | null
 }
 
+/** Reconcile estimated message tokens with the authoritative API input total. */
+export function reconcileMessageTokens(
+  estimatedMessageTokens: number,
+  nonMessageUsage: number,
+  apiTotalTokens: number | null,
+): number {
+  if (apiTotalTokens !== null && apiTotalTokens >= nonMessageUsage) {
+    return apiTotalTokens - nonMessageUsage
+  }
+  return estimatedMessageTokens
+}
+
 const toolDefinitionTokenCache = new ToolTokenCache()
 
 export async function countToolDefinitionTokens(
@@ -915,7 +927,33 @@ export async function analyzeContextUsage(
   )
 
   const instructions = estimateMcpInstructions(toolUseContext?.options.mcpClients ?? [], messages)
-  const messageTokens = Math.max(0, messageBreakdown.totalTokens - instructions.inMessages)
+  const estimatedMessageTokens = Math.max(0, messageBreakdown.totalTokens - instructions.inMessages)
+
+  // The last API response is authoritative for the total input size, while
+  // the category breakdown is estimated locally. Reconcile the Messages row
+  // with that total so the header percentage and Free space agree with the
+  // displayed categories whenever API usage is available.
+  const apiUsage = getCurrentUsage(originalMessages ?? messages)
+  const totalFromAPI = apiUsage
+    ? apiUsage.input_tokens +
+      apiUsage.cache_creation_input_tokens +
+      apiUsage.cache_read_input_tokens
+    : null
+  const nonMessageUsage =
+    systemPromptTokens +
+    Math.max(0, builtInToolTokens - skillFrontmatterTokens) +
+    mcpToolTokens +
+    instructions.total +
+    agentTokens +
+    mossMdTokens +
+    skillFrontmatterTokens
+  const canReconcileApiUsage =
+    totalFromAPI !== null && totalFromAPI >= nonMessageUsage
+  const messageTokens = reconcileMessageTokens(
+    estimatedMessageTokens,
+    nonMessageUsage,
+    totalFromAPI,
+  )
 
   // Check if autocompact is enabled and calculate threshold
   const isAutoCompact = isAutoCompactEnabled()
@@ -1065,20 +1103,10 @@ export async function analyzeContextUsage(
   // Total for display (everything except free space)
   const totalIncludingReserved = actualUsage
 
-  // Extract API usage from original messages (if provided) to match status line
-  // This uses the same source of truth as the status line for consistency
-  const apiUsage = getCurrentUsage(originalMessages ?? messages)
-
-  // When API usage is available, use it for total to match status line calculation
-  // Status line uses: input_tokens + cache_creation_input_tokens + cache_read_input_tokens
-  const totalFromAPI = apiUsage
-    ? apiUsage.input_tokens +
-      apiUsage.cache_creation_input_tokens +
-      apiUsage.cache_read_input_tokens
-    : null
-
   // Use API total if available, otherwise fall back to estimated total
-  const finalTotalTokens = totalFromAPI ?? totalIncludingReserved
+  const finalTotalTokens = canReconcileApiUsage
+    ? totalFromAPI!
+    : totalIncludingReserved
 
   // Pre-calculate grid based on model context window and terminal width
   // For narrow screens (< 80 cols), use 5x5 for 200k models, 5x10 for 1M+ models
