@@ -4,6 +4,7 @@ import { AgentTool } from '../tools/AgentTool/AgentTool.js'
 import { GENERAL_PURPOSE_AGENT } from '../tools/AgentTool/built-in/generalPurposeAgent.js'
 import { getPrompt } from '../tools/AgentTool/prompt.js'
 import { SendMessageTool } from '../tools/SendMessageTool/SendMessageTool.js'
+import { TeamCreateTool } from '../tools/TeamCreateTool/TeamCreateTool.js'
 import { asSessionId } from '../types/ids.js'
 import { toolToAPISchema } from './api.js'
 import { runWithSessionIdContext } from './sessionIdContext.js'
@@ -58,6 +59,18 @@ describe('Agent Teams tool exposure', () => {
     expect(JSON.stringify(await render(true))).toContain('SendMessage')
     expect(JSON.stringify(await render(false))).not.toContain('SendMessage')
     expect(JSON.stringify(await render(true))).toContain('SendMessage')
+  })
+
+  test('team creation only suggests messaging when the caller can send', async () => {
+    for (const send of [true, false, true]) {
+      const schema = await toolToAPISchema(TeamCreateTool, {
+        getToolPermissionContext: async () => getEmptyToolPermissionContext(),
+        tools: send ? [TeamCreateTool, SendMessageTool] : [TeamCreateTool],
+        agents: [],
+      })
+      expect(schema.description?.includes('SendMessage')).toBe(send)
+      expect(schema.description).toContain('TaskUpdate')
+    }
   })
 
   test('keeps enabled and disabled Agent schemas isolated across desktop sessions', async () => {

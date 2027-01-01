@@ -1,4 +1,9 @@
-export function getPrompt(): string {
+export function getPrompt(canSendMessage = true): string {
+  if (!canSendMessage) {
+    return `Create a team and a shared task list for an explicitly requested collaboration.
+Create one task per work unit with TaskCreate. Spawn each teammate with Agent using team_name, name and the assigned task_id.
+Coordinate using TaskList and TaskUpdate. Direct messaging is unavailable in this session.`
+  }
   return `
 # TeamCreate
 

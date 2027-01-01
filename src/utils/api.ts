@@ -27,6 +27,7 @@ import { CLI_SYSPROMPT_PREFIXES } from '../constants/system.js'
 import type { Tool, ToolPermissionContext, Tools } from '../Tool.js'
 import { AGENT_TOOL_NAME } from '../tools/AgentTool/constants.js'
 import { SEND_MESSAGE_TOOL_NAME } from '../tools/SendMessageTool/constants.js'
+import { TEAM_CREATE_TOOL_NAME } from '../tools/TeamCreateTool/constants.js'
 import { ASK_USER_QUESTION_TOOL_NAME } from '../tools/AskUserQuestionTool/prompt.js'
 import type { AgentDefinition } from '../tools/AgentTool/loadAgentsDir.js'
 import { EXIT_PLAN_MODE_V2_TOOL_NAME } from '../tools/ExitPlanModeTool/constants.js'
@@ -151,7 +152,8 @@ export async function toolToAPISchema(
   const swarmKey = SWARM_FIELDS_BY_TOOL[tool.name]
     ? `${baseCacheKey}:agent-teams=${isAgentSwarmsEnabled() ? 'on' : 'off'}`
     : baseCacheKey
-  const messagingKey = tool.name === AGENT_TOOL_NAME && options.tools.some(t => t.name === SEND_MESSAGE_TOOL_NAME)
+  const messagingKey = (tool.name === AGENT_TOOL_NAME || tool.name === TEAM_CREATE_TOOL_NAME) &&
+    options.tools.some(t => t.name === SEND_MESSAGE_TOOL_NAME)
     ? `${swarmKey}:send-message`
     : swarmKey
   const cacheKey = tool.name === AGENT_TOOL_NAME && options.allowedAgentTypes

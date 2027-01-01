@@ -34,6 +34,7 @@ import {
   type TaskScope,
 } from '../../utils/tasks.js'
 import { generateWordSlug } from '../../utils/words.js'
+import { SEND_MESSAGE_TOOL_NAME } from '../SendMessageTool/constants.js'
 import { TEAM_CREATE_TOOL_NAME } from './constants.js'
 import { getPrompt } from './prompt.js'
 import { renderToolUseMessage } from './UI.js'
@@ -94,8 +95,8 @@ export const TeamCreateTool: Tool<InputSchema, Output> = buildTool({
     return 'Create a new team for coordinating multiple agents'
   },
 
-  async prompt() {
-    return getPrompt()
+  async prompt({ tools }) {
+    return getPrompt(tools.some(tool => tool.name === SEND_MESSAGE_TOOL_NAME))
   },
 
   mapToolResultToToolResultBlockParam(data, toolUseID) {
