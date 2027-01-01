@@ -526,10 +526,8 @@ export function VirtualMessageList({
   highlightRef.current = highlight;
 
   // Seek effect. jump() sets scanRequestRef + scrollToIndex + bump.
-  // bump → re-render → useVirtualScroll mounts the target (scrollToIndex
-  // guarantees this — scrollTop and topSpacer agree via the same
-  // offsets value) → resetAfterCommit paints → this passive effect
-  // fires POST-PAINT with the element mounted. Precise scrollTo + scan.
+  // Scan after resetAfterCommit paints the new range. A distant jump
+  // may need a deferred render before the target is mounted.
   //
   // Dep is ONLY seekGen — effect doesn't re-run on random renders
   // (onSearchMatchesChange churn during incsearch).
@@ -553,9 +551,7 @@ export function VirtualMessageList({
     const el = getItemElement(idx);
     const h = el?.yogaNode?.getComputedHeight() ?? 0;
     if (!el || h === 0) {
-      // Not mounted after scrollToIndex. Shouldn't happen — scrollToIndex
-      // guarantees mount by construction (scrollTop and topSpacer agree
-      // via the same offsets value). Sanity: retry once, then skip.
+      // Keep the retry bounded for hidden or zero-height messages.
       if (tries > 1) {
         scanRequestRef.current = null;
         logForDebugging(`seek(i=${idx}): no mount after scrollToIndex, skip`);
@@ -568,7 +564,9 @@ export function VirtualMessageList({
         tries: tries + 1
       };
       scrollToIndex(idx);
-      bumpSeek();
+      // An urgent update would read the old useDeferredValue range again
+      // and exhaust the retries before React could mount the target.
+      React.startTransition(bumpSeek);
       return;
     }
     scanRequestRef.current = null;
@@ -631,10 +629,7 @@ export function VirtualMessageList({
     };
     const el = getItemElement(i);
     const h = el?.yogaNode?.getComputedHeight() ?? 0;
-    // Mounted → precise scrollTo. Unmounted → scrollToIndex mounts it
-    // (scrollTop and topSpacer agree via the same offsets value — exact
-    // by construction, no estimation). Seek effect does the precise
-    // scrollTo after paint either way.
+    // Seek refines the estimated offset after the target mounts.
     if (el && h > 0) {
       s.scrollTo(targetFor(i));
     } else {
