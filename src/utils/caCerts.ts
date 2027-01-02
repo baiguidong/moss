@@ -3,6 +3,22 @@ import { logForDebugging } from './debug.js'
 import { hasNodeOption } from './envUtils.js'
 import { getFsImplementation } from './fsOperations.js'
 
+export type CACertStore = 'system' | 'bundled'
+
+/**
+ * Select the base certificate store used for outbound TLS connections.
+ * The system store is the default so enterprise trust roots work without
+ * extra setup. Set CLAUDE_CODE_CERT_STORE=bundled to opt into the bundled
+ * Mozilla roots for reproducible environments.
+ */
+export function getCACertStorePreference(
+  env: Record<string, string | undefined> = process.env,
+): CACertStore {
+  return env.CLAUDE_CODE_CERT_STORE?.trim().toLowerCase() === 'bundled'
+    ? 'bundled'
+    : 'system'
+}
+
 /**
  * Load CA certificates for TLS connections.
  *
@@ -10,13 +26,14 @@ import { getFsImplementation } from './fsOperations.js'
  * we must always include base CAs (either system or bundled Mozilla) when returning.
  *
  * Returns undefined when no custom CA configuration is needed, allowing the
- * runtime's default certificate handling to apply.
+ * runtime's native system handling to apply when its system CA API is not
+ * available.
  *
  * Behavior:
- * - Neither NODE_EXTRA_CA_CERTS nor --use-system-ca/--use-openssl-ca set: undefined (runtime defaults)
- * - NODE_EXTRA_CA_CERTS only: bundled Mozilla CAs + extra cert file contents
- * - --use-system-ca or --use-openssl-ca only: system CAs
- * - --use-system-ca + NODE_EXTRA_CA_CERTS: system CAs + extra cert file contents
+ * - System CAs are the default base store
+ * - CLAUDE_CODE_CERT_STORE=bundled uses bundled Mozilla CAs instead
+ * - NODE_EXTRA_CA_CERTS is appended to the selected base store
+ * - --use-system-ca and --use-openssl-ca force the system base store
  *
  * Memoized for performance. Call clearCACertsCache() to invalidate after
  * environment variable changes (e.g., after trust dialog applies settings.json).
@@ -27,18 +44,15 @@ import { getFsImplementation } from './fsOperations.js'
  */
 export const getCACertificates = memoize((): string[] | undefined => {
   const useSystemCA =
-    hasNodeOption('--use-system-ca') || hasNodeOption('--use-openssl-ca')
+    getCACertStorePreference() === 'system' ||
+    hasNodeOption('--use-system-ca') ||
+    hasNodeOption('--use-openssl-ca')
 
   const extraCertsPath = process.env.NODE_EXTRA_CA_CERTS
 
   logForDebugging(
     `CA certs: useSystemCA=${useSystemCA}, extraCertsPath=${extraCertsPath}`,
   )
-
-  // If neither is set, return undefined (use runtime defaults, no override)
-  if (!useSystemCA && !extraCertsPath) {
-    return undefined
-  }
 
   // Deferred load: Bun's node:tls module eagerly materializes ~150 Mozilla
   // root certificates (~750KB heap) on import, even if tls.rootCertificates
