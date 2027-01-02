@@ -36,6 +36,7 @@ import type { FileState } from '../../utils/fileStateCache.js'
 import { formatFileSize } from '../../utils/format.js'
 import { getFsImplementation, MAX_UNSIZED_FILE_BYTES } from '../../utils/fsOperations.js'
 import { isInstructionFilename } from '../../utils/instructionFiles.js'
+import { getPerforceReadonlyMessage } from '../../utils/perforceMode.js'
 import { logError } from '../../utils/log.js'
 import { canExpandToolPath, nullByteError } from '../fileToolPath.js'
 import { expandPath } from '../../utils/path.js'
@@ -228,6 +229,12 @@ export const FileEditTool = buildTool({
         }
       }
       if (!stats.isFile() && !stats.isDirectory()) return specialTarget
+      if (stats.isFile()) {
+        const perforceMessage = getPerforceReadonlyMessage(fullFilePath, stats.mode)
+        if (perforceMessage) {
+          return { result: false, behavior: 'ask', message: perforceMessage, errorCode: 20 }
+        }
+      }
     } catch (e) {
       if (!isENOENT(e)) {
         throw e

@@ -167,6 +167,13 @@ export function createLSPServerInstance(
       const initParams: InitializeParams = {
         processId: process.pid,
 
+        // Identify Moss to language servers that use the optional LSP clientInfo
+        // field for capability or telemetry decisions.
+        clientInfo: {
+          name: 'Moss',
+          version: MACRO.VERSION ?? 'unknown',
+        },
+
         // Pass server-specific initialization options from plugin config
         // Required by vue-language-server, optional for others
         // Provide empty object as default to avoid undefined errors in servers

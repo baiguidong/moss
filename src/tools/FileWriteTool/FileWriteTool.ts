@@ -25,6 +25,7 @@ import { logFileOperation } from '../../utils/fileOperationAnalytics.js'
 import { readFileSyncWithMetadata } from '../../utils/fileRead.js'
 import { getFsImplementation } from '../../utils/fsOperations.js'
 import { isInstructionFilename } from '../../utils/instructionFiles.js'
+import { getPerforceReadonlyMessage } from '../../utils/perforceMode.js'
 import { lazySchema } from '../../utils/lazySchema.js'
 import { logError } from '../../utils/log.js'
 import { canExpandToolPath, nullByteError } from '../fileToolPath.js'
@@ -208,6 +209,10 @@ export const FileWriteTool = buildTool({
           message: `${file_path} exists but is not a regular file (a device, FIFO or socket). Write only creates or overwrites regular files.`,
           errorCode: 18,
         }
+      }
+      const perforceMessage = getPerforceReadonlyMessage(fullFilePath, fileStat.mode)
+      if (perforceMessage) {
+        return { result: false, message: perforceMessage, errorCode: 20 }
       }
       fileMtimeMs = fileStat.mtimeMs
     } catch (e) {
