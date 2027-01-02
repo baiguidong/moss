@@ -1,13 +1,12 @@
 import { execa } from 'execa'
 import { statSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { extname, resolve } from 'node:path'
-import { execSync_DEPRECATED } from './execSyncWrapper.js'
 
 async function whichNodeAsync(command: string): Promise<string | null> {
   if (process.platform === 'win32') {
     // On Windows, use where.exe and return the first result
-    const result = await execa(`where.exe ${command}`, {
-      shell: true,
+    const result = await execa('where.exe', [command], {
       stderr: 'ignore',
       reject: false,
     })
@@ -21,8 +20,7 @@ async function whichNodeAsync(command: string): Promise<string | null> {
   // On POSIX systems (macOS, Linux, WSL), use which
   // Cross-platform safe: Windows is handled above
   // eslint-disable-next-line custom-rules/no-cross-platform-process-issues
-  const result = await execa(`which ${command}`, {
-    shell: true,
+  const result = await execa('which', [command], {
     stderr: 'ignore',
     reject: false,
   })
@@ -64,7 +62,7 @@ function whichNodeSync(command: string): string | null {
   }
 
   try {
-    const result = execSync_DEPRECATED(`which ${command}`, {
+    const result = execFileSync('which', [command], {
       encoding: 'utf-8',
       stdio: ['ignore', 'pipe', 'ignore'],
     })
